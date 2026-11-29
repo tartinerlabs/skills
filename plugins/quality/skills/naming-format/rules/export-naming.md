@@ -22,7 +22,7 @@ tags: exports, components, hooks, constants, types, naming
 ```tsx
 // user-profile.tsx
 export function userProfile() { ... }     // Should be PascalCase
-export const User_Profile = () => { ... } // Snake_Case component
+export function User_Profile() { ... }    // Snake_Case component
 
 // use-auth.ts
 export function UseAuth() { ... }         // Should be camelCase

@@ -1,7 +1,7 @@
 ---
 title: TypeScript/JS Idioms
 impact: HIGH
-tags: type-assertions, optional-chaining, nullish-coalescing, barrel-files, enum, async-await
+tags: type-assertions, optional-chaining, nullish-coalescing, barrel-files, enum, async-await, function-declarations, arrow-functions
 ---
 
 Applies **only to TS/JS files** (`.ts`/`.tsx`/`.js`/`.jsx`/`.mts`/`.cts`).
@@ -98,4 +98,32 @@ async function fetchUser(id: string) {
     handleError(err);
   }
 }
+```
+
+## Function declarations for named functions (LOW)
+
+**Rule**: Prefer `function` declarations for top-level and exported functions, and arrow functions for callbacks and inline handlers. A declaration is hoisted, so helpers can sit below the code that reads them; it is the only form that supports overloads; and a generic needs no `<T,>` workaround in `.tsx`. An arrow is the right choice where it is passed inline, where it needs the enclosing `this`, or where a type annotation types the whole function (`const handler: Handler = (req) => ...`).
+
+When the project has deliberately settled on the other style — an ESLint `func-style` rule, or arrows used consistently throughout — follow it rather than reporting every function.
+
+### Incorrect
+
+```ts
+export const formatDate = (date: Date) => {
+  return date.toISOString().slice(0, 10);
+};
+
+items.map(function (item) {
+  return item.id;
+});
+```
+
+### Correct
+
+```ts
+export function formatDate(date: Date) {
+  return date.toISOString().slice(0, 10);
+}
+
+items.map((item) => item.id);
 ```
