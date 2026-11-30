@@ -23,9 +23,9 @@ Detect the project's language from its manifest, then follow the matching setup 
 | **Go** | `go.mod` | `references/go.md` (gofmt · golangci-lint · pre-commit · GitLeaks) |
 | **Rust** | `Cargo.toml` | `references/rust.md` (rustfmt · Clippy · pre-commit · GitLeaks) |
 
-Load **only** the guide for the detected language. For a language not listed (e.g. Ruby), set up its standard formatter/linter and wire the project's secret scanner into a pre-commit hook, following the same shape; note that first-class support for it is not yet bundled. A secret scanner (GitLeaks default; TruffleHog accepted) is set up in **every** ecosystem — it is cross-language.
+Load **only** the guide for the detected language. For a language not listed (e.g. Ruby), set up its standard formatter/linter and wire the project's secret scanner into a pre-commit hook, following the same shape; note that first-class support for it is not yet bundled. A secret scanner (GitLeaks default; TruffleHog accepted) is set up in **every** ecosystem — it is cross-language. So is `.worktreeinclude` (`rules/worktreeinclude.md`) when the project has gitignored local files a worktree needs.
 
-The rest of this file (Steps 1-5) is the **JS/TS** path. For Python, Go or Rust, follow the referenced guide, then jump to Step 5 (Supply Chain Hardening) which applies to any ecosystem.
+The rest of this file (Steps 1-5) is the **JS/TS** path. For Python, Go or Rust, follow the referenced guide (including `rules/worktreeinclude.md`), then jump to Step 5 (Supply Chain Hardening) which applies to any ecosystem.
 
 ## 1. Detect Package Manager
 
@@ -57,6 +57,7 @@ Before installing anything, scan for existing configurations:
 - `.lintstagedrc*` / `lint-staged` key in `package.json` → lint-staged already configured
 - `gitleaks` or `trufflehog` in `.husky/pre-commit` → secret scanner already configured
 - `tsconfig.json` → TypeScript already configured
+- `.worktreeinclude` → worktree include already configured
 - `.eslintrc*` / `eslint.config.*` → ESLint present (suggest migration to Biome)
 - `.prettierrc*` / `prettier.config.*` → Prettier present (suggest migration to Biome)
 
@@ -78,6 +79,7 @@ Read each rule file for detailed setup instructions and config files.
 | lint-staged | Pre-commit linting | `rules/lint-staged.md` |
 | Secret scanner | Secrets detection | `rules/secret-scanner.md` |
 | TypeScript | Type checking | `rules/typescript.md` |
+| `.worktreeinclude` | Copy gitignored local files into worktrees (Claude Code; only when such files exist) | `rules/worktreeinclude.md` |
 
 ### Opt-in (only when explicitly requested)
 

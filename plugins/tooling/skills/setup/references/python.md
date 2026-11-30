@@ -98,6 +98,8 @@ repos:
 
 GitLeaks is the default secret scanner across ecosystems — here it is wired as the first pre-commit hook (mirroring the JS/TS `gitleaks git --staged` step), and it must be installed on the system (`brew install gitleaks`). TruffleHog is an accepted alternative if the project already uses it (see `rules/secret-scanner.md`).
 
+If the project has gitignored local files a worktree needs (`.env` and similar), add a `.worktreeinclude` — see `rules/worktreeinclude.md`.
+
 ## Output
 
 Report installed vs skipped tools, then suggest: `ruff check .` to verify linting, and a test commit to verify hooks fire.

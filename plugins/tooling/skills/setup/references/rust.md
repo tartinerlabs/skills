@@ -79,6 +79,8 @@ repos:
 
 If the project has no Python (so no `pre-commit` framework), install the same checks as a plain `.git/hooks/pre-commit` shell script instead — run `gitleaks git --staged --redact --verbose` first, then `cargo fmt --check` / `cargo clippy`. GitLeaks is the default secret scanner across ecosystems (TruffleHog is an accepted alternative if the project already uses it — see `rules/secret-scanner.md`) and must be installed on the system (`brew install gitleaks`).
 
+If the project has gitignored local files a worktree needs (`.env` and similar), add a `.worktreeinclude` — see `rules/worktreeinclude.md`.
+
 ## Output
 
 Report installed vs skipped tools, then suggest: `cargo clippy --all-targets -- -D warnings` to verify linting, and a test commit to verify hooks fire.
