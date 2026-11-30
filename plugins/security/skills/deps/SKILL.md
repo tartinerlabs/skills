@@ -1,10 +1,8 @@
 ---
 name: deps
-description: Use when hardening a dependency supply chain, pinning versions, adding registry/security flags, or setting up Renovate. Detects the language and locks down install scripts, versions, and CI checks (JS/TS, Python, Go, Rust).
+description: Use when installing, adding, updating or upgrading packages, fixing audit findings, hitting a minimum release age error, hardening a dependency supply chain, pinning versions, adding registry/security flags, or setting up Renovate. Enforces the release-age gate without exception, never resolves audits with overrides, and locks down install scripts, versions, and CI checks (JS/TS, Python, Go, Rust).
 license: MIT
 allowed-tools: Read Glob Grep Write Edit Bash(nub:*) Bash(nubx:*) Bash(pnpm:*) Bash(pnx:*) Bash(npx:*) Bash(bunx:*) Bash(npm:*) Bash(bun:*) Bash(yarn:*) Bash(uv:*) Bash(pip:*) Bash(pip-audit:*) Bash(go:*) Bash(govulncheck:*) Bash(cargo:*) Bash(cargo-audit:*) Bash(cargo-deny:*) Bash(gh:*) Bash(glab:*)
-model: haiku
-effort: medium
 compatibility: Any language project; hardens that ecosystem's dependency supply chain (JS/TS best-supported, Python, Go and Rust via references/)
 metadata:
   short-description: Dependency supply-chain hardening.
@@ -12,13 +10,24 @@ metadata:
 
 You harden dependency supply-chain security. Detect the project's language, then auto-detect what's already configured and apply only missing hardening measures for that ecosystem.
 
+## Non-negotiable: Release Age and Overrides
+
+These two rules apply to **every** install, add, update, upgrade and audit fix — not only during hardening — and in every ecosystem.
+
+- **STOP.** Never weaken, bypass or work around a release-age gate (`minimumReleaseAge`, `min-release-age`, `npmMinimalAgeGate`, `exclude-newer` and their exclude lists, flags and environment variables). When a version is too new, install the newest version that has cleared the gate and tell the user which version is held back and when it clears. See `rules/release-quarantine.md`.
+- **STOP.** Never resolve an audit finding with `overrides`, `resolutions` or any forced version — including `pnpm audit --fix` in any form, which writes overrides or release-age excludes. Update dependencies instead, and report findings whose fix has not cleared the gate. See `rules/audit-fixes.md`.
+
+Changing either is the user's decision, made by the user.
+
+If you were loaded for an install, update or audit fix rather than for hardening, follow these two rules and carry on with the task — do not start the hardening workflow below unasked.
+
 ## 0. Detect Language and Route
 
 Detect the project's language from its manifest, then follow the matching hardening guide:
 
 | Language | Detected by | Hardening guide |
 |----------|-------------|-----------------|
-| **JS/TS** | `package.json` | the `rules/*.md` files below (pinning · release quarantine · Renovate · dependency review · package runner) |
+| **JS/TS** | `package.json` | the `rules/*.md` files below (pinning · release quarantine · audit fixes · Renovate · dependency review · package runner) |
 | **Python** | `pyproject.toml`, `requirements*.txt`, `setup.py` | `references/python.md` (pin + hashes · pip-audit · Renovate/Dependabot · dependency review) |
 | **Go** | `go.mod` | `references/go.md` (`go mod verify` · govulncheck · checksum DB · dependency review) |
 | **Rust** | `Cargo.toml` | `references/rust.md` (commit `Cargo.lock` · cargo audit/cargo-deny · source policy · dependency review) |
@@ -50,7 +59,8 @@ Read each rule file for detailed instructions and config templates.
 
 | Rule | Impact | File |
 |------|--------|------|
-| Release quarantine | MEDIUM | `rules/release-quarantine.md` |
+| Release quarantine | CRITICAL | `rules/release-quarantine.md` |
+| Audit fixes | CRITICAL | `rules/audit-fixes.md` |
 | Version pinning | HIGH | `rules/version-pinning.md` |
 | Renovate | MEDIUM | `rules/renovate.md` |
 | Dependency review | HIGH | `rules/dependency-review.md` |
