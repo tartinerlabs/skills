@@ -65,7 +65,7 @@ Polyglot skills add a `references/` subdirectory for **progressive disclosure**:
 
 ### House style
 
-Skills are lightweight guides, not procedures. State a preference and its reason, then license the exception — an absolute ban on a legitimate tool or utility will be wrong somewhere. `plugins/tooling/skills/setup/` is the reference for this: every rule file pairs `### Why This Matters` with `### Alternatives`, and the skill explicitly says you may decline any tool while a deliberately-configured alternative is kept, not swapped. Over-specify only where the cost of being wrong is high — `plugins/workflow/skills/commit/`'s refusal to commit when a secret scanner reports a leak is the one place hard `STOP` language is correct.
+Skills are lightweight guides, not procedures. State a preference and its reason, then license the exception — an absolute ban on a legitimate tool or utility will be wrong somewhere. `plugins/tooling/skills/setup/` is the reference for this: every rule file pairs `### Why This Matters` with `### Alternatives`, and the skill explicitly says you may decline any tool while a deliberately-configured alternative is kept, not swapped. Over-specify only where the cost of being wrong is high — hard `STOP` language is correct in only two places: `plugins/workflow/skills/commit/`'s refusal to commit when a secret scanner reports a leak, and `plugins/tooling/skills/setup/`'s block on running skills.sh with `-a '*'` or `--all`.
 
 ## Distribution
 
