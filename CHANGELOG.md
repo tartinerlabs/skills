@@ -14,6 +14,13 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.16.0](https://github.com/tartinerlabs/skills/compare/v2.15.0...v2.16.0) (2026-11-30)
+
+
+### Features
+
+* enforce release-age gate in deps skill ([1b9de30](https://github.com/tartinerlabs/skills/commit/1b9de30df86694753869940f823a6ed6c53771a9))
+
 ## [2.15.0](https://github.com/tartinerlabs/skills/compare/v2.14.0...v2.15.0) (2026-11-30)
 
 
