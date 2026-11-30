@@ -14,6 +14,14 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.15.0](https://github.com/tartinerlabs/skills/compare/v2.14.0...v2.15.0) (2026-11-30)
+
+
+### Features
+
+* add skills.sh rule to setup ([af07e35](https://github.com/tartinerlabs/skills/commit/af07e3540f5dd755959503592f02f057e0ab4755))
+* add worktreeinclude rule to setup ([51f8bbb](https://github.com/tartinerlabs/skills/commit/51f8bbb5906f8714dc03bcd40615aef88ec5c68a))
+
 ## [2.14.0](https://github.com/tartinerlabs/skills/compare/v2.13.0...v2.14.0) (2026-11-29)
 
 
