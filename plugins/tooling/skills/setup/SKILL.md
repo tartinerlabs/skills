@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Use when setting up a project, adding linting, formatting, git hooks, or type checking. Detects the language and installs that ecosystem's lint/format/hooks toolchain (JS/TS, Python, Go, Rust).
+description: Use when setting up a project, adding linting, formatting, git hooks, or type checking, or installing agent skills with skills.sh. Detects the language and installs that ecosystem's lint/format/hooks toolchain (JS/TS, Python, Go, Rust).
 license: MIT
 allowed-tools: Read Glob Write Edit Bash(nub:*) Bash(nubx:*) Bash(pnpm:*) Bash(pnx:*) Bash(npx:*) Bash(bunx:*) Bash(npm:*) Bash(bun:*) Bash(yarn:*) Bash(uv:*) Bash(poetry:*) Bash(pdm:*) Bash(pip:*) Bash(ruff:*) Bash(mypy:*) Bash(go:*) Bash(gofmt:*) Bash(goimports:*) Bash(golangci-lint:*) Bash(cargo:*) Bash(rustfmt:*) Bash(rustup:*) Bash(pre-commit:*) Bash(gitleaks:*) Bash(trufflehog:*)
 model: haiku
@@ -23,9 +23,9 @@ Detect the project's language from its manifest, then follow the matching setup 
 | **Go** | `go.mod` | `references/go.md` (gofmt · golangci-lint · pre-commit · GitLeaks) |
 | **Rust** | `Cargo.toml` | `references/rust.md` (rustfmt · Clippy · pre-commit · GitLeaks) |
 
-Load **only** the guide for the detected language. For a language not listed (e.g. Ruby), set up its standard formatter/linter and wire the project's secret scanner into a pre-commit hook, following the same shape; note that first-class support for it is not yet bundled. A secret scanner (GitLeaks default; TruffleHog accepted) is set up in **every** ecosystem — it is cross-language. So is `.worktreeinclude` (`rules/worktreeinclude.md`) when the project has gitignored local files a worktree needs.
+Load **only** the guide for the detected language. For a language not listed (e.g. Ruby), set up its standard formatter/linter and wire the project's secret scanner into a pre-commit hook, following the same shape; note that first-class support for it is not yet bundled. A secret scanner (GitLeaks default; TruffleHog accepted) is set up in **every** ecosystem — it is cross-language. So is `.worktreeinclude` (`rules/worktreeinclude.md`) when the project has gitignored local files a worktree needs, and the skills.sh check (`rules/skills-sh.md`) when the project uses it or the user asks to install skills with it.
 
-The rest of this file (Steps 1-5) is the **JS/TS** path. For Python, Go or Rust, follow the referenced guide (including `rules/worktreeinclude.md`), then jump to Step 5 (Supply Chain Hardening) which applies to any ecosystem.
+The rest of this file (Steps 1-5) is the **JS/TS** path. For Python, Go or Rust, follow the referenced guide (including `rules/worktreeinclude.md` and `rules/skills-sh.md`), then jump to Step 5 (Supply Chain Hardening) which applies to any ecosystem.
 
 ## 1. Detect Package Manager
 
@@ -58,6 +58,7 @@ Before installing anything, scan for existing configurations:
 - `gitleaks` or `trufflehog` in `.husky/pre-commit` → secret scanner already configured
 - `tsconfig.json` → TypeScript already configured
 - `.worktreeinclude` → worktree include already configured
+- `skills-lock.json` / `.agents/skills/` → skills.sh in use; run the `rules/skills-sh.md` check
 - `.eslintrc*` / `eslint.config.*` → ESLint present (suggest migration to Biome)
 - `.prettierrc*` / `prettier.config.*` → Prettier present (suggest migration to Biome)
 
@@ -80,6 +81,7 @@ Read each rule file for detailed setup instructions and config files.
 | Secret scanner | Secrets detection | `rules/secret-scanner.md` |
 | TypeScript | Type checking | `rules/typescript.md` |
 | `.worktreeinclude` | Copy gitignored local files into worktrees (Claude Code; only when such files exist) | `rules/worktreeinclude.md` |
+| skills.sh | Install agent skills safely and keep them committed and restorable (when skills.sh is in use or requested) | `rules/skills-sh.md` |
 
 ### Opt-in (only when explicitly requested)
 

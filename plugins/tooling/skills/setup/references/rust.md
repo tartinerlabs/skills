@@ -81,6 +81,8 @@ If the project has no Python (so no `pre-commit` framework), install the same ch
 
 If the project has gitignored local files a worktree needs (`.env` and similar), add a `.worktreeinclude` — see `rules/worktreeinclude.md`.
 
+If the project installs agent skills with skills.sh (`skills-lock.json` or `.agents/skills/`), run the check in `rules/skills-sh.md`.
+
 ## Output
 
 Report installed vs skipped tools, then suggest: `cargo clippy --all-targets -- -D warnings` to verify linting, and a test commit to verify hooks fire.

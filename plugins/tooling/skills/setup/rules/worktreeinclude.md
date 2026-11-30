@@ -47,13 +47,13 @@ Never include:
 
 ### Agent skills (skills.sh)
 
-Project-scoped skills installed with skills.sh (`.agents/skills/`, linked into `.claude/skills/` and other agent directories) are meant to be committed alongside `skills-lock.json`, so a worktree already has them — add nothing. Only when `.gitignore` covers them, either add the real files:
+Project-scoped skills installed with skills.sh (`.agents/skills/`, linked into `.claude/skills/` and other agent directories) are meant to be committed alongside `skills-lock.json` (see `rules/skills-sh.md`), so a worktree already has them — add nothing. Only when `.gitignore` covers them, either add the real files:
 
 ```gitignore
 .agents/skills/
 ```
 
-or restore them inside the worktree from the committed lock file with `pnpm dlx skills experimental_install`, which also recreates the agent links. Name directories explicitly rather than with a leading `**/`, which reaches into a wholly ignored directory only in limited cases.
+or restore them inside the worktree from the committed lock file with `pnpm dlx skills install`, which also recreates the agent links. Name directories explicitly rather than with a leading `**/`, which reaches into a wholly ignored directory only in limited cases.
 
 ### Why This Matters
 

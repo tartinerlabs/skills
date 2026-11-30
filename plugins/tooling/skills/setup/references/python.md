@@ -100,6 +100,8 @@ GitLeaks is the default secret scanner across ecosystems — here it is wired as
 
 If the project has gitignored local files a worktree needs (`.env` and similar), add a `.worktreeinclude` — see `rules/worktreeinclude.md`.
 
+If the project installs agent skills with skills.sh (`skills-lock.json` or `.agents/skills/`), run the check in `rules/skills-sh.md`.
+
 ## Output
 
 Report installed vs skipped tools, then suggest: `ruff check .` to verify linting, and a test commit to verify hooks fire.
