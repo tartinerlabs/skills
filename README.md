@@ -189,32 +189,40 @@ OpenCode needs the ref before `::path:` — the form without one fails to instal
 
 ### [Skills](https://skills.sh)
 
+Each command installs for Claude Code (`-a claude-code`); swap in the agents you use, e.g. `-a cursor -a codex`.
+
 Install all skills:
 
 ```bash
-pnpm dlx skills add tartinerlabs/skills
+pnpm dlx skills add tartinerlabs/skills -a claude-code
 ```
 
 Install a single skill:
 
 ```bash
-pnpm dlx skills add tartinerlabs/skills/commit
+pnpm dlx skills add tartinerlabs/skills/commit -a claude-code
 ```
 
 Install a subset for specific workflows:
 
 ```bash
 # Git and GitHub workflow skills only
-pnpm dlx skills add tartinerlabs/skills/commit
-pnpm dlx skills add tartinerlabs/skills/create-branch
-pnpm dlx skills add tartinerlabs/skills/create-pr
-pnpm dlx skills add tartinerlabs/skills/clean-branches
-pnpm dlx skills add tartinerlabs/skills/github-issues
+pnpm dlx skills add tartinerlabs/skills/commit -a claude-code
+pnpm dlx skills add tartinerlabs/skills/create-branch -a claude-code
+pnpm dlx skills add tartinerlabs/skills/create-pr -a claude-code
+pnpm dlx skills add tartinerlabs/skills/clean-branches -a claude-code
+pnpm dlx skills add tartinerlabs/skills/github-issues -a claude-code
 
 # Security-focused subset
-pnpm dlx skills add tartinerlabs/skills/security
-pnpm dlx skills add tartinerlabs/skills/commit
-pnpm dlx skills add tartinerlabs/skills/setup
+pnpm dlx skills add tartinerlabs/skills/security -a claude-code
+pnpm dlx skills add tartinerlabs/skills/commit -a claude-code
+pnpm dlx skills add tartinerlabs/skills/setup -a claude-code
+```
+
+A project install writes the skills to `.agents/skills/` and records them in `skills-lock.json`; commit both so every clone and worktree has them. To restore from the lock file on a fresh clone or in CI:
+
+```bash
+pnpm dlx skills install
 ```
 
 ### [Context7](https://context7.com)
