@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Use when writing tests, running tests, adding test coverage, or debugging test failures. Detects the language and its test runner (JS/TS, Python, Go, Rust) for unit and component testing.
+description: Use when writing tests, running tests, adding test coverage, debugging test failures, tests fail after a code change, or fixing a bug that needs a regression test. Detects the language and its test runner (JS/TS, Python, Go, Rust) for unit and component testing.
 license: MIT
 allowed-tools: Read Glob Grep Write Edit Bash(nub:*) Bash(nubx:*) Bash(pnpm:*) Bash(npm:*) Bash(bun:*) Bash(yarn:*) Bash(pytest:*) Bash(python:*) Bash(python3:*) Bash(go:*) Bash(cargo:*)
 model: haiku
@@ -21,7 +21,7 @@ Determine the test type from the user's request:
 
 ## Mode Detection
 
-Review by default: read the tests and source and report gaps, weak assertions, and missing edge cases without editing — stopping after Step 2. Run the suite when asked to run it (Step 4), reporting failures without editing. Write or edit tests only when asked to write, fix, or improve coverage — then Steps 3-4 both apply, and running tests to observe failures before editing them is expected. When the ask is unclear, review and offer to write or run them.
+Review by default: read the tests and source and report gaps, weak assertions, and missing edge cases without editing — stopping after Step 2. Run the suite when asked to run it (Step 4), reporting failures without editing. Write or edit tests only when asked to write, fix, or improve coverage — then Steps 3-4 both apply, and running tests to observe failures before editing them is expected. When fixing a bug, write a failing regression test before changing the implementation (`rules/test-integrity.md` → Regression Test First for Bug Fixes). When the ask is unclear, review and offer to write or run them.
 
 ## Universal Rules (apply to every language)
 
@@ -29,6 +29,7 @@ These rules carry the language-neutral principles — read them regardless of ec
 
 | Rule | Impact | File |
 |------|--------|------|
+| Test integrity | HIGH | `rules/test-integrity.md` |
 | Test structure | HIGH | `rules/test-structure.md` |
 | Test quality | MEDIUM | `rules/test-quality.md` |
 
@@ -69,4 +70,10 @@ Create the test file following project conventions:
 
 Run the tests with the project's own test command — the script in its manifest if there is one, otherwise the runner's default (`pytest`, `go test ./...`, `cargo test`).
 
-Report the results. When writing or fixing, read the error output of a failure, correct the test, and re-run.
+When writing or fixing, read the error output of a failure and work out whether the test or the implementation is wrong before editing either. Fix the implementation by default, and change the test only when the test itself is wrong (`rules/test-integrity.md` → Fix the Code, Not the Test). Then re-run.
+
+Report the results as they are:
+
+- **Name failures that were already there** before your change, so they are not mistaken for ones you introduced or quietly fixed
+- **Name what was not run**: a suite you skipped, a check that needs services or credentials you lack, or a platform you could not test on
+- **Claim a pass only for checks that actually ran and passed.** "Should pass" is not a result
