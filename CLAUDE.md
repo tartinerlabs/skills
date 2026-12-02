@@ -16,7 +16,7 @@ pnpm --filter @repo/validate-skills test --test-name-pattern "orphaned reference
 pnpm typecheck                           # tsc --noEmit
 pnpm lint                                # biome check; `pnpm format` applies fixes
 pnpm plugin:validate                     # claude plugin validate on each plugin (needs the Claude Code CLI)
-pnpm check                               # all of the above through Turborepo
+pnpm check                               # all of the above through Turborepo; CI runs this
 ```
 
 Behavioural evals (full agent sessions on your own Claude usage; each case builds a throwaway git repo):
@@ -26,7 +26,7 @@ claude plugin eval plugins/workflow --scaffold --allow-tools Bash
 claude plugin eval plugins/security --scaffold --allow-tools Bash Edit Write
 ```
 
-The repo is a pnpm workspace run by Turborepo (`turbo.json`): `plugins/*` and the validator in `scripts/validate-skills` (`@repo/validate-skills`) are its packages. The validator's one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files stay private and dependency-free, since OpenCode's git install packs them. Biome lints and formats TypeScript, JavaScript and JSON; the manifests release-please rewrites, Markdown, YAML and `xcode-skills/` are left out of it. In docs, write `pnpm dlx`, never `pnx`.
+The repo is a pnpm workspace run by Turborepo (`turbo.json`): `plugins/*` and the validator in `scripts/validate-skills` (`@repo/validate-skills`) are its packages. The validator's one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files stay private and dependency-free, since OpenCode's git install packs them. CI (`validate.yml`) runs `pnpm check` with the stable Claude Code CLI and, once the `TURBO_TEAM` repository variable is set, the Vercel Remote Cache through OIDC. Biome lints and formats TypeScript, JavaScript and JSON; the manifests release-please rewrites, Markdown, YAML and `xcode-skills/` are left out of it. In docs, write `pnpm dlx`, never `pnx`.
 
 ## Architecture
 

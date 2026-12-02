@@ -19,6 +19,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      # Exchanged for a short-lived Turborepo Remote Cache token below.
+      id-token: write
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10  # v6
         with:
@@ -31,11 +35,29 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm typecheck
+      # Skipped until the TURBO_TEAM repository variable and the Vercel OIDC
+      # policy exist, and on forks, which get no OIDC token. Turborepo then
+      # runs with its local cache only.
+      - name: Set up Turborepo Remote Cache
+        if: vars.TURBO_TEAM != '' && github.event.pull_request.head.repo.fork != true
+        uses: vercel/setup-turborepo-remote-cache-action@49d7b1b46ba4c9251e1977986bfe18336feabc8f  # v1.1.0
+        with:
+          team: ${{ vars.TURBO_TEAM }}
 
-      - run: pnpm test
+      # `plugin:validate` calls `claude`. The stable release runs through
+      # `pnpm dlx`; printing the version first fetches it once, before the
+      # per-plugin tasks start in parallel.
+      - name: Set up Claude Code CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          printf '#!/bin/sh\nexec pnpm dlx @anthropic-ai/claude-code@stable "$@"\n' > "$RUNNER_TEMP/bin/claude"
+          chmod +x "$RUNNER_TEMP/bin/claude"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/claude" --version
 
-      - run: pnpm validate
+      # Biome, typecheck, tests, the skill validator and `claude plugin
+      # validate` for each plugin, through Turborepo.
+      - run: pnpm check
 
   secrets:
     runs-on: ubuntu-latest
