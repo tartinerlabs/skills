@@ -14,6 +14,14 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.17.0](https://github.com/tartinerlabs/skills/compare/v2.16.0...v2.17.0) (2026-12-02)
+
+
+### Features
+
+* add paywall reference to ux-psychology ([dcda8e2](https://github.com/tartinerlabs/skills/commit/dcda8e2738fc775596ca016ee02c7b09c8cdd284))
+* add test integrity rules to testing skill ([2796528](https://github.com/tartinerlabs/skills/commit/279652809e17393425e09b036c3835fdbde0689f))
+
 ## [2.16.0](https://github.com/tartinerlabs/skills/compare/v2.15.0...v2.16.0) (2026-11-30)
 
 
