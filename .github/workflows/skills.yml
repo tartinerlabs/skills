@@ -29,9 +29,12 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10  # v6
 
       # pnpm and Node come from `devEngines` in the root package.json. No
-      # install runs and no cache is kept — the commands below exercise
-      # consumer-side `pnpm dlx` tools, not repo dependencies.
+      # install runs — the commands below exercise consumer-side `pnpm dlx`
+      # tools, not repo dependencies. The cache only holds store tarballs;
+      # `dlx` still resolves the latest release from the registry.
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
+        with:
+          cache: true
 
       - name: Install
         run: ${{ matrix.command }}
