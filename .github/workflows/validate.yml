@@ -19,6 +19,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      # Exchanged for a short-lived Turborepo Remote Cache token below.
+      id-token: write
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10  # v6
         with:
@@ -31,11 +35,30 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm typecheck
+      # Skipped until the TURBO_TEAM repository variable and the Vercel OIDC
+      # policy exist, and on forks, which get no OIDC token. Turborepo then
+      # runs with its local cache only.
+      - name: Set up Turborepo Remote Cache
+        if: vars.TURBO_TEAM != '' && github.event.pull_request.head.repo.fork != true
+        uses: vercel/setup-turborepo-remote-cache-action@49d7b1b46ba4c9251e1977986bfe18336feabc8f  # v1.1.0
+        with:
+          team: ${{ vars.TURBO_TEAM }}
 
-      - run: pnpm test
+      # `plugin:validate` calls `claude`. The native installer is the
+      # documented route; it puts the stable release in ~/.local/bin and
+      # leaves PATH alone.
+      - name: Install Claude Code CLI
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash -s stable
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/claude" --version
 
-      - run: pnpm validate
+      # Biome, typecheck, tests, the skill validator and `claude plugin
+      # validate` for each plugin, through Turborepo.
+      - run: pnpm check
+        env:
+          # Keep the CLI from updating itself in the middle of a run.
+          DISABLE_AUTOUPDATER: "1"
 
   secrets:
     runs-on: ubuntu-latest
