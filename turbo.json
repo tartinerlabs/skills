@@ -6,7 +6,8 @@
     "test": {},
     "validate": {},
     "plugin:validate": {
-      "cache": false
+      "cache": false,
+      "passThroughEnv": ["DISABLE_AUTOUPDATER"]
     }
   }
 }

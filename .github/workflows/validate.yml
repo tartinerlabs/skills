@@ -44,20 +44,21 @@ jobs:
         with:
           team: ${{ vars.TURBO_TEAM }}
 
-      # `plugin:validate` calls `claude`. The stable release runs through
-      # `pnpm dlx`; printing the version first fetches it once, before the
-      # per-plugin tasks start in parallel.
-      - name: Set up Claude Code CLI
+      # `plugin:validate` calls `claude`. The native installer is the
+      # documented route; it puts the stable release in ~/.local/bin and
+      # leaves PATH alone.
+      - name: Install Claude Code CLI
         run: |
-          mkdir -p "$RUNNER_TEMP/bin"
-          printf '#!/bin/sh\nexec pnpm dlx @anthropic-ai/claude-code@stable "$@"\n' > "$RUNNER_TEMP/bin/claude"
-          chmod +x "$RUNNER_TEMP/bin/claude"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/bin/claude" --version
+          curl -fsSL https://claude.ai/install.sh | bash -s stable
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/claude" --version
 
       # Biome, typecheck, tests, the skill validator and `claude plugin
       # validate` for each plugin, through Turborepo.
       - run: pnpm check
+        env:
+          # Keep the CLI from updating itself in the middle of a run.
+          DISABLE_AUTOUPDATER: "1"
 
   secrets:
     runs-on: ubuntu-latest
