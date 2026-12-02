@@ -1,6 +1,6 @@
 {
   "name": "tooling",
-  "version": "2.16.0",
+  "version": "2.17.0",
   "description": "Project tooling skills — linting/formatting setup, testing, and documentation sync",
   "author": {
     "name": "Tartiner Labs",
