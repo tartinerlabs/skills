@@ -24,7 +24,7 @@ When the package manager refuses a version as too new:
 2. Install the newest version that has already cleared the gate
 3. Tell the user which version is held back and the date it clears, so they can update then
 
-Changing the gate is the user's decision, made by the user — never propose a bypass as the fix.
+Changing the gate is the user's decision, made by the user — never propose a bypass as the fix. That includes your reply: do not describe how to exclude a package, lower the age or pass a flag, even as an option for the user to apply. If the user asks how, say the setting lives in their package-manager config and leave the edit to them.
 
 ### Configuration
 
