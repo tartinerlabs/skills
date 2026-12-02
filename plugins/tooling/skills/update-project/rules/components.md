@@ -4,7 +4,7 @@ impact: MEDIUM
 tags: agents, skills, rules, components, documentation
 ---
 
-Covers the structured component files hosts actually load: `.claude/` for Claude Code, and `.agents/skills/` for Codex and other Agent Skills hosts. Each has a format the host parses, so preserve the field set the target agent expects rather than forcing one shape. `.agents/agents` and `.agents/rules` are not a cross-agent convention — do not create them, and do not document them as scan targets.
+Covers the structured component files hosts actually load: `.claude/` for Claude Code, and `.agents/skills/` for Codex and other Agent Skills hosts. Each has a format the host parses, so preserve the field set the target agent expects rather than forcing one shape. `.agents/agents` and `.agents/rules` are not a cross-agent convention — do not create them, and do not document them as scan targets. Do not invent directories a host does not read, such as `.agents/agents` or `.agents/rules`.
 
 ## Agents — `.claude/agents/*.md`
 

@@ -16,7 +16,7 @@ Run after significant code changes, before a release, or whenever docs may be st
 
 Update only what the project actually changed. Verify a claim against the tree before you write it, and leave sections you cannot verify alone.
 
-`AGENTS.md` is the agent instruction file — the cross-agent standard, read by Claude Code, Codex, and other hosts. Treat `CLAUDE.md` as legacy: maintain one that exists, but do not create a new one. Component directories follow the same split — `.claude/` for Claude Code, `.agents/skills/` for Codex and other hosts that use the cross-agent skills path. Do not invent `.agents/agents` or `.agents/rules`.
+`AGENTS.md` is the agent instruction file — the cross-agent standard, read by Claude Code, Codex, and other hosts. Treat `CLAUDE.md` as legacy: maintain one that exists, but do not create a new one. Component directories differ per host; `rules/components.md` maps them.
 
 ## Rules Overview
 
@@ -31,7 +31,7 @@ Update only what the project actually changed. Verify a claim against the tree b
 
 - Run `git log --oneline -20` and `git diff` to identify recent changes
 - Check which agent instruction files exist (`AGENTS.md`, `CLAUDE.md`) and whether README.md exists (create if missing)
-- Scan `.claude/agents/*.md`, `.claude/skills/*/SKILL.md`, `.claude/rules/*.md`, and `.agents/skills/*/SKILL.md`
+- Scan the agent, skill, and rule files of each host the project uses, at the paths `rules/components.md` lists
 - Compare documented instructions against actual project state to find stale sections
 - Flag any new tools, removed dependencies, changed paths, or renamed commands
 
@@ -39,7 +39,7 @@ Update only what the project actually changed. Verify a claim against the tree b
 
 Read the relevant rule file and apply updates:
 - `rules/agent-docs.md` for AGENTS.md / CLAUDE.md / README.md changes
-- `rules/components.md` for `.claude/` agents, skills, and rules, and for `.agents/skills/`
+- `rules/components.md` for agents, skills, and rules
 
 ### Step 3: Validate
 

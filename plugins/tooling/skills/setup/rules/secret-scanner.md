@@ -12,6 +12,8 @@ brew install gitleaks      # default
 brew install trufflehog
 ```
 
+On Linux or Windows, install from the scanner's own releases or the system package manager.
+
 ## Hook
 
 Add to `.husky/pre-commit` as the **first command** (before lint-staged), so secrets are caught before any other processing:

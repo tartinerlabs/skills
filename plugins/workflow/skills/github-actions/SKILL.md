@@ -35,7 +35,7 @@ Read the project's manifest and load **only** the matching template guide:
 
 Read each rule file in `rules/` and apply all of them when generating workflows — every template applies the same rules (action pinning, `permissions`, concurrency).
 
-Pin every action per `rules/action-pinning.md` before writing the workflow, including GitHub-owned `actions/*`. Resolve the intended release or source ref to a full commit SHA with `gh api repos/{owner}/{repo}/commits/{ref} --jq '.sha'`, then retain the release or source ref in a comment.
+Pin every action per `rules/action-pinning.md` before writing the workflow, including GitHub-owned `actions/*`. Resolve each to a full commit SHA and keep the release or source ref in a comment, as the rule describes.
 
 When the project commits migrations from a migration tool, also add a separate `migration-drift` job per `rules/migration-drift.md`, and tell the user to make it a required status check.
 
@@ -53,7 +53,7 @@ Report **all** rule violations found, not just pinning and permissions — migra
 
 ### 3. Auto-Fix
 
-When fixing, look up commit SHAs for pinning using `gh api`.
+When fixing, look up commit SHAs for pinning as `rules/action-pinning.md` describes.
 
 ## Rules
 

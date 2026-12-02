@@ -33,6 +33,35 @@ Key conventions:
 - Parallel routes `@name/` render multiple pages in the same layout
 - `middleware.ts` lives at the project root, not inside `app/`
 
+#### Colocation
+
+Colocate components with the route that uses them:
+
+```
+app/dashboard/
+├── page.tsx
+├── dashboard-chart.tsx
+├── dashboard-stats.tsx
+└── use-dashboard-data.ts
+```
+
+#### Feature Grouping
+
+Use route groups to organise by feature without affecting the URL:
+
+```
+app/
+├── (auth)/
+│   ├── login/page.tsx
+│   ├── register/page.tsx
+│   └── layout.tsx
+├── (dashboard)/
+│   ├── overview/page.tsx
+│   ├── settings/page.tsx
+│   └── layout.tsx
+└── layout.tsx
+```
+
 ### Expo Router
 
 ```

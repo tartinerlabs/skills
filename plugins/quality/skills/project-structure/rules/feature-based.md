@@ -24,23 +24,6 @@ src/features/
     └── products.service.ts
 ```
 
-### Next.js App Router
-
-Use route groups to organise by feature without affecting the URL:
-
-```
-app/
-├── (auth)/
-│   ├── login/page.tsx
-│   ├── register/page.tsx
-│   └── layout.tsx
-├── (dashboard)/
-│   ├── overview/page.tsx
-│   ├── settings/page.tsx
-│   └── layout.tsx
-└── layout.tsx
-```
-
 ### Monorepo Variant
 
 ```

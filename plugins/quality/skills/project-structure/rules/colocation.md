@@ -30,18 +30,6 @@ src/features/users/
 └── user.types.ts
 ```
 
-### Next.js App Router
-
-Colocate components with the route that uses them:
-
-```
-app/dashboard/
-├── page.tsx
-├── dashboard-chart.tsx
-├── dashboard-stats.tsx
-└── use-dashboard-data.ts
-```
-
 ### Where to Put Things
 
 | Type | Location |

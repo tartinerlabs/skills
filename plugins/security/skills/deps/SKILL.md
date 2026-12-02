@@ -74,5 +74,5 @@ After all rules are processed, display a summary:
 - [list of rules skipped with reason]
 
 ### Manual Steps Required
-- [any post-setup steps, e.g. "Run `<pm> exec husky` to reinitialise git hooks"]
+- [any post-setup step a rule file calls for]
 ```

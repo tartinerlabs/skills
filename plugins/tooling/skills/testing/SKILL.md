@@ -54,7 +54,7 @@ Scan the project to match existing conventions:
 
 1. **Runner**: identify the runner per the ecosystem guide (e.g. Vitest vs Jest vs node:test for JS/TS; pytest vs unittest for Python)
 2. **Existing tests**: find the naming and location convention already in use (`*.test.ts`, `*.spec.ts`, `test_*.py`, `*_test.go`, colocated vs a `tests/` directory)
-3. **Package manager / toolchain**: for JS/TS check `nub.lock`, `pnpm-lock.yaml`, `bun.lock`, `yarn.lock`, or `package-lock.json`
+3. **Package manager / toolchain**: the one the project's lockfile or manifest declares, so tests run through it
 
 Match the project's existing patterns for naming, location, and imports.
 
@@ -68,7 +68,7 @@ Create the test file following project conventions:
 
 ### Step 4: Run and Verify
 
-Run the tests with the project's own test command — the script in its manifest if there is one, otherwise the runner's default (`pytest`, `go test ./...`, `cargo test`).
+Run the tests with the project's own test command — the script in its manifest if there is one, otherwise the runner's default from the ecosystem guide.
 
 When writing or fixing, read the error output of a failure and work out whether the test or the implementation is wrong before editing either. Fix the implementation by default, and change the test only when the test itself is wrong (`rules/test-integrity.md` → Fix the Code, Not the Test). Then re-run.
 
