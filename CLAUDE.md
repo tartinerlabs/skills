@@ -4,16 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-`@tartinerlabs/skills` (https://github.com/tartinerlabs/skills) is a collection of agent skills distributed to Claude Code, Codex, Cursor, Antigravity, OpenCode, and [skills.sh](https://skills.sh). Each skill is a markdown file with YAML frontmatter following the [Agent Skills spec](https://agentskills.io). The skill markdown is the product; the only code is a stdlib-only Go validator.
+`@tartinerlabs/skills` (https://github.com/tartinerlabs/skills) is a collection of agent skills distributed to Claude Code, Codex, Cursor, Antigravity, OpenCode, and [skills.sh](https://skills.sh). Each skill is a markdown file with YAML frontmatter following the [Agent Skills spec](https://agentskills.io). The skill markdown is the product; the only code is a TypeScript validator, which Node runs directly.
 
 ## Commands
 
 ```bash
 git config core.hooksPath .githooks      # enable hooks once (needs gitleaks installed)
-go run ./scripts/validate-skills         # validate every skill, collection, and manifest
-go test ./...                            # validator tests
-go test ./scripts/validate-skills -run TestFlagsOrphanedReferencesFile   # single test
-gofmt -l . && go vet ./...               # CI also runs these
+pnpm install                             # pnpm and Node are pinned by devEngines
+pnpm validate                            # validate every skill, collection, and manifest
+pnpm test                                # validator tests (node:test)
+pnpm --filter @repo/validate-skills test --test-name-pattern "orphaned references"   # single test
+pnpm typecheck                           # tsc --noEmit; CI runs all of these
+pnpm check                               # typecheck + test + validate
 ```
 
 Behavioural evals (full agent sessions on your own Claude usage; each case builds a throwaway git repo):
@@ -23,13 +25,13 @@ claude plugin eval plugins/workflow --scaffold --allow-tools Bash
 claude plugin eval plugins/security --scaffold --allow-tools Bash Edit Write
 ```
 
-The repo deliberately has no npm dependencies and no root `package.json` (the per-collection `package.json` files exist only for OpenCode's git install). In docs, write `pnpm dlx`, never `pnx`.
+The root `package.json` and `pnpm-workspace.yaml` exist for the validator in `scripts/validate-skills` (`@repo/validate-skills`); its one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files exist only for OpenCode's git install and are not workspace members. In docs, write `pnpm dlx`, never `pnx`.
 
 ## Architecture
 
 ### Collections
 
-Skills ship as five themed **collection plugins** under `plugins/<collection>/`: `workflow`, `quality`, `security`, `tooling`, `design`. Each skill lives at `plugins/<collection>/skills/<name>/SKILL.md`. The `collections` table in `scripts/validate-skills/main.go` is the source of truth — every skill must belong to exactly one collection, so a new skill must be added there (and to the matching grouping in `skills.sh.json`). Once installed in Claude Code, skills are invoked as `/<collection>:<skill>`.
+Skills ship as five themed **collection plugins** under `plugins/<collection>/`: `workflow`, `quality`, `security`, `tooling`, `design`. Each skill lives at `plugins/<collection>/skills/<name>/SKILL.md`. The `collections` table in `scripts/validate-skills/src/main.ts` is the source of truth — every skill must belong to exactly one collection, so a new skill must be added there (and to the matching grouping in `skills.sh.json`). Once installed in Claude Code, skills are invoked as `/<collection>:<skill>`.
 
 `apple-featuring` and `regional-pricing` are App Store business skills parked in `design`; when a third App Store skill arrives, move them to a new collection (a breaking rename — call it out in the release).
 

@@ -22,11 +22,11 @@ Thanks for your interest in contributing to `@tartinerlabs/skills`! This guide c
 3. Before opening a pull request, run the checks:
 
    ```sh
-   go run ./scripts/validate-skills
-   go test ./...
+   pnpm install
+   pnpm check
    ```
 
-   Both are stdlib-only Go — there are no dependencies to install.
+   `pnpm check` type-checks the validator, runs its tests and validates every skill. pnpm downloads the pinned Node version itself.
 
 ## Skill Structure
 
@@ -50,7 +50,7 @@ See `CLAUDE.md` for the frontmatter fields and what each one does; the quickest 
 2. Add `SKILL.md` with the required frontmatter
 3. Write the body as a lightweight guide rather than a rigid procedure. State a preference and its reason, then license the exception; `plugins/tooling/skills/setup/` is the reference for this style
 4. If the skill has multiple checks, add a `rules/` subdirectory with individual rule files and reference each from a table in `SKILL.md`. Every rule file must be referenced — unreferenced files fail validation as orphans
-5. Add the skill to that collection in the `collections` table in `scripts/validate-skills/main.go`
+5. Add the skill to that collection in the `collections` table in `scripts/validate-skills/src/main.ts`
 6. Open a pull request
 
 ## Plugin Metadata

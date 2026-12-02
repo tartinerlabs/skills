@@ -24,21 +24,18 @@ jobs:
         with:
           persist-credentials: false
 
-      # Go is preinstalled on GitHub-hosted runners; the validator has no
-      # dependencies beyond the standard library.
-      - name: gofmt
-        run: |
-          unformatted=$(gofmt -l .)
-          if [ -n "$unformatted" ]; then
-            echo "$unformatted"
-            exit 1
-          fi
+      # pnpm and Node come from `devEngines` in the root package.json.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
+        with:
+          cache: true
 
-      - run: go vet ./...
+      - run: pnpm install --frozen-lockfile
 
-      - run: go run ./scripts/validate-skills
+      - run: pnpm typecheck
 
-      - run: go test ./...
+      - run: pnpm test
+
+      - run: pnpm validate
 
   secrets:
     runs-on: ubuntu-latest
