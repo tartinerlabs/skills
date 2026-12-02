@@ -10,7 +10,9 @@ tags: cards, radius, shadow, elevation, blur, components
 
 ### When Building
 
-- **A radius scale** of three or four steps (for example 8, 12, 20, plus full pill). Nested corners stay concentric: inner radius = outer radius − padding.
+- **A radius scale** of three or four steps (for example 8, 12, 20, plus full pill). Radius is a brand choice, not a function of card size: sharper reads serious, rounder reads friendly.
+- **Pick radius and padding together.** Start with padding at least as large as the radius, or content pokes into the corner curve.
+- **Nested corners.** When the gap between the outer and inner shape is small, keep them concentric: inner radius = outer radius − gap. Once the gap is larger than the outer radius that formula goes to zero or below and gives square corners; the corners are then too far apart to compare, so use the scale's small step instead. `max(small step, outer − gap)` covers both cases.
 - **Elevation follows importance.** Raise what is interactive or selected with a lighter surface step, and push secondary blocks back with a step closer to the canvas. This works in every direction and needs no shadow. Where the lightness step already separates two surfaces, drop the border between them.
 - **One shadow style**, soft and low-contrast, in one or two strengths. In dark mode, show elevation with lighter surfaces instead of shadows.
 - **Shadow recipes depend on the direction** (`SKILL.md` step 3). Product showcase can build its shadow in two parts, a faint light highlight on the top edge and a soft dark shadow below, as if lit from above, and step up to the stronger shadow on hover. It can also sink a track, well, or input with the reverse: dark inside the top edge, light inside the bottom. Restrained keeps to lightness steps with at most one faint shadow. Character-led and Editorial stay flat.
@@ -25,6 +27,7 @@ tags: cards, radius, shadow, elevation, blur, components
 - Every block wrapped in a card with the same radius and shadow
 - Cards nested inside cards
 - More than four radius values, or inner corners larger than outer ones
+- Padding smaller than the radius, or inner corners squared off by a negative radius
 - Several shadow styles on one screen, or harsh dark shadows
 - Raised or shadowed elements that are neither interactive, selected, nor the most important block
 - Edge highlights, inset wells, or gradients in a direction that is meant to be flat
