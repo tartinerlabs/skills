@@ -12,9 +12,9 @@ tags: parallel, background, wait, ci
 # Sequential after shared setup — each command waits for the last
 steps:
   - run: <pm> install --frozen-lockfile
-  - run: <pm> check
-  - run: <pm> test
-  - run: <pm> build
+  - run: <pm> run check
+  - run: <pm> run test
+  - run: <pm> run build
 ```
 
 ### Correct
@@ -24,9 +24,9 @@ steps:
 steps:
   - run: <pm> install --frozen-lockfile
   - parallel:
-      - run: <pm> check
-      - run: <pm> test
-      - run: <pm> build
+      - run: <pm> run check
+      - run: <pm> run test
+      - run: <pm> run build
 ```
 
 `parallel` runs the group as background steps and waits for all of them before the next step. Prefer it when the job only needs "run these together, then continue".
@@ -39,9 +39,9 @@ Use `background: true` when a step must stay running while later steps work, the
 steps:
   - name: Start server
     id: server
-    run: <pm> start
+    run: <pm> run start
     background: true
-  - run: <pm> test
+  - run: <pm> run test
   - cancel: server
 ```
 

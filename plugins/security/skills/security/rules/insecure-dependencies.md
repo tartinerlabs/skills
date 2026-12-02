@@ -39,6 +39,6 @@ go list -m -u all   # show available module updates
 
 ### Remediation
 
-- Update vulnerable packages: `npm audit fix` / `pnpm audit --fix` or manual version bumps
+- Update vulnerable packages by bumping the dependency to a patched version: `npm audit fix` (without `--force`), or the manager's own update command for that package. Avoid `pnpm audit --fix` and forced versions (`overrides`, `resolutions`) — they hide the finding rather than update the dependency, and can bypass a release-age gate. The `deps` skill's `rules/audit-fixes.md` has the per-manager commands
 - Replace abandoned packages with actively maintained alternatives
 - Pin dependency versions to avoid unexpected updates

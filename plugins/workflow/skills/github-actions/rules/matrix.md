@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
           cache: '<pm>'
       - run: <pm> install --frozen-lockfile
-      - run: <pm> test
+      - run: <pm> run test
   test-24:
     runs-on: ubuntu-latest
     steps:
@@ -30,7 +30,7 @@ jobs:
           node-version: '24'
           cache: '<pm>'
       - run: <pm> install --frozen-lockfile
-      - run: <pm> test
+      - run: <pm> run test
 ```
 
 ### Correct
@@ -51,7 +51,7 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: '<pm>'
       - run: <pm> install --frozen-lockfile
-      - run: <pm> test
+      - run: <pm> run test
 ```
 
 ### pnpm

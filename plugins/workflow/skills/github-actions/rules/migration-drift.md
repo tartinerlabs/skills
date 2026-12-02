@@ -42,7 +42,7 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - run: <pm> test
+      - run: <pm> run test
       - run: <check command>
 ```
 

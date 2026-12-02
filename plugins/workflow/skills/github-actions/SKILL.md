@@ -81,10 +81,12 @@ jobs:
           node-version: 'lts/*'
           cache: '<pm>'
       - run: <pm> install --frozen-lockfile
-      - run: <pm> check
-      - run: <pm> test
-      - run: <pm> build
+      - run: <pm> run check
+      - run: <pm> run test
+      - run: <pm> run build
 ```
+
+The install step differs per manager — here and in every `rules/` example, write the one that enforces the lockfile: `<pm> install --frozen-lockfile` for pnpm, bun and yarn v1; `npm ci` for npm (it ignores `--frozen-lockfile`, so `npm install` would not enforce the lockfile); `yarn install --immutable` for yarn v2+; for another manager, its own lockfile-enforcing install. Scripts run as `<pm> run <script>`, which every manager accepts; keep only the steps whose script exists in `package.json`.
 
 For pnpm, replace the `actions/setup-node` and install steps with a single `pnpm/setup` step on its default settings (`rules/node-version.md`): with no inputs it installs pnpm from `devEngines.packageManager` and Node from `devEngines.runtime`, then runs `pnpm install`.
 
