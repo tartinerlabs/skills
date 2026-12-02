@@ -1,0 +1,13 @@
+packages:
+  - "scripts/*"
+
+catalog:
+  "@types/node": "26.6.11"
+  typescript: "7.0.2"
+  yaml: "2.9.1"
+
+savePrefix: ""
+
+# One day, set explicitly so the gate is strict: a version that is too new
+# fails the install instead of being silently replaced.
+minimumReleaseAge: 1440

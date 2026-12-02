@@ -17,3 +17,6 @@ Thumbs.db
 
 # Eval results
 plugins/*/evals/results/
+
+# Dependencies
+node_modules/
