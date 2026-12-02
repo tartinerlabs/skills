@@ -1,0 +1,101 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+`@tartinerlabs/skills` (https://github.com/tartinerlabs/skills) is a collection of agent skills distributed to Claude Code, Codex, Cursor, Antigravity, OpenCode, and [skills.sh](https://skills.sh). Each skill is a markdown file with YAML frontmatter following the [Agent Skills spec](https://agentskills.io). The skill markdown is the product; the only code is a stdlib-only Go validator.
+
+## Commands
+
+```bash
+git config core.hooksPath .githooks      # enable hooks once (needs gitleaks installed)
+go run ./scripts/validate-skills         # validate every skill, collection, and manifest
+go test ./...                            # validator tests
+go test ./scripts/validate-skills -run TestFlagsOrphanedReferencesFile   # single test
+gofmt -l . && go vet ./...               # CI also runs these
+```
+
+Behavioural evals (full agent sessions on your own Claude usage; each case builds a throwaway git repo):
+
+```bash
+claude plugin eval plugins/workflow --scaffold --allow-tools Bash
+claude plugin eval plugins/security --scaffold --allow-tools Bash Edit Write
+```
+
+The repo deliberately has no npm dependencies and no root `package.json` (the per-collection `package.json` files exist only for OpenCode's git install). In docs, write `pnpm dlx`, never `pnx`.
+
+## Architecture
+
+### Collections
+
+Skills ship as five themed **collection plugins** under `plugins/<collection>/`: `workflow`, `quality`, `security`, `tooling`, `design`. Each skill lives at `plugins/<collection>/skills/<name>/SKILL.md`. The `collections` table in `scripts/validate-skills/main.go` is the source of truth — every skill must belong to exactly one collection, so a new skill must be added there (and to the matching grouping in `skills.sh.json`). Once installed in Claude Code, skills are invoked as `/<collection>:<skill>`.
+
+`apple-featuring` and `regional-pricing` are App Store business skills parked in `design`; when a third App Store skill arrives, move them to a new collection (a breaking rename — call it out in the release).
+
+### Plugin manifests (hand-maintained, no generator)
+
+Each collection follows the [Agent Plugins spec](https://agent-plugins.org): a root `plugin.json` plus per-channel adapters `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, and `opencode.js` + `package.json` for OpenCode. Marketplaces at the repo root (`.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json`) reference each plugin as `./plugins/<name>`.
+
+- **No symlinks inside a collection plugin** — Codex silently skips them when copying to its cache; the validator fails on any. The sole exception is `plugins/xcode-skills/skills -> ../../xcode-skills`.
+- Root `plugin.json` targets Agent Plugins **1.0.0** with a closed schema (`$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords`, `extensions`). Codex rejects anything else; don't bump the spec version until Codex supports it.
+- Keep every plugin subdirectory-sourced — Claude Code silently drops a plugin sourced at the marketplace root (`source: "./"`) when another plugin exists.
+- OpenCode installs via `opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/<collection>'` (the ref is required; without one the install fails with an unknown git error). The git install packs the subdirectory like an npm package, so it needs the collection's private, dependency-free `package.json` and copies only real files. `opencode.js` is a plain `{ id, setup }` object using only Node built-ins; it reads each `skills/<name>/SKILL.md` and registers it through `ctx.skill.transform`. IDs `tartinerlabs.<collection>` must stay unique. See `docs/opencode-v2-plugins.md`.
+- skills.sh discovers the skills through the marketplace manifests; the `Skills` CI workflow validates that distribution on push to `main`. Context7 is a documentation source, not a distribution channel (`ctx7 skills install` was deprecated upstream).
+- Client-specific components live in the plugin too (e.g. agents under `plugins/security/agents/` and `plugins/design/agents/`).
+- **Claude Code takes precedence**: a change that helps another channel must not regress Claude Code. When plugin copy changes, update every channel intentionally; don't expose Claude-only hooks in Cursor/Codex metadata.
+
+### Versions and releases
+
+`.release-please-manifest.json` is the canonical version. release-please (on push to `main`) maintains a release PR and syncs `plugins/**/plugin.json` and `plugins/<collection>/package.json` via `extra-files` in `release-please-config.json`. Never bump a version by hand.
+
+### `xcode-skills/`
+
+Generated exclusively by `xcrun agent skills export` (Apple-authored). Never edit, add, remove, rename, or reformat anything inside it. Wrapper metadata belongs in `plugins/xcode-skills/`.
+
+## Skill Format
+
+```markdown
+---
+name: skill-name            # must match the directory name
+description: ...            # routing key — written for retrieval, not display
+license: MIT
+compatibility: Requires git # real requirements, max 500 chars
+metadata:
+  short-description: ...    # what Codex shows in its UI
+allowed-tools: Bash(git status) Read
+model: haiku
+effort: medium
+---
+```
+
+- **Portable** fields (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) come from the spec; the validator requires `name`, `description`, `license`, `compatibility`, and `metadata.short-description`.
+- **Claude-Code-only** fields (`model`, `effort`, `context`, `agent`) are ignored elsewhere.
+- `model`: `haiku` for low/medium effort, `sonnet` for high effort (forked subagents, complex audits). Skills that may load passively mid-task (`ux-psychology`, `visual-design`, `accessibility`, `apple-featuring`, `deps`) set **neither** `model` nor `effort`, since the override would switch the user's session model. Judgment-heavy user-triggered agents (`ux-audit`, `visual-audit`, `a11y-audit`) use `opus` with an explicit `effort: medium`.
+- `effort` (`low`, `medium`, `high`, `max`) overrides the session effort while the skill is active.
+- `allowed-tools` is spec-optional and experimental: Claude Code honours it, Cursor and Codex ignore it.
+- `context: fork` + `agent:` runs a skill as an isolated subagent (used by `refactor`, `security`, `github-actions`).
+- Grant the minimum `allowed-tools`; prefer specific commands (`Bash(git status)`) over blanket access.
+
+### `rules/` and `references/`
+
+- Multi-check skills put one standalone file per check in `rules/` (severity, examples, fix), each referenced from a table in `SKILL.md`.
+- Polyglot skills use `references/<lang>.md` for progressive disclosure: `SKILL.md` detects the language and loads only the matching file. JS/TS stays in `rules/`; other ecosystems go in `references/`.
+- The validator fails on referenced files that don't exist and on orphaned files that nothing references (template placeholders like `references/<lang>.md` are ignored).
+
+### Design principles
+
+- **Language-aware, JS/TS-first**: skills detect, don't assume — read the manifest (`package.json`, `pyproject.toml`, `go.mod`, …) as prose (never `!`-shell-injection, which is Claude-Code-only). No skill assumes React or a single framework.
+- **Forge-aware**: workflow skills detect the remote and drive `gh` or `glab`; GitHub-only features (issue types, sub-issues, `gh stack`) are enhancements, not requirements. Secret scanning accepts any scanner (GitLeaks default, TruffleHog accepted).
+- Agnostic does not mean stripping specifics: a skill that is platform-specific by nature (`github-actions`, `apple-featuring`) is legitimate, and a host-guarded note ("In Claude Code, hand off to … when available") is fine where other hosts can safely skip it.
+- Skills are generic — never shape a skill around the app or brief that prompted it.
+- **House style**: lightweight guides, not procedures. State a preference and its reason, then license the exception. `plugins/tooling/skills/setup/` is the reference (each rule pairs `### Why This Matters` with `### Alternatives`). Hard `STOP` language belongs in only three places: `commit`'s refusal when a scanner reports a leak, `setup`'s block on skills.sh `-a '*'`/`--all`, and `deps`'s release-age gate and ban on resolving audit findings with overrides.
+- Keep short platform branches inline; move them to `references/<platform>.md` only when selective loading pays off.
+
+## Conventions
+
+- Conventional commits, **no scope, header ≤ 50 chars**, enforced by `.githooks/commit-msg`; `pre-commit` runs GitLeaks. CI runs TruffleHog (verified results only).
+- **Skill markdown is the product**: changes under `plugins/*/skills/**` use `feat`/`fix`/`refactor`, never `docs`. Reserve `docs:` for `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, and similar meta-docs.
+- PR and issue titles are natural language, without conventional-commit prefixes.
+- GitHub-related skills auto-assign to the current user via `@me` / `get_me`.
+- Skills may use both CLI tools (`gh`, `git`) and MCP tools (`mcp__github__*`), depending on the operation.
