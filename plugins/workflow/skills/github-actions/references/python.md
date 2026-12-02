@@ -1,6 +1,6 @@
 # Python CI Workflow
 
-CI template for Python projects — the Python equivalent of the JS/TS Node template in `SKILL.md`. Detected by `pyproject.toml` / `requirements.txt` / `setup.py`. Pin every action to a full commit SHA per `rules/action-pinning.md`, and keep the `permissions` and `concurrency` blocks from the shared rules.
+CI template for Python projects — the Python equivalent of the JS/TS Node template. Detected by `pyproject.toml` / `requirements.txt` / `setup.py`. Pin every action to a full commit SHA per `rules/action-pinning.md`, and keep the `permissions` and `concurrency` blocks from the shared rules.
 
 The install step below shows pip; swap in the project's manager (`uv sync`, `poetry install`) when detected — `uv.lock`/`[tool.uv]` → uv, `poetry.lock`/`[tool.poetry]` → Poetry. Resolve the intended action releases before writing the workflow; the concrete pins below are examples.
 

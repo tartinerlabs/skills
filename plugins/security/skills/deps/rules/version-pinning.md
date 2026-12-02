@@ -6,6 +6,10 @@ tags: pin, exact, semver, caret, tilde, lockfile, supply-chain
 
 **Rule**: Pin all dependency versions to exact resolved versions from the lockfile. Remove all `^` and `~` range specifiers.
 
+### Detection
+
+Skip this rule when no dependency version in `package.json` carries a `^` or `~` prefix — the project is already pinned.
+
 ### How to Pin
 
 1. Open `package.json` (and `packages/*/package.json` in monorepos)

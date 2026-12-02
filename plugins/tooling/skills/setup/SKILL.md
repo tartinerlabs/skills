@@ -29,38 +29,11 @@ The rest of this file (Steps 1-5) is the **JS/TS** path. For Python, Go or Rust,
 
 ## 1. Detect Package Manager
 
-Detect the package manager from the lockfile, in this order: `nub.lock`, `pnpm-lock.yaml`, `bun.lock`/`bun.lockb`, `yarn.lock`, `package-lock.json`. With no lockfile, ask.
-
-A `devEngines.packageManager` or `packageManager` field in `package.json` outranks any lockfile. For pnpm, prefer `devEngines.packageManager` over `packageManager`: pnpm 11+ and the `pnpm/setup` action read it first, and pnpm records the resolved version in `pnpm-lock.yaml`. Pin an exact version rather than a range, so every machine and CI run uses the same pnpm — resolve the current latest at setup time (`pnpm view pnpm version`) and write it as `{ "name": "pnpm", "version": "<latest>", "onFail": "download" }`. The same goes for the runtime: declare Node in `devEngines.runtime` (pnpm 10.14+ downloads it and records its checksum in the lockfile) rather than `.nvmrc` or `engines.node`, pinned to the current LTS resolved at setup time — `pnpm runtime set node lts` (pnpm 11.4+) writes the field; confirm the saved `version` is exact, not a range. Write that field when declaring pnpm; migrating a legacy `"packageManager": "pnpm@…"` is worthwhile but optional. Keep one declaration, not both — version switchers refuse a project whose two fields disagree. Yarn still needs `packageManager`, the only field it reads. Nub runs in compat-mode over another manager's lockfile, so `nub.lock` alongside `pnpm-lock.yaml` means nub — check the field before concluding from lockfiles alone.
-
-Rule files use two placeholders. Replace `<pm>` with the detected manager and `<pmx>` with that manager's ephemeral package runner:
-
-| Detected PM | `<pm>` | `<pmx>` |
-|-------------|--------|---------|
-| nub | `nub` | `nubx` |
-| pnpm | `pnpm` | `pnx` |
-| bun | `bun` | `bunx` |
-| npm | `npm` | `npx` |
-| yarn (v2+) | `yarn` | `yarn dlx` |
-| yarn (v1) | `yarn` | `npx` |
-
-Detect yarn version: `.yarnrc.yml` present → v2+; only `.yarnrc` or neither → v1.
-
-Never write one manager's runner into another manager's project — a `pnx` line in a bun project's git hook fails at commit time, and it bypasses the store integrity and registry config that the project's real manager enforces.
+Follow `rules/package-manager.md`. It covers how to detect the manager and the `<pm>` and `<pmx>` placeholders the other rule files write their commands with.
 
 ## 2. Detect Existing Tooling
 
-Before installing anything, scan for existing configurations:
-- `biome.json` / `biome.jsonc` → Biome already configured
-- `.husky/` directory → Husky already configured
-- commitlint config listed in `rules/commitlint.md` → commitlint already configured
-- `.lintstagedrc*` / `lint-staged` key in `package.json` → lint-staged already configured
-- `gitleaks` or `trufflehog` in `.husky/pre-commit` → secret scanner already configured
-- `tsconfig.json` → TypeScript already configured
-- `.worktreeinclude` → worktree include already configured
-- `skills-lock.json` / `.agents/skills/` → skills.sh in use; run the `rules/skills-sh.md` check
-- `.eslintrc*` / `eslint.config.*` → ESLint present (suggest migration to Biome)
-- `.prettierrc*` / `prettier.config.*` → Prettier present (suggest migration to Biome)
+Before installing anything, check what the project already has, using the signals in `rules/existing-tooling.md`.
 
 **Skip tools that are already configured.** Report what was skipped at the end.
 
@@ -103,7 +76,7 @@ After all tools are installed, display a summary:
 - [list of tools skipped with reason]
 
 ### Next Steps
-- Run `<pm> run check` to verify Biome is working
+- [how to verify each installed tool, from its rule file]
 - Make a test commit to verify git hooks
 ```
 
@@ -111,4 +84,4 @@ After all tools are installed, display a summary:
 
 After tooling setup is complete, run the `deps` skill (`security:deps` in Claude Code) when it is available, to harden the ecosystem's dependency supply chain (it detects the language too). It ships in the separate `security` collection, so it may not be installed — if it is not, skip this step silently.
 
-Requires git initialised in the project, and a secret scanner installed on the system (`brew install gitleaks` or equivalent) — it is wired into the pre-commit hook in every ecosystem.
+Requires git initialised in the project, and a secret scanner installed on the system (`rules/secret-scanner.md` has the install command) — it is wired into the pre-commit hook in every ecosystem.

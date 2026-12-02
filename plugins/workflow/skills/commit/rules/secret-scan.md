@@ -1,0 +1,30 @@
+---
+title: Secret Scan
+impact: HIGH
+tags: secrets, gitleaks, trufflehog, staged, pre-commit
+---
+
+**Rule**: Scan the staged diff with the project's secret scanner before every commit. GitLeaks is the default; TruffleHog is accepted if the project already uses it.
+
+### Running the Scanner
+
+Run the scanner over staged changes after staging, piping the staged diff into its stdin mode:
+
+- **GitLeaks**: `git diff --cached | gitleaks stdin --redact --verbose`
+- **TruffleHog**: `git diff --cached | trufflehog stdin --results=verified,unknown --fail`
+
+For TruffleHog, include `unknown` so credentials it cannot verify online still block the commit, matching GitLeaks.
+
+Piping keeps `git` a plain command, so worktree-isolated sessions accept it; `gitleaks git` and `trufflehog git` pass `git` as an operand and are refused there.
+
+### When the Scanner Reports a Leak
+
+Do not commit — `SKILL.md` makes this a hard stop. Report the finding and ask the user to remove the secret, and to rotate it if it was ever pushed.
+
+### When No Scanner Is Installed
+
+If the scanner command is not found, do not install one implicitly. When the project's pre-commit hook runs a scanner, commit and let the hook scan. Otherwise tell the user no scanner is available, suggest installing one (`brew install gitleaks` or equivalent), and ask before committing unscanned.
+
+### Why This Matters
+
+A secret that reaches a commit is in history, and after a push it is public to everyone with clone access — removing it means rewriting history and rotating the credential. Scanning the staged diff is the last point at which a leak costs nothing to fix.

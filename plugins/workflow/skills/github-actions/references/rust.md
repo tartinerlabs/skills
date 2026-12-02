@@ -1,6 +1,6 @@
 # Rust CI Workflow
 
-CI template for Rust projects — the Rust equivalent of the JS/TS Node template in `SKILL.md`. Detected by `Cargo.toml`. Pin every action to a full commit SHA with a version or source-ref comment per `rules/action-pinning.md`. Keep the `permissions` and `concurrency` blocks from the shared rules.
+CI template for Rust projects — the Rust equivalent of the JS/TS Node template. Detected by `Cargo.toml`. Pin every action to a full commit SHA with a version or source-ref comment per `rules/action-pinning.md`. Keep the `permissions` and `concurrency` blocks from the shared rules.
 
 Resolve the intended releases or source refs with `gh api repos/{owner}/{repo}/commits/{ref} --jq '.sha'` before writing the workflow; the concrete pins below are examples.
 

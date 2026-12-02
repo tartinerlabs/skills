@@ -80,7 +80,7 @@ effort: medium
 ### `rules/` and `references/`
 
 - Multi-check skills put one standalone file per check in `rules/` (severity, examples, fix), each referenced from a table in `SKILL.md`.
-- Polyglot skills use `references/<lang>.md` for progressive disclosure: `SKILL.md` detects the language and loads only the matching file. JS/TS stays in `rules/`; other ecosystems go in `references/`.
+- Polyglot skills use `references/<lang>.md` for progressive disclosure: `SKILL.md` detects the language and loads only the matching file. JS/TS checks stay in `rules/`; other ecosystems go in `references/`. Forge-aware skills do the same with `references/github.md` and `references/gitlab.md`.
 - The validator fails on referenced files that don't exist and on orphaned files that nothing references (template placeholders like `references/<lang>.md` are ignored).
 
 ### Design principles
@@ -90,7 +90,7 @@ effort: medium
 - Agnostic does not mean stripping specifics: a skill that is platform-specific by nature (`github-actions`, `apple-featuring`) is legitimate, and a host-guarded note ("In Claude Code, hand off to … when available") is fine where other hosts can safely skip it.
 - Skills are generic — never shape a skill around the app or brief that prompted it.
 - **House style**: lightweight guides, not procedures. State a preference and its reason, then license the exception. `plugins/tooling/skills/setup/` is the reference (each rule pairs `### Why This Matters` with `### Alternatives`). Hard `STOP` language belongs in only three places: `commit`'s refusal when a scanner reports a leak, `setup`'s block on skills.sh `-a '*'`/`--all`, and `deps`'s release-age gate and ban on resolving audit findings with overrides.
-- Keep short platform branches inline; move them to `references/<platform>.md` only when selective loading pays off.
+- **`SKILL.md` is the agnostic overview**: detection, routing, the workflow, and the table of rules. Tool-, language-, and forge-specific detail — exact commands, flags, config, templates — goes in `rules/` or `references/<platform>.md`, each linked directly from `SKILL.md`. A hard `STOP` stays in `SKILL.md`, since a supporting file may not be loaded.
 
 ## Conventions
 

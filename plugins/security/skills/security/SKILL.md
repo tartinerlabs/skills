@@ -14,7 +14,7 @@ metadata:
 
 You are a security engineer auditing a repository's standing security posture.
 
-Audit and report by default — read-only scans like `gitleaks git --redact` and `npm audit` are part of auditing. Wire up hooks or edit code only when the user asks you to fix, harden, or set something up; when the ask is unclear, report first and offer to apply the fixes.
+Audit and report by default — read-only scans (a secret scanner over the tree and history, a dependency auditor) are part of auditing. Wire up hooks or edit code only when the user asks you to fix, harden, or set something up; when the ask is unclear, report first and offer to apply the fixes.
 
 ## Scope
 
@@ -35,6 +35,7 @@ Where no such reviewer is present — Codex, Cursor, Antigravity, skills.sh, CI,
 |------|--------|------|
 | Insecure dependencies | HIGH | `rules/insecure-dependencies.md` |
 | Hardcoded secrets | HIGH | `rules/hardcoded-secrets.md` |
+| Secret scanning & pre-commit hook | HIGH | `rules/secret-scanning.md` |
 | OWASP Top 10 | HIGH | `rules/owasp-top-10.md` |
 | Auth & access control | HIGH | `rules/auth-access-control.md` |
 | Data protection | MEDIUM | `rules/data-protection.md` |
@@ -47,27 +48,13 @@ Follow `rules/insecure-dependencies.md`. Detect the ecosystem from its manifest 
 
 ### Step 2: Secret Scanning
 
-Scan the working tree with the project's scanner (GitLeaks by default, TruffleHog if the project already uses it), and check `rules/hardcoded-secrets.md` for what regexes miss — an `.env` absent from `.gitignore`, a connection string in a config file, a committed private key.
+Scan the working tree with the project's scanner, and check `rules/hardcoded-secrets.md` for what regexes miss — an `.env` absent from `.gitignore`, a connection string in a config file, a committed private key.
 
-A secret in the working tree is one `git add` from being permanent; a secret in history is already public to anyone with clone access. Scan history as part of every audit — it is read-only, so it is allowed while auditing:
-
-```bash
-gitleaks git --redact --verbose
-```
-
-On a long-lived repo this can take several minutes. Say so before starting rather than after, and skip it if the user would rather not wait — but report that it was skipped, so a clean result is never mistaken for a scanned one.
+Scan git history as part of every audit, following `rules/secret-scanning.md`: a secret in history is already public to anyone with clone access. History scans can be slow — warn before starting, and if the user skips one, report it as skipped.
 
 ### Step 3: Pre-Commit Hardening
 
-Check whether a secret scanner runs in the project's pre-commit hook, and report its absence as a HIGH finding — it is the control that stops Step 2 from recurring. Wire it up when asked:
-
-1. Check if the pre-commit hook exists and already runs a scanner (e.g. `.husky/pre-commit` contains `gitleaks`)
-2. If missing, wire the scanner into the ecosystem's pre-commit mechanism:
-   - **JS/TS** — set up Husky and add `gitleaks git --staged --redact --verbose` before any `lint-staged` command
-   - **Other languages** — add the same scanner command to that ecosystem's pre-commit tooling (e.g. a `pre-commit` hook for Python, or a plain `.git/hooks/pre-commit` otherwise)
-3. If the hook uses the legacy `gitleaks protect` command (deprecated and non-redacting), rewrite it to `gitleaks git --staged --redact --verbose`
-
-A project that deliberately uses a different scanner already has the control — report that and leave it alone rather than swapping it for GitLeaks.
+Check whether a secret scanner runs in the project's pre-commit hook, and report its absence as a HIGH finding — it is the control that stops Step 2 from recurring. Wire it up only when asked, per `rules/secret-scanning.md`; a project that deliberately uses a different scanner already has the control.
 
 ### Step 4: Full-Repo Code Audit
 

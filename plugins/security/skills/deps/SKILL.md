@@ -38,18 +38,11 @@ The rest of this file (Steps 1-4) is the **JS/TS** path. For Python, Go or Rust,
 
 ## 1. Detect Package Manager
 
-Detect the package manager from the lockfile, in this order: `nub.lock`, `pnpm-lock.yaml`, `bun.lock`/`bun.lockb`, `yarn.lock`, `package-lock.json`. With no lockfile, ask.
-
-A `devEngines.packageManager` or `packageManager` field in `package.json` outranks any lockfile. For pnpm, prefer `devEngines.packageManager` over `packageManager`: pnpm 11+ and the `pnpm/setup` action read it first, and pnpm records the resolved version in `pnpm-lock.yaml`. Pin an exact version rather than a range, so every machine and CI run uses the same pnpm — resolve the current latest at setup time (`pnpm view pnpm version`) and write it as `{ "name": "pnpm", "version": "<latest>", "onFail": "download" }`. The same goes for the runtime: declare Node in `devEngines.runtime` (pnpm 10.14+ downloads it and records its checksum in the lockfile) rather than `.nvmrc` or `engines.node`, pinned to the current LTS resolved at setup time — `pnpm runtime set node lts` (pnpm 11.4+) writes the field; confirm the saved `version` is exact, not a range. Write that field when declaring pnpm; migrating a legacy `"packageManager": "pnpm@…"` is worthwhile but optional. Keep one declaration, not both — version switchers refuse a project whose two fields disagree. Yarn still needs `packageManager`, the only field it reads. Nub runs in compat-mode over another manager's lockfile, so `nub.lock` alongside `pnpm-lock.yaml` means nub — check the field before concluding from lockfiles alone.
-
-Rule files use two placeholders. Replace `<pm>` with the detected manager and `<pmx>` with that manager's ephemeral package runner — see the mapping table in `rules/package-runner.md`.
+Follow `rules/package-manager.md`. The rule files write `<pm>` for the detected manager and `<pmx>` for its package runner.
 
 ## 2. Detect Existing Config
 
-Before applying any hardening, scan for existing configurations:
-- `renovate.json` / `.renovaterc` / `.renovaterc.json` / `renovate` key in `package.json` → Renovate already configured
-- `.github/workflows/*.{yml,yaml}` containing `dependency-review` → dependency review exists
-- `package.json` dependency versions without `^` or `~` prefixes → already pinned
+Before applying any hardening, check which measures are already in place — each rule file says how to detect its own.
 
 **Skip rules whose checks already pass.** Report what was skipped at the end.
 
@@ -59,6 +52,7 @@ Read each rule file for detailed instructions and config templates.
 
 | Rule | Impact | File |
 |------|--------|------|
+| Package manager | HIGH | `rules/package-manager.md` |
 | Release quarantine | CRITICAL | `rules/release-quarantine.md` |
 | Audit fixes | CRITICAL | `rules/audit-fixes.md` |
 | Version pinning | HIGH | `rules/version-pinning.md` |

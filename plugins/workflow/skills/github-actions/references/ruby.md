@@ -1,6 +1,6 @@
 # Ruby CI Workflow
 
-CI template for Ruby projects — the Ruby equivalent of the JS/TS Node template in `SKILL.md`. Detected by `Gemfile`. Pin every action to a full commit SHA with a version or source-ref comment per `rules/action-pinning.md`. Keep the `permissions` and `concurrency` blocks from the shared rules.
+CI template for Ruby projects — the Ruby equivalent of the JS/TS Node template. Detected by `Gemfile`. Pin every action to a full commit SHA with a version or source-ref comment per `rules/action-pinning.md`. Keep the `permissions` and `concurrency` blocks from the shared rules.
 
 Resolve the intended releases with `gh api repos/{owner}/{repo}/commits/{tag} --jq '.sha'` before writing the workflow; the concrete pins below are examples.
 

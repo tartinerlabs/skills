@@ -1,6 +1,6 @@
 # Go CI Workflow
 
-CI template for Go projects — the Go equivalent of the JS/TS Node template in `SKILL.md`. Detected by `go.mod`. Pin every action to a full commit SHA per `rules/action-pinning.md`, and keep the `permissions` and `concurrency` blocks from the shared rules.
+CI template for Go projects — the Go equivalent of the JS/TS Node template. Detected by `go.mod`. Pin every action to a full commit SHA per `rules/action-pinning.md`, and keep the `permissions` and `concurrency` blocks from the shared rules.
 
 `actions/setup-go` caches the module and build cache automatically when a `go.sum` is present. Resolve the intended action releases before writing the workflow; the concrete pins below are examples.
 
