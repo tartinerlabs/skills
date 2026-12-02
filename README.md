@@ -65,7 +65,7 @@ Project tooling skills — linting/formatting setup, testing, and documentation 
 
 ### design
 
-Design skills — UX psychology, visual design, accessibility, and Apple featuring readiness for web, SaaS, and mobile apps.
+Design skills — UX psychology, visual design, accessibility, Apple featuring readiness, and App Store regional pricing for web, SaaS, and mobile apps.
 
 | Skill | Description |
 |-------|-------------|
@@ -73,6 +73,7 @@ Design skills — UX psychology, visual design, accessibility, and Apple featuri
 | [visual-design](plugins/design/skills/visual-design) | Pick a visual direction and apply it as tokens — colour, typography, spacing, surfaces, buttons, icons, and imagery — while building screens, or audit code, screenshots, and mockups on request — for web, Apple platforms, Android, and React Native/Expo |
 | [accessibility](plugins/design/skills/accessibility) | Build and audit accessible UI mapped to WCAG 2.2 AA — screen readers, keyboard and focus, contrast, text scaling, reduced motion, targets, forms, and media — for web, Apple platforms, Android, and React Native/Expo |
 | [apple-featuring](plugins/design/skills/apple-featuring) | Review an Apple platform app's readiness for App Store featuring and the Apple Design Awards, and plan the featuring nomination in App Store Connect |
+| [regional-pricing](plugins/design/skills/regional-pricing) | Set App Store prices country by country from what similar apps charge, with purchasing power as a fallback, and measure whether the change raised revenue |
 
 The `design` plugin also ships three read-only agents in Claude Code: `ux-audit` for whole-app UX reviews, `visual-audit` for whole-app visual design reviews, and `a11y-audit` for whole-app accessibility reviews.
 
