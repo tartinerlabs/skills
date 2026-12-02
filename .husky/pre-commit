@@ -1,0 +1,2 @@
+# Secrets detection - fail fast if secrets found
+gitleaks git --staged --redact --verbose

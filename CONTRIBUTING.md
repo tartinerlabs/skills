@@ -13,20 +13,19 @@ Thanks for your interest in contributing to `@tartinerlabs/skills`! This guide c
    cd skills
    ```
 
-2. Enable the git hooks (GitLeaks secrets scan on pre-commit, conventional commit check on commit-msg). [GitLeaks](https://github.com/gitleaks/gitleaks) must be installed (`brew install gitleaks`):
+2. Install the dependencies, which also sets up the git hooks through husky (GitLeaks secrets scan on pre-commit, commitlint on commit-msg). [GitLeaks](https://github.com/gitleaks/gitleaks) must be installed (`brew install gitleaks`):
 
    ```sh
-   git config core.hooksPath .githooks
+   pnpm install
    ```
 
 3. Before opening a pull request, run the checks:
 
    ```sh
-   pnpm install
    pnpm check
    ```
 
-   `pnpm check` type-checks the validator, runs its tests and validates every skill. pnpm downloads the pinned Node version itself.
+   `pnpm check` runs Biome, type-checks the validator, runs its tests, validates every skill and runs `claude plugin validate` on each plugin, which needs the Claude Code CLI. pnpm downloads the pinned Node version itself.
 
 ## Skill Structure
 
@@ -67,7 +66,7 @@ Releases are cut by merging the release-please PR — **never bump versions by h
 
 ## Commits
 
-This repository uses [conventional commits](https://www.conventionalcommits.org/) enforced by the `commit-msg` hook in `.githooks/`.
+This repository uses [conventional commits](https://www.conventionalcommits.org/) enforced by commitlint (`commitlint.config.ts`) through the husky `commit-msg` hook.
 
 - **Max 50 characters** for the subject line
 - Format: `type: description` — no scope (e.g. `feat: add deploy skill`, `fix: correct frontmatter field`)
