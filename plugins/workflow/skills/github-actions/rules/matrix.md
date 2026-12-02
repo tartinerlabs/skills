@@ -56,16 +56,7 @@ jobs:
 
 ### pnpm
 
-Use `pnpm/setup` in place of `actions/setup-node` and the install step — it installs pnpm and Node, then runs `pnpm install` itself. A matrix is the one place it takes an input: `runtime` deliberately overrides the `devEngines.runtime` pin so each cell gets its own Node.
-
-```yaml
-    steps:
-      - uses: actions/checkout@<full-SHA>  # <latest release>
-      - uses: pnpm/setup@<full-SHA>  # <latest release>
-        with:
-          runtime: node@${{ matrix.node }}
-      - run: pnpm test
-```
+`pnpm/setup` replaces `actions/setup-node` and the install step, taking `runtime: node@${{ matrix.node }}` to override the `devEngines.runtime` pin per cell — see `references/pnpm.md`.
 
 ### Fail Fast
 

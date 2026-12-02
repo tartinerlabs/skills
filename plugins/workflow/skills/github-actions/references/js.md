@@ -1,8 +1,8 @@
 # JS/TS CI Workflow
 
-CI template for Node-based JS/TS projects. Detected by `package.json`. Pin every action to a full commit SHA per `rules/action-pinning.md`, and keep the `permissions` and `concurrency` blocks from the shared rules.
+CI template for Node-based JS/TS projects on npm, yarn, bun or nub — pnpm projects use `references/pnpm.md`. Pin every action to a full commit SHA per `rules/action-pinning.md`, and keep the `permissions` and `concurrency` blocks from the shared rules.
 
-Detect the package manager first, per `rules/package-manager.md`. The template writes `<pm>` for the detected manager and shows the install step in its pnpm/bun form — substitute the install step for the detected manager, and for pnpm use the `pnpm/setup` replacement, both from that rule.
+Detect the package manager first, per `rules/package-manager.md`. The template writes `<pm>` for the detected manager and shows the install step in its bun form — substitute the install step for the detected manager from that rule.
 
 ```yaml
 name: CI

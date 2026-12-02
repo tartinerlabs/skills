@@ -24,7 +24,8 @@ Read the project's manifest and load **only** the matching template guide:
 
 | Language | Detected by | Template |
 |----------|-------------|----------|
-| **JS/TS** (Node) | `package.json` | `references/js.md` |
+| **JS/TS with pnpm** | pnpm detected per `rules/package-manager.md` | `references/pnpm.md` |
+| **JS/TS, other managers** | `package.json` | `references/js.md` |
 | **Go** | `go.mod` | `references/go.md` |
 | **Python** | `requirements.txt` / `pyproject.toml` / `setup.py` | `references/python.md` |
 | **Rust** | `Cargo.toml` | `references/rust.md` |

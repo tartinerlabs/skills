@@ -38,7 +38,7 @@ The rest of this file (Steps 1-4) is the **JS/TS** path. For Python, Go or Rust,
 
 ## 1. Detect Package Manager
 
-Follow `rules/package-manager.md`. The rule files write `<pm>` for the detected manager and `<pmx>` for its package runner.
+Follow `rules/package-manager.md`. The rule files write `<pm>` for the detected manager and `<pmx>` for its package runner. For a pnpm project, also apply `references/pnpm.md`, which pins pnpm and Node in `devEngines`.
 
 ## 2. Detect Existing Config
 

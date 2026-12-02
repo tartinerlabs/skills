@@ -29,7 +29,7 @@ The rest of this file (Steps 1-5) is the **JS/TS** path. For Python, Go or Rust,
 
 ## 1. Detect Package Manager
 
-Follow `rules/package-manager.md`. It covers how to detect the manager and the `<pm>` and `<pmx>` placeholders the other rule files write their commands with.
+Follow `rules/package-manager.md`. It covers how to detect the manager and the `<pm>` and `<pmx>` placeholders the other rule files write their commands with. When it detects pnpm, also set up what `references/pnpm.md` describes — the `devEngines` declarations for pnpm and Node.
 
 ## 2. Detect Existing Tooling
 
