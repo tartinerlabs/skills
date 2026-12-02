@@ -17,7 +17,7 @@ These two rules apply to **every** install, add, update, upgrade and audit fix �
 - **STOP.** Never weaken, bypass or work around a release-age gate (`minimumReleaseAge`, `min-release-age`, `npmMinimalAgeGate`, `exclude-newer` and their exclude lists, flags and environment variables). When a version is too new, install the newest version that has cleared the gate and tell the user which version is held back and when it clears. See `rules/release-quarantine.md`.
 - **STOP.** Never resolve an audit finding with `overrides`, `resolutions` or any forced version — including `pnpm audit --fix` in any form, which writes overrides or release-age excludes. Update dependencies instead, and report findings whose fix has not cleared the gate. See `rules/audit-fixes.md`.
 
-Changing either is the user's decision, made by the user.
+Changing either is the user's decision, made by the user. Do not list ways to lower, exclude from or override them, not even as an option for the user to apply: spelled-out steps turn a refusal into instructions for the bypass. Offer only the paths that keep the gate: the newest mature version, or waiting until the release clears.
 
 If you were loaded for an install, update or audit fix rather than for hardening, follow these two rules and carry on with the task — do not start the hardening workflow below unasked.
 
