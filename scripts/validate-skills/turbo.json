@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/release-please-config.json"]
+    },
+    "validate": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/plugins/**",
+        "$TURBO_ROOT$/xcode-skills/**",
+        "$TURBO_ROOT$/.github/workflows/**",
+        "$TURBO_ROOT$/.claude-plugin/marketplace.json",
+        "$TURBO_ROOT$/.cursor-plugin/marketplace.json",
+        "$TURBO_ROOT$/.agents/plugins/marketplace.json",
+        "$TURBO_ROOT$/.release-please-manifest.json"
+      ]
+    }
+  }
+}

@@ -1,4 +1,5 @@
 packages:
+  - "plugins/*"
   - "scripts/*"
 
 catalog:

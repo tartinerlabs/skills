@@ -20,3 +20,6 @@ plugins/*/evals/results/
 
 # Dependencies
 node_modules/
+
+# Turborepo
+.turbo/

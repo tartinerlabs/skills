@@ -4,10 +4,14 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "validate": "pnpm --filter @repo/validate-skills validate",
-    "test": "pnpm --filter @repo/validate-skills test",
-    "typecheck": "pnpm --filter @repo/validate-skills typecheck",
-    "check": "pnpm typecheck && pnpm test && pnpm validate"
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "validate": "turbo run validate",
+    "plugin:validate": "turbo run plugin:validate",
+    "check": "turbo run lint typecheck test validate plugin:validate",
+    "prepare": "husky"
   },
   "devEngines": {
     "packageManager": {
@@ -20,5 +24,13 @@
       "version": "26.14.0",
       "onFail": "download"
     }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/types": "21.3.0",
+    "husky": "9.1.7",
+    "turbo": "2.11.13"
   }
 }

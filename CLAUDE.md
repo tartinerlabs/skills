@@ -9,13 +9,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-git config core.hooksPath .githooks      # enable hooks once (needs gitleaks installed)
-pnpm install                             # pnpm and Node are pinned by devEngines
+pnpm install                             # pnpm and Node are pinned by devEngines; sets up husky hooks (needs gitleaks installed)
 pnpm validate                            # validate every skill, collection, and manifest
 pnpm test                                # validator tests (node:test)
 pnpm --filter @repo/validate-skills test --test-name-pattern "orphaned references"   # single test
-pnpm typecheck                           # tsc --noEmit; CI runs all of these
-pnpm check                               # typecheck + test + validate
+pnpm typecheck                           # tsc --noEmit
+pnpm lint                                # biome check; `pnpm format` applies fixes
+pnpm plugin:validate                     # claude plugin validate on each plugin (needs the Claude Code CLI)
+pnpm check                               # all of the above through Turborepo
 ```
 
 Behavioural evals (full agent sessions on your own Claude usage; each case builds a throwaway git repo):
@@ -25,7 +26,7 @@ claude plugin eval plugins/workflow --scaffold --allow-tools Bash
 claude plugin eval plugins/security --scaffold --allow-tools Bash Edit Write
 ```
 
-The root `package.json` and `pnpm-workspace.yaml` exist for the validator in `scripts/validate-skills` (`@repo/validate-skills`); its one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files exist only for OpenCode's git install and are not workspace members. In docs, write `pnpm dlx`, never `pnx`.
+The repo is a pnpm workspace run by Turborepo (`turbo.json`): `plugins/*` and the validator in `scripts/validate-skills` (`@repo/validate-skills`) are its packages. The validator's one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files stay private and dependency-free, since OpenCode's git install packs them. Biome lints and formats TypeScript, JavaScript and JSON; the manifests release-please rewrites, Markdown, YAML and `xcode-skills/` are left out of it. In docs, write `pnpm dlx`, never `pnx`.
 
 ## Architecture
 
@@ -96,7 +97,7 @@ effort: medium
 
 ## Conventions
 
-- Conventional commits, **no scope, header ≤ 50 chars**, enforced by `.githooks/commit-msg`; `pre-commit` runs GitLeaks. CI runs TruffleHog (verified results only).
+- Conventional commits, **no scope, header ≤ 50 chars**, enforced by commitlint through the husky `commit-msg` hook; `pre-commit` runs GitLeaks. CI runs TruffleHog (verified results only).
 - **Skill markdown is the product**: changes under `plugins/*/skills/**` use `feat`/`fix`/`refactor`, never `docs`. Reserve `docs:` for `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, and similar meta-docs.
 - PR and issue titles are natural language, without conventional-commit prefixes.
 - GitHub-related skills auto-assign to the current user via `@me` / `get_me`.
