@@ -1,0 +1,24 @@
+{
+  "name": "package-manager",
+  "displayName": "Package Manager",
+  "version": "0.24.0",
+  "description": "Holds Claude to the project's package manager and wrapper, giving the exact command to run instead, and stops it weakening the supply-chain guards of pnpm, npm, yarn, bun and uv: release-age gates, install scripts and overrides, plus hand-edited lockfiles. Global installs ask you first, with an option to choose the manager for them.",
+  "author": {
+    "name": "Tartiner Labs",
+    "url": "https://tartinerlabs.com"
+  },
+  "userConfig": {
+    "fallback": {
+      "type": "string",
+      "title": "Without a lockfile",
+      "description": "Managers to hold to when a project names none, one per ecosystem, comma-separated, like `pnpm, uv`. Empty holds to nothing.",
+      "default": ""
+    },
+    "globalManager": {
+      "type": "string",
+      "title": "Global installs",
+      "description": "The manager Claude must use for global installs, one per ecosystem, comma-separated, like `pnpm, uv`; `pipx` for Python tools works too. A global install with another manager is stopped with the command to run instead. Every global install still asks you first. Empty sets none.",
+      "default": ""
+    }
+  }
+}
