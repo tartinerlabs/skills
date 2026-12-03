@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.25.0](https://github.com/tartinerlabs/skills/compare/mods-v0.24.0...mods-v0.25.0) (2026-12-03)
+
+
+### Features
+
+* add app-resizability and xctrace skills ([97a3519](https://github.com/tartinerlabs/skills/commit/97a35194c816eae37408fafb9e2721e0c6ceaef5))
+* list mods in the marketplace ([f799f21](https://github.com/tartinerlabs/skills/commit/f799f2182c302f983ae450a905edaa63f8dea283))
+
 ## [0.24.0](https://github.com/tartinerlabs/claude-code-mods/compare/v0.23.0...v0.24.0) (2026-11-30)
 
 
