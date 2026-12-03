@@ -1,8 +1,8 @@
 {
   "name": "tartinerlabs-workflow",
-  "version": "2.17.0",
+  "version": "2.18.0",
   "private": true,
-  "description": "Git and GitHub workflow skills \u2014 commits, branches, pull requests, issues, and CI actions",
+  "description": "Git and GitHub workflow skills — commits, branches, pull requests, issues, and CI actions",
   "license": "MIT",
   "type": "module",
   "exports": {

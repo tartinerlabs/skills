@@ -14,6 +14,24 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.18.0](https://github.com/tartinerlabs/skills/compare/v2.17.0...v2.18.0) (2026-12-03)
+
+
+### Features
+
+* add card guidance to visual-design ([e15abaf](https://github.com/tartinerlabs/skills/commit/e15abaf028a51d2367f7a0993149808aa6b12037))
+* add In-App Events guide to apple-featuring ([2ac39a0](https://github.com/tartinerlabs/skills/commit/2ac39a0f40bb6a963d36076e4503dcfa088aa2b5))
+* add pnpm guides built on devEngines ([9d0bd03](https://github.com/tartinerlabs/skills/commit/9d0bd03a71565dee2d7df0bb50412e09d74e78f2))
+* add regional-pricing skill ([f1cb1f8](https://github.com/tartinerlabs/skills/commit/f1cb1f811daf49627f05c12ba1e1707447cfd6a2))
+
+
+### Bug Fixes
+
+* nested radius when padding exceeds radius ([5878eac](https://github.com/tartinerlabs/skills/commit/5878eac130ad3082b5a23bb42aee6a2fa7e88333))
+* repair cross-skill and CI template bugs ([8e9c9d6](https://github.com/tartinerlabs/skills/commit/8e9c9d6484d151490be4a8f040647fe8a566d3ae))
+* stop deps from listing gate bypass steps ([0b9e525](https://github.com/tartinerlabs/skills/commit/0b9e525b474465b0dbfa5625534f7a7f72945503))
+* use pnpm dlx as the pnpm runner ([bc1c236](https://github.com/tartinerlabs/skills/commit/bc1c2367250fbab1380389b822134722dd055e37))
+
 ## [2.17.0](https://github.com/tartinerlabs/skills/compare/v2.16.0...v2.17.0) (2026-12-02)
 
 
