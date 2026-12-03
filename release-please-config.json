@@ -230,11 +230,6 @@
         },
         {
           "type": "json",
-          "path": "smart-compact/.claude-plugin/plugin.json",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "json",
           "path": "token-weather/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },

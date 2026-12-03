@@ -90,12 +90,6 @@
       "description": "Which session is using each booted Apple simulator, Claude Design project and the Xcode app, above the prompt, messaging the other session when two want the same one."
     },
     {
-      "name": "smart-compact",
-      "source": "./mods/smart-compact",
-      "category": "mods",
-      "description": "Deprecated: Claude Code already compacts on idle. Compacts between turns when the context is full enough, sooner after a commit, PR, approved plan or finished todo list, or when the prompt cache is about to go cold or the 5-hour limit runs low."
-    },
-    {
       "name": "token-weather",
       "source": "./mods/token-weather",
       "category": "mods",

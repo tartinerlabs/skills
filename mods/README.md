@@ -28,7 +28,6 @@
 | 📦 | [package-manager](#-package-manager) | Blocked tool calls | Holds Claude to the project's package manager and stops it weakening the supply-chain guards |
 | 📝 | [release-notes](#-release-notes) | Band above the prompt, toast | Drafts App Store release notes for Xcode projects when the version is bumped |
 | 📱 | [resource-watch](#-resource-watch) | Band above the prompt, toast | Shows which session is using each simulator, Claude Design project or the Xcode app, and messages the other session on a clash |
-| 🗜 | [smart-compact](#-smart-compact) | Toast | Asks Haiku whether the work reached a clean break and compacts there, once the context has grown enough since the last compaction |
 | ⛅ | [token-weather](#-token-weather) | Band above the prompt | Forecasts how full the context window is |
 | ▲ | [vercel-watch](#-vercel-watch) | Band above the prompt, toasts, Claude's context | Follows the Vercel deploy of a push, preview or production, or a merge, and tells Claude when one fails |
 | ▶️ | [youtube](#️-youtube) | Toast, Claude's context | Hands Claude the transcript, chapters and description of YouTube links in a prompt |
@@ -158,32 +157,6 @@ iPhone 18 Pro is in use by the web session; asked it, waiting                   
 ```
 
 <sub>📁 [`mods/resource-watch`](resource-watch)</sub>
-
-### 🗜 smart-compact
-
-Compacts the conversation at a clean break in the work, when the summary loses the least that matters. Claude Code already compacts when the context fills and after about an hour idle, so this mod leaves both alone and decides only whether the work just reached a break.
-
-About ten seconds after a turn ends, between turns only, it asks the `decider` model (`haiku` default, or `sonnet`) in one short call. The call reads your prompt, the tools the turn ran, the end of the reply, the open todos, and any checkpoint it saw: a commit, a PR opened or merged (`gh pr`, `gh stack`), an approved plan, a finished todo list, or a branch or worktree switch. A checkpoint followed by a file edit in the same turn no longer counts. The model compacts only when the work is finished and what follows won't need its detail, and waits when unsure. Each call counts toward your usage.
-
-To keep it from compacting too often, it asks only when all of these hold:
-
-- the context is at the `floor` option (30, 40 default, or 50%)
-- the context has grown at least 20 points since the last compaction, Claude Code's own included, measured from the first reading after it; a heavy turn can get there in minutes, a quiet stretch never does
-- nothing is typed in the prompt box
-
-It asks at most once per idle stretch. After a `wait` it asks again only once the context has grown another 10 points, or sooner when a new checkpoint comes, so a long stretch of work midway doesn't cost a call every turn.
-
-The summary is told what to keep, such as the PR's number and branch. After an approved plan it does not repeat the plan, since Claude Code puts the plan back after compacting.
-
-Set `continue` to `tasks` to carry on after compacting while todos or tasks are still open. It sends `Continue with the remaining tasks.`, unless the turn was interrupted or ended on a question.
-
-```text
-Compacted at 52%: login fix committed                        ← toast
-Compacted at 34%: plan approved, ready to build              ← toast
-Compacted at 61%: part a done; continuing                    ← toast
-```
-
-<sub>📁 [`mods/smart-compact`](smart-compact)</sub>
 
 ### ⛅ token-weather
 
