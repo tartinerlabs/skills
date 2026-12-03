@@ -14,6 +14,19 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.19.0](https://github.com/tartinerlabs/skills/compare/v2.18.0...v2.19.0) (2026-12-03)
+
+
+### Features
+
+* add marketplace categories ([ceb99e7](https://github.com/tartinerlabs/skills/commit/ceb99e75ff91255f53542952151ea0d85395e369))
+* list mods in the marketplace ([f799f21](https://github.com/tartinerlabs/skills/commit/f799f2182c302f983ae450a905edaa63f8dea283))
+
+
+### Bug Fixes
+
+* add plugin icons to Claude manifests ([91de4a0](https://github.com/tartinerlabs/skills/commit/91de4a02e2809c0e966863f5ec9e61bcf2fe6beb)), closes [#197](https://github.com/tartinerlabs/skills/issues/197)
+
 ## [2.18.0](https://github.com/tartinerlabs/skills/compare/v2.17.0...v2.18.0) (2026-12-03)
 
 
