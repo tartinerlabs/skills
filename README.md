@@ -142,6 +142,8 @@ claude plugin install tooling@tartinerlabs
 claude plugin install design@tartinerlabs
 ```
 
+The same marketplace lists the Claude Code mods in [`mods/`](mods/README.md) — live panes, prompt bands, status line entries, toasts, and tool-call hooks — each installable as `<mod>@tartinerlabs`.
+
 ### Codex Plugin
 
 This repository includes repo-scoped Codex plugin metadata in `plugins/<collection>/.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`. Codex reads each collection's root [Agent Plugins](https://agent-plugins.org) `plugin.json` first and layers the `.codex-plugin` manifest on top.

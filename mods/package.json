@@ -1,0 +1,9 @@
+{
+  "name": "@repo/mods",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "plugin:validate": "for manifest in */.claude-plugin/plugin.json; do claude plugin validate --strict \"${manifest%%/*}\" || exit 1; done",
+    "test": "for manifest in */.claude-plugin/plugin.json; do claude plugin test \"${manifest%%/*}\" || exit 1; done"
+  }
+}

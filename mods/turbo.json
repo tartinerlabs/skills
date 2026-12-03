@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "cache": false,
+      "dependsOn": ["plugin:validate"],
+      "passThroughEnv": ["DISABLE_AUTOUPDATER"]
+    }
+  }
+}

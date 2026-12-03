@@ -8,32 +8,110 @@
     {
       "name": "workflow",
       "source": "./plugins/workflow",
+      "category": "skills",
       "description": "Git and GitHub workflow skills — commits, branches, pull requests, issues, and CI actions"
     },
     {
       "name": "quality",
       "source": "./plugins/quality",
+      "category": "skills",
       "description": "Code quality skills — refactoring, naming conventions, project structure, and internationalisation"
     },
     {
       "name": "security",
       "source": "./plugins/security",
+      "category": "skills",
       "description": "Security skills — OWASP audits, secret scanning, and dependency supply-chain hardening"
     },
     {
       "name": "tooling",
       "source": "./plugins/tooling",
+      "category": "skills",
       "description": "Project tooling skills — linting/formatting setup, testing, and documentation sync"
     },
     {
       "name": "design",
       "source": "./plugins/design",
+      "category": "skills",
       "description": "Design skills — UX psychology, visual design, accessibility, Apple featuring readiness, and App Store regional pricing for web, SaaS, and mobile apps"
     },
     {
       "name": "xcode-skills",
       "source": "./plugins/xcode-skills",
+      "category": "skills",
       "description": "Apple-authored agent skills exported unchanged from Xcode 27 for Swift and Apple platform development"
+    },
+    {
+      "name": "auto-resume",
+      "source": "./mods/auto-resume",
+      "category": "mods",
+      "description": "Sends \"continue\" once a usage limit resets, so a cut-off turn picks up where it stopped."
+    },
+    {
+      "name": "auto-session-name",
+      "source": "./mods/auto-session-name",
+      "category": "mods",
+      "description": "Names each session from its first prompt, so it is easy to find in /resume."
+    },
+    {
+      "name": "cache-clock",
+      "source": "./mods/cache-clock",
+      "category": "mods",
+      "description": "A countdown to the prompt cache going cold, drawn above the prompt."
+    },
+    {
+      "name": "git-status",
+      "source": "./mods/git-status",
+      "category": "mods",
+      "description": "The branch, working tree and pull request above the prompt, toasts when checks finish, and /merge for single PRs and gh-stack stacks."
+    },
+    {
+      "name": "limit-watch",
+      "source": "./mods/limit-watch",
+      "category": "mods",
+      "description": "The 5-hour and weekly usage limits above the prompt, coloured by use, with reset countdowns and toasts at 80% and 95%."
+    },
+    {
+      "name": "package-manager",
+      "source": "./mods/package-manager",
+      "category": "mods",
+      "description": "Holds Claude to the project's package manager and stops it weakening supply-chain guards: release-age gates, install scripts, overrides and lockfiles, and asks before global installs."
+    },
+    {
+      "name": "release-notes",
+      "source": "./mods/release-notes",
+      "category": "mods",
+      "description": "Drafts App Store release notes for Xcode projects when the version is bumped, into fastlane metadata or CHANGELOG.md."
+    },
+    {
+      "name": "resource-watch",
+      "source": "./mods/resource-watch",
+      "category": "mods",
+      "description": "Which session is using each booted Apple simulator, Claude Design project and the Xcode app, above the prompt, messaging the other session when two want the same one."
+    },
+    {
+      "name": "smart-compact",
+      "source": "./mods/smart-compact",
+      "category": "mods",
+      "description": "Deprecated: Claude Code already compacts on idle. Compacts between turns when the context is full enough, sooner after a commit, PR, approved plan or finished todo list, or when the prompt cache is about to go cold or the 5-hour limit runs low."
+    },
+    {
+      "name": "token-weather",
+      "source": "./mods/token-weather",
+      "category": "mods",
+      "description": "A live forecast of the context window, drawn above the prompt."
+    },
+    {
+      "name": "vercel-watch",
+      "source": "./mods/vercel-watch",
+      "category": "mods",
+      "description": "Follows the Vercel deployments of a pushed commit, a pull request's preview included, or of the default branch after a merge, above the prompt, toasts when they finish and tells Claude when one fails."
+    },
+    {
+      "name": "youtube",
+      "source": "./mods/youtube",
+      "category": "mods",
+      "description": "Reads the YouTube links in a prompt with yt-dlp and hands Claude each video's title, channel, description, chapters and transcript."
     }
   ]
 }
