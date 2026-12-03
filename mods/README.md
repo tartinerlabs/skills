@@ -4,17 +4,16 @@
 
 **Live panes, prompt bands, status line entries, toasts, and hooks for [Claude Code](https://claude.com/claude-code)**, each shipped as a plugin.
 
-[![Release](https://img.shields.io/github/v/release/tartinerlabs/claude-code-mods?style=flat-square&color=d97757)](https://github.com/tartinerlabs/claude-code-mods/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/tartinerlabs/claude-code-mods/ci.yml?branch=main&style=flat-square&label=ci)](https://github.com/tartinerlabs/claude-code-mods/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/tartinerlabs/skills/validate.yml?branch=main&style=flat-square&label=ci)](https://github.com/tartinerlabs/skills/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](../LICENSE)
 
 </div>
 
 ## 🚀 Install
 
 ```
-/plugin marketplace add tartinerlabs/claude-code-mods
-/plugin install <mod> --marketplace tartinerlabs/claude-code-mods
+/plugin marketplace add tartinerlabs/skills
+/plugin install <mod>@tartinerlabs
 ```
 
 ## 🧰 Mods
@@ -45,7 +44,7 @@ When a turn stops on a usage limit, waits until the limit resets and sends `cont
 Usage limit reset, resuming                                 ← toast
 ```
 
-<sub>📁 [`plugins/auto-resume`](plugins/auto-resume)</sub>
+<sub>📁 [`mods/auto-resume`](auto-resume)</sub>
 
 ### 🏷 auto-session-name
 
@@ -56,7 +55,7 @@ Names each session from its first prompt using Haiku and can give it a prompt ba
                                     → session titled "Fix flaky upload retry test"
 ```
 
-<sub>📁 [`plugins/auto-session-name`](plugins/auto-session-name)</sub>
+<sub>📁 [`mods/auto-session-name`](auto-session-name)</sub>
 
 ### ⏱ cache-clock
 
@@ -67,7 +66,7 @@ Draws a countdown above the prompt to when the prompt cache goes cold, with the 
 🧊 cache cold · next turn re-writes 84.3k                   ← red
 ```
 
-<sub>📁 [`plugins/cache-clock`](plugins/cache-clock)</sub>
+<sub>📁 [`mods/cache-clock`](cache-clock)</sub>
 
 ### 🌿 git-status
 
@@ -86,7 +85,7 @@ Rebasing stopped on 2 conflicts                                              ←
 PR #42 checks passed, ready to /merge                                        ← toast
 ```
 
-<sub>📁 [`plugins/git-status`](plugins/git-status)</sub>
+<sub>📁 [`mods/git-status`](git-status)</sub>
 
 ### 📊 limit-watch
 
@@ -97,7 +96,7 @@ Draws the 5-hour and weekly usage limits above the prompt with live reset countd
 7d limit at 81%, resets in 3d4h                             ← toast
 ```
 
-<sub>📁 [`plugins/limit-watch`](plugins/limit-watch)</sub>
+<sub>📁 [`mods/limit-watch`](limit-watch)</sub>
 
 ### 📦 package-manager
 
@@ -130,7 +129,7 @@ The guards apply however the change is made:
 package-manager: this edit adds react@19.1.0 to minimumReleaseAgeExclude. The release-age gate holds new versions back …
 ```
 
-<sub>📁 [`plugins/package-manager`](plugins/package-manager)</sub>
+<sub>📁 [`mods/package-manager`](package-manager)</sub>
 
 ### 📝 release-notes
 
@@ -141,7 +140,7 @@ In an Xcode project, draws the app's `MARKETING_VERSION` and build above the pro
 Release notes for 2.4.0 drafted in fastlane/metadata/en-US/release_notes.txt   ← toast
 ```
 
-<sub>📁 [`plugins/release-notes`](plugins/release-notes)</sub>
+<sub>📁 [`mods/release-notes`](release-notes)</sub>
 
 ### 📱 resource-watch
 
@@ -158,7 +157,7 @@ A hold lasts the `hold` option's minutes (10 by default) after the last call, an
 iPhone 18 Pro is in use by the web session; asked it, waiting                            ← toast
 ```
 
-<sub>📁 [`plugins/resource-watch`](plugins/resource-watch)</sub>
+<sub>📁 [`mods/resource-watch`](resource-watch)</sub>
 
 ### 🗜 smart-compact
 
@@ -184,7 +183,7 @@ Compacted at 34%: plan approved, ready to build              ← toast
 Compacted at 61%: part a done; continuing                    ← toast
 ```
 
-<sub>📁 [`plugins/smart-compact`](plugins/smart-compact)</sub>
+<sub>📁 [`mods/smart-compact`](smart-compact)</sub>
 
 ### ⛅ token-weather
 
@@ -198,7 +197,7 @@ Draws a forecast of the context window above the prompt, with tokens used, a spa
 | :-: | :-: | :-: | :-: | :-: |
 | under 25% | under 50% | under 75% | under 90% | 90% and up |
 
-<sub>📁 [`plugins/token-weather`](plugins/token-weather)</sub>
+<sub>📁 [`mods/token-weather`](token-weather)</sub>
 
 ### ▲ vercel-watch
 
@@ -209,7 +208,7 @@ After a `git push`, a pull request's branch included, or a `gh pr merge`, whethe
 ▲ stockfind-web deploy failed (main)                          ← toast
 ```
 
-<sub>📁 [`plugins/vercel-watch`](plugins/vercel-watch)</sub>
+<sub>📁 [`mods/vercel-watch`](vercel-watch)</sub>
 
 ### ▶️ youtube
 
@@ -220,12 +219,12 @@ Finds YouTube links in a prompt (`watch`, `youtu.be`, `shorts`, `live` and `embe
 YouTube: added "4 UI Design Hacks to KILL boring designs" with its transcript   ← toast
 ```
 
-<sub>📁 [`plugins/youtube`](plugins/youtube)</sub>
+<sub>📁 [`mods/youtube`](youtube)</sub>
 
 ---
 
 <div align="center">
 
-[MIT](LICENSE) © [Tartiner Labs](https://tartinerlabs.com)
+[MIT](../LICENSE) © [Tartiner Labs](https://tartinerlabs.com)
 
 </div>

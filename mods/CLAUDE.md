@@ -1,12 +1,10 @@
-# AGENTS.md
+# CLAUDE.md
 
-Canonical guidance for coding agents working in this repository.
+Guidance for working on the mods in `mods/`. The repository-wide rules are in the root [CLAUDE.md](../CLAUDE.md).
 
 ## Project Overview
 
-**Repository:** https://github.com/tartinerlabs/claude-code-mods
-
-A marketplace of Claude Code mods: plugins of function hooks that draw panes, bands, status line entries and toasts, or hook events such as `tool.call` and `prompt.submit`. Mods are Claude-Code-only; agent skills live in [tartinerlabs/skills](https://github.com/tartinerlabs/skills).
+Claude Code mods: plugins of function hooks that draw panes, bands, status line entries and toasts, or hook events such as `tool.call` and `prompt.submit`. They are listed in the `tartinerlabs` marketplace beside the skill collections. Mods are Claude-Code-only; agent skills live in [`plugins/`](../plugins).
 
 ## Desktop First
 
@@ -20,7 +18,7 @@ A new mod must not duplicate or compete with what the app already does. Before b
 - Session title, sidebar status and `/color`
 - Task list, diff pane, terminal pane and notifications
 
-A new mod must also not do what a skill can. Build a mod only for what needs a hook: blocking or rewriting a tool call, drawing a band, toast or pane, a timer, or watching something outside a turn. An idea that is only instructions or knowledge Claude follows belongs in a skill, in [tartinerlabs/skills](https://github.com/tartinerlabs/skills) or an installed one. When an idea has both, the mod keeps the hook and the instructions go to the skill.
+A new mod must also not do what a skill can. Build a mod only for what needs a hook: blocking or rewriting a tool call, drawing a band, toast or pane, a timer, or watching something outside a turn. An idea that is only instructions or knowledge Claude follows belongs in a skill, in [`plugins/`](../plugins) or an installed one. When an idea has both, the mod keeps the hook and the instructions go to the skill.
 
 Existing mods that overlap, as checked on 2026-11-21. Each drops the overlapping part off the terminal; don't extend it:
 
@@ -33,7 +31,7 @@ Existing mods that overlap, as checked on 2026-11-21. Each drops the overlapping
 
 ## Mod Layout
 
-Each mod lives at `plugins/<mod-name>/` and is listed in `.claude-plugin/marketplace.json` as `./plugins/<mod-name>`:
+Each mod lives at `mods/<mod-name>/` and is listed in the root `.claude-plugin/marketplace.json` as `./mods/<mod-name>`:
 
 - `.claude-plugin/plugin.json` — `name`, `version`, `description` (and `types` when the mod keeps `$.state`)
 - `hooks/hooks.json` — `{ "modules": ["./register.tsx"] }`, naming the actual file
@@ -45,11 +43,12 @@ Each mod lives at `plugins/<mod-name>/` and is listed in `.claude-plugin/marketp
 
 ## Development
 
-- Prototype in `~/.claude/dev-mods/` for hot reload, then copy the mod into `plugins/`
-- Load a mod from this repo with `claude --plugin-dir plugins/<mod-name>`
-- Checks: `claude plugin validate --strict plugins/<mod-name>` and `claude plugin test plugins/<mod-name>`. Validate the marketplace with `claude plugin validate --strict .`
+- Prototype in `~/.claude/dev-mods/` for hot reload, then copy the mod into `mods/`
+- Load a mod from this repo with `claude --plugin-dir mods/<mod-name>`
+- Checks: `claude plugin validate --strict mods/<mod-name>` and `claude plugin test mods/<mod-name>`. `pnpm --filter @repo/mods plugin:validate` and `pnpm --filter @repo/mods test` run them for every mod, and `pnpm check` includes both
 - `claude plugin test` runs every `*.test.ts(x)` in the mod; it cannot filter to a single test
-- There is no `package.json` or build step. CI calls the CLI through `pnpm dlx @anthropic-ai/claude-code@<stable|latest>` for every directory under `plugins/`, on both releases, and `--strict` makes warnings fail
+- A mod has no `package.json` or build step. `mods/package.json` is the workspace package (`@repo/mods`) that runs the CLI over every mod; CI runs it with the stable Claude Code release, and `--strict` makes warnings fail
+- Biome leaves the mod sources alone (`mods/*/**` is excluded in the root `biome.json`)
 
 ## How a Mod Works
 
@@ -65,9 +64,9 @@ Tests import from `claude-code/testing`. Write each case as `it('should …')`; 
 
 ## Releases
 
-release-please (`simple` mode) ships all mods under one version and tag (`.release-please-manifest.json`). When adding a mod, also add it to `.claude-plugin/marketplace.json`, add its `plugin.json` `$.version` to `extra-files` in `release-please-config.json`, and add its section and table row to `README.md`. Don't bump versions by hand. The per-mod `CHANGELOG.md` files are history from the earlier per-mod tags; new releases go to the root changelog.
+The mods are the `mods` package in the root `release-please-config.json`: one version and tag for all of them (`mods` in `.release-please-manifest.json`, tags `mods-v<version>`), separate from the skills version. Only commits that touch `mods/` release them. When adding a mod, also add it to the root `.claude-plugin/marketplace.json`, add its `plugin.json` `$.version` to that package's `extra-files` (paths relative to `mods/`), and add its section and table row to `README.md`. Don't bump versions by hand. The per-mod `CHANGELOG.md` files are history from the earlier per-mod tags; new releases go to `mods/CHANGELOG.md`.
 
 ## Conventions
 
-- Commit subjects use conventional commits
+- Commit subjects use conventional commits with no scope, as in the rest of the repository
 - PR and issue titles use natural language, not conventional commit prefixes

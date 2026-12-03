@@ -1,0 +1,13 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "extends": "//",
+  "files": {
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!**/*.ts",
+      "!**/*.tsx",
+      "!*/.claude-plugin/plugin.json"
+    ]
+  }
+}
