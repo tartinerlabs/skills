@@ -11,7 +11,7 @@ tags: supply-chain, runner, security, pnpm, bun, npm
 | Detected PM | Native runner | Replace these mismatches |
 |-------------|---------------|--------------------------|
 | nub | `nubx` | `npx`, `bunx` → `nubx` |
-| pnpm | `pnx` | `npx`, `bunx` → `pnx` |
+| pnpm | `pnpm dlx` | `npx`, `bunx` → `pnpm dlx` |
 | bun | `bunx` | `npx` → `bunx` |
 | npm | `npx` | `bunx` → `npx` |
 | yarn (v2+) | `yarn dlx` | `npx`, `bunx` → `yarn dlx` |
@@ -38,7 +38,7 @@ For markdown documentation files, **report** occurrences and suggest updating, b
 
 ### Tradeoff
 
-- In CI, ensure the package manager is installed before any step using its runner (e.g., `pnpm/setup` before `pnx`, or `oven-sh/setup-bun` before `bunx`).
+- In CI, ensure the package manager is installed before any step using its runner (e.g., `pnpm/setup` before `pnpm dlx`, or `oven-sh/setup-bun` before `bunx`).
 - Public-facing docs that teach general users may intentionally use `npx` as the lowest-common-denominator. Review these manually.
 
 ### Why This Matters

@@ -15,7 +15,7 @@ Rule files use two placeholders. Replace `<pm>` with the detected manager and `<
 | Detected PM | `<pm>` | `<pmx>` |
 |-------------|--------|---------|
 | nub | `nub` | `nubx` |
-| pnpm | `pnpm` | `pnx` |
+| pnpm | `pnpm` | `pnpm dlx` |
 | bun | `bun` | `bunx` |
 | npm | `npm` | `npx` |
 | yarn (v2+) | `yarn` | `yarn dlx` |
@@ -25,4 +25,4 @@ Detect yarn version: `.yarnrc.yml` present → v2+; only `.yarnrc` or neither �
 
 ### Why This Matters
 
-Never write one manager's runner into another manager's project — a `pnx` line in a bun project's git hook fails at commit time, and it bypasses the store integrity and registry config that the project's real manager enforces.
+Never write one manager's runner into another manager's project — a `pnpm dlx` line in a bun project's git hook fails at commit time, and it bypasses the store integrity and registry config that the project's real manager enforces.

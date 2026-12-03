@@ -1,6 +1,6 @@
 # pnpm
 
-The pnpm-specific part of the JS/TS hardening path. Load it when `rules/package-manager.md` detects pnpm. The rule files still apply, with `<pm>` = `pnpm` and `<pmx>` = `pnx`.
+The pnpm-specific part of the JS/TS hardening path. Load it when `rules/package-manager.md` detects pnpm. The rule files still apply, with `<pm>` = `pnpm` and `<pmx>` = `pnpm dlx`.
 
 ## Declare pnpm and Node in `devEngines`
 
