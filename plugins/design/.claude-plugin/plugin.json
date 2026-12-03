@@ -11,6 +11,7 @@
   "homepage": "https://github.com/tartinerlabs/skills",
   "repository": "https://github.com/tartinerlabs/skills",
   "license": "MIT",
+  "icon": "./assets/icon.svg",
   "keywords": [
     "ux",
     "ui",
