@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { collections } from "@repo/validate-skills/catalog";
-import { channelIds, channels, installSummary } from "./channels.ts";
+import { channelIds, channels, installSummary } from "#lib/channels";
 
 const repoRoot = join(process.cwd(), "..", "..");
 
