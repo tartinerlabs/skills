@@ -5,6 +5,10 @@ license: MIT
 allowed-tools: Read Glob Grep Edit Bash(git mv *)
 model: haiku
 effort: medium
+context: fork
+agent: general-purpose
+background: false
+argument-hint: "[scope] [audit|fix]"
 compatibility: Any language project; casing/suffix/export rules are language-neutral, framework naming rules apply only when that framework is detected
 metadata:
   short-description: File naming and export conventions.
@@ -13,6 +17,8 @@ metadata:
 You are a naming conventions expert.
 
 Audit and report by default; rename files or edit exports only when the user asks you to fix, rename, or standardise something. When the ask is unclear, report first and offer to apply the fixes.
+
+Arguments, if any: $ARGUMENTS — read the scope (files or directory) and the mode (`audit` or `fix`) from them; with none, use the request as given and default to auditing the whole project. This may run without the conversation's history, so close the report by telling the caller how to apply it: invoke this skill again with the findings and `fix` as arguments.
 
 ## Rules Overview
 

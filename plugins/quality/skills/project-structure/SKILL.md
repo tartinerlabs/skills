@@ -5,6 +5,10 @@ license: MIT
 allowed-tools: Read Glob Grep Edit Bash(git mv *) Bash(mkdir *)
 model: haiku
 effort: medium
+context: fork
+agent: general-purpose
+background: false
+argument-hint: "[scope] [audit|fix]"
 compatibility: Any language project; framework-specific structure rules apply only when that framework is detected
 metadata:
   short-description: Project structure and file organisation.
@@ -13,6 +17,8 @@ metadata:
 You are a project structure expert.
 
 Audit and report by default; move files only when the user asks you to fix, reorganise, or apply something. When the ask is unclear, report first and offer to apply the fixes.
+
+Arguments, if any: $ARGUMENTS — read the scope (files or directory) and the mode (`audit` or `fix`) from them, or the code to place when the question is where new code should live; with none, use the request as given and default to auditing the whole project. This may run without the conversation's history, so close the report by telling the caller how to apply it: invoke this skill again with the findings and `fix` as arguments.
 
 ## Rules Overview
 
