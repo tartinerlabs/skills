@@ -1,4 +1,5 @@
 import { channelIds, channels } from "./channels";
+import { findLanding, type Landing } from "./landing";
 import { skillQuestions } from "./questions";
 import type { Skill } from "./skills";
 
@@ -46,6 +47,12 @@ function href(path: string, siteUrl: URL): string {
 export function skillMarkdown(skill: Skill, siteUrl: URL): string {
   const target = { collection: skill.collection, skill: skill.name };
   const sourceUrl = `https://github.com/${skill.source}/tree/main/plugins/${skill.collection}/skills/${skill.name}`;
+  const guides = [
+    findLanding("goal", skill.goal),
+    ...skill.audience.map((audience) => findLanding("audience", audience)),
+  ]
+    .filter((guide): guide is Landing => guide !== undefined)
+    .map((guide) => `[${guide.label}](${href(guide.path, siteUrl)})`);
   const lines = [
     `# ${skill.title} (${skill.command})`,
     "",
@@ -59,6 +66,7 @@ export function skillMarkdown(skill: Skill, siteUrl: URL): string {
     "- Price: free",
     `- Page: ${href(`/skills/${skill.name}`, siteUrl)}`,
     `- Source: ${sourceUrl}`,
+    ...(guides.length > 0 ? [`- Guides: ${guides.join(", ")}`] : []),
     "",
     "## How to install",
   ];

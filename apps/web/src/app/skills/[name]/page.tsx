@@ -6,6 +6,7 @@ import { Answer } from "@/components/answer";
 import { InstallCount } from "@/components/install-count";
 import { InstallPanel } from "@/components/install-panel";
 import { JsonLd } from "@/components/json-ld";
+import { findLanding, type Landing } from "@/lib/landing";
 import { skillQuestions } from "@/lib/questions";
 import { siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
@@ -87,6 +88,12 @@ export default async function SkillPage({
   const releaseUrl = `https://github.com/${skill.source}/releases/tag/v${skill.version}`;
   const pageUrl = new URL(`/skills/${skill.name}`, siteUrl).href;
   const questions = skillQuestions(skill);
+  // The guide pages that list this skill: its goal, then its audiences.
+  const goalGuide = findLanding("goal", skill.goal);
+  const guides = [
+    goalGuide,
+    ...skill.audience.map((audience) => findLanding("audience", audience)),
+  ].filter((guide): guide is Landing => guide !== undefined);
 
   return (
     <main
@@ -135,9 +142,19 @@ export default async function SkillPage({
                   name: "All skills",
                   item: siteUrl.href,
                 },
+                ...(goalGuide === undefined
+                  ? []
+                  : [
+                      {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: goalGuide.label,
+                        item: new URL(goalGuide.path, siteUrl).href,
+                      },
+                    ]),
                 {
                   "@type": "ListItem",
-                  position: 2,
+                  position: goalGuide === undefined ? 2 : 3,
                   name: skill.title,
                   item: pageUrl,
                 },
@@ -176,6 +193,23 @@ export default async function SkillPage({
               {skill.license} licence
             </li>
           </ul>
+          {guides.length > 0 ? (
+            <nav aria-label="Guides that list this skill">
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                {guides.map((guide) => (
+                  <li key={guide.path}>
+                    <Link
+                      href={guide.path}
+                      className="type-path flex min-h-11 items-center rounded-full bg-surface px-4 shadow-field transition-colors hover:bg-surface-secondary"
+                    >
+                      {guide.label}
+                      <span aria-hidden="true">&nbsp;→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
         </div>
 
         <InstallPanel
