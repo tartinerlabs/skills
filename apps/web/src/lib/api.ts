@@ -268,7 +268,7 @@ export function openApiDocument(siteUrl: URL) {
           operationId: "getMetrics",
           summary: "Get install counts, copy counts and repository stats",
           description:
-            "Install counts per skill from skills.sh (cached for a day), copies of the install steps per skill and agent from this site's analytics, and the repository's stars and latest release from GitHub (both cached for an hour). A source that fails gives an empty object or null rather than an error.",
+            "Install counts per skill from skills.sh, copies of the install steps per skill and agent from this site's analytics, and the repository's stars and latest release from GitHub. Each is cached for up to 30 days and refreshed with every deployment; the latest release refreshes as soon as one is published. A source that fails gives an empty object or null rather than an error, and is retried after 15 minutes.",
           tags: ["metrics"],
           responses: {
             "200": {

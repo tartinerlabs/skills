@@ -1,5 +1,5 @@
 import { getVercelOidcToken } from "@vercel/oidc";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { json } from "@/lib/api";
 import {
   type CopyCounts,
@@ -13,9 +13,11 @@ import {
 } from "@/lib/metrics";
 
 // The pages are prerendered from the skill files at build time, so the counts
-// load in the browser from here rather than re-rendering those pages. Install
-// counts move slowly, so they refresh daily; copies and GitHub refresh hourly,
-// so a new release shows soon after it ships. A missing token gives no counts;
+// load in the browser from here rather than re-rendering those pages. The
+// counts and stars move slowly, so every source keeps Next's `max` profile and
+// refreshes monthly, or with the next deployment. The GitHub stats carry the
+// `github` tag, which /api/revalidate clears when GitHub reports a release, so
+// a new release shows as soon as it ships. A missing token gives no counts;
 // a failed request gives no counts or no repository stats and logs a warning
 // naming the source. A failure uses Next's default profile, which retries
 // after 15 minutes: soon enough that one bad request doesn't hide the numbers
@@ -33,7 +35,7 @@ async function getInstallCounts(): Promise<InstallCounts> {
     process.env.VERCEL === undefined &&
     process.env.VERCEL_OIDC_TOKEN === undefined
   ) {
-    cacheLife("hours");
+    cacheLife("max");
     return {};
   }
   try {
@@ -59,7 +61,7 @@ async function getInstallCounts(): Promise<InstallCounts> {
         break;
       }
     }
-    cacheLife("days");
+    cacheLife("max");
     return counts;
   } catch (error) {
     console.warn("skills.sh install counts:", error);
@@ -78,7 +80,7 @@ async function getCopyCounts(): Promise<CopyCounts> {
   const key = process.env.POSTHOG_PERSONAL_API_KEY;
   const project = process.env.POSTHOG_PROJECT_ID;
   if (!key || !project) {
-    cacheLife("hours");
+    cacheLife("max");
     return {};
   }
   const host = process.env.POSTHOG_API_HOST || "https://us.posthog.com";
@@ -103,7 +105,7 @@ async function getCopyCounts(): Promise<CopyCounts> {
       cacheLife("default");
       return {};
     }
-    cacheLife("hours");
+    cacheLife("max");
     return toCopyCounts(await response.json());
   } catch (error) {
     console.warn("PostHog copy counts:", error);
@@ -137,6 +139,7 @@ async function github(path: string): Promise<unknown> {
 
 async function getRepoStats(): Promise<RepoStats | null> {
   "use cache";
+  cacheTag("github");
 
   try {
     const [repo, releases] = await Promise.all([
@@ -154,7 +157,7 @@ async function getRepoStats(): Promise<RepoStats | null> {
     if (stars === null || release === null) {
       cacheLife("default");
     } else {
-      cacheLife("hours");
+      cacheLife("max");
     }
     return stars === null && release === null ? null : { stars, release };
   } catch (error) {
