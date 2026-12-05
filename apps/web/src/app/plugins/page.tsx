@@ -1,4 +1,5 @@
 import { collections } from "@repo/catalog";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
@@ -135,7 +136,7 @@ export default function PluginsPage() {
                 </span>
               </span>
               <span aria-hidden="true" className="text-muted">
-                →
+                <ArrowRight className="icon" />
               </span>
             </Link>
           </li>

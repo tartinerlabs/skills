@@ -1,4 +1,5 @@
 import { Chip } from "@heroui/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -142,7 +143,7 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             href="/mods"
             className="type-path self-start text-muted hover:text-foreground"
           >
-            <span aria-hidden="true">← </span>All mods
+            <ArrowLeft aria-hidden="true" className="icon" /> All mods
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">/mods/{mod.name}</code>
@@ -193,7 +194,8 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             {inline(mod.details)}
           </p>
           <a href={mod.notesUrl} className="link-mark type-cta self-start">
-            Read the full notes on GitHub <span aria-hidden="true">↗</span>
+            Read the full notes on GitHub{" "}
+            <ArrowUpRight aria-hidden="true" className="icon" />
           </a>
         </section>
 
@@ -298,7 +300,8 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             Other mods.
           </h2>
           <Link href="/mods" className="link-mark type-cta">
-            See all {mods.length} mods <span aria-hidden="true">→</span>
+            See all {mods.length} mods{" "}
+            <ArrowRight aria-hidden="true" className="icon" />
           </Link>
         </div>
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">

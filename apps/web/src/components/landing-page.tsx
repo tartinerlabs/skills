@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Answer } from "@/components/answer";
 import { JsonLd } from "@/components/json-ld";
@@ -91,7 +92,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
             href="/"
             className="type-path self-start text-muted hover:text-foreground"
           >
-            <span aria-hidden="true">← </span>All skills
+            <ArrowLeft aria-hidden="true" className="icon" /> All skills
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">{landing.path}</code>

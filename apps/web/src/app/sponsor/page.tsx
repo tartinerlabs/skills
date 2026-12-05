@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SponsorBidForm } from "@/components/sponsor-bid-form";
@@ -60,7 +61,7 @@ export default async function Page() {
           href="/"
           className="type-path self-start text-muted hover:text-foreground"
         >
-          <span aria-hidden="true">← </span>All skills
+          <ArrowLeft aria-hidden="true" className="icon" /> All skills
         </Link>
         <h1 className="type-display-sm m-0">
           Sponsor the <span className="smear">directory.</span>{" "}
@@ -136,7 +137,8 @@ export default async function Page() {
           bookingPrice={sponsorBookingPrice}
         />
         <a href={bidsUrl} className="link-mark type-cta self-start">
-          See the bids and bookings <span aria-hidden="true">→</span>
+          See the bids and bookings{" "}
+          <ArrowRight aria-hidden="true" className="icon" />
         </a>
       </section>
     </main>

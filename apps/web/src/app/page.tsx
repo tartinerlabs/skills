@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Directory } from "@/components/directory";
@@ -60,7 +61,7 @@ export default async function Home() {
               </h2>
             </div>
             <Link href="/plugins" className="link-mark type-cta">
-              All plugins <span aria-hidden="true">→</span>
+              All plugins <ArrowRight aria-hidden="true" className="icon" />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 p-0">
@@ -99,7 +100,8 @@ export default async function Home() {
               </h2>
             </div>
             <Link href="/mods" className="link-mark type-cta">
-              All {mods.length} mods <span aria-hidden="true">→</span>
+              All {mods.length} mods{" "}
+              <ArrowRight aria-hidden="true" className="icon" />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 p-0">

@@ -11,6 +11,7 @@ import {
   ToggleButtonGroup,
 } from "@heroui/react";
 import { audiences, type Goal, goals } from "@repo/catalog";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useQueryStates } from "nuqs";
 import { debounce } from "nuqs/server";
@@ -268,7 +269,11 @@ function DirectoryView({
           className="justify-between md:hidden"
         >
           <span>Filters{activeFilters > 0 ? ` (${activeFilters})` : ""}</span>
-          <span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
+          {filtersOpen ? (
+            <Minus aria-hidden="true" className="icon" />
+          ) : (
+            <Plus aria-hidden="true" className="icon" />
+          )}
         </Button>
         <aside
           id={filtersId}
@@ -390,7 +395,8 @@ function DirectoryView({
                   Clear filters
                 </Button>
                 <a className="link-mark type-cta" href={suggestUrl}>
-                  Suggest a skill <span aria-hidden="true">→</span>
+                  Suggest a skill{" "}
+                  <ArrowRight aria-hidden="true" className="icon" />
                 </a>
               </div>
             </div>
@@ -454,7 +460,7 @@ function DirectoryView({
                         aria-hidden="true"
                         className="text-right text-muted"
                       >
-                        →
+                        <ArrowRight className="icon" />
                       </span>
                     </li>
                     {sponsor !== null && index === sponsorIndex ? (
@@ -475,7 +481,8 @@ function DirectoryView({
                 </span>
               </p>
               <a className="link-mark type-cta" href={suggestUrl}>
-                Suggest a skill <span aria-hidden="true">→</span>
+                Suggest a skill{" "}
+                <ArrowRight aria-hidden="true" className="icon" />
               </a>
             </div>
           ) : null}

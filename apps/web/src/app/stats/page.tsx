@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Stats } from "@/components/stats";
@@ -32,7 +33,7 @@ export default function StatsPage() {
           href="/"
           className="type-path self-start text-muted hover:text-foreground"
         >
-          <span aria-hidden="true">← </span>All skills
+          <ArrowLeft aria-hidden="true" className="icon" /> All skills
         </Link>
         <h1 className="type-display-sm m-0">
           The skills, in <span className="smear">numbers.</span>

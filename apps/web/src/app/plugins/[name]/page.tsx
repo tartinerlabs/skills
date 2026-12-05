@@ -1,4 +1,5 @@
 import { collections } from "@repo/catalog";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -142,7 +143,7 @@ export default async function PluginPage({
             href="/plugins"
             className="type-path self-start text-muted hover:text-foreground"
           >
-            <span aria-hidden="true">← </span>All plugins
+            <ArrowLeft aria-hidden="true" className="icon" /> All plugins
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">/{plugin.name}</code>
@@ -203,7 +204,7 @@ export default async function PluginPage({
                   {skill.shortDescription}
                 </span>
                 <span aria-hidden="true" className="text-muted">
-                  →
+                  <ArrowRight className="icon" />
                 </span>
               </Link>
             </li>
@@ -217,7 +218,8 @@ export default async function PluginPage({
             Other plugins.
           </h2>
           <Link href="/plugins" className="link-mark type-cta">
-            See all {plugins.length} plugins <span aria-hidden="true">→</span>
+            See all {plugins.length} plugins{" "}
+            <ArrowRight aria-hidden="true" className="icon" />
           </Link>
         </div>
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">

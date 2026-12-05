@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 // Shown for unknown skill names and any other missing page, inside the root
@@ -18,7 +19,7 @@ export default function NotFound() {
         href="/"
         className="type-path self-start text-muted hover:text-foreground"
       >
-        <span aria-hidden="true">← </span>All skills
+        <ArrowLeft aria-hidden="true" className="icon" /> All skills
       </Link>
     </main>
   );

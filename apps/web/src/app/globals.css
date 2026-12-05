@@ -272,6 +272,15 @@
     --toggle-button-fg-selected: var(--ink-foreground);
   }
 
+  /* Icons set in a line of text: sized by the text, sat on its baseline */
+  .icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+  }
+
   /* Links: text colour, accent underline */
   .link-mark {
     text-decoration: none;

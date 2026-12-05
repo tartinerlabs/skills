@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, Star } from "lucide-react";
 import { useMetrics } from "@/lib/use-metrics";
 
 const repoUrl = "https://github.com/tartinerlabs/skills";
@@ -21,13 +22,17 @@ export function RepoStats() {
         /github
         {stars === null ? null : (
           <>
-            <span aria-hidden="true"> ★ {compact.format(stars)}</span>
+            <span aria-hidden="true">
+              {" "}
+              <Star fill="currentColor" className="icon" />{" "}
+              {compact.format(stars)}
+            </span>
             <span className="sr-only">
               , {stars.toLocaleString("en")} stars
             </span>
           </>
         )}{" "}
-        <span aria-hidden="true">↗</span>
+        <ArrowUpRight aria-hidden="true" className="icon" />
       </a>
       {release === null ? null : (
         <a

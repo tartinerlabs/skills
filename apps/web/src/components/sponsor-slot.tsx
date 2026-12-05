@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import posthog from "posthog-js";
@@ -68,7 +69,7 @@ function SlotBody({
     <>
       <SponsorMark name={name} logo={sponsor?.logo} />
       <span>
-        {name} <span aria-hidden="true">↗</span>
+        {name} <ArrowUpRight aria-hidden="true" className="icon" />
         {sponsor !== null && (
           <span className="sr-only"> (sponsor, opens in a new tab)</span>
         )}
@@ -102,7 +103,7 @@ function SlotBody({
         href="/sponsor"
         className="type-nav self-start text-muted hover:text-foreground"
       >
-        /sponsor <span aria-hidden="true">→</span>
+        /sponsor <ArrowRight aria-hidden="true" className="icon" />
       </Link>
     </section>
   );
@@ -142,7 +143,7 @@ export function SponsorRow({ sponsor }: { sponsor: Sponsor }) {
       >
         <SponsorMark name={sponsor.name} logo={sponsor.logo} />
         <span>
-          {sponsor.name} <span aria-hidden="true">↗</span>
+          {sponsor.name} <ArrowUpRight aria-hidden="true" className="icon" />
           <span className="sr-only"> (sponsor, opens in a new tab)</span>
         </span>
       </a>
