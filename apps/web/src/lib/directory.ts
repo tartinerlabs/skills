@@ -3,6 +3,7 @@ import {
   audiences,
   type Goal,
   goals,
+  type Origin,
 } from "@repo/validate-skills/catalog";
 import type { Skill } from "./skills";
 
@@ -16,6 +17,7 @@ export type DirectoryItem = {
   command: string;
   goal: Goal;
   audience: Audience[];
+  origin: Origin;
   // Lower-cased text that search matches against.
   search: string;
   added: string | null;
@@ -103,6 +105,7 @@ export function toDirectoryItem(skill: Skill): DirectoryItem {
     command: skill.command,
     goal: skill.goal,
     audience: skill.audience,
+    origin: skill.origin,
     search,
     added: skill.added,
     installs: null,
