@@ -79,15 +79,13 @@ To talk to the agent:
 
 | Variable | Read by | Used for |
 | --- | --- | --- |
-| `MOD_IMAGES_MANIFEST_URL` | The build (`next.config.ts`) | The public URL of `mods/manifest.json` in the Blob store, `https://<store id without store_, lowercased>.public.blob.vercel-storage.com/mods/manifest.json`; copy it from the store's file browser after the first publish. Without it, no mod has an image, and images are allowed from this store only. |
-| `BLOB_STORE_ID` | The agent | The Blob store to publish to, as `store_…`. `@vercel/blob` uses it with the project's OIDC token, so no read-write token is needed. Add it by hand if connecting the store does not set it. |
+| `BLOB_STORE_ID` | The agent and the build (`next.config.ts`) | The Blob store to publish to, as `store_…`. `@vercel/blob` uses it with the project's OIDC token, so no read-write token is needed. The build derives the store's public address from it, reads `mods/manifest.json` there, and allows images from this store only. Without it, no mod has an image. Add it by hand if connecting the store does not set it. |
 | `MODS_DEPLOY_HOOK_URL` | The agent | A deploy hook on `main`, called after publishing so the pages pick up the new manifest. |
 
 One-time setup, in the Vercel dashboard:
 
 1. **Create a public Blob store** under Storage and connect it to this project, for Production, Preview and Development, so `vercel env pull` brings `BLOB_STORE_ID` for drawing locally.
 2. **Create a deploy hook** under Settings → Git → Deploy Hooks for the `main` branch, and add its URL as `MODS_DEPLOY_HOOK_URL`.
-3. **Add `MOD_IMAGES_MANIFEST_URL`** once the store exists. The manifest is written on the first publish; until then the build finds nothing and shows no images.
 
 ## Deploying to Vercel
 

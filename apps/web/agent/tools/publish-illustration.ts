@@ -90,8 +90,10 @@ async function writeManifest({ slug, url, alt, prompt }: Publish) {
       contentType: "application/json",
       addRandomSuffix: false,
       allowOverwrite: true,
-      // The shortest cache Blob allows, so the next build sees the change.
-      cacheControlMaxAge: 60,
+      // Cached as long as the images: a read that hits the CDN cache is not
+      // a Blob operation, and an overwrite still replaces the cached copy
+      // within a minute, whatever the max age.
+      cacheControlMaxAge: 31_536_000,
       ...(etag ? { ifMatch: etag } : {}),
     });
   } catch (error) {
@@ -136,9 +138,9 @@ export default defineWorkflowTool({
   async execute(input) {
     "use workflow";
     await writeManifest(input);
-    // The Blob CDN can serve the old manifest for up to 60 seconds; a build
-    // that starts sooner could prerender without the new picture. The wait
-    // holds no compute.
+    // The Blob CDN can serve the old manifest for up to 60 seconds after an
+    // overwrite; a build that starts sooner could prerender without the new
+    // picture. The wait holds no compute.
     await sleep("70s");
     const redeploy = await triggerRedeploy();
     return {
