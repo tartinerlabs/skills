@@ -29,9 +29,9 @@ export function CopiesTrend({
       dataKey="copies"
       name="Copies"
       type="monotone"
-      stroke="var(--foreground)"
+      stroke="var(--chart-1)"
       strokeWidth={2}
-      fill="var(--foreground)"
+      fill="var(--chart-1)"
       fillOpacity={0.08}
       isAnimationActive={false}
     />

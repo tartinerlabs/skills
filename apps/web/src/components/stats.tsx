@@ -66,7 +66,7 @@ function RankedBars({ rows, unit }: { rows: Ranked[]; unit: string }) {
           <BarChart.Bar
             dataKey="count"
             name={unit}
-            fill="var(--foreground)"
+            fill="var(--chart-1)"
             radius={[0, 4, 4, 0]}
             barSize={14}
             isAnimationActive={false}
