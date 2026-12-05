@@ -166,7 +166,7 @@ export function Stats({
                   <span aria-hidden="true" className="type-path text-muted">
                     {pad(index + 1)}
                   </span>
-                  <span className="truncate font-semibold tracking-[-0.01em]">
+                  <span className="font-semibold tracking-[-0.01em]">
                     {row.label}
                   </span>
                   <span

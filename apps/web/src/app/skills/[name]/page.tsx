@@ -292,7 +292,7 @@ export default async function SkillPage({
             <div className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3">
               <span className="type-index text-muted">v{skill.version}</span>
               <a
-                className="link-mark type-cta self-start inline-flex items-center gap-1"
+                className="link-mark type-cta inline-flex items-center gap-1 justify-self-start"
                 href={releaseUrl}
               >
                 What changed in this release <ArrowRight />

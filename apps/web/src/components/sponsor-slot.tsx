@@ -114,7 +114,7 @@ export function SponsorSlot({ sponsor }: { sponsor: Sponsor }) {
   return (
     <SlotBody
       sponsor={sponsor}
-      className="hidden flex-col gap-2 border-t border-separator pt-5 md:flex"
+      className="hidden flex-col gap-2 border-t border-separator pt-5 lg:flex"
     />
   );
 }
@@ -124,12 +124,12 @@ export function SponsorSlotPreview({ sponsor }: { sponsor: Sponsor | null }) {
   return <SlotBody sponsor={sponsor} className="flex flex-col gap-2" />;
 }
 
-// Below md: one row in the skills list, styled like the rows around it.
+// Below lg: one row in the skills list, styled like the rows around it.
 export function SponsorRow({ sponsor }: { sponsor: Sponsor }) {
   return (
     <li
       data-sponsor=""
-      className="relative flex min-h-11 flex-col gap-[3px] border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus md:hidden"
+      className="relative flex min-h-11 flex-col gap-[3px] border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus lg:hidden"
     >
       <span className="type-path flex justify-between text-muted">
         <span>/supported by</span>

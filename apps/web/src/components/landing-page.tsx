@@ -124,7 +124,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
             Run these in a terminal to add every skill on this page to Claude
             Code:
           </p>
-          <code className="rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] break-all whitespace-pre-wrap">
+          <code className="rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] wrap-anywhere whitespace-pre-wrap">
             {install.join("\n")}
           </code>
           <p className="m-0 text-sm leading-normal text-muted">

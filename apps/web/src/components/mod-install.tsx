@@ -78,7 +78,7 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
               {index + 1}.
             </span>
             <p className="m-0 text-[0.9375rem] leading-normal">{text}</p>
-            <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] break-all whitespace-pre-wrap">
+            <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] wrap-anywhere whitespace-pre-wrap">
               {commands[index]}
             </code>
           </li>
