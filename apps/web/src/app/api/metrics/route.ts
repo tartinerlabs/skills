@@ -20,9 +20,9 @@ import {
 // `github` tag, which /api/revalidate clears when GitHub reports a release, so
 // a new release shows as soon as it ships. A missing token gives no counts;
 // a failed request gives no counts or no repository stats and logs a warning
-// naming the source. A failure uses Next's default profile, which retries
-// after 15 minutes: soon enough that one bad request doesn't hide the numbers
-// for long, and slow enough not to keep spending a rate limit that has run out.
+// naming the source. A failure is cached like a success, so it lasts until
+// the next deployment (or, for the GitHub stats, the next release) rather than
+// spending a rate limit that may have run out.
 
 const source = "tartinerlabs/skills";
 const timeout = 5000;
@@ -31,12 +31,12 @@ const timeout = 5000;
 // a local `vercel env pull`) has; anywhere else this returns no counts.
 async function getInstallCounts(): Promise<InstallCounts> {
   "use cache";
+  cacheLife("max");
 
   if (
     process.env.VERCEL === undefined &&
     process.env.VERCEL_OIDC_TOKEN === undefined
   ) {
-    cacheLife("max");
     return {};
   }
   try {
@@ -51,7 +51,6 @@ async function getInstallCounts(): Promise<InstallCounts> {
       });
       if (!response.ok) {
         console.warn(`skills.sh install counts: HTTP ${response.status}`);
-        cacheLife("default");
         return {};
       }
       const body: unknown = await response.json();
@@ -62,11 +61,9 @@ async function getInstallCounts(): Promise<InstallCounts> {
         break;
       }
     }
-    cacheLife("max");
     return counts;
   } catch (error) {
     console.warn("skills.sh install counts:", error);
-    cacheLife("default");
     return {};
   }
 }
@@ -77,11 +74,11 @@ async function getInstallCounts(): Promise<InstallCounts> {
 // skill and agent.
 async function getCopyCounts(): Promise<CopyCounts> {
   "use cache";
+  cacheLife("max");
 
   const key = process.env.POSTHOG_PERSONAL_API_KEY;
   const project = process.env.POSTHOG_PROJECT_ID;
   if (!key || !project) {
-    cacheLife("max");
     return {};
   }
   const host = process.env.POSTHOG_API_HOST || "https://us.posthog.com";
@@ -103,14 +100,11 @@ async function getCopyCounts(): Promise<CopyCounts> {
     });
     if (!response.ok) {
       console.warn(`PostHog copy counts: HTTP ${response.status}`);
-      cacheLife("default");
       return {};
     }
-    cacheLife("max");
     return toCopyCounts(await response.json());
   } catch (error) {
     console.warn("PostHog copy counts:", error);
-    cacheLife("default");
     return {};
   }
 }
@@ -159,6 +153,7 @@ async function github(
 
 async function getRepoStats(): Promise<RepoStats | null> {
   "use cache";
+  cacheLife("max");
   cacheTag("github");
 
   try {
@@ -175,15 +170,9 @@ async function getRepoStats(): Promise<RepoStats | null> {
         ? repo.stargazers_count
         : null;
     const release = toRelease(releases);
-    if (stars === null || release === null) {
-      cacheLife("default");
-    } else {
-      cacheLife("max");
-    }
     return stars === null && release === null ? null : { stars, release };
   } catch (error) {
     console.warn("GitHub repository stats:", error);
-    cacheLife("default");
     return null;
   }
 }
