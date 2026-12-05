@@ -1,6 +1,10 @@
 import { withEve } from "eve/next";
 import type { NextConfig } from "next";
-import { type ModImageView, parseModImages } from "./src/lib/mod-images";
+import {
+  type ModImageView,
+  manifestPathname,
+  parseModImages,
+} from "./src/lib/mod-images";
 
 const acceptsMarkdown = [
   { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" },
@@ -12,23 +16,34 @@ const cors = [
   { key: "Access-Control-Allow-Headers", value: "Content-Type" },
 ];
 
-// The public Blob store the manifest lives in. Images are allowed from it
-// alone, so the site's image optimizer serves no one else's store.
-const modImagesHost = URL.canParse(process.env.MOD_IMAGES_MANIFEST_URL ?? "")
-  ? new URL(process.env.MOD_IMAGES_MANIFEST_URL ?? "").hostname
+// The public Blob store the agent publishes to, from the `BLOB_STORE_ID` that
+// connecting the store sets (`store_…`). A public store answers at its ID,
+// lowercased and without the prefix. Images are allowed from it alone, so the
+// site's image optimizer serves no one else's store.
+const modImagesStore = /^(?:store_)?([a-z0-9]+)$/i.exec(
+  process.env.BLOB_STORE_ID ?? "",
+)?.[1];
+const modImagesHost = modImagesStore
+  ? `${modImagesStore.toLowerCase()}.public.blob.vercel-storage.com`
   : null;
 
 // The published mod illustrations, read once per build from the manifest in
 // the public Blob store and handed to the pages as MOD_IMAGES, so rendering
-// never fetches. Without a manifest the mods simply show no image: a missing
-// or broken one must never fail a build or `next dev`.
+// never fetches. The read is a plain request for a public file, so a build
+// needs no Blob credentials. Without a store or a manifest the mods simply
+// show no image: a missing or broken one must never fail a build or
+// `next dev`.
 async function readModImages(): Promise<Record<string, ModImageView>> {
-  const source = process.env.MOD_IMAGES_MANIFEST_URL;
-  if (!source) {
+  if (!modImagesHost) {
     return {};
   }
+  const source = `https://${modImagesHost}/${manifestPathname}`;
   try {
     const response = await fetch(source, { signal: AbortSignal.timeout(5000) });
+    // Nothing is published yet.
+    if (response.status === 404) {
+      return {};
+    }
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
@@ -133,7 +148,7 @@ export const nextConfig: NextConfig = {
     ];
   },
   // Only the mod illustrations the eve agent publishes under mods/ in the
-  // manifest's own store; none without a manifest.
+  // project's own store; none without a store.
   images: {
     remotePatterns: modImagesHost
       ? [

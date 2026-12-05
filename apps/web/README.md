@@ -70,7 +70,7 @@ The flag already exists. Production and preview serve `None` (`null`); developme
 
 ## Mod illustrations
 
-A mod page can show an illustration. An eve agent in `agent/` draws one only when you ask for a mod: it builds the prompt from the shared style in `src/lib/mod-images.ts` and the subject in the `<!-- illustration: … -->` comment under the mod's heading in `mods/README.md`, draws it with AI SDK `generateImage` through AI Gateway, and uploads the draft to `mods/<slug>-<hash>.webp` in the public Blob store. It then checks the draft itself (no text, no logos, only the three colours, nothing cropped) and redraws with a correction when one fails, up to three drafts per mod. The first draft that passes is published without waiting for you: the agent rewrites `mods/manifest.json` in the store and, a minute later, calls the deploy hook. A draft that never passes is not published. Ask for changes afterwards and it draws, checks and publishes again. The agent reads `mods/README.md` from `main` on GitHub, so a changed subject counts once it is merged. The hash changes with the prompt, so every image URL can be cached forever. At build, `next.config.ts` reads the manifest once and hands each mod's image to the pages; a missing manifest or entry means no image, never a failed build. Turborepo never caches the site's build (`cache: false` in `turbo.json`): the manifest lives outside the repo, so Turbo could replay a build with old images, and eve writes the agent's Vercel service config during the build, which a cache hit would skip.
+A mod page can show an illustration. An eve agent in `agent/` draws one only when you ask for a mod: it builds the prompt from the shared style in `src/lib/mod-images.ts` and the subject in the `<!-- illustration: … -->` comment under the mod's heading in `mods/README.md`, draws it with AI SDK `generateImage` through AI Gateway, and uploads the draft to `mods/<slug>-<hash>.webp` in the public Blob store. It then checks the draft itself (no text, no logos, only the three colours, nothing cropped) and redraws with a correction when one fails, up to three drafts per mod. The first draft that passes is published without waiting for you: the agent rewrites `mods/manifest.json` in the store, waits until the store serves the new copy (usually under a minute), and calls the deploy hook. A draft that never passes is not published. Ask for changes afterwards and it draws, checks and publishes again. The agent reads `mods/README.md` from `main` on GitHub, so a changed subject counts once it is merged. The hash changes with the prompt, so every image URL can be cached forever. At build, `next.config.ts` reads the manifest once and hands each mod's image to the pages; a missing manifest or entry means no image, never a failed build. Turborepo never caches the site's build (`cache: false` in `turbo.json`): the manifest lives outside the repo, so Turbo could replay a build with old images, and eve writes the agent's Vercel service config during the build, which a cache hit would skip.
 
 To talk to the agent:
 
@@ -79,15 +79,13 @@ To talk to the agent:
 
 | Variable | Read by | Used for |
 | --- | --- | --- |
-| `MOD_IMAGES_MANIFEST_URL` | The build (`next.config.ts`) | The public URL of `mods/manifest.json` in the Blob store, `https://<store id without store_, lowercased>.public.blob.vercel-storage.com/mods/manifest.json`; copy it from the store's file browser after the first publish. Without it, no mod has an image, and images are allowed from this store only. |
-| `BLOB_STORE_ID` | The agent | The Blob store to publish to, as `store_…`. `@vercel/blob` uses it with the project's OIDC token, so no read-write token is needed. Add it by hand if connecting the store does not set it. |
+| `BLOB_STORE_ID` | The agent and the build (`next.config.ts`) | The Blob store to publish to, as `store_…`. `@vercel/blob` uses it with the project's OIDC token, so no read-write token is needed. The build derives the store's public address from it, reads `mods/manifest.json` there, and allows images from this store only. Without it, no mod has an image. Add it by hand if connecting the store does not set it. |
 | `MODS_DEPLOY_HOOK_URL` | The agent | A deploy hook on `main`, called after publishing so the pages pick up the new manifest. |
 
 One-time setup, in the Vercel dashboard:
 
 1. **Create a public Blob store** under Storage and connect it to this project, for Production, Preview and Development, so `vercel env pull` brings `BLOB_STORE_ID` for drawing locally.
 2. **Create a deploy hook** under Settings → Git → Deploy Hooks for the `main` branch, and add its URL as `MODS_DEPLOY_HOOK_URL`.
-3. **Add `MOD_IMAGES_MANIFEST_URL`** once the store exists. The manifest is written on the first publish; until then the build finds nothing and shows no images.
 
 ## Deploying to Vercel
 
