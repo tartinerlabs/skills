@@ -34,7 +34,21 @@ jobs:
           cache: true
 
       # HeroUI Pro's post-install step downloads the site's chart components
-      # with this token. Forks get no secrets, so their site build fails.
+      # from its CDN, which counts each download against a daily limit per
+      # token. The pnpm store alone does not stop that: an empty node_modules
+      # reruns the step, so the installed node_modules are cached too, keyed
+      # on the lockfile as HeroUI's CI caching guide advises.
+      - name: Cache installed dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: |
+            node_modules
+            **/node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-node-modules-
+
+      # The token is for that download. Forks get no secrets, so their site
+      # build fails.
       - run: pnpm install --frozen-lockfile
         env:
           HEROUI_AUTH_TOKEN: ${{ secrets.HEROUI_AUTH_TOKEN }}
