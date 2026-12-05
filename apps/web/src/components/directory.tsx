@@ -10,9 +10,11 @@ import {
   ToggleButton,
   ToggleButtonGroup,
 } from "@heroui/react";
-import { type Audience, audiences, type Goal, goals } from "@repo/catalog";
+import { audiences, type Goal, goals } from "@repo/catalog";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useQueryStates } from "nuqs";
+import { debounce } from "nuqs/server";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { AgentPicker, agentNote, useAgent } from "@/components/agent-picker";
 import { channels } from "@/lib/channels";
 import {
@@ -20,6 +22,9 @@ import {
   audienceLabels,
   audienceText,
   type DirectoryItem,
+  type DirectoryState,
+  directoryParsers,
+  directoryUrlKeys,
   filterItems,
   goalCounts,
   goalLabels,
@@ -101,7 +106,50 @@ function FilterOption({ id, label, count }: FilterOptionProps) {
   );
 }
 
-export function Directory({ items: skills }: { items: DirectoryItem[] }) {
+type DirectoryViewProps = {
+  items: DirectoryItem[];
+  state: DirectoryState;
+  // `typing` marks a search keystroke: the URL catches up once typing pauses.
+  update: (next: Partial<DirectoryState>, typing?: boolean) => void;
+};
+
+const defaultState: DirectoryState = {
+  query: "",
+  goal: null,
+  audience: [],
+  sort: "featured",
+};
+
+// Only the browser reads the URL, so the page stays one static file. The
+// prerender shows the unfiltered list, and the URL's filters apply once the
+// page loads.
+export function Directory({ items }: { items: DirectoryItem[] }) {
+  return (
+    <Suspense
+      fallback={
+        <DirectoryView items={items} state={defaultState} update={() => {}} />
+      }
+    >
+      <DirectoryFromUrl items={items} />
+    </Suspense>
+  );
+}
+
+function DirectoryFromUrl({ items }: { items: DirectoryItem[] }) {
+  const [state, setState] = useQueryStates(directoryParsers, {
+    urlKeys: directoryUrlKeys,
+  });
+
+  function update(next: Partial<DirectoryState>, typing = false) {
+    void setState(next, {
+      limitUrlUpdates: typing && next.query !== "" ? debounce(300) : undefined,
+    });
+  }
+
+  return <DirectoryView items={items} state={state} update={update} />;
+}
+
+function DirectoryView({ items: skills, state, update }: DirectoryViewProps) {
   const metrics = useMetrics();
   // Counts arrive after the page loads; until then, or when they can't load,
   // every skill has none and "Most installed" isn't offered.
@@ -109,10 +157,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
     ...item,
     installs: metrics?.installs[item.name] ?? null,
   }));
-  const [query, setQuery] = useState("");
-  const [goal, setGoal] = useState<Goal | null>(null);
-  const [audience, setAudience] = useState<Audience[]>([]);
-  const [sort, setSort] = useState<Sort>("featured");
+  const { query, goal, audience } = state;
   const [agent, setAgent] = useAgent();
   // Below md the filters fold away so the list starts near the top.
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -123,17 +168,20 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
 
   useSlashToFocus(searchRef);
 
+  const hasCount = (item: DirectoryItem) =>
+    (item.installs ?? 0) >= minInstallsShown;
+  const sortOptions: readonly Sort[] = items.some(hasCount)
+    ? sorts
+    : sorts.filter((s) => s !== "installs");
+  // A shared "Most installed" link sorts as Featured until the counts load,
+  // and for good if they can't.
+  const sort = sortOptions.includes(state.sort) ? state.sort : "featured";
   const filters = { query, goal, audience };
   const shown = sortItems(filterItems(items, filters), sort);
   const byGoal = goalCounts(items, filters);
   const byAudience = audienceCounts(items, filters);
   const allCount = goals.reduce((sum, g) => sum + byGoal[g], 0);
   const activeFilters = (goal === null ? 0 : 1) + audience.length;
-  const hasCount = (item: DirectoryItem) =>
-    (item.installs ?? 0) >= minInstallsShown;
-  const sortOptions = items.some(hasCount)
-    ? sorts
-    : sorts.filter((s) => s !== "installs");
   // The column is kept while counts load, so the rows don't reflow when they
   // arrive.
   const showInstalls = metrics === undefined || shown.some(hasCount);
@@ -142,9 +190,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
     : "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_24px]";
 
   function clearFilters() {
-    setQuery("");
-    setGoal(null);
-    setAudience([]);
+    update({ query: "", goal: null, audience: [] });
     searchRef.current?.focus();
   }
 
@@ -155,7 +201,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
           <SearchField
             aria-label="Search skills"
             value={query}
-            onChange={setQuery}
+            onChange={(value) => update({ query: value }, true)}
             className="max-w-[620px] flex-[1_1_380px]"
           >
             <SearchField.Group className="h-[52px] rounded-full px-3">
@@ -212,7 +258,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
               selectedKeys={[goal ?? allGoals]}
               onSelectionChange={(keys) => {
                 const [next] = keys;
-                setGoal(isGoal(next) ? next : null);
+                update({ goal: isGoal(next) ? next : null });
               }}
               className="w-full items-stretch"
             >
@@ -238,7 +284,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
               orientation="vertical"
               selectedKeys={audience}
               onSelectionChange={(keys) =>
-                setAudience(audiences.filter((a) => keys.has(a)))
+                update({ audience: audiences.filter((a) => keys.has(a)) })
               }
               className="w-full items-stretch"
             >
@@ -272,7 +318,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
               value={sort}
               onChange={(value) => {
                 if (isSort(value)) {
-                  setSort(value);
+                  update({ sort: value });
                 }
               }}
               className="flex-row items-center gap-2"
