@@ -1,26 +1,245 @@
 @import "tailwindcss";
+@import "@heroui/styles";
+
+/*
+ * Tartiner Labs tokens, mapped onto HeroUI v3's theme variables, with the v3
+ * layer on top: a cool tinted canvas, ink pills, one cobalt accent.
+ *
+ * The accent is a brand mark only (the smear, link underlines, numbering).
+ * The main action is an ink pill. success, warning and danger are for state.
+ * No colour per collection.
+ *
+ * The theme lives on <html data-theme>: an inline script in the root layout
+ * sets it before first paint from the saved choice, else the system setting.
+ * Light is the fallback when scripts don't run.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Canvas and text */
+  --background: oklch(0.955 0.018 240);
+  --foreground: oklch(0.21 0.006 286);
+  --muted: oklch(0.45 0.02 245);
+
+  /* Raised surfaces: rows, cards, fields */
+  --surface: oklch(0.985 0.008 240);
+  --surface-foreground: var(--foreground);
+  --surface-secondary: oklch(0.97 0.012 240);
+  --surface-secondary-foreground: var(--foreground);
+  --surface-tertiary: oklch(0.94 0.014 240);
+  --surface-tertiary-foreground: var(--foreground);
+  --overlay: oklch(0.985 0.008 240);
+  --overlay-foreground: var(--foreground);
+
+  --default: oklch(0.92 0.014 240);
+  --default-foreground: var(--foreground);
+  --segment: oklch(0.985 0.008 240);
+  --segment-foreground: var(--foreground);
+
+  --field-background: oklch(0.985 0.008 240);
+  --field-foreground: var(--foreground);
+  --field-placeholder: var(--muted);
+  --field-border: oklch(0.85 0.012 240);
+
+  --border: oklch(0.85 0.012 240);
+  --separator: oklch(0.92 0.008 240);
+
+  /* Ink pill: the neutral main action */
+  --ink: var(--foreground);
+  --ink-foreground: oklch(0.985 0.008 240);
+
+  /* Cobalt accent, for brand marks */
+  --accent: oklch(0.55 0.2 262);
+  --accent-foreground: oklch(0.99 0.005 240);
+  --accent-tint: oklch(0.93 0.04 262);
+  --focus: var(--accent);
+  --link: var(--foreground);
+
+  /* State only */
+  --success: oklch(0.55 0.1 145);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.65 0.1 55);
+  --warning-foreground: var(--foreground);
+  --danger: oklch(0.5 0.12 25);
+  --danger-foreground: oklch(0.99 0 0);
+
+  --surface-shadow:
+    0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --overlay-shadow:
+    0 4px 16px 0 rgba(0, 0, 0, 0.08), 0 8px 24px 0 rgba(0, 0, 0, 0.09);
+  --field-shadow: 0 1px 0 oklch(0.88 0.01 240);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: oklch(0.15 0.012 250);
+  --foreground: oklch(0.95 0.008 240);
+  --muted: oklch(0.72 0.016 245);
+
+  --surface: oklch(0.21 0.014 250);
+  --surface-foreground: var(--foreground);
+  --surface-secondary: oklch(0.24 0.016 250);
+  --surface-secondary-foreground: var(--foreground);
+  --surface-tertiary: oklch(0.28 0.014 250);
+  --surface-tertiary-foreground: var(--foreground);
+  --overlay: oklch(0.24 0.016 250);
+  --overlay-foreground: var(--foreground);
+
+  --default: oklch(0.28 0.014 250);
+  --default-foreground: var(--foreground);
+  --segment: oklch(0.28 0.014 250);
+  --segment-foreground: var(--foreground);
+
+  --field-background: oklch(0.21 0.014 250);
+  --field-foreground: var(--foreground);
+  --field-placeholder: var(--muted);
+  --field-border: oklch(0.32 0.014 250);
+
+  --border: oklch(0.32 0.014 250);
+  --separator: oklch(0.25 0.014 250);
+
+  /* Pills invert in the dark */
+  --ink: var(--foreground);
+  --ink-foreground: oklch(0.18 0.012 250);
+
+  --accent: oklch(0.7 0.16 262);
+  --accent-foreground: oklch(0.18 0.012 250);
+  --accent-tint: oklch(0.3 0.07 262);
+  --focus: var(--accent);
+  --link: var(--foreground);
+
+  --success: oklch(0.55 0.1 145);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.65 0.1 55);
+  --warning-foreground: oklch(0.18 0.012 250);
+  --danger: oklch(0.5 0.12 25);
+  --danger-foreground: oklch(0.99 0 0);
+
+  --surface-shadow:
+    0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --overlay-shadow:
+    0 4px 16px 0 rgba(0, 0, 0, 0.3), 0 8px 24px 0 rgba(0, 0, 0, 0.4);
+  --field-shadow: 0 1px 0 oklch(0.28 0.014 250);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.5rem;
+  --field-radius: 9999px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", monospace;
+
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-accent-tint: var(--accent-tint);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Display type: big, tight Geist */
+@utility type-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+@utility type-display-sm {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+@utility type-heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+@utility type-number {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+/* Text styles from the Tartiner tokens */
+@utility type-brand {
+  font: 600 16px / 1.25 var(--font-sans);
+}
+
+@utility type-cta {
+  font: 500 15px / 1.5 var(--font-sans);
+}
+
+@utility type-path {
+  font: 400 13px / 1.4 var(--font-mono);
+}
+
+@utility type-nav {
+  font: 400 12px / 1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+@utility type-index {
+  font: 400 14px / 1.4 var(--font-mono);
+}
+
+@layer components {
+  /* The smear: an accent swipe behind a key word (tartiner, to spread) */
+  .smear {
+    position: relative;
+    z-index: 0;
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--accent-foreground);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  .smear::before {
+    content: "";
+    position: absolute;
+    inset: 0.08em -0.1em -0.04em -0.08em;
+    z-index: -1;
+    background: var(--accent);
+    border-radius: 0.16em 0.4em 0.22em 0.5em;
+    transform: rotate(-2.5deg);
+  }
+
+  /* HeroUI's primary button becomes the neutral ink pill */
+  .button--primary {
+    --button-bg: var(--ink);
+    --button-bg-hover: color-mix(in oklab, var(--ink) 88%, var(--background));
+    --button-bg-pressed: var(--button-bg-hover);
+    --button-fg: var(--ink-foreground);
+  }
+
+  /* Keep the accent off secondary buttons: it is for brand marks only */
+  .button--secondary {
+    --button-fg: var(--default-foreground);
+  }
+
+  /* Links: text colour, accent underline */
+  .link-mark {
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2px;
+  }
+
+  /* Theme pill: the active side follows <html data-theme>, so it never flashes */
+  :root:not([data-theme="dark"]) .theme-pill [data-theme-option="light"],
+  [data-theme="dark"] .theme-pill [data-theme-option="dark"] {
+    background: var(--ink);
+    color: var(--ink-foreground);
+  }
 }
