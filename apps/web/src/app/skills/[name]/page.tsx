@@ -10,6 +10,10 @@ import { getSkills } from "@/lib/skills";
 // build time and are not part of the deployed server.
 export const ensureStatic = "navigation";
 
+// The whole page depends on the skill name, so there is no shared App Shell
+// worth prefetching across skills; let navigations here block.
+export const instant = false;
+
 export function generateStaticParams() {
   return collections.flatMap((collection) =>
     collection.skills.map((name) => ({ name })),
