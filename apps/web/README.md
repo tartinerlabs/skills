@@ -34,7 +34,7 @@ The site deploys as its own Vercel project, rooted at `apps/web`, with a preview
 
 - **Install command**: Vercel picks pnpm from the lockfile format, which gives pnpm 9 or 10 and skips the root `devEngines` pin, so the install runs the pinned pnpm through `pnpm dlx`.
 - **Ignored build step**: `turbo query affected` checks whether the site's `build` task is affected since the branch's last deployment. It reads the task inputs in `apps/web/turbo.json`, so a commit that changes only a `SKILL.md` still builds the site, while one that changes only a mod or the root docs is skipped. A branch's first deployment, or any error, builds.
-- **Node.js**: `engines.node` in `apps/web/package.json` (26.x, matching the root `devEngines`) overrides the project's Node.js setting.
+- **Node.js**: no pin is needed. New Vercel projects default to Node.js 26.x, which matches the root `devEngines`; if the project's setting ever differs, change it under Settings → Build and Deployment.
 
 Keep the pnpm and turbo versions in `vercel.ts` in step with the root `package.json`.
 

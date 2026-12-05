@@ -5,9 +5,6 @@
   "imports": {
     "#lib/*": "./src/lib/*.ts"
   },
-  "engines": {
-    "node": "26.x"
-  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
