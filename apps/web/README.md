@@ -18,7 +18,7 @@ Every external service is optional. Without its variables the site still builds 
 
 | Variable | Used for | Without it |
 | --- | --- | --- |
-| `NEXT_PUBLIC_POSTHOG_KEY` | PostHog project key. Turns on cookieless analytics: page views, and an `install_command_copied` event (`skill` or `plugin`, plus `channel`) when someone copies an install command. | No analytics. |
+| `NEXT_PUBLIC_POSTHOG_KEY` | PostHog project key. Turns on cookieless analytics: page views, web vitals, uncaught browser errors (to Error Tracking), and an `install_command_copied` event (`skill` or `plugin`, plus `channel`) when someone copies an install command. | No analytics. |
 | `NEXT_PUBLIC_POSTHOG_HOST` | PostHog API host, e.g. `https://eu.i.posthog.com`. | `https://us.i.posthog.com`. |
 | `POSTHOG_PERSONAL_API_KEY` | A PostHog personal API key with the `query:read` scope, kept on the server, for the copy counts on skill pages. | No copy counts. |
 | `POSTHOG_PROJECT_ID` | The PostHog project to read the copy counts from. | No copy counts. |

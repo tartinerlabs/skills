@@ -139,7 +139,7 @@ export const infoPages = {
       {
         heading: "Analytics",
         paragraphs: [
-          "We use PostHog in cookieless mode to count page views, and to count when someone copies an install command (which skill, and which agent's steps). Nothing is stored in your browser for this and no profile of you is kept. PostHog tells visitors apart with a hash made on its servers that changes every day, instead of an identifier kept on your device.",
+          "We use PostHog in cookieless mode to count page views, and to count when someone copies an install command (which skill, and which agent's steps). It also records how fast each page loads and responds (its web vitals), and any error the site's code hits in your browser, with the error message, the page and your browser type, so we can fix it. Nothing is stored in your browser for this and no profile of you is kept. PostHog tells visitors apart with a hash made on its servers that changes every day, instead of an identifier kept on your device.",
         ],
         links: [
           {
@@ -151,7 +151,7 @@ export const infoPages = {
       {
         heading: "What your browser stores",
         paragraphs: [
-          "If you switch between the light and dark theme, your choice is saved in your browser's local storage under the name skills-theme, so the site looks the same on your next visit. It never leaves your browser, and clearing site data removes it.",
+          "If you switch between the light and dark theme, your choice is saved in your browser's local storage under the name skills-theme, so the site looks the same on your next visit. If you pick the agent you install skills for, that choice is saved there too, under the name skills-agent, so every page shows that agent's install steps. Neither leaves your browser, and clearing site data removes them.",
         ],
       },
       {
