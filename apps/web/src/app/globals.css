@@ -90,7 +90,7 @@
 
   --default: oklch(0.28 0.014 250);
   --default-foreground: var(--foreground);
-  --segment: oklch(0.28 0.014 250);
+  --segment: oklch(0.38 0.014 250);
   --segment-foreground: var(--foreground);
 
   --field-background: oklch(0.21 0.014 250);
@@ -128,6 +128,7 @@
 :root {
   --radius: 0.5rem;
   --field-radius: 9999px;
+  --field-border-width: 1px;
 }
 
 @theme inline {
@@ -209,7 +210,7 @@
   .smear::before {
     content: "";
     position: absolute;
-    inset: 0.08em -0.1em -0.04em -0.08em;
+    inset: 0.18em -0.1em 0.02em -0.08em;
     z-index: -1;
     background: var(--accent);
     border-radius: 0.16em 0.4em 0.22em 0.5em;

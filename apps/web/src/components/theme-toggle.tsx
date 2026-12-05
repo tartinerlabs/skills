@@ -41,11 +41,13 @@ function getServerSnapshot(): Theme {
 
 const options: Theme[] = ["light", "dark"];
 
+const labels: Record<Theme, string> = { light: "Light", dark: "Dark" };
+
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   // Re-applies the theme after React's dev remount clears it, and follows the
-  // system setting live until someone picks a theme here.
+  // system setting live while no other theme is saved.
   useLayoutEffect(() => {
     applyTheme();
     const media = matchMedia(darkQuery);
@@ -53,30 +55,43 @@ export function ThemeToggle() {
     return () => media.removeEventListener("change", applyTheme);
   }, []);
 
+  // Picking the theme the system already uses clears the saved choice, so the
+  // page follows the system setting again.
   function choose(next: Theme) {
+    const systemTheme: Theme = matchMedia(darkQuery).matches ? "dark" : "light";
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
+      if (next === systemTheme) {
+        localStorage.removeItem(THEME_STORAGE_KEY);
+      } else {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      }
     } catch {
       // Storage is unavailable: the choice lasts for this page only.
     }
     document.documentElement.dataset.theme = next;
   }
 
+  // Native radios: one choice, arrow keys move it.
   return (
     <fieldset className="theme-pill m-0 flex gap-1 rounded-full border-0 bg-surface p-1 shadow-field">
       <legend className="sr-only">Theme</legend>
       {options.map((option) => (
-        <button
+        <label
           key={option}
-          type="button"
           data-theme-option={option}
-          aria-label={`${option} theme`}
-          aria-pressed={theme === option}
-          onClick={() => choose(option)}
-          className="type-nav min-h-8 cursor-pointer rounded-full px-3 transition-colors"
+          className="type-nav flex min-h-8 cursor-pointer items-center rounded-full px-3 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-focus has-focus-visible:outline-offset-2"
         >
+          <input
+            type="radio"
+            name="theme"
+            value={option}
+            aria-label={labels[option]}
+            checked={theme === option}
+            onChange={() => choose(option)}
+            className="sr-only"
+          />
           /{option}
-        </button>
+        </label>
       ))}
     </fieldset>
   );
