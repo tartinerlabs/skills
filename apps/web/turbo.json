@@ -4,6 +4,12 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build", "typecheck"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/plugins/*/skills/**",
+        "$TURBO_ROOT$/scripts/validate-skills/src/catalog.ts",
+        "$TURBO_ROOT$/.release-please-manifest.json"
+      ],
       "outputs": [".next/**", "!.next/cache/**"]
     },
     "test": {

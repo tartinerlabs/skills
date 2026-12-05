@@ -463,30 +463,51 @@ function validateSiteMetadata(
   metadata: unknown,
   report: (message: string) => void,
 ): void {
-  if (scalarField(metadata, "title") === "") {
-    report("frontmatter missing `metadata.title`");
-  }
+  // siteField reads a site key as text, reporting a missing or non-string
+  // value: the spec's `metadata` maps strings to strings, and the site's
+  // loader accepts strings only.
+  const siteField = (key: string): string => {
+    const value =
+      metadata !== null && typeof metadata === "object"
+        ? (metadata as Record<string, unknown>)[key]
+        : undefined;
+    if (value === null || value === undefined) {
+      report(`frontmatter missing \`metadata.${key}\``);
+      return "";
+    }
+    if (typeof value !== "string") {
+      report(`frontmatter \`metadata.${key}\` must be a string`);
+      return "";
+    }
+    if (value.trim() === "") {
+      report(`frontmatter missing \`metadata.${key}\``);
+    }
+    return value.trim();
+  };
 
-  const goal = scalarField(metadata, "goal");
-  if (goal === "") {
-    report("frontmatter missing `metadata.goal`");
-  } else if (!allowedGoals.has(goal)) {
+  siteField("title");
+
+  const goal = siteField("goal");
+  if (goal !== "" && !allowedGoals.has(goal)) {
     report(
       `frontmatter \`metadata.goal: ${goal}\` is not one of ${goals.join(", ")}`,
     );
   }
 
-  const audience = scalarField(metadata, "audience");
+  const audience = siteField("audience");
   if (audience === "") {
-    report("frontmatter missing `metadata.audience`");
     return;
   }
+  const seen = new Set<string>();
   for (const value of audience.split(",").map((part) => part.trim())) {
     if (!allowedAudiences.has(value)) {
       report(
         `frontmatter \`metadata.audience\` has \`${value}\`, not one of ${audiences.join(", ")}`,
       );
+    } else if (seen.has(value)) {
+      report(`frontmatter \`metadata.audience\` lists \`${value}\` twice`);
     }
+    seen.add(value);
   }
 }
 

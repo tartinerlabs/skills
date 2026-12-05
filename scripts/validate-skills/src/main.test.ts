@@ -205,6 +205,42 @@ test("flags site audience outside the allowed set", (t) => {
   );
 });
 
+for (const testCase of [
+  { line: "  title: Try a demo", replacement: "  title: 404\n", key: "title" },
+  {
+    line: "  goal: keep-code-tidy",
+    replacement: "  goal: true\n",
+    key: "goal",
+  },
+  {
+    line: "  audience: developers, designers",
+    replacement: "  audience: 1\n",
+    key: "audience",
+  },
+]) {
+  test(`flags non-string site metadata: ${testCase.key}`, (t) => {
+    const root = buildFixture(t);
+    writeDemoSkill(root, testCase.line, testCase.replacement);
+    assertSomeError(
+      validateFixture(root),
+      `frontmatter \`metadata.${testCase.key}\` must be a string`,
+    );
+  });
+}
+
+test("flags a site audience listed twice", (t) => {
+  const root = buildFixture(t);
+  writeDemoSkill(
+    root,
+    "  audience: developers, designers",
+    "  audience: developers, developers\n",
+  );
+  assertSomeError(
+    validateFixture(root),
+    "frontmatter `metadata.audience` lists `developers` twice",
+  );
+});
+
 test("flags skill name not matching directory", (t) => {
   const root = buildFixture(t);
   writeDemoSkill(root, "name: demo", "name: not-demo\n");
