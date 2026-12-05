@@ -4,6 +4,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "dev": "turbo run dev",
     "lint": "biome check .",
     "build": "turbo run build",
     "format": "biome check --write .",
