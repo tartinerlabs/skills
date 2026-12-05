@@ -2,7 +2,7 @@
 
 Thanks for your interest in contributing to `@tartinerlabs/skills`! This guide covers everything you need to get started.
 
-`CLAUDE.md` is the canonical reference for how this repository is put together — skill format, frontmatter fields, distribution, and plugin layout. This guide covers the contribution workflow.
+`AGENTS.md` is the canonical reference for how this repository is put together — skill format, frontmatter fields, distribution, and plugin layout. This guide covers the contribution workflow.
 
 ## Getting Started
 
@@ -41,7 +41,7 @@ plugins/<collection>/skills/
       python.md
 ```
 
-See `CLAUDE.md` for the frontmatter fields and what each one does; the quickest start is to copy the shape from an existing `plugins/*/skills/*/SKILL.md`. The validator enforces the required fields, so a missing one fails fast with a message naming it.
+See `AGENTS.md` for the frontmatter fields and what each one does; the quickest start is to copy the shape from an existing `plugins/*/skills/*/SKILL.md`. The validator enforces the required fields, so a missing one fails fast with a message naming it.
 
 ## Writing a New Skill
 
@@ -54,7 +54,7 @@ See `CLAUDE.md` for the frontmatter fields and what each one does; the quickest 
 
 ## Plugin Metadata
 
-Plugin manifests are hand-maintained under `plugins/<name>/` — one per channel, described in `CLAUDE.md`. There is no generator.
+Plugin manifests are hand-maintained under `plugins/<name>/` — one per channel, described in `AGENTS.md`. There is no generator.
 
 Releases are cut by merging the release-please PR — **never bump versions by hand**. release-please syncs the plugin manifest versions from `.release-please-manifest.json` automatically.
 
@@ -70,7 +70,7 @@ This repository uses [conventional commits](https://www.conventionalcommits.org/
 
 - **Max 50 characters** for the subject line
 - Format: `type: description` — no scope (e.g. `feat: add deploy skill`, `fix: correct frontmatter field`)
-- **Skill markdown is the product, not docs.** Changes under `plugins/*/skills/**/*.md` use `feat`/`fix`/`refactor`; reserve `docs:` for `README.md`, `CLAUDE.md`, and similar meta-documentation
+- **Skill markdown is the product, not docs.** Changes under `plugins/*/skills/**/*.md` use `feat`/`fix`/`refactor`; reserve `docs:` for `README.md`, `AGENTS.md`, and similar meta-documentation
 - A GitLeaks pre-commit hook runs on every commit to detect secrets — do not bypass it
 
 ## Pull Requests

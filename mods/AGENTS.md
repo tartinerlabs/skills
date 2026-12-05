@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-Guidance for working on the mods in `mods/`. The repository-wide rules are in the root [CLAUDE.md](../CLAUDE.md).
+Guidance for working on the mods in `mods/`. The repository-wide rules are in the root [AGENTS.md](../AGENTS.md).
 
 ## Project Overview
 
