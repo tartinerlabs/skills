@@ -9,6 +9,7 @@ import {
   collections,
   type Goal,
   goals,
+  type Origin,
 } from "@repo/validate-skills/catalog";
 import { parse as parseYaml } from "yaml";
 
@@ -49,6 +50,7 @@ export type Skill = {
   version: string;
   source: string;
   author: string;
+  origin: Origin;
   // When the skill's SKILL.md first landed (ISO date), or null when git
   // history isn't there to say.
   added: string | null;
@@ -56,6 +58,8 @@ export type Skill = {
 
 const source = "tartinerlabs/skills";
 const author = "Tartiner Labs";
+// Every skill in the collections table is Tartiner Labs' own.
+const origin: Origin = "official";
 
 // `next build` and the tests both run from apps/web.
 const repoRoot = join(process.cwd(), "..", "..");
@@ -255,6 +259,7 @@ export function getSkills(root: string = repoRoot): Skill[] {
         version,
         source,
         author,
+        origin,
         added: firstAdded(root, join(dir, "SKILL.md")),
       };
     }),

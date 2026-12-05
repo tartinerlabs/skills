@@ -41,6 +41,7 @@ test("reads site metadata, rules and the release version", () => {
   assert.match(security.version, /^\d+\.\d+\.\d+$/);
   assert.equal(security.source, "tartinerlabs/skills");
   assert.equal(security.author, "Tartiner Labs");
+  assert.equal(security.origin, "official");
 });
 
 test("sums up each rule in one sentence, from its Rule line or intro", () => {
