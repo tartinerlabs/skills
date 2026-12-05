@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { test } from "node:test";
 import { collections } from "@repo/validate-skills/catalog";
-import { channelIds, channels, installSummary } from "./channels.ts";
+import { test } from "vitest";
+import { channelIds, channels, installSummary } from "./channels";
 
 const repoRoot = join(process.cwd(), "..", "..");
 
