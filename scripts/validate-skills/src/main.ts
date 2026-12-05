@@ -13,8 +13,8 @@ import {
   statSync,
 } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { audiences, type Collection, collections, goals } from "@repo/catalog";
 import { parse as parseYaml } from "yaml";
-import { audiences, type Collection, collections, goals } from "./catalog.ts";
 
 export { type Collection, collections };
 
@@ -689,7 +689,12 @@ function validateCollections(
 ): SkillRef[] {
   const assigned = new Map<string, string>();
   for (const coll of colls) {
-    for (const skill of coll.skills) {
+    for (const { name: skill, added } of coll.skills) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(added)) {
+        errors.push(
+          `collections: \`${skill}\` has added date \`${added}\`, want YYYY-MM-DD`,
+        );
+      }
       const previous = assigned.get(skill);
       if (previous !== undefined) {
         errors.push(
@@ -708,7 +713,7 @@ function validateCollections(
       errors.push(`${skillsDir}: directory not found`);
       continue;
     }
-    const expected = new Set(coll.skills);
+    const expected = new Set(coll.skills.map((skill) => skill.name));
     const present = new Set<string>();
     for (const entry of entries) {
       const dir = `${skillsDir}/${entry.name}`;
@@ -725,7 +730,7 @@ function validateCollections(
         skills.push({ name: entry.name, dir });
       }
     }
-    for (const skill of coll.skills) {
+    for (const { name: skill } of coll.skills) {
       if (!present.has(skill)) {
         errors.push(
           `collections: lists \`${skill}\` which does not exist in ${skillsDir}/`,

@@ -1,4 +1,4 @@
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 import type { MetadataRoute } from "next";
 import { landings } from "@/lib/landing";
 import { siteUrl } from "@/lib/site";
@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...landings.map((landing) => ({
       url: new URL(landing.path, siteUrl).href,
     })),
-    ...skills.map((name) => ({
+    ...skills.map(({ name }) => ({
       url: new URL(`/skills/${name}`, siteUrl).href,
     })),
   ];

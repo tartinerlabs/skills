@@ -1,4 +1,4 @@
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 import { ogImage, ogSize } from "@/lib/og-image";
 import { getSkills } from "@/lib/skills";
 
@@ -7,7 +7,7 @@ import { getSkills } from "@/lib/skills";
 
 export function generateStaticParams() {
   return collections.flatMap((collection) =>
-    collection.skills.map((name) => ({ name })),
+    collection.skills.map(({ name }) => ({ name })),
   );
 }
 
@@ -19,7 +19,7 @@ export function generateImageMetadata({
   params: { name: string };
 }) {
   const skill = collections.some((collection) =>
-    collection.skills.includes(params.name),
+    collection.skills.some((skill) => skill.name === params.name),
   )
     ? getSkills().find((s) => s.name === params.name)
     : undefined;
@@ -43,7 +43,11 @@ export default async function Image({
 }) {
   const { name } = await params;
   // Unknown names stop here, before anything reads the skill files.
-  if (!collections.some((collection) => collection.skills.includes(name))) {
+  if (
+    !collections.some((collection) =>
+      collection.skills.some((skill) => skill.name === name),
+    )
+  ) {
     return new Response("Not found", { status: 404 });
   }
   const skill = getSkills().find((s) => s.name === name);

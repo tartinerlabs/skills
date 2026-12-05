@@ -1,9 +1,4 @@
-import {
-  type Audience,
-  audiences,
-  type Goal,
-  goals,
-} from "@repo/validate-skills/catalog";
+import { type Audience, audiences, type Goal, goals } from "@repo/catalog";
 import { channelIds, channels } from "./channels";
 import { featured } from "./directory";
 import type { SkillQuestion } from "./questions";

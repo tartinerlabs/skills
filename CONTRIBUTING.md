@@ -49,7 +49,7 @@ See `AGENTS.md` for the frontmatter fields and what each one does; the quickest 
 2. Add `SKILL.md` with the required frontmatter, including the site's `metadata.title`, `metadata.goal` and `metadata.audience` (see `AGENTS.md`)
 3. Write the body as a lightweight guide rather than a rigid procedure. State a preference and its reason, then license the exception; `plugins/tooling/skills/setup/` is the reference for this style
 4. If the skill has multiple checks, add a `rules/` subdirectory with individual rule files and reference each from a table in `SKILL.md`. Every rule file must be referenced — unreferenced files fail validation as orphans
-5. Add the skill to that collection in the `collections` table in `scripts/validate-skills/src/catalog.ts`
+5. Add the skill to that collection in the `collections` table in `packages/catalog/src/catalog.ts`, with today's date as `added`
 6. Open a pull request
 
 ## Plugin Metadata

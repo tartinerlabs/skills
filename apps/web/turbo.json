@@ -7,7 +7,7 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/plugins/*/skills/**",
-        "$TURBO_ROOT$/scripts/validate-skills/src/catalog.ts",
+        "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
         "$TURBO_ROOT$/.release-please-manifest.json"
       ],
       "outputs": [".next/**", "!.next/cache/**"],
@@ -18,7 +18,7 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/plugins/*/skills/**",
-        "$TURBO_ROOT$/scripts/validate-skills/src/catalog.ts",
+        "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
         "$TURBO_ROOT$/.release-please-manifest.json"
       ]
     }

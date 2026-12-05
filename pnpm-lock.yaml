@@ -236,9 +236,9 @@ importers:
       '@react-aria/utils':
         specifier: 3.34.1
         version: 3.34.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@repo/validate-skills':
+      '@repo/catalog':
         specifier: workspace:*
-        version: link:../../scripts/validate-skills
+        version: link:../../packages/catalog
       next:
         specifier: 16.5.0
         version: 16.5.0(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -297,6 +297,12 @@ importers:
 
   mods: {}
 
+  packages/catalog:
+    devDependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
   plugins/design: {}
 
   plugins/quality: {}
@@ -311,6 +317,9 @@ importers:
 
   scripts/validate-skills:
     dependencies:
+      '@repo/catalog':
+        specifier: workspace:*
+        version: link:../../packages/catalog
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
