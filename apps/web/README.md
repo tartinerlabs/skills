@@ -10,7 +10,7 @@ pnpm --filter @repo/web test
 
 The pages are prerendered from the skill files at build time. Install counts, GitHub stars and the latest release load in the browser from `/api/metrics`, which caches them for an hour (a failed request for a few minutes).
 
-For AI assistants and other programs that read pages as text, each skill page has a Markdown version at its address plus `.md` (`/skills/commit.md`), and `/llms.txt` lists them all. Both are prerendered too, from `src/lib/markdown.ts`. The pages also carry schema.org JSON-LD: the list of skills on the home page, and the skill and its breadcrumb on each skill page.
+For AI assistants and other programs that read pages as text, each skill page has a Markdown version at its address plus `.md` (`/skills/commit.md`), and `/llms.txt` lists them all. Both are prerendered too, from `src/lib/markdown.ts`. The pages also carry schema.org JSON-LD: the list of skills on the home page, and the skill, its common questions and its breadcrumb on each skill page. The questions and their answers come from `src/lib/questions.ts`, for the page and its Markdown version alike.
 
 ## Environment variables
 
