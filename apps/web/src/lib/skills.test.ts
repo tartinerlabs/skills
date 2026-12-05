@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type TestContext, test } from "node:test";
 import { collections } from "@repo/validate-skills/catalog";
-import { getSkills } from "#lib/skills";
+import { getSkills } from "./skills.ts";
 
 const repoRoot = join(process.cwd(), "..", "..");
 

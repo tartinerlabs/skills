@@ -8,7 +8,7 @@ import {
   channels,
   installSummary,
   installText,
-} from "#lib/channels";
+} from "./channels.ts";
 
 const repoRoot = join(process.cwd(), "..", "..");
 
