@@ -14,6 +14,26 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.20.0](https://github.com/tartinerlabs/skills/compare/v2.19.0...v2.20.0) (2026-12-05)
+
+
+### Features
+
+* add quality and tooling trigger evals ([ca5e966](https://github.com/tartinerlabs/skills/commit/ca5e9664bb421c8fa50024399b3cc35ea5af7eb4)), closes [#234](https://github.com/tartinerlabs/skills/issues/234)
+* link supporting files from SKILL.md ([6d0a4a2](https://github.com/tartinerlabs/skills/commit/6d0a4a2da524221267ed7481a22a32708e81f451)), closes [#221](https://github.com/tartinerlabs/skills/issues/221)
+* pass scope and mode to forked skills ([8da1c65](https://github.com/tartinerlabs/skills/commit/8da1c655f46a23c1ff1bfc4725db13ad3c8912be)), closes [#215](https://github.com/tartinerlabs/skills/issues/215)
+* rename deps agent to deps-hardening ([70a75af](https://github.com/tartinerlabs/skills/commit/70a75affc00be540cbea50552c7354cd06cad84a)), closes [#222](https://github.com/tartinerlabs/skills/issues/222)
+* shorten design descriptions, add evals ([dbc55d3](https://github.com/tartinerlabs/skills/commit/dbc55d302edb221fee390bafc0d1d8d9e2d14ad7)), closes [#218](https://github.com/tartinerlabs/skills/issues/218)
+
+
+### Bug Fixes
+
+* align skill steps with allowed tools ([609f063](https://github.com/tartinerlabs/skills/commit/609f063a5a61b1ef08bd599bfe5140aa06440f04)), closes [#217](https://github.com/tartinerlabs/skills/issues/217)
+* drop overrides from passive skills ([3d45550](https://github.com/tartinerlabs/skills/commit/3d45550b055bbe5d8e63a92dab1eea420a254c0a)), closes [#214](https://github.com/tartinerlabs/skills/issues/214)
+* narrow skill allowed-tools grants ([77df6a8](https://github.com/tartinerlabs/skills/commit/77df6a8446c23d55afaf5c865f5fc7603a2b946a)), closes [#216](https://github.com/tartinerlabs/skills/issues/216)
+* refresh update-project field lists ([4c264f1](https://github.com/tartinerlabs/skills/commit/4c264f1e0350a78ab0f763f823e79510c29369ae))
+* tighten audit and branch grants ([bf2f6ef](https://github.com/tartinerlabs/skills/commit/bf2f6efcfd0d66342db8864aea9bcced040976e8))
+
 ## [2.19.0](https://github.com/tartinerlabs/skills/compare/v2.18.0...v2.19.0) (2026-12-03)
 
 
