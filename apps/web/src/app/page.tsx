@@ -1,69 +1,98 @@
-import Image from "next/image";
+import { Button, Label, ListBox, Select, Tabs } from "@heroui/react";
+
+// Temporary theme test page: replaced by the directory in a later layer.
+const sorts = ["Featured", "Most installed", "Newest", "A–Z"];
+
+const agents = [
+  { id: "claude-app", label: "Claude app", note: "No terminal needed." },
+  {
+    id: "claude-code",
+    label: "Claude Code",
+    note: "Installs the Workflow collection — all six skills.",
+  },
+  {
+    id: "codex",
+    label: "Codex",
+    note: "Installs the Workflow collection — all six skills.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-12 px-[clamp(20px,4vw,56px)] pt-12 pb-18">
+      <section className="flex flex-col gap-5">
+        <span className="type-path text-muted">/theme-test · 01</span>
+        <h1 className="type-display m-0">
+          Skills that teach Claude how you <span className="smear">work.</span>
+        </h1>
+        <p className="m-0 max-w-[560px] text-[21px] leading-normal text-muted">
+          A temporary page to check the theme: real HeroUI components on the
+          tinted canvas, in light and dark.
+        </p>
+        <p className="m-0 max-w-[560px] text-base leading-normal">
+          Body text sits on the canvas at more than 4.5:1 in both themes. Read
+          the{" "}
+          <a className="link-mark" href="#components">
+            component checks
+          </a>{" "}
+          below.
+        </p>
+      </section>
+
+      <section id="components" className="flex flex-col gap-6">
+        <h2 className="type-heading m-0">
+          Components <span className="text-muted">03</span>
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="primary" size="lg">
+            Copy commands
+          </Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="ghost">Ghost</Button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        <Select className="w-64" defaultValue="Featured">
+          <Label className="type-path text-muted">Sort by</Label>
+          <Select.Trigger>
+            <Select.Value />
+            <Select.Indicator />
+          </Select.Trigger>
+          <Select.Popover>
+            <ListBox>
+              {sorts.map((sort) => (
+                <ListBox.Item key={sort} id={sort} textValue={sort}>
+                  {sort}
+                  <ListBox.ItemIndicator />
+                </ListBox.Item>
+              ))}
+            </ListBox>
+          </Select.Popover>
+        </Select>
+
+        <Tabs className="max-w-xl">
+          <Tabs.ListContainer>
+            <Tabs.List aria-label="Where you use Claude">
+              {agents.map((agent) => (
+                <Tabs.Tab key={agent.id} id={agent.id}>
+                  {agent.label}
+                  <Tabs.Indicator />
+                </Tabs.Tab>
+              ))}
+            </Tabs.List>
+          </Tabs.ListContainer>
+          {agents.map((agent) => (
+            <Tabs.Panel
+              key={agent.id}
+              id={agent.id}
+              className="rounded-3xl bg-surface p-6"
+            >
+              <p className="m-0">{agent.note}</p>
+            </Tabs.Panel>
+          ))}
+        </Tabs>
+      </section>
+    </main>
   );
 }
