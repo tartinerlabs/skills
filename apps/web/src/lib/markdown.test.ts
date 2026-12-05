@@ -48,6 +48,18 @@ test("llms.txt says when to use the skills, before the link lists", () => {
   assert.ok(text.includes("(https://github.com/tartinerlabs)"));
 });
 
+test("llms.txt links the JSON API and its OpenAPI description", () => {
+  const text = llmsTxt(getSkills(), siteUrl);
+  assert.ok(text.includes("\n## API\n"));
+  for (const path of [
+    "/openapi.json",
+    "/api/skills",
+    "/.well-known/api-catalog",
+  ]) {
+    assert.ok(text.includes(`(https://skills.example.com${path})`), path);
+  }
+});
+
 test("the Markdown 404 explains the error and links the index", () => {
   const text = notFoundMarkdown(siteUrl);
   assert.ok(text.startsWith("# Page not found\n"));
