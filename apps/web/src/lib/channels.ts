@@ -63,7 +63,7 @@ export const channels: Record<ChannelId, Channel> = {
       { text: "Select Add marketplace and enter this:", code: repo },
       { text: `Find the ${collection} plugin and select Install.` },
       {
-        text: "Start a new chat and ask for what you need. Claude uses the skill when it fits.",
+        text: "Start a new chat and ask for what you need. Claude uses a skill when it fits.",
       },
     ],
   },
@@ -79,7 +79,7 @@ export const channels: Record<ChannelId, Channel> = {
         code: `claude plugin marketplace add ${repo}`,
       },
       {
-        text: `Install the ${collection} collection:`,
+        text: `Install the ${collection} plugin:`,
         code: `claude plugin install ${collection}@${marketplace}`,
       },
       {
@@ -101,7 +101,7 @@ export const channels: Record<ChannelId, Channel> = {
         code: `codex plugin marketplace add ${repo}`,
       },
       {
-        text: `Install the ${collection} collection:`,
+        text: `Install the ${collection} plugin:`,
         code: `codex plugin add ${collection}@${marketplace}`,
       },
       { text: "Start a new Codex session so it loads the skills." },
@@ -131,7 +131,7 @@ export const channels: Record<ChannelId, Channel> = {
     copyLabel: "Copy command",
     steps: ({ collection, skill }) => [
       {
-        text: `Install the ${collection} collection (needs OpenCode v2):`,
+        text: `Install the ${collection} plugin (needs OpenCode v2):`,
         code: `opencode plugin add 'github:${repo}#main::path:plugins/${collection}'`,
       },
       {
@@ -153,7 +153,7 @@ export const channels: Record<ChannelId, Channel> = {
         code: `git clone https://github.com/${repo}.git`,
       },
       {
-        text: `Install the ${collection} collection with the Antigravity CLI:`,
+        text: `Install the ${collection} plugin with the Antigravity CLI:`,
         code: `agy plugin install ./skills/plugins/${collection}`,
       },
       { text: "Start a new conversation so Antigravity loads the skills." },
@@ -192,7 +192,7 @@ function capitalise(name: string): string {
 }
 
 // What one install brings in, said plainly, e.g. "Installs the Workflow
-// collection — all six skills".
+// plugin — all six skills".
 export function installSummary(id: ChannelId, target: InstallTarget): string {
   if (channels[id].scope === "skill") {
     return `Installs ${target.skill} on its own`;
@@ -206,11 +206,11 @@ export function installSummary(id: ChannelId, target: InstallTarget): string {
   const size = found.skills.length;
   const name = capitalise(target.collection);
   if (size === 1) {
-    return `Installs the ${name} collection — its one skill`;
+    return `Installs the ${name} plugin — its one skill`;
   }
   const skills =
     size === 2 ? "both skills" : `all ${counts[size] ?? size} skills`;
-  return `Installs the ${name} collection — ${skills}`;
+  return `Installs the ${name} plugin — ${skills}`;
 }
 
 // The text the install panel's copy button puts on the clipboard: every code

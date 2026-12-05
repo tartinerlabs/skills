@@ -38,7 +38,7 @@ export const infoPages = {
       {
         heading: "Where the skills work",
         paragraphs: [
-          "The skills follow the open Agent Skills format, so one file works in many agents. They install in Claude Code and the Claude app, Codex, Cursor, OpenCode and Antigravity, and one at a time through skills.sh. They ship in themed collections (workflow, quality, security, tooling and design), and every release is validated before it goes out.",
+          "The skills follow the open Agent Skills format, so one file works in many agents. They install in Claude Code and the Claude app, Codex, Cursor, OpenCode and Antigravity, and one at a time through skills.sh. They ship in themed plugins (workflow, quality, security, tooling and design), each installing its set of skills in one go, and every release is validated before it goes out.",
         ],
         links: [
           { label: "Agent Skills format", href: "https://agentskills.io" },
@@ -63,7 +63,7 @@ export const infoPages = {
       {
         heading: "For AI assistants",
         paragraphs: [
-          "The site is built to be read by programs as well as people. /llms.txt lists every skill with guidance on when to use it, each skill page has a Markdown version at its address plus .md, and any page requested with the header Accept: text/markdown answers in Markdown.",
+          "The site is built to be read by programs as well as people. /llms.txt lists every skill and plugin with guidance on when to use them, each skill and plugin page has a Markdown version at its address plus .md, /plugins answers as /plugins.md, and any page requested with the header Accept: text/markdown answers in Markdown.",
         ],
         links: [{ label: "llms.txt", href: "/llms.txt" }],
       },

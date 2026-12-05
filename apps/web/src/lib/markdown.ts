@@ -1,11 +1,13 @@
 import { channelIds, channels } from "./channels";
 import { findLanding, type Landing } from "./landing";
+import { type Plugin, pluginsLead } from "./plugins";
 import { skillQuestions } from "./questions";
 import type { Skill } from "./skills";
 
 // The Markdown the site serves to AI assistants and other programs that read
-// pages as text: one file per skill at /skills/<name>.md, and /llms.txt as the
-// index of them (https://llmstxt.org). Both say what the skill pages say.
+// pages as text: one file per skill at /skills/<name>.md and per plugin at
+// /plugins/<name>.md, /plugins.md for the plugins page, and /llms.txt as the
+// index of them (https://llmstxt.org). Each says what its page says.
 
 const intro =
   "Free, open-source skills that teach Claude, Codex, Cursor and other AI agents how you work: design reviews, app launches, safer code changes and tidier code.";
@@ -30,10 +32,11 @@ const whenToUse = [
 
 function howToUse(siteUrl: URL): string[] {
   return [
-    "Pick the skill whose description matches the task from the lists below, then read its Markdown page for the install steps for the user's agent.",
-    `In Claude Code, a skill runs as \`/<collection>:<skill>\` (for example \`/workflow:commit\`) once its collection is installed, or loads by itself when the task matches.`,
-    `Any page answers in Markdown when the request has the header \`Accept: text/markdown\`; skill pages also have a Markdown version at their address plus \`.md\`, such as ${href("/skills/commit.md", siteUrl)}.`,
-
+    "Pick the skill whose description matches the task from the lists below, or the plugin that installs a whole set, then read its Markdown page for the install steps for the user's agent.",
+    `In Claude Code, a skill runs as \`/<plugin>:<skill>\` (for example \`/workflow:commit\`) once its plugin is installed, or loads by itself when the task matches.`,
+    // The example addresses stay bare, not in (url) form, so each Markdown
+    // link in the lists below appears exactly once.
+    `Any page answers in Markdown when the request has the header \`Accept: text/markdown\`; skill and plugin pages also have a Markdown version at their address plus \`.md\`, such as ${href("/skills/commit.md", siteUrl)} and ${href("/plugins/workflow.md", siteUrl)}.`,
     `To read the list as data, call the read-only JSON API at ${href("/api/skills", siteUrl)}; ${href("/openapi.json", siteUrl)} describes it.`,
   ];
 }
@@ -60,7 +63,7 @@ export function skillMarkdown(skill: Skill, siteUrl: URL): string {
     "",
     `> ${skill.about}`,
     "",
-    `An agent skill by ${skill.author}, part of the ${capitalise(skill.collection)} collection.`,
+    `An agent skill by ${skill.author}, part of the [${capitalise(skill.collection)} plugin](${href(`/plugins/${skill.collection}.md`, siteUrl)}).`,
     "",
     `- Works in: ${agents}`,
     `- Version: ${skill.version}`,
@@ -111,13 +114,83 @@ export function skillMarkdown(skill: Skill, siteUrl: URL): string {
   return `${lines.join("\n").replace(/\n{3,}/g, "\n\n")}\n`;
 }
 
-export function llmsTxt(skills: Skill[], siteUrl: URL): string {
+export function pluginMarkdown(plugin: Plugin, siteUrl: URL): string {
+  const target = { collection: plugin.name, skill: "" };
+  const lines = [
+    `# ${plugin.title} plugin`,
+    "",
+    `> ${plugin.about}`,
+    "",
+    `A plugin by Tartiner Labs: ${plugin.skills.length} agent skills that install together.`,
+    "",
+    `- Works in: ${agents}`,
+    `- Version: ${plugin.version}`,
+    `- Licence: ${plugin.license}`,
+    "- Price: free",
+    `- Page: ${href(`/plugins/${plugin.name}`, siteUrl)}`,
+    `- Source: https://github.com/tartinerlabs/skills/tree/main/plugins/${plugin.name}`,
+    "",
+    "## Skills",
+    "",
+    ...plugin.skills.map(
+      (skill) =>
+        `- [${skill.title} (${skill.command})](${href(`/skills/${skill.name}.md`, siteUrl)}): ${skill.shortDescription}`,
+    ),
+    "",
+    "## How to install",
+  ];
+  for (const id of channelIds) {
+    const channel = channels[id];
+    lines.push("", `### ${channel.label}`, "");
+    if (channel.scope === "skill") {
+      lines.push(
+        `${channel.label} installs one skill at a time and has no plugins; each skill's Markdown page above has its own command.`,
+      );
+      continue;
+    }
+    channel
+      .steps(target)
+      .filter((step) => !step.afterInstall)
+      .forEach((step, index) => {
+        lines.push(`${index + 1}. ${step.text}`);
+        if (step.code !== undefined) {
+          lines.push("", "   ```", `   ${step.code}`, "   ```", "");
+        }
+      });
+  }
+  return `${lines.join("\n").replace(/\n{3,}/g, "\n\n")}\n`;
+}
+
+export function pluginsMarkdown(plugins: Plugin[], siteUrl: URL): string {
+  return [
+    "# Plugins",
+    "",
+    `> ${intro}`,
+    "",
+    pluginsLead,
+    "",
+    "## Plugins",
+    "",
+    ...plugins.map(
+      (plugin) =>
+        `- [${plugin.title} plugin](${href(`/plugins/${plugin.name}.md`, siteUrl)}): ${plugin.about} (${plugin.skills.length} skills)`,
+    ),
+    `- [All skills (llms.txt)](${href("/llms.txt", siteUrl)})`,
+    "",
+  ].join("\n");
+}
+
+export function llmsTxt(
+  skills: Skill[],
+  plugins: Plugin[],
+  siteUrl: URL,
+): string {
   const lines = [
     "# Tartiner Labs skills",
     "",
     `> ${intro}`,
     "",
-    `${skills.length} skills in ${new Set(skills.map((skill) => skill.collection)).size} collections, free to use (${[...new Set(skills.map((skill) => skill.license))].join(", ")} licence), from https://github.com/tartinerlabs/skills. Each link below is the Markdown version of a skill's page, with what it does and how to install it in each agent.`,
+    `${skills.length} skills in ${plugins.length} plugins, free to use (${[...new Set(skills.map((skill) => skill.license))].join(", ")} licence), from https://github.com/tartinerlabs/skills. Each link below is the Markdown version of a skill's or plugin's page, with what it does and how to install it in each agent.`,
     "",
     "When to use these skills:",
     "",
@@ -126,6 +199,14 @@ export function llmsTxt(skills: Skill[], siteUrl: URL): string {
     "How an agent should use them:",
     "",
     ...howToUse(siteUrl).map((line) => `- ${line}`),
+    "",
+    "## Plugins",
+    "",
+    ...plugins.map(
+      (plugin) =>
+        `- [${plugin.title} plugin](${href(`/plugins/${plugin.name}.md`, siteUrl)}): ${plugin.about}`,
+    ),
+    `- [All plugins](${href("/plugins.md", siteUrl)}): what a plugin is and how to install one`,
   ];
   const collections = [...new Set(skills.map((skill) => skill.collection))];
   for (const collection of collections) {
@@ -164,6 +245,7 @@ export function notFoundMarkdown(siteUrl: URL): string {
     "There is no page at this address. The link may be old, or the skill may have a new name.",
     "",
     `- [All skills (llms.txt)](${href("/llms.txt", siteUrl)}): every skill, with when to use it`,
+    `- [All plugins](${href("/plugins.md", siteUrl)}): the sets of skills that install together`,
     `- [Sitemap](${href("/sitemap.xml", siteUrl)}): every page on the site`,
     `- [Home page](${href("/", siteUrl)})`,
     "",

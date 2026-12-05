@@ -192,6 +192,14 @@ export default async function SkillPage({
             <li className="rounded-full bg-surface px-3.5 py-2">
               {skill.license} licence
             </li>
+            <li>
+              <Link
+                href={`/plugins/${skill.collection}`}
+                className="flex rounded-full bg-surface px-3.5 py-2 transition-colors hover:bg-surface-secondary"
+              >
+                {capitalise(skill.collection)} plugin
+              </Link>
+            </li>
           </ul>
           {guides.length > 0 ? (
             <nav aria-label="Guides that list this skill">

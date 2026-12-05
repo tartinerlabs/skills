@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Directory } from "@/components/directory";
 import { JsonLd } from "@/components/json-ld";
 import { LandingLinks } from "@/components/landing-page";
 import { toDirectoryItem } from "@/lib/directory";
 import { landingSkills, landings } from "@/lib/landing";
+import { getPlugins } from "@/lib/plugins";
 import { siteName, siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
 
@@ -15,9 +17,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+function pad(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
 export default function Home() {
   const skills = getSkills();
   const items = skills.map(toDirectoryItem);
+  const plugins = getPlugins(skills);
 
   return (
     <main
@@ -28,6 +35,45 @@ export default function Home() {
         Skills that teach Claude how you <span className="smear">work.</span>
       </h1>
       <Directory items={items} />
+      <div className="pt-11">
+        <nav aria-labelledby="plugins-heading" className="flex flex-col gap-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="flex flex-col gap-2">
+              <code className="type-path text-muted">
+                /plugins · {pad(plugins.length)}
+              </code>
+              <h2 id="plugins-heading" className="type-heading m-0">
+                Get a whole set.{" "}
+                <span className="text-muted">One install per plugin.</span>
+              </h2>
+            </div>
+            <Link href="/plugins" className="link-mark type-cta">
+              All plugins <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 p-0">
+            {plugins.map((plugin) => (
+              <li key={plugin.name}>
+                <Link
+                  href={`/plugins/${plugin.name}`}
+                  className="flex h-full flex-col gap-2 rounded-[22px] bg-surface p-5 shadow-field transition-colors hover:bg-surface-secondary"
+                >
+                  <span className="type-nav flex justify-between text-muted">
+                    <span>/{plugin.name}</span>
+                    <span>{plugin.skills.length} skills</span>
+                  </span>
+                  <span className="text-xl font-semibold tracking-[-0.02em]">
+                    {plugin.title}
+                  </span>
+                  <span className="text-sm leading-normal text-muted">
+                    {plugin.short}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
       <div className="pt-11">
         <LandingLinks
           heading="Guides."
@@ -62,6 +108,17 @@ export default function Home() {
                 position: index + 1,
                 name: skill.title,
                 url: new URL(`/skills/${skill.name}`, siteUrl).href,
+              })),
+            },
+            {
+              "@type": "ItemList",
+              name: "Plugins",
+              numberOfItems: plugins.length,
+              itemListElement: plugins.map((plugin, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: `${plugin.title} plugin`,
+                url: new URL(`/plugins/${plugin.name}`, siteUrl).href,
               })),
             },
           ],

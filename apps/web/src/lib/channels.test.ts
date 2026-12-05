@@ -72,11 +72,11 @@ test("says what one install brings in", () => {
   const commit = { collection: "workflow", skill: "commit" };
   assert.equal(
     installSummary("codex", commit),
-    "Installs the Workflow collection — all six skills",
+    "Installs the Workflow plugin — all six skills",
   );
   assert.equal(
     installSummary("claude-app", { collection: "security", skill: "deps" }),
-    "Installs the Security collection — both skills",
+    "Installs the Security plugin — both skills",
   );
   assert.equal(
     installSummary("skills-sh", commit),

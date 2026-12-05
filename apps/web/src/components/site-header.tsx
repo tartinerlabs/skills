@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RepoStats } from "@/components/repo-stats";
+import { SiteNav } from "@/components/site-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
@@ -20,6 +21,7 @@ export function SiteHeader() {
         <span className="type-nav text-muted">/skills</span>
       </Link>
       <div className="flex flex-wrap items-center gap-5">
+        <SiteNav />
         <RepoStats />
         <ThemeToggle />
       </div>
