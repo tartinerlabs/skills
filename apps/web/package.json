@@ -2,9 +2,6 @@
   "name": "@repo/web",
   "private": true,
   "type": "module",
-  "imports": {
-    "#lib/*": "./src/lib/*.ts"
-  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
