@@ -11,8 +11,8 @@ import {
   goalCounts,
   sortItems,
   toDirectoryItem,
-} from "./directory.ts";
-import { getSkills } from "./skills.ts";
+} from "#lib/directory";
+import { getSkills } from "#lib/skills";
 
 const items = getSkills().map(toDirectoryItem);
 
