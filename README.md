@@ -46,6 +46,7 @@ Twenty skills in five collections, each its own plugin. In Claude Code, run them
 | | [update-project](plugins/tooling/skills/update-project) | Keep AGENTS.md, README.md, skills, and rules in step with the project |
 | 🎨 **design** | [ux-psychology](plugins/design/skills/ux-psychology) | Apply or audit UX psychology — Hick, Fitts, cognitive load, Gestalt |
 | | [visual-design](plugins/design/skills/visual-design) | Pick a visual direction and apply it as tokens, or audit a UI |
+| | [logo-design](plugins/design/skills/logo-design) | Design or review a logo as SVG and export its favicons and app icons |
 | | [accessibility](plugins/design/skills/accessibility) | Build and audit accessible UI against WCAG 2.2 AA |
 | | [apple-featuring](plugins/design/skills/apple-featuring) | Prepare an Apple app for App Store featuring and the Design Awards |
 | | [regional-pricing](plugins/design/skills/regional-pricing) | Set App Store prices per country and measure the revenue change |
