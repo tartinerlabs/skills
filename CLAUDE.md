@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 pnpm install                             # pnpm and Node are pinned by devEngines; sets up husky hooks (needs gitleaks installed)
 pnpm validate                            # validate every skill, collection, and manifest
-pnpm test                                # validator and site data tests (node:test) and mod tests (claude plugin test)
+pnpm test                                # validator tests (node:test), site data tests (Vitest) and mod tests (claude plugin test)
 pnpm --filter @repo/validate-skills test --test-name-pattern "orphaned references"   # single test
 pnpm typecheck                           # tsc --noEmit
 pnpm lint                                # biome check; `pnpm format` applies fixes
@@ -52,7 +52,7 @@ Each collection follows the [Agent Plugins spec](https://agent-plugins.org): a r
 
 ### Directory site
 
-`apps/web` (`@repo/web`) is the skills directory site: Next.js on Vercel with HeroUI, reading the skills from this repo at build time. Its `AGENTS.md` is written by `next dev` and points at the Next.js docs bundled in `node_modules/next/dist/docs/`; read those before writing Next.js code. Like every package, its `turbo.json` and `biome.json` extend the root `"//"`.
+`apps/web` (`@repo/web`) is the skills directory site: Next.js on Vercel with HeroUI, reading the skills from this repo at build time. Its `AGENTS.md` is written by `next dev` and points at the Next.js docs bundled in `node_modules/next/dist/docs/`; read those before writing Next.js code. Like every package, its `turbo.json` and `biome.json` extend the root `"//"`. It deploys as a Vercel project rooted at `apps/web`, configured by `apps/web/vercel.ts`; `apps/web/README.md` covers the environment variables and the one-time dashboard setup.
 
 ### Mods
 

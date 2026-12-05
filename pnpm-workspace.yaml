@@ -14,3 +14,10 @@ savePrefix: ""
 # One day, set explicitly so the gate is strict: a version that is too new
 # fails the install instead of being silently replaced.
 minimumReleaseAge: 1440
+
+allowBuilds:
+  core-js: false
+
+permissions:
+  posthog-js:
+    skills: false

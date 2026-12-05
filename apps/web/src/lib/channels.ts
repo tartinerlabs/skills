@@ -30,9 +30,12 @@ export type InstallTarget = {
 };
 
 // `code` is the exact text to type or paste, when the step has one.
+// `afterInstall` marks a step that uses the skill once it is in, so the copy
+// button leaves its code out of the install text.
 export type InstallStep = {
   text: string;
   code?: string;
+  afterInstall?: true;
 };
 
 export type Channel = {
@@ -40,6 +43,8 @@ export type Channel = {
   scope: ChannelScope;
   verified: boolean;
   source: string;
+  // The copy button's label: says what it puts on the clipboard.
+  copyLabel: string;
   steps: (target: InstallTarget) => InstallStep[];
 };
 
@@ -52,6 +57,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: false,
     source: "https://claude.com/docs/cowork/guide/plugins",
+    copyLabel: "Copy marketplace address",
     steps: ({ collection }) => [
       { text: "In the Claude desktop app, open Customize, then Plugins." },
       { text: "Select Add marketplace and enter this:", code: repo },
@@ -66,6 +72,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: true,
     source: "https://code.claude.com/docs/en/discover-plugins",
+    copyLabel: "Copy both commands",
     steps: ({ collection, skill }) => [
       {
         text: "Add the Tartiner Labs marketplace:",
@@ -78,6 +85,7 @@ export const channels: Record<ChannelId, Channel> = {
       {
         text: "Run the skill in Claude Code:",
         code: `/${collection}:${skill}`,
+        afterInstall: true,
       },
     ],
   },
@@ -86,6 +94,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: false,
     source: "https://developers.openai.com/codex/plugins/build",
+    copyLabel: "Copy both commands",
     steps: ({ collection }) => [
       {
         text: "Add the Tartiner Labs marketplace:",
@@ -103,6 +112,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: false,
     source: "https://cursor.com/docs/plugins",
+    copyLabel: "Copy repository link",
     steps: ({ collection }) => [
       {
         text: "In Cursor, open Customize and choose From GitHub Repository, then paste this:",
@@ -118,12 +128,17 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: true,
     source: "https://opencode.ai/v2/docs/plugins/",
+    copyLabel: "Copy command",
     steps: ({ collection, skill }) => [
       {
         text: `Install the ${collection} collection (needs OpenCode v2):`,
         code: `opencode plugin add 'github:${repo}#main::path:plugins/${collection}'`,
       },
-      { text: "Load the skill in OpenCode:", code: `@${skill}` },
+      {
+        text: "Load the skill in OpenCode:",
+        code: `@${skill}`,
+        afterInstall: true,
+      },
     ],
   },
   antigravity: {
@@ -131,6 +146,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: false,
     source: "https://antigravity.google/docs/plugins",
+    copyLabel: "Copy both commands",
     steps: ({ collection }) => [
       {
         text: "Download the repository:",
@@ -148,6 +164,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "skill",
     verified: true,
     source: "https://skills.sh/docs/cli",
+    copyLabel: "Copy command",
     steps: ({ skill }) => [
       {
         text: "Install the skill for Claude Code. Swap claude-code for the agents you use, for example -a cursor -a codex:",
@@ -194,4 +211,15 @@ export function installSummary(id: ChannelId, target: InstallTarget): string {
   const skills =
     size === 2 ? "both skills" : `all ${counts[size] ?? size} skills`;
   return `Installs the ${name} collection — ${skills}`;
+}
+
+// The text the install panel's copy button puts on the clipboard: every code
+// a step installs with, one per line.
+export function installText(id: ChannelId, target: InstallTarget): string {
+  return channels[id]
+    .steps(target)
+    .flatMap((step) =>
+      step.code === undefined || step.afterInstall ? [] : [step.code],
+    )
+    .join("\n");
 }

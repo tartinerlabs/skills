@@ -10,7 +10,9 @@
         "$TURBO_ROOT$/scripts/validate-skills/src/catalog.ts",
         "$TURBO_ROOT$/.release-please-manifest.json"
       ],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "outputs": [".next/**", "!.next/cache/**"],
+      "env": ["SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL"],
+      "passThroughEnv": ["GITHUB_TOKEN"]
     },
     "test": {
       "inputs": [

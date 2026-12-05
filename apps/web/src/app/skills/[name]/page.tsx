@@ -1,0 +1,221 @@
+import { collections } from "@repo/validate-skills/catalog";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { InstallCount } from "@/components/install-count";
+import { InstallPanel } from "@/components/install-panel";
+import { getSkills } from "@/lib/skills";
+
+// Every skill page comes from the prerender: the skill files are read at
+// build time and are not part of the deployed server.
+export const ensureStatic = "navigation";
+
+// The whole page depends on the skill name, so there is no shared App Shell
+// worth prefetching across skills; let navigations here block.
+export const instant = false;
+
+export function generateStaticParams() {
+  return collections.flatMap((collection) =>
+    collection.skills.map((name) => ({ name })),
+  );
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/skills/[name]">): Promise<Metadata> {
+  const { name } = await params;
+  if (!collections.some((collection) => collection.skills.includes(name))) {
+    return {};
+  }
+  const skill = getSkills().find((s) => s.name === name);
+  if (skill === undefined) {
+    return {};
+  }
+  return {
+    title: `${skill.title} · ${skill.command}`,
+    description: skill.about,
+    alternates: { canonical: `/skills/${skill.name}` },
+  };
+}
+
+function pad(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
+function capitalise(name: string): string {
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+export default async function SkillPage({
+  params,
+}: PageProps<"/skills/[name]">) {
+  const { name } = await params;
+  // Unknown names stop here, before anything reads the skill files.
+  if (!collections.some((collection) => collection.skills.includes(name))) {
+    notFound();
+  }
+  const skills = getSkills();
+  const skill = skills.find((s) => s.name === name);
+  if (skill === undefined) {
+    notFound();
+  }
+
+  const related = skills.filter(
+    (s) => s.collection === skill.collection && s.name !== skill.name,
+  );
+  const collectionSize = related.length + 1;
+  const words = skill.title.split(" ");
+  const lastWord = words.pop();
+  const releaseUrl = `https://github.com/${skill.source}/releases/tag/v${skill.version}`;
+
+  return (
+    <main
+      id="main"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-16 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
+    >
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-12">
+        <div className="flex flex-col gap-6">
+          <Link
+            href="/"
+            className="type-path self-start text-muted hover:text-foreground"
+          >
+            <span aria-hidden="true">← </span>All skills
+          </Link>
+          <div className="flex flex-col gap-3">
+            <code className="type-path text-muted">{skill.command}</code>
+            <h1 className="type-display m-0">
+              {words.length > 0 ? `${words.join(" ")} ` : null}
+              <span className="smear">{lastWord}.</span>
+            </h1>
+          </div>
+          <p className="m-0 max-w-[560px] text-[1.3125rem] leading-normal text-muted">
+            {skill.about}
+          </p>
+          <ul
+            aria-label="About this skill"
+            className="type-path m-0 flex list-none flex-wrap gap-2 p-0"
+          >
+            <li className="rounded-full bg-surface px-3.5 py-2">
+              v{skill.version}
+            </li>
+            <InstallCount skill={skill.name} />
+            <li className="rounded-full bg-surface px-3.5 py-2">
+              {skill.license} licence
+            </li>
+          </ul>
+        </div>
+
+        <InstallPanel
+          collection={skill.collection}
+          skill={skill.name}
+          collectionSize={collectionSize}
+        />
+      </div>
+
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-12">
+        {skill.rules.length > 0 ? (
+          <section
+            aria-labelledby="rules-heading"
+            className="flex flex-col gap-5"
+          >
+            <h2 id="rules-heading" className="type-path m-0 text-muted">
+              /what-it-covers · {pad(skill.rules.length)}{" "}
+              {skill.rules.length === 1 ? "rule" : "rules"}
+            </h2>
+            <ol className="m-0 flex list-none flex-col gap-5 p-0">
+              {skill.rules.map((rule, index) => (
+                <li
+                  key={rule.name}
+                  className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border pb-[18px]"
+                >
+                  <span aria-hidden="true" className="type-number">
+                    {pad(index + 1)}
+                  </span>
+                  <span className="flex flex-col gap-1">
+                    <span className="text-2xl font-semibold tracking-[-0.03em]">
+                      {rule.title}
+                    </span>
+                    {rule.summary === null ? null : (
+                      <span className="text-[0.9375rem] leading-normal text-muted">
+                        {rule.summary}
+                      </span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
+        <div className="flex flex-col gap-12">
+          {skill.sampleOutput === null ? null : (
+            <section
+              aria-labelledby="sample-heading"
+              className="flex flex-col gap-5"
+            >
+              <h2 id="sample-heading" className="type-path m-0 text-muted">
+                /what-you-see
+              </h2>
+              <p className="m-0 text-[0.9375rem] text-muted">
+                The summary it ends with. The brackets fill in from your
+                project.
+              </p>
+              <pre className="m-0 rotate-[1.5deg] rounded-[28px] bg-surface p-7 font-mono text-[0.8125rem] leading-[1.8] whitespace-pre-wrap shadow-[0_30px_60px_-34px_oklch(0.3_0.04_245/0.45)]">
+                {skill.sampleOutput}
+              </pre>
+            </section>
+          )}
+
+          <section
+            aria-labelledby="changelog-heading"
+            className="flex flex-col gap-5"
+          >
+            <h2 id="changelog-heading" className="type-path m-0 text-muted">
+              /changelog
+            </h2>
+            <div className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3">
+              <span className="type-index text-muted">v{skill.version}</span>
+              <a className="link-mark type-cta self-start" href={releaseUrl}>
+                What changed in this release <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {related.length > 0 ? (
+        <section
+          aria-labelledby="related-heading"
+          className="flex flex-col gap-5"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="related-heading" className="type-heading m-0">
+              Installs with it.{" "}
+              <span className="text-muted">
+                The rest of {capitalise(skill.collection)}.
+              </span>
+            </h2>
+            <Link href="/" className="link-mark type-cta">
+              See all {skills.length} skills <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">
+            {related.map((other) => (
+              <li key={other.name}>
+                <Link
+                  href={`/skills/${other.name}`}
+                  className="flex h-full flex-col gap-1.5 rounded-[18px] bg-surface p-[18px] shadow-field transition-colors hover:bg-surface-secondary"
+                >
+                  <span className="type-nav text-muted">{other.command}</span>
+                  <span className="text-lg font-semibold tracking-[-0.02em]">
+                    {other.title}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </main>
+  );
+}

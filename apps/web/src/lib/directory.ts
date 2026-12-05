@@ -19,8 +19,8 @@ export type DirectoryItem = {
   // Lower-cased text that search matches against.
   search: string;
   added: string | null;
-  // Install counts arrive with the metrics work; until then every skill has
-  // none, and "Most installed" falls back to the featured order.
+  // From skills.sh, filled in on the client once the counts load; null until
+  // then, and when they can't load.
   installs: number | null;
 };
 

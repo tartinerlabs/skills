@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# @repo/web
 
-## Getting Started
-
-First, run the development server:
+The skills directory site: a Next.js app that lists the skills in the validator's `collections` table, with a page for each.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm --filter @repo/web dev     # http://localhost:3000
+pnpm --filter @repo/web build
+pnpm --filter @repo/web test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The pages are prerendered from the skill files at build time. Install counts, GitHub stars and the latest release load in the browser from `/api/metrics`, which caches them for an hour (a failed request for a few minutes).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Every external service is optional. Without its variables the site still builds and runs, and leaves that part out.
 
-## Learn More
+| Variable | Used for | Without it |
+| --- | --- | --- |
+| `NEXT_PUBLIC_POSTHOG_KEY` | PostHog project key. Turns on cookieless analytics: page views, and an `install_command_copied` event (`skill`, `channel`) when someone copies an install command. | No analytics. |
+| `NEXT_PUBLIC_POSTHOG_HOST` | PostHog API host, e.g. `https://eu.i.posthog.com`. | `https://us.i.posthog.com`. |
+| `SITE_URL` | The site's address for canonical links, the sitemap and social images, e.g. `skills.example.com`. Set it once a custom domain is live. | The project's production `*.vercel.app` address on Vercel, `http://localhost:3000` elsewhere. |
+| `GITHUB_TOKEN` | A GitHub token with read access to public repositories, for the star count and latest release. | Requests go without a token, limited to 60 an hour per IP address. Build machines and functions share IPs, so the limit can run out and hide the stars and release. |
 
-To learn more about Next.js, take a look at the following resources:
+`NEXT_PUBLIC_` variables are read at build time, so a change needs a new build. Cookieless mode must also be turned on in the PostHog project settings, or PostHog drops the events.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Where the other numbers come from:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Install counts** come from the [skills.sh API](https://skills.sh/docs/api). The site sends no credentials, so counts stay hidden whenever the API refuses the request. Skills with fewer than 50 installs never show a count.
+- **Stars and the latest release** come from the GitHub API, with `GITHUB_TOKEN` when it is set.
 
-## Deploy on Vercel
+## Deploying to Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` sets one thing: functions run in Singapore (`sin1`). Install and build use Vercel's defaults.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Node.js**: no pin is needed. New Vercel projects default to Node.js 26.x, which matches the root `devEngines`; if the project's setting ever differs, change it under Settings → Build and Deployment.
+
+### One-time setup
+
+These happen in the Vercel dashboard, once, by someone with access to the team:
+
+1. **Create the project.** Add New → Project, import `tartinerlabs/skills` from GitHub, and set **Root Directory** to `apps/web`. The Next.js preset is detected; leave the build, install and output settings on their defaults.
+2. **Keep files outside the root directory.** Under Settings → Build and Deployment → Root Directory, leave **Include files outside the root directory in the Build Step** on. The build reads the skill files under `plugins/`, the catalog in `scripts/validate-skills/` and `.release-please-manifest.json`.
+3. **Turn off Vercel's own monorepo skipping.** In the same Root Directory section, set **Skip deployment** (skipping unaffected projects) to disabled. It decides by workspace dependencies, and the site does not depend on the plugin packages whose skill files it reads, so it would skip skill-only commits.
+4. **Add the environment variables** from the table above, for Production and Preview. Leave `SITE_URL` unset until a custom domain is live. `NEXT_PUBLIC_` variables need a redeploy to take effect.
+5. **Check OIDC.** Under Settings → Security, make sure **Secure Backend Access with OIDC Federation** is on (the default), so deployments get the token the skills.sh install counts need.
+
+Pull requests then get a preview deployment and a comment with its link from the Vercel GitHub app; merges to `main` deploy to production.

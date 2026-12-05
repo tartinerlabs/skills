@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { collections } from "@repo/validate-skills/catalog";
 import { test } from "vitest";
-import { channelIds, channels, installSummary } from "./channels";
+import { channelIds, channels, installSummary, installText } from "./channels";
 
 const repoRoot = join(process.cwd(), "..", "..");
 
@@ -79,6 +79,38 @@ test("says what one install brings in", () => {
     installSummary("skills-sh", commit),
     "Installs commit on its own",
   );
+});
+
+test("copies the install codes, not the ones that use the skill", () => {
+  const commit = { collection: "workflow", skill: "commit" };
+  assert.equal(
+    installText("claude-code", commit),
+    "claude plugin marketplace add tartinerlabs/skills\nclaude plugin install workflow@tartinerlabs",
+  );
+  assert.equal(
+    installText("opencode", commit),
+    "opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/workflow'",
+  );
+  for (const id of channelIds) {
+    for (const target of targets) {
+      assert.notEqual(installText(id, target), "", id);
+    }
+  }
+});
+
+test("labels the copy button with what it copies", () => {
+  const commit = { collection: "workflow", skill: "commit" };
+  for (const id of channelIds) {
+    const lines = installText(id, commit).split("\n").length;
+    const label = channels[id].copyLabel;
+    assert.match(label, /^Copy /, id);
+    assert.equal(/\bboth\b/.test(label), lines === 2, id);
+    assert.equal(
+      /\bcommands?\b/.test(label),
+      id !== "claude-app" && id !== "cursor",
+      id,
+    );
+  }
 });
 
 test("marks only the channels tried on a real client as verified", () => {
