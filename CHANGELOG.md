@@ -14,6 +14,13 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.20.1](https://github.com/tartinerlabs/skills/compare/v2.20.0...v2.20.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* stop forked skills asking the user ([5cc7e2a](https://github.com/tartinerlabs/skills/commit/5cc7e2ae75a66a64db9690945e0c805eca704da2))
+
 ## [2.20.0](https://github.com/tartinerlabs/skills/compare/v2.19.0...v2.20.0) (2026-12-05)
 
 
