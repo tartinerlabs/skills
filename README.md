@@ -271,7 +271,7 @@ pnpm dlx skills install
 
 ## Plugin Metadata
 
-Plugin manifests are hand-maintained under `plugins/<name>/`, one per channel, with `.release-please-manifest.json` as the shared version source. See [CLAUDE.md](CLAUDE.md) for the layout and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
+Plugin manifests are hand-maintained under `plugins/<name>/`, one per channel, with `.release-please-manifest.json` as the shared version source. See [AGENTS.md](AGENTS.md) for the layout and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
 
 ## Architecture
 

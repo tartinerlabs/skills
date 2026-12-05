@@ -1,10 +1,10 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to coding agents (Claude Code, Codex, Cursor, OpenCode and others) when working with code in this repository.
 
 ## Project Overview
 
-`@tartinerlabs/skills` (https://github.com/tartinerlabs/skills) is a collection of agent skills distributed to Claude Code, Codex, Cursor, Antigravity, OpenCode, and [skills.sh](https://skills.sh). Each skill is a markdown file with YAML frontmatter following the [Agent Skills spec](https://agentskills.io). The skill markdown is the product; the repo's own code is a TypeScript validator, which Node runs directly. The same marketplace also lists the Claude Code mods in `mods/` (see `mods/CLAUDE.md`).
+`@tartinerlabs/skills` (https://github.com/tartinerlabs/skills) is a collection of agent skills distributed to Claude Code, Codex, Cursor, Antigravity, OpenCode, and [skills.sh](https://skills.sh). Each skill is a markdown file with YAML frontmatter following the [Agent Skills spec](https://agentskills.io). The skill markdown is the product; the repo's own code is a TypeScript validator, which Node runs directly. The same marketplace also lists the Claude Code mods in `mods/` (see `mods/AGENTS.md`).
 
 ## Commands
 
@@ -56,7 +56,7 @@ Each collection follows the [Agent Plugins spec](https://agent-plugins.org): a r
 
 ### Mods
 
-`mods/<name>/` holds Claude Code mods: plugins whose `hooks/hooks.json` loads a TypeScript hooks module. They are Claude-Code-only, so they appear in `.claude-plugin/marketplace.json` alone (as `./mods/<name>`), never in the Cursor or Codex marketplaces, and carry no per-channel adapters. The skill validator and the `collections` table do not cover them; `claude plugin validate --strict` and `claude plugin test` do. `mods/CLAUDE.md` has the layout, the desktop-first rule and the testing notes.
+`mods/<name>/` holds Claude Code mods: plugins whose `hooks/hooks.json` loads a TypeScript hooks module. They are Claude-Code-only, so they appear in `.claude-plugin/marketplace.json` alone (as `./mods/<name>`), never in the Cursor or Codex marketplaces, and carry no per-channel adapters. The skill validator and the `collections` table do not cover them; `claude plugin validate --strict` and `claude plugin test` do. `mods/AGENTS.md` has the layout, the desktop-first rule and the testing notes.
 
 ### Versions and releases
 
@@ -112,7 +112,7 @@ effort: medium
 ## Conventions
 
 - Conventional commits, **no scope, header ≤ 50 chars**, enforced by commitlint through the husky `commit-msg` hook; `pre-commit` runs GitLeaks. CI runs TruffleHog (verified results only).
-- **Skill markdown is the product**: changes under `plugins/*/skills/**` use `feat`/`fix`/`refactor`, never `docs`. Reserve `docs:` for `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, and similar meta-docs.
+- **Skill markdown is the product**: changes under `plugins/*/skills/**` use `feat`/`fix`/`refactor`, never `docs`. Reserve `docs:` for `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, and similar meta-docs.
 - PR and issue titles are natural language, without conventional-commit prefixes.
 - GitHub-related skills auto-assign to the current user via `@me` / `get_me`.
 - Skills may use both CLI tools (`gh`, `git`) and MCP tools (`mcp__github__*`), depending on the operation.

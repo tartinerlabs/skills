@@ -2,7 +2,7 @@
 
 Thanks for your interest in contributing to `@tartinerlabs/skills`! This guide covers everything you need to get started.
 
-`CLAUDE.md` is the canonical reference for how this repository is put together — skill format, frontmatter fields, distribution, and plugin layout. This guide covers the contribution workflow.
+`AGENTS.md` is the canonical reference for how this repository is put together — skill format, frontmatter fields, distribution, and plugin layout. This guide covers the contribution workflow.
 
 ## Getting Started
 
@@ -41,12 +41,12 @@ plugins/<collection>/skills/
       python.md
 ```
 
-See `CLAUDE.md` for the frontmatter fields and what each one does; the quickest start is to copy the shape from an existing `plugins/*/skills/*/SKILL.md`. The validator enforces the required fields, so a missing one fails fast with a message naming it.
+See `AGENTS.md` for the frontmatter fields and what each one does; the quickest start is to copy the shape from an existing `plugins/*/skills/*/SKILL.md`. The validator enforces the required fields, so a missing one fails fast with a message naming it.
 
 ## Writing a New Skill
 
 1. Pick the collection it belongs to and create `plugins/<collection>/skills/<skill-name>/` — the directory name must match the `name` field. Commit real files, never a symlink: Codex drops symlinks on install
-2. Add `SKILL.md` with the required frontmatter, including the site's `metadata.title`, `metadata.goal` and `metadata.audience` (see `CLAUDE.md`)
+2. Add `SKILL.md` with the required frontmatter, including the site's `metadata.title`, `metadata.goal` and `metadata.audience` (see `AGENTS.md`)
 3. Write the body as a lightweight guide rather than a rigid procedure. State a preference and its reason, then license the exception; `plugins/tooling/skills/setup/` is the reference for this style
 4. If the skill has multiple checks, add a `rules/` subdirectory with individual rule files and reference each from a table in `SKILL.md`. Every rule file must be referenced — unreferenced files fail validation as orphans
 5. Add the skill to that collection in the `collections` table in `scripts/validate-skills/src/catalog.ts`
@@ -54,7 +54,7 @@ See `CLAUDE.md` for the frontmatter fields and what each one does; the quickest 
 
 ## Plugin Metadata
 
-Plugin manifests are hand-maintained under `plugins/<name>/` — one per channel, described in `CLAUDE.md`. There is no generator.
+Plugin manifests are hand-maintained under `plugins/<name>/` — one per channel, described in `AGENTS.md`. There is no generator.
 
 Releases are cut by merging the release-please PR — **never bump versions by hand**. release-please syncs the plugin manifest versions from `.release-please-manifest.json` automatically.
 
@@ -70,7 +70,7 @@ This repository uses [conventional commits](https://www.conventionalcommits.org/
 
 - **Max 50 characters** for the subject line
 - Format: `type: description` — no scope (e.g. `feat: add deploy skill`, `fix: correct frontmatter field`)
-- **Skill markdown is the product, not docs.** Changes under `plugins/*/skills/**/*.md` use `feat`/`fix`/`refactor`; reserve `docs:` for `README.md`, `CLAUDE.md`, and similar meta-documentation
+- **Skill markdown is the product, not docs.** Changes under `plugins/*/skills/**/*.md` use `feat`/`fix`/`refactor`; reserve `docs:` for `README.md`, `AGENTS.md`, and similar meta-documentation
 - A GitLeaks pre-commit hook runs on every commit to detect secrets — do not bypass it
 
 ## Pull Requests
