@@ -58,6 +58,7 @@ export const featured = [
   "regional-pricing",
   "deps",
   "refactor",
+  "sdk-config",
   "setup",
   "update-project",
   "github-actions",
