@@ -104,31 +104,14 @@ async function getCopyCounts(): Promise<CopyCounts> {
   }
 }
 
-// Without a token the GitHub API allows 60 requests an hour per IP address,
-// and build machines and functions share theirs, so on Vercel the requests
-// carry a short-lived installation token for the `github/skills` connector,
-// which Vercel Connect issues against the deployment's OIDC token. Off Vercel,
-// or when Connect fails, they go without one.
-async function githubToken(): Promise<string | undefined> {
-  try {
-    return await getToken("github/skills", { subject: { type: "app" } });
-  } catch (error) {
-    console.warn("Vercel Connect GitHub token:", error);
-    return undefined;
-  }
-}
-
-async function github(
-  path: string,
-  token: string | undefined,
-): Promise<unknown> {
+async function github(path: string, token: string): Promise<unknown> {
   const response = await fetch(
     `https://api.github.com/repos/${source}${path}`,
     {
       headers: {
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        Authorization: `Bearer ${token}`,
       },
       signal: AbortSignal.timeout(timeout),
     },
@@ -140,13 +123,18 @@ async function github(
   return response.json();
 }
 
+// The requests carry a short-lived installation token for the `github/skills`
+// connector, which Vercel Connect issues against the deployment's OIDC token,
+// rather than sharing the 60-an-hour limit for unauthenticated requests.
+// Without that token (off Vercel, with no local `vercel env pull`),
+// `getToken()` throws and this returns no repository stats.
 async function getRepoStats(): Promise<RepoStats | null> {
   "use cache";
   cacheLife("max");
   cacheTag("github");
 
   try {
-    const token = await githubToken();
+    const token = await getToken("github/skills", { subject: { type: "app" } });
     const [repo, releases] = await Promise.all([
       github("", token),
       github("/releases?per_page=20", token),

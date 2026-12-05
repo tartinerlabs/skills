@@ -31,7 +31,7 @@ Where the other numbers come from:
 
 - **Install counts** come from the [skills.sh API](https://skills.sh/docs/api), which requires the Vercel OIDC token. A Vercel deployment has it once OIDC Federation is on for the project; locally, `vercel link` then `vercel env pull` writes `VERCEL_OIDC_TOKEN` to `.env.local`. Without a token, counts stay hidden. Skills with fewer than 50 installs never show a count.
 - **Copy counts** come from PostHog: the `install_command_copied` events counted by skill and agent. A skill page shows the count for the agent picked, from 10 copies up.
-- **Stars and the latest release** come from the GitHub API. On Vercel the requests carry a short-lived installation token from the `github/skills` Vercel Connect connector, which lifts the 60-an-hour limit for unauthenticated requests that build machines and functions share; elsewhere they go without one.
+- **Stars and the latest release** come from the GitHub API. The requests carry a short-lived installation token from the `github/skills` Vercel Connect connector, which lifts the 60-an-hour limit for unauthenticated requests that build machines and functions share. Like the install counts, this needs the Vercel OIDC token; without it the stars and release stay hidden.
 
 ## Deploying to Vercel
 
@@ -48,6 +48,6 @@ These happen in the Vercel dashboard, once, by someone with access to the team:
 3. **Turn off Vercel's own monorepo skipping.** In the same Root Directory section, set **Skip deployment** (skipping unaffected projects) to disabled. It decides by workspace dependencies, and the site does not depend on the plugin packages whose skill files it reads, so it would skip skill-only commits.
 4. **Add the environment variables** from the table above, for Production and Preview. Leave `SITE_URL` unset until a custom domain is live. `NEXT_PUBLIC_` variables need a redeploy to take effect.
 5. **Check OIDC.** Under Settings → Security, make sure **Secure Backend Access with OIDC Federation** is on (the default), so deployments get the token the skills.sh install counts and Vercel Connect need.
-6. **Connect GitHub.** From `apps/web`, run `vercel connect create github --name skills --triggers --trigger-event release --trigger-path /api/revalidate` and install the GitHub App it creates on `tartinerlabs/skills`, giving it only **Contents: read** and **Metadata: read**. The connector, `github/skills`, issues the tokens for the GitHub API and forwards each release to `/api/revalidate` on the production deployment. Without it the GitHub requests go unauthenticated and the latest release refreshes only with a deployment.
+6. **Connect GitHub.** From `apps/web`, run `vercel connect create github --name skills --triggers --trigger-event release --trigger-path /api/revalidate` and install the GitHub App it creates on `tartinerlabs/skills`, giving it only **Contents: read** and **Metadata: read**. The connector, `github/skills`, issues the tokens for the GitHub API and forwards each release to `/api/revalidate` on the production deployment. Without it the stars and latest release stay hidden.
 
 Pull requests then get a preview deployment and a comment with its link from the Vercel GitHub app; merges to `main` deploy to production.
