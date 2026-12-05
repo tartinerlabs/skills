@@ -107,10 +107,10 @@ test("throws on a missing title", () => {
   );
 });
 
-test("dates each skill from git history, and gives null without it", (t) => {
+test("dates each skill from git history, and gives null without it", () => {
   for (const skill of getSkills()) {
     assert.match(skill.added ?? "", /^\d{4}-\d{2}-\d{2}T/, skill.name);
   }
-  const root = buildFixture(t);
+  const root = buildFixture();
   assert.ok(getSkills(root).every((skill) => skill.added === null));
 });
