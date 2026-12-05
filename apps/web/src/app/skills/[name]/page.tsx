@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { InstallCount } from "@/components/install-count";
 import { InstallPanel } from "@/components/install-panel";
 import { JsonLd } from "@/components/json-ld";
+import { skillQuestions } from "@/lib/questions";
 import { siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
 
@@ -50,6 +51,20 @@ function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
 
+// An answer's text, with what's between backticks set as text to type.
+function Answer({ text }: { text: string }) {
+  return text.split("`").map((part, index) =>
+    index % 2 === 1 ? (
+      // biome-ignore lint/suspicious/noArrayIndexKey: the parts never reorder.
+      <code key={index} className="font-mono text-[0.875em] text-foreground">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
 function capitalise(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
@@ -76,6 +91,7 @@ export default async function SkillPage({
   const lastWord = words.pop();
   const releaseUrl = `https://github.com/${skill.source}/releases/tag/v${skill.version}`;
   const pageUrl = new URL(`/skills/${skill.name}`, siteUrl).href;
+  const questions = skillQuestions(skill);
 
   return (
     <main
@@ -103,6 +119,17 @@ export default async function SkillPage({
                 url: "https://tartinerlabs.com",
               },
               installUrl: `${pageUrl}#install`,
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: questions.map(({ question, answer }) => ({
+                "@type": "Question",
+                name: question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: answer.replaceAll("`", ""),
+                },
+              })),
             },
             {
               "@type": "BreadcrumbList",
@@ -233,6 +260,31 @@ export default async function SkillPage({
           </section>
         </div>
       </div>
+
+      <section
+        aria-labelledby="questions-heading"
+        className="flex flex-col gap-5"
+      >
+        <h2 id="questions-heading" className="type-heading m-0">
+          Common questions.{" "}
+          <span className="text-muted">Before you install.</span>
+        </h2>
+        <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-12 gap-y-5">
+          {questions.map(({ question, answer }) => (
+            <div
+              key={question}
+              className="flex flex-col gap-1.5 border-b border-border pb-[18px]"
+            >
+              <dt className="text-2xl font-semibold tracking-[-0.03em]">
+                {question}
+              </dt>
+              <dd className="m-0 text-[0.9375rem] leading-normal text-muted">
+                <Answer text={answer} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       {related.length > 0 ? (
         <section

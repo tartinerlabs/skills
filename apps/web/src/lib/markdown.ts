@@ -1,4 +1,5 @@
 import { channelIds, channels } from "./channels";
+import { skillQuestions } from "./questions";
 import type { Skill } from "./skills";
 
 // The Markdown the site serves to AI assistants and other programs that read
@@ -73,6 +74,10 @@ export function skillMarkdown(skill: Skill, siteUrl: URL): string {
       skill.sampleOutput,
       "```",
     );
+  }
+  lines.push("", "## Common questions");
+  for (const { question, answer } of skillQuestions(skill)) {
+    lines.push("", `### ${question}`, "", answer);
   }
   return `${lines.join("\n").replace(/\n{3,}/g, "\n\n")}\n`;
 }

@@ -30,5 +30,6 @@ test("a skill's Markdown says what it does and how to install it", () => {
   for (const rule of commit.rules) {
     assert.ok(text.includes(`**${rule.title}**`), rule.name);
   }
+  assert.ok(text.includes("### When should I use it?\n\nUse it when "));
   assert.ok(!/\n{3,}/.test(text));
 });
