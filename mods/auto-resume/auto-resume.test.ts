@@ -11,7 +11,8 @@ const EXHAUSTED = [
 ]
 
 describe('auto-resume', () => {
-  it('should send continue a minute after the exhausted window resets', async ($, on) => {
+  // The countdown ticks 7,260 times here, which takes a slow CI runner close to the default five seconds.
+  it('should send continue a minute after the exhausted window resets', { timeoutMs: 30_000 }, async ($, on) => {
     // Hooks registered here sit beneath the mod and stand in for Claude Code.
     const clock = mock.clock(on, { now: NOW })
     const sent: string[] = []
