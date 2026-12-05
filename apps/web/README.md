@@ -24,5 +24,5 @@ Every external service is optional. Without its variables the site still builds 
 
 Where the other numbers come from:
 
-- **Install counts** come from the [skills.sh API](https://skills.sh/docs/api), which takes the Vercel OIDC token. A Vercel deployment has it once OIDC Federation is on for the project; locally, `vercel link` then `vercel env pull` writes `VERCEL_OIDC_TOKEN` to `.env.local`. Without a token, counts stay hidden. Skills with fewer than 50 installs never show a count.
+- **Install counts** come from the [skills.sh API](https://skills.sh/docs/api). The site sends no credentials, so counts stay hidden whenever the API refuses the request. Skills with fewer than 50 installs never show a count.
 - **Stars and the latest release** come from the GitHub API, with `GITHUB_TOKEN` when it is set.
