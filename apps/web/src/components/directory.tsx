@@ -109,7 +109,7 @@ function FilterOption({ id, label, count }: FilterOptionProps) {
 export function Directory({ items: skills }: { items: DirectoryItem[] }) {
   const metrics = useMetrics();
   // Counts arrive after the page loads; until then, or when they can't load,
-  // every skill has none and "Most installed" keeps the featured order.
+  // every skill has none and "Most installed" isn't offered.
   const items = skills.map((item) => ({
     ...item,
     installs: metrics?.installs[item.name] ?? null,
@@ -134,9 +134,14 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
   const byAudience = audienceCounts(items, filters);
   const allCount = goals.reduce((sum, g) => sum + byGoal[g], 0);
   const activeFilters = (goal === null ? 0 : 1) + audience.length;
-  const showInstalls = shown.some(
-    (item) => (item.installs ?? 0) >= minInstallsShown,
-  );
+  const hasCount = (item: DirectoryItem) =>
+    (item.installs ?? 0) >= minInstallsShown;
+  const sortOptions = items.some(hasCount)
+    ? sorts
+    : sorts.filter((s) => s !== "installs");
+  // The column is kept while counts load, so the rows don't reflow when they
+  // arrive.
+  const showInstalls = metrics === undefined || shown.some(hasCount);
   const columns = showInstalls
     ? "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_80px_24px]"
     : "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_24px]";
@@ -282,7 +287,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
               </Select.Trigger>
               <Select.Popover>
                 <ListBox>
-                  {sorts.map((s) => (
+                  {sortOptions.map((s) => (
                     <ListBox.Item key={s} id={s} textValue={sortLabels[s]}>
                       {sortLabels[s]}
                       <ListBox.ItemIndicator />
@@ -360,10 +365,12 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
                     </span>
                     {showInstalls ? (
                       <span className="type-index hidden text-right md:block">
-                        {item.installs !== null &&
-                        item.installs >= minInstallsShown
-                          ? item.installs.toLocaleString("en")
-                          : null}
+                        {item.installs !== null && hasCount(item) ? (
+                          <>
+                            {item.installs.toLocaleString("en")}
+                            <span className="sr-only"> installs</span>
+                          </>
+                        ) : null}
                       </span>
                     ) : null}
                     <span aria-hidden="true" className="text-right text-muted">

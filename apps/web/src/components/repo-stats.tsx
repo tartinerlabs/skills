@@ -34,6 +34,7 @@ export function RepoStats() {
           href={`${repoUrl}/releases/tag/${release}`}
           className="hover:text-foreground"
         >
+          <span aria-hidden="true">/release </span>
           <span className="sr-only">Latest release </span>
           {release}
         </a>

@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import type { Metrics } from "@/lib/metrics";
 
 // One request per visit, shared by every component that shows a count.
-// A failed request gives null, and the counts stay hidden.
+// Undefined while it loads; a failed request gives null, and the counts stay
+// hidden.
 let request: Promise<Metrics | null> | null = null;
 
 function loadMetrics(): Promise<Metrics | null> {
@@ -14,8 +15,8 @@ function loadMetrics(): Promise<Metrics | null> {
   return request;
 }
 
-export function useMetrics(): Metrics | null {
-  const [metrics, setMetrics] = useState<Metrics | null>(null);
+export function useMetrics(): Metrics | null | undefined {
+  const [metrics, setMetrics] = useState<Metrics | null>();
 
   useEffect(() => {
     let active = true;

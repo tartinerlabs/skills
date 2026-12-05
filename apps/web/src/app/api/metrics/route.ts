@@ -12,7 +12,8 @@ import {
 // The pages are prerendered from the skill files at build time, so the counts
 // load in the browser from here rather than re-rendering those pages. Both
 // sources are cached for an hour, so this route is too. A missing token or a
-// failed request gives no counts or no repository stats.
+// failed request gives no counts or no repository stats; a failure is cached
+// for minutes only, so one bad request doesn't hide the numbers for an hour.
 
 const source = "tartinerlabs/skills";
 const timeout = 5000;
@@ -21,12 +22,12 @@ const timeout = 5000;
 // local `vercel env pull`) has; anywhere else this returns no counts.
 async function getInstallCounts(): Promise<InstallCounts> {
   "use cache";
-  cacheLife("hours");
 
   if (
     process.env.VERCEL === undefined &&
     process.env.VERCEL_OIDC_TOKEN === undefined
   ) {
+    cacheLife("hours");
     return {};
   }
   try {
@@ -40,6 +41,7 @@ async function getInstallCounts(): Promise<InstallCounts> {
         signal: AbortSignal.timeout(timeout),
       });
       if (!response.ok) {
+        cacheLife("minutes");
         return {};
       }
       const body: unknown = await response.json();
@@ -50,19 +52,26 @@ async function getInstallCounts(): Promise<InstallCounts> {
         break;
       }
     }
+    cacheLife("hours");
     return counts;
   } catch {
+    cacheLife("minutes");
     return {};
   }
 }
 
+// Without a token the GitHub API allows 60 requests an hour per IP address,
+// and build machines and functions share theirs, so an optional GITHUB_TOKEN
+// raises the limit.
 async function github(path: string): Promise<unknown> {
+  const token = process.env.GITHUB_TOKEN;
   const response = await fetch(
     `https://api.github.com/repos/${source}${path}`,
     {
       headers: {
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       signal: AbortSignal.timeout(timeout),
     },
@@ -70,11 +79,8 @@ async function github(path: string): Promise<unknown> {
   return response.ok ? response.json() : null;
 }
 
-// The public GitHub API, without a token: its hourly limit is far above one
-// call an hour.
 async function getRepoStats(): Promise<RepoStats | null> {
   "use cache";
-  cacheLife("hours");
 
   try {
     const [repo, releases] = await Promise.all([
@@ -89,8 +95,14 @@ async function getRepoStats(): Promise<RepoStats | null> {
         ? repo.stargazers_count
         : null;
     const release = toRelease(releases);
+    if (stars === null || release === null) {
+      cacheLife("minutes");
+    } else {
+      cacheLife("hours");
+    }
     return stars === null && release === null ? null : { stars, release };
   } catch {
+    cacheLife("minutes");
     return null;
   }
 }
