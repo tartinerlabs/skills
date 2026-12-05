@@ -17,7 +17,7 @@ Claude Code only.
 
 | Agent | Description |
 |-------|-------------|
-| [deps](agents/deps.md) | Autonomous supply-chain hardening: runs the `deps` skill in an isolated worktree and returns a structured summary |
+| [deps-hardening](agents/deps-hardening.md) | Autonomous supply-chain hardening: runs the `deps` skill in an isolated worktree and returns a summary naming the worktree path and branch |
 
 ## Installation
 
