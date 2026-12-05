@@ -1,5 +1,5 @@
-import { withEve } from "eve/next";
 import type { NextConfig } from "next";
+import { withWorkflow } from "workflow/next";
 import { illustrationKinds, modImagesHost } from "./src/lib/mod-images";
 
 const acceptsMarkdown = [
@@ -12,12 +12,13 @@ const cors = [
   { key: "Access-Control-Allow-Headers", value: "Content-Type" },
 ];
 
-// The public Blob store the agent publishes to. Images are allowed from it
-// alone, so the site's image optimizer serves no one else's store.
+// The public Blob store the illustration workflow publishes to. Images are
+// allowed from it alone, so the site's image optimizer serves no one else's
+// store.
 const modImagesStoreHost = modImagesHost(process.env.BLOB_STORE_ID);
 
 // Exported on its own so tests can read the rewrites and headers without
-// starting eve.
+// the workflow build.
 export const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -107,8 +108,8 @@ export const nextConfig: NextConfig = {
       "../../mods/*/.claude-plugin/plugin.json",
     ],
   },
-  // Only the illustrations the eve agent publishes under mods/, skills/ and
-  // plugins/ in the project's own store; none without a store.
+  // Only the illustrations published under mods/, skills/ and plugins/ in
+  // the project's own store; none without a store.
   images: {
     remotePatterns: modImagesStoreHost
       ? illustrationKinds.map((kind) => ({
@@ -130,5 +131,6 @@ export const nextConfig: NextConfig = {
   },
 };
 
-// withEve proxies the agent's endpoints in apps/web/agent.
-export default withEve(nextConfig);
+// withWorkflow compiles the "use workflow" and "use step" directives and
+// generates the workflow routes under src/app/.well-known/workflow.
+export default withWorkflow(nextConfig);

@@ -1,19 +1,25 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import {
+  contentsText,
   illustrationHash,
   illustrationPathname,
   illustrationPrompt,
   illustrationStyle,
   illustrationTags,
   isIllustrationPathname,
+  isStale,
   manifestPathname,
   manifestPathnameFor,
+  maxDrawsPerPush,
   modImagesHost,
   modImageViews,
+  modsReadmeUrl,
   parseModImages,
+  pushTouchesModsReadme,
   readIllustrationSubject,
   readModSlugs,
+  staleModSlugs,
 } from "./mod-images";
 
 const entry = {
@@ -211,4 +217,170 @@ test("readIllustrationSubject reads the comment in the mod's own section", () =>
 
 test("readModSlugs lists each mod heading in order", () => {
   assert.deepEqual(readModSlugs(readme), ["git-status", "limit-watch"]);
+});
+
+test("modsReadmeUrl reads the README at main or a given commit", () => {
+  assert.equal(
+    modsReadmeUrl(),
+    "https://raw.githubusercontent.com/tartinerlabs/skills/main/mods/README.md",
+  );
+  const sha = "0123456789abcdef0123456789abcdef01234567";
+  assert.equal(
+    modsReadmeUrl(sha),
+    `https://raw.githubusercontent.com/tartinerlabs/skills/${sha}/mods/README.md`,
+  );
+  assert.throws(() => modsReadmeUrl("../other"));
+  assert.throws(() => modsReadmeUrl("main?x=1"));
+  assert.throws(() => modsReadmeUrl(""));
+});
+
+test("parseModImages keeps a subject when there is one", () => {
+  assert.deepEqual(
+    parseModImages({
+      "git-status": { ...entry, subject: "a tree" },
+      "limit-watch": { ...entry, subject: "" },
+      legacy: entry,
+    }),
+    {
+      "git-status": { ...entry, subject: "a tree" },
+      "limit-watch": entry,
+      legacy: entry,
+    },
+  );
+});
+
+test("isStale is true without a picture or with one from another subject", () => {
+  assert.ok(isStale(undefined, "a tree"));
+  assert.ok(!isStale({ ...entry, subject: "a tree" }, "a tree"));
+  assert.ok(!isStale({ ...entry, subject: "a  tree\n" }, " a tree"));
+  assert.ok(isStale({ ...entry, subject: "a tree" }, "a bush"));
+});
+
+test("isStale judges entries without a subject by their prompt", () => {
+  const legacy = { ...entry, prompt: illustrationPrompt("a tree") };
+  assert.ok(!isStale(legacy, "a tree"));
+  assert.ok(
+    !isStale(
+      { ...entry, prompt: illustrationPrompt("a tree", "Make it smaller.") },
+      "a tree",
+    ),
+  );
+  assert.ok(isStale(legacy, "a bush"));
+  assert.ok(isStale(legacy, "a tree with roots"));
+});
+
+test("staleModSlugs lists mods with a subject and a missing or stale picture", () => {
+  const subject = "a slender tree with branches.";
+  assert.deepEqual(staleModSlugs(readme, {}), ["git-status", "limit-watch"]);
+  assert.deepEqual(
+    staleModSlugs(readme, {
+      "git-status": { ...entry, subject },
+      "limit-watch": { ...entry, subject: "gauges" },
+    }),
+    ["limit-watch"],
+  );
+  assert.deepEqual(
+    staleModSlugs("### 🌿 git-status\n\nNo comment here.", {}),
+    [],
+  );
+});
+
+test("staleModSlugs with main leaves out subjects main no longer has", () => {
+  const onMain = readme.replace(
+    /illustration: a slender tree[^>]*-->/,
+    "illustration: an oak -->",
+  );
+  assert.notEqual(onMain, readme);
+  assert.deepEqual(staleModSlugs(readme, {}, readme), [
+    "git-status",
+    "limit-watch",
+  ]);
+  assert.deepEqual(staleModSlugs(readme, {}, onMain), ["limit-watch"]);
+  assert.deepEqual(staleModSlugs(readme, {}, ""), []);
+});
+
+test("contentsText decodes a GitHub contents answer", () => {
+  assert.equal(
+    contentsText({
+      encoding: "base64",
+      content: Buffer.from("# Mods\n").toString("base64"),
+    }),
+    "# Mods\n",
+  );
+  assert.equal(contentsText(null), null);
+  assert.equal(contentsText({ encoding: "none", content: "" }), null);
+});
+
+test("maxDrawsPerPush is three", () => {
+  assert.equal(maxDrawsPerPush, 3);
+});
+
+test("pushTouchesModsReadme matches pushes to main that may change the README", () => {
+  const after = "0123456789abcdef0123456789abcdef01234567";
+  const commit = (paths: string[]) => ({
+    added: [],
+    removed: [],
+    modified: paths,
+  });
+  const push = {
+    ref: "refs/heads/main",
+    after,
+    deleted: false,
+    commits: [commit(["README.md"]), commit(["mods/README.md"])],
+  };
+  assert.deepEqual(pushTouchesModsReadme(push), { sha: after });
+  assert.deepEqual(
+    pushTouchesModsReadme({
+      ...push,
+      commits: [{ added: ["mods/README.md"], removed: [], modified: [] }],
+    }),
+    { sha: after },
+  );
+  assert.equal(
+    pushTouchesModsReadme({ ...push, ref: "refs/heads/feature" }),
+    null,
+  );
+  assert.equal(pushTouchesModsReadme({ ...push, deleted: true }), null);
+  assert.equal(
+    pushTouchesModsReadme({ ...push, commits: [commit(["README.md"])] }),
+    null,
+  );
+  assert.equal(pushTouchesModsReadme({ ...push, after: "abc" }), null);
+  assert.equal(
+    pushTouchesModsReadme({
+      ...push,
+      commits: Array.from({ length: 25 }, () => commit(["README.md"])),
+    }),
+    null,
+  );
+  assert.equal(
+    pushTouchesModsReadme({
+      ...push,
+      commits: [{ added: [], removed: ["mods/README.md"], modified: [] }],
+    }),
+    null,
+  );
+  assert.deepEqual(
+    pushTouchesModsReadme({
+      ...push,
+      commits: [commit(["README.md"]), { id: after }],
+    }),
+    { sha: after },
+  );
+});
+
+test("pushTouchesModsReadme gives null for anything that is not a push", () => {
+  assert.equal(pushTouchesModsReadme(null), null);
+  assert.equal(pushTouchesModsReadme(undefined), null);
+  assert.equal(pushTouchesModsReadme("push"), null);
+  assert.equal(pushTouchesModsReadme([]), null);
+  assert.equal(pushTouchesModsReadme({ ref: 42, after: {} }), null);
+  assert.deepEqual(
+    pushTouchesModsReadme({
+      ref: "refs/heads/main",
+      after: "0123456789abcdef0123456789abcdef01234567",
+      commits: [{ added: "mods/README.md", modified: null }, 7],
+    }),
+    { sha: "0123456789abcdef0123456789abcdef01234567" },
+  );
 });
