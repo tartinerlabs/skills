@@ -2,7 +2,7 @@
 name: create-branch
 description: Use when creating a branch, starting work on an issue, checking out a new feature branch, or about to commit or open a PR while on main or the default branch. Validates branch naming and links to GitHub issues automatically.
 license: MIT
-allowed-tools: Read Bash(git:*) Bash(gh:*) Bash(glab:*)
+allowed-tools: Read Bash(git remote get-url *) Bash(git branch --show-current) Bash(git branch --list *) Bash(git ls-remote *) Bash(git rev-parse *) Bash(git symbolic-ref *) Bash(git checkout -b *) Bash(gh issue list *) Bash(gh issue view *) Bash(gh issue develop *) Bash(gh pr list *) Bash(gh pr view *) Bash(glab issue list *) Bash(glab issue view *) Bash(glab mr list *)
 model: haiku
 effort: low
 compatibility: Requires git; issue-linking uses a GitHub (gh) or GitLab (glab) remote

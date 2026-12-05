@@ -2,7 +2,7 @@
 name: deps
 description: Use when installing, adding, updating or upgrading packages, fixing audit findings, hitting a minimum release age error, hardening a dependency supply chain, pinning versions, adding registry/security flags, or setting up Renovate. Enforces the release-age gate without exception, never resolves audits with overrides, and locks down install scripts, versions, and CI checks (JS/TS, Python, Go, Rust).
 license: MIT
-allowed-tools: Read Glob Grep Write Edit Bash(nub:*) Bash(nubx:*) Bash(pnpm:*) Bash(pnx:*) Bash(npx:*) Bash(bunx:*) Bash(npm:*) Bash(bun:*) Bash(yarn:*) Bash(uv:*) Bash(pip:*) Bash(pip-audit:*) Bash(go:*) Bash(govulncheck:*) Bash(cargo:*) Bash(cargo-audit:*) Bash(cargo-deny:*) Bash(gh:*) Bash(glab:*)
+allowed-tools: Read Glob Grep Write Edit Bash(pnpm audit *) Bash(pnpm outdated *) Bash(pnpm view *) Bash(npm audit *) Bash(npm outdated *) Bash(npm view *) Bash(yarn npm audit *) Bash(bun audit *) Bash(bun outdated *) Bash(pip-audit *) Bash(go list *) Bash(go mod verify *) Bash(govulncheck *) Bash(cargo audit *) Bash(cargo deny check *)
 compatibility: Any language project; hardens that ecosystem's dependency supply chain (JS/TS best-supported, Python, Go and Rust via references/)
 metadata:
   short-description: Dependency supply-chain hardening.

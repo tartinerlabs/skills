@@ -2,7 +2,7 @@
 name: project-structure
 description: Use when deciding where code should live, organising files, or auditing project structure. Checks colocation, grouping, and directory anti-patterns.
 license: MIT
-allowed-tools: Read Glob Grep Edit Bash(git:*) Bash(mkdir:*)
+allowed-tools: Read Glob Grep Edit Bash(git mv *) Bash(mkdir *)
 model: haiku
 effort: medium
 compatibility: Any language project; framework-specific structure rules apply only when that framework is detected

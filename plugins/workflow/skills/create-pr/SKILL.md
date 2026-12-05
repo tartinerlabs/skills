@@ -2,7 +2,7 @@
 name: create-pr
 description: Use when opening a PR, submitting for review, pushing a branch, or creating a pull request. Pushes and creates GitHub PRs with auto-assignment and description.
 license: MIT
-allowed-tools: Read Skill Bash(git:*) Bash(gh:*) Bash(glab:*)
+allowed-tools: Read Skill Bash(git status *) Bash(git diff *) Bash(git log *) Bash(git remote get-url *) Bash(git branch --show-current) Bash(git rev-parse *) Bash(git symbolic-ref *) Bash(git push -u origin *) Bash(gh pr list *) Bash(gh pr view *) Bash(gh pr create *) Bash(gh pr edit *) Bash(gh stack *) Bash(gh extension list *) Bash(gh api user *) Bash(glab mr list *) Bash(glab mr view *) Bash(glab mr create *) Bash(glab api user *)
 model: haiku
 effort: medium
 compatibility: Requires git and a GitHub (gh) or GitLab (glab) remote

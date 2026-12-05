@@ -2,7 +2,7 @@
 name: github-actions
 description: Use when adding CI/CD, creating workflows, auditing GitHub Actions, or fixing action pinning. Creates and audits workflows for SHA pinning and permissions.
 license: MIT
-allowed-tools: Read Glob Grep Edit Write Bash(gh:*)
+allowed-tools: Read Glob Grep Edit Write Bash(gh api *) Bash(git status *)
 model: sonnet
 effort: high
 context: fork
