@@ -28,10 +28,13 @@ jobs:
         with:
           persist-credentials: false
 
-      # pnpm and Node come from `devEngines` in the root package.json.
+      # pnpm and Node come from `devEngines` in the root package.json. The
+      # install runs in its own step below, after the node_modules cache and
+      # with the HeroUI Pro token.
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
         with:
           cache: true
+          install: false
 
       # HeroUI Pro's post-install step downloads the site's chart components
       # from its CDN, which counts each download against a daily limit per
