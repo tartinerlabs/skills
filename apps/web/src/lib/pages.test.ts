@@ -38,6 +38,8 @@ test("pages answer in Markdown when the request accepts it", async () => {
     ["/skills/:name([a-z0-9-]+)", "/skills/:name/markdown"],
     ["/plugins", "/plugins.md"],
     ["/plugins/:name([a-z0-9-]+)", "/plugins/:name/markdown"],
+    ["/mods", "/mods.md"],
+    ["/mods/:name([a-z0-9-]+)", "/mods/:name/markdown"],
     ["/:path*", "/not-found.md"],
   ]);
 

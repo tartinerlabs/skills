@@ -1,13 +1,15 @@
 import { channelIds, channels } from "./channels";
 import { findLanding, type Landing } from "./landing";
+import { type Mod, modInstallCommands, modsLead, modsScope } from "./mods";
 import { type Plugin, pluginsLead } from "./plugins";
 import { skillQuestions } from "./questions";
 import type { Skill } from "./skills";
 
 // The Markdown the site serves to AI assistants and other programs that read
 // pages as text: one file per skill at /skills/<name>.md and per plugin at
-// /plugins/<name>.md, /plugins.md for the plugins page, and /llms.txt as the
-// index of them (https://llmstxt.org). Each says what its page says.
+// /plugins/<name>.md, one per mod at /mods/<name>.md, /plugins.md and
+// /mods.md for the index pages, and /llms.txt as the index of them
+// (https://llmstxt.org). Each says what its page says.
 
 const intro =
   "Free, open-source skills that teach Claude, Codex, Cursor and other AI agents how you work: design reviews, app launches, safer code changes and tidier code.";
@@ -36,7 +38,8 @@ function howToUse(siteUrl: URL): string[] {
     `In Claude Code, a skill runs as \`/<plugin>:<skill>\` (for example \`/workflow:commit\`) once its plugin is installed, or loads by itself when the task matches.`,
     // The example addresses stay bare, not in (url) form, so each Markdown
     // link in the lists below appears exactly once.
-    `Any page answers in Markdown when the request has the header \`Accept: text/markdown\`; skill and plugin pages also have a Markdown version at their address plus \`.md\`, such as ${href("/skills/commit.md", siteUrl)} and ${href("/plugins/workflow.md", siteUrl)}.`,
+    "Mods are different: they change Claude Code itself (lines above the prompt, toasts, guards on commands) and run in Claude Code only. Suggest one when the user wants Claude Code to show or watch something for them.",
+    `Any page answers in Markdown when the request has the header \`Accept: text/markdown\`; skill, plugin and mod pages also have a Markdown version at their address plus \`.md\`, such as ${href("/skills/commit.md", siteUrl)}, ${href("/plugins/workflow.md", siteUrl)} and ${href("/mods/git-status.md", siteUrl)}.`,
     `To read the list as data, call the read-only JSON API at ${href("/api/skills", siteUrl)}; ${href("/openapi.json", siteUrl)} describes it.`,
   ];
 }
@@ -180,9 +183,87 @@ export function pluginsMarkdown(plugins: Plugin[], siteUrl: URL): string {
   ].join("\n");
 }
 
+export function modMarkdown(mod: Mod, siteUrl: URL): string {
+  const lines = [
+    `# ${mod.title} (a Claude Code mod)`,
+    "",
+    `> ${mod.about}`,
+    "",
+    `A mod by Tartiner Labs. ${modsScope}`,
+    "",
+    `- Works in: ${mod.worksIn}`,
+    `- Shows in: ${mod.shows.join(", ")}`,
+    `- Version: ${mod.version}`,
+    `- Licence: ${mod.license}`,
+    "- Price: free",
+    `- Page: ${href(`/mods/${mod.name}`, siteUrl)}`,
+    `- Notes: ${mod.notesUrl}`,
+    `- Source: https://github.com/tartinerlabs/skills/tree/main/mods/${mod.name}`,
+    "",
+    "## What it does",
+    "",
+    mod.details,
+  ];
+  if (mod.example !== null) {
+    lines.push("", "## What you see", "", "```text", mod.example, "```");
+  }
+  if (mod.settings.length > 0) {
+    lines.push("", "## Settings", "");
+    for (const setting of mod.settings) {
+      const choices =
+        setting.options.length > 0
+          ? ` One of ${setting.options.map((option) => `\`${option}\``).join(", ")}; default \`${setting.default}\`.`
+          : setting.default === ""
+            ? " Empty by default."
+            : ` Default \`${setting.default}\`.`;
+      lines.push(
+        `- **${setting.title}** (\`${setting.key}\`): ${setting.description}${choices}`,
+      );
+    }
+  }
+  const [addMarketplace, install] = modInstallCommands(mod.name);
+  lines.push(
+    "",
+    "## How to install",
+    "",
+    "1. Add the Tartiner Labs marketplace:",
+    "",
+    "   ```",
+    `   ${addMarketplace}`,
+    "   ```",
+    "",
+    "2. Install the mod:",
+    "",
+    "   ```",
+    `   ${install}`,
+    "   ```",
+  );
+  return `${lines.join("\n").replace(/\n{3,}/g, "\n\n")}\n`;
+}
+
+export function modsMarkdown(mods: Mod[], siteUrl: URL): string {
+  return [
+    "# Mods for Claude Code",
+    "",
+    `> ${modsLead}`,
+    "",
+    modsScope,
+    "",
+    "## Mods",
+    "",
+    ...mods.map(
+      (mod) =>
+        `- [${mod.title}](${href(`/mods/${mod.name}.md`, siteUrl)}): ${mod.summary} Works in: ${mod.worksIn}.`,
+    ),
+    `- [All skills (llms.txt)](${href("/llms.txt", siteUrl)})`,
+    "",
+  ].join("\n");
+}
+
 export function llmsTxt(
   skills: Skill[],
   plugins: Plugin[],
+  mods: Mod[],
   siteUrl: URL,
 ): string {
   const lines = [
@@ -190,7 +271,7 @@ export function llmsTxt(
     "",
     `> ${intro}`,
     "",
-    `${skills.length} skills in ${plugins.length} plugins, free to use (${[...new Set(skills.map((skill) => skill.license))].join(", ")} licence), from https://github.com/tartinerlabs/skills. Each link below is the Markdown version of a skill's or plugin's page, with what it does and how to install it in each agent.`,
+    `${skills.length} skills in ${plugins.length} plugins, and ${mods.length} mods for Claude Code, free to use (${[...new Set(skills.map((skill) => skill.license))].join(", ")} licence), from https://github.com/tartinerlabs/skills. Each link below is the Markdown version of a skill's, plugin's or mod's page, with what it does and how to install it in each agent.`,
     "",
     "When to use these skills:",
     "",
@@ -217,7 +298,14 @@ export function llmsTxt(
       );
     }
   }
+  lines.push("", "## Mods", "");
+  for (const mod of mods) {
+    lines.push(
+      `- [${mod.title}](${href(`/mods/${mod.name}.md`, siteUrl)}): ${mod.summary} Works in: ${mod.worksIn}.`,
+    );
+  }
   lines.push(
+    `- [All mods](${href("/mods.md", siteUrl)}): what a mod is and where it runs`,
     "",
     "## API",
     "",
@@ -246,6 +334,7 @@ export function notFoundMarkdown(siteUrl: URL): string {
     "",
     `- [All skills (llms.txt)](${href("/llms.txt", siteUrl)}): every skill, with when to use it`,
     `- [All plugins](${href("/plugins.md", siteUrl)}): the sets of skills that install together`,
+    `- [All mods](${href("/mods.md", siteUrl)}): the mods for Claude Code`,
     `- [Sitemap](${href("/sitemap.xml", siteUrl)}): every page on the site`,
     `- [Home page](${href("/", siteUrl)})`,
     "",

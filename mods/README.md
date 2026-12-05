@@ -18,19 +18,19 @@
 
 ## 🧰 Mods
 
-| | Mod | Where it shows | In one line |
-| :-: | --- | --- | --- |
-| ⏸ | [auto-resume](#-auto-resume) | Status line, toast | Picks a turn back up once a usage limit resets, where Claude Code's own auto-continue does not |
-| 🏷 | [auto-session-name](#-auto-session-name) | Session title | Names each session from its first prompt and keeps the name current as the work moves on (terminal only) |
-| ⏱ | [cache-clock](#-cache-clock) | Band above the prompt | Counts down to the prompt cache going cold |
-| 🌿 | [git-status](#-git-status) | Band above the prompt, toasts | Shows the branch, working tree and pull request, and merges the PR with `/merge` |
-| 📊 | [limit-watch](#-limit-watch) | Band above the prompt, toasts | Shows the 5-hour and weekly usage limits (terminal only) |
-| 📦 | [package-manager](#-package-manager) | Blocked tool calls | Holds Claude to the project's package manager and stops it weakening the supply-chain guards |
-| 📝 | [release-notes](#-release-notes) | Band above the prompt, toast | Drafts App Store release notes for Xcode projects when the version is bumped |
-| 📱 | [resource-watch](#-resource-watch) | Band above the prompt, toast | Shows which session is using each simulator, Claude Design project or the Xcode app, and messages the other session on a clash |
-| ⛅ | [token-weather](#-token-weather) | Band above the prompt | Forecasts how full the context window is |
-| ▲ | [vercel-watch](#-vercel-watch) | Band above the prompt, toasts, Claude's context | Follows the Vercel deploy of a push, preview or production, or a merge, and tells Claude when one fails |
-| ▶️ | [youtube](#️-youtube) | Toast, Claude's context | Hands Claude the transcript, chapters and description of YouTube links in a prompt |
+| | Mod | Works in | Where it shows | In one line |
+| :-: | --- | --- | --- | --- |
+| ⏸ | [auto-resume](#-auto-resume) | Terminal and desktop | Status line, toast | Picks a turn back up once a usage limit resets, where Claude Code's own auto-continue does not |
+| 🏷 | [auto-session-name](#-auto-session-name) | Terminal only | Session title | Names each session from its first prompt and keeps the name current as the work moves on |
+| ⏱ | [cache-clock](#-cache-clock) | Terminal and desktop | Band above the prompt | Counts down to the prompt cache going cold |
+| 🌿 | [git-status](#-git-status) | Terminal and desktop | Band above the prompt, toasts | Shows the branch, working tree and pull request, and merges the PR with `/merge` |
+| 📊 | [limit-watch](#-limit-watch) | Terminal only | Band above the prompt, toasts | Shows the 5-hour and weekly usage limits |
+| 📦 | [package-manager](#-package-manager) | Terminal and desktop | Blocked tool calls | Holds Claude to the project's package manager and stops it weakening the supply-chain guards |
+| 📝 | [release-notes](#-release-notes) | Terminal and desktop | Band above the prompt, toast | Drafts App Store release notes for Xcode projects when the version is bumped |
+| 📱 | [resource-watch](#-resource-watch) | Terminal and desktop | Band above the prompt, toast | Shows which session is using each simulator, Claude Design project or the Xcode app, and messages the other session on a clash |
+| ⛅ | [token-weather](#-token-weather) | Terminal and desktop | Band above the prompt | Forecasts how full the context window is |
+| ▲ | [vercel-watch](#-vercel-watch) | Terminal and desktop | Band above the prompt, toasts, Claude's context | Follows the Vercel deploy of a push, preview or production, or a merge, and tells Claude when one fails |
+| ▶️ | [youtube](#️-youtube) | Terminal and desktop | Toast, Claude's context | Hands Claude the transcript, chapters and description of YouTube links in a prompt |
 
 ---
 

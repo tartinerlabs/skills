@@ -8,7 +8,11 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/plugins/*/skills/**",
         "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
-        "$TURBO_ROOT$/.release-please-manifest.json"
+        "$TURBO_ROOT$/.release-please-manifest.json",
+        "$TURBO_ROOT$/.claude-plugin/marketplace.json",
+        "$TURBO_ROOT$/mods/README.md",
+        "$TURBO_ROOT$/mods/package.json",
+        "$TURBO_ROOT$/mods/*/.claude-plugin/plugin.json"
       ],
       "outputs": [".next/**", "!.next/cache/**"],
       "env": ["SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL"],
@@ -19,7 +23,11 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/plugins/*/skills/**",
         "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
-        "$TURBO_ROOT$/.release-please-manifest.json"
+        "$TURBO_ROOT$/.release-please-manifest.json",
+        "$TURBO_ROOT$/.claude-plugin/marketplace.json",
+        "$TURBO_ROOT$/mods/README.md",
+        "$TURBO_ROOT$/mods/package.json",
+        "$TURBO_ROOT$/mods/*/.claude-plugin/plugin.json"
       ]
     }
   }

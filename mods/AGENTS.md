@@ -64,7 +64,7 @@ Tests import from `claude-code/testing`. Write each case as `it('should …')`; 
 
 ## Releases
 
-The mods are the `mods` package in the root `release-please-config.json`: one version and tag for all of them (`mods` in `.release-please-manifest.json`, tags `mods-v<version>`), separate from the skills version. Only commits that touch `mods/` release them. When adding a mod, also add it to the root `.claude-plugin/marketplace.json`, add its `plugin.json` `$.version` to that package's `extra-files` (paths relative to `mods/`), and add its section and table row to `README.md`. Don't bump versions by hand. The per-mod `CHANGELOG.md` files are history from the earlier per-mod tags; new releases go to `mods/CHANGELOG.md`.
+The mods are the `mods` package in the root `release-please-config.json`: one version and tag for all of them (`mods` in `.release-please-manifest.json`, tags `mods-v<version>`), separate from the skills version. Only commits that touch `mods/` release them. When adding a mod, also add it to the root `.claude-plugin/marketplace.json`, add its `plugin.json` `$.version` to that package's `extra-files` (paths relative to `mods/`), and add its section and table row to `README.md`. The row's **Works in** is `Terminal and desktop`, `Terminal only` or `Desktop only`, by where the mod does its job; a mod that only shows less in one of them (as `git-status` and `token-weather` do in the desktop app) still counts as both. The directory site reads the table, so a row without it fails the site's build. Don't bump versions by hand. The per-mod `CHANGELOG.md` files are history from the earlier per-mod tags; new releases go to `mods/CHANGELOG.md`.
 
 ## Conventions
 
