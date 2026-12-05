@@ -2,13 +2,13 @@
 name: security
 description: Use when auditing security, checking for vulnerabilities, scanning for secrets, or reviewing dependencies. Dependency CVEs, git-history secret scanning, pre-commit hardening, and a full-repo OWASP audit.
 license: MIT
-allowed-tools: Read Glob Grep Edit Bash(gitleaks *) Bash(trufflehog *) Bash(nub *) Bash(pnpm *) Bash(npm *) Bash(yarn *) Bash(bun *) Bash(pip-audit *) Bash(govulncheck *) Bash(go *)
+allowed-tools: Read Glob Grep Edit Write Bash(gitleaks *) Bash(trufflehog *) Bash(nub *) Bash(pnpm *) Bash(npm *) Bash(yarn *) Bash(bun *) Bash(pip-audit *) Bash(govulncheck *) Bash(go *) Bash(cargo audit *)
 model: sonnet
 effort: high
 context: fork
 agent: general-purpose
 argument-hint: "[scope] [audit|fix]"
-compatibility: Audit is language-agnostic (OWASP); dependency auditing detects the ecosystem (npm/pnpm/yarn/bun, pip-audit, govulncheck); the hardening setup wires a secret scanner (GitLeaks default) into a pre-commit hook — Husky + lint-staged is the JS/TS path
+compatibility: Audit is language-agnostic (OWASP); dependency auditing detects the ecosystem (npm/pnpm/yarn/bun, pip-audit, govulncheck, cargo audit); the hardening setup wires a secret scanner (GitLeaks default) into a pre-commit hook — Husky + lint-staged is the JS/TS path
 metadata:
   short-description: Repo security posture — deps, history, hardening, OWASP.
 ---

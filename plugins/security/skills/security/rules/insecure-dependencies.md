@@ -1,10 +1,10 @@
 ---
 title: Insecure Dependencies
 impact: HIGH
-tags: dependencies, audit, npm, pnpm, yarn, bun, pip, go, vulnerabilities
+tags: dependencies, audit, npm, pnpm, yarn, bun, pip, go, rust, cargo, vulnerabilities
 ---
 
-**Rule**: Check for known vulnerabilities in project dependencies. Use the auditor for the project's ecosystem — detect the language from its manifest (`package.json` / `pyproject.toml` / `go.mod`) and run the matching tool. Auditing only npm on a Python or Go project silently misses CVEs.
+**Rule**: Check for known vulnerabilities in project dependencies. Use the auditor for the project's ecosystem — detect the language from its manifest (`package.json` / `pyproject.toml` / `go.mod` / `Cargo.toml`) and run the matching tool. Auditing only npm on a Python or Go project silently misses CVEs.
 
 ### How to Audit
 
@@ -29,6 +29,12 @@ pip-audit -r requirements.txt   # audit a requirements file
 ```bash
 govulncheck ./...   # reports only vulnerabilities reachable from your code
 go list -m -u all   # show available module updates
+```
+
+**Rust** — `cargo audit` (from the RustSec `cargo-audit` crate):
+
+```bash
+cargo audit   # checks Cargo.lock against the RustSec advisory database
 ```
 
 ### What to Check

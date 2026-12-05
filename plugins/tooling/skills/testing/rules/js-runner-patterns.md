@@ -18,7 +18,7 @@ tags: vitest, jest, node-test, mocking, setup, teardown, globals
 
 Match whichever runner the project already uses (see Config Detection below). Do not introduce a second runner.
 
-† **node:test module mocking is experimental.** `mock.module()` only works when Node is started with `--experimental-test-module-mocks` (e.g. `node --test --experimental-test-module-mocks`). Add that flag to the project's test command when generating module mocks, or avoid module-level mocks (prefer dependency injection or `mock.fn()`) so a plain `node --test` script doesn't fail.
+† **node:test module mocking is experimental.** `mock.module()` only works when Node is started with `--experimental-test-module-mocks` (e.g. `node --test --experimental-test-module-mocks`). Add that flag to the project's `test` script in `package.json` and run it through the package manager (e.g. `pnpm test`) when generating module mocks, or avoid module-level mocks (prefer dependency injection or `mock.fn()`) so a plain `node --test` script doesn't fail.
 
 ### Globals Mode
 

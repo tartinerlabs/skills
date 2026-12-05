@@ -48,7 +48,7 @@ If the project already uses an i18n library (`next-intl`, `react-i18next`, `vue-
 2. **Set up the resource** — one string catalog or message file in the platform's native format, English (or the project's development language) only
 3. **Fix in impact order** — CRITICAL first. Change only what international correctness needs; keep the existing design and behaviour
 4. **Never change persisted data semantics** (timestamp meaning, stored units) without an explicit migration the user has approved — propose it instead
-5. **Test** — add the deterministic tests from `rules/deterministic-tests.md`; build and run the suite, and report real results
+5. **Test** — add the deterministic tests from `rules/deterministic-tests.md`; run the project's build and test commands, or ask the user to, and report real results
 6. **Validate the UI** — pseudolocalisation, the longest text expansion, RTL, and the largest text size, using the tools in the platform guide
 
 End with what changed, what is still hardcoded and why, and any migration you proposed but did not apply.
