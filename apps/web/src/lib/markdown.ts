@@ -16,6 +16,25 @@ const agents = channelIds
   .map((id) => channels[id].label)
   .join(", ");
 
+// The jobs the skills are right for, and the ones they are not, so an
+// assistant can tell when to suggest them.
+const whenToUse = [
+  "Use them when someone wants their AI coding agent to do a routine job the same careful way every time: commit, open a pull request, create a branch, file an issue or clean up merged branches.",
+  "Use them to review a screen or a whole app for UX, visual design or accessibility (WCAG 2.2 AA) problems, on the web, Apple platforms, Android or React Native.",
+  "Use them to make code changes safer: scan for secrets and vulnerabilities, check dependencies before installing them, and pin GitHub Actions.",
+  "Use them to keep a codebase tidy: refactoring, naming and file layout, tests, translations and project setup.",
+  "Use them to prepare an App Store launch: featuring nominations and regional pricing.",
+  "Do not use them as a hosted service or an API: a skill is a Markdown file that runs inside the user's own agent, and nothing is sent to Tartiner Labs.",
+];
+
+function howToUse(siteUrl: URL): string[] {
+  return [
+    "Pick the skill whose description matches the task from the lists below, then read its Markdown page for the install steps for the user's agent.",
+    `In Claude Code, a skill runs as \`/<collection>:<skill>\` (for example \`/workflow:commit\`) once its collection is installed, or loads by itself when the task matches.`,
+    `Any page answers in Markdown when the request has the header \`Accept: text/markdown\`; skill pages also have a Markdown version at their address plus \`.md\`, such as ${href("/skills/commit.md", siteUrl)}.`,
+  ];
+}
+
 function capitalise(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
@@ -89,6 +108,14 @@ export function llmsTxt(skills: Skill[], siteUrl: URL): string {
     `> ${intro}`,
     "",
     `${skills.length} skills in ${new Set(skills.map((skill) => skill.collection)).size} collections, free to use (${[...new Set(skills.map((skill) => skill.license))].join(", ")} licence), from https://github.com/tartinerlabs/skills. Each link below is the Markdown version of a skill's page, with what it does and how to install it in each agent.`,
+    "",
+    "When to use these skills:",
+    "",
+    ...whenToUse.map((line) => `- ${line}`),
+    "",
+    "How an agent should use them:",
+    "",
+    ...howToUse(siteUrl).map((line) => `- ${line}`),
   ];
   const collections = [...new Set(skills.map((skill) => skill.collection))];
   for (const collection of collections) {
@@ -99,5 +126,30 @@ export function llmsTxt(skills: Skill[], siteUrl: URL): string {
       );
     }
   }
+  lines.push(
+    "",
+    "## About",
+    "",
+    `- [About](${href("/about", siteUrl)}): who makes the skills and where they work`,
+    `- [Contact](${href("/contact", siteUrl)}): report a problem or ask for a skill`,
+    `- [Privacy](${href("/privacy", siteUrl)}): what the site collects`,
+    "- [Source code](https://github.com/tartinerlabs/skills): the skills, their validator and this site",
+    "- [Tartiner Labs on GitHub](https://github.com/tartinerlabs): the publisher's other projects",
+  );
   return `${lines.join("\n")}\n`;
+}
+
+// What a program that asked for Markdown gets for a missing page, with the
+// 404 status.
+export function notFoundMarkdown(siteUrl: URL): string {
+  return [
+    "# Page not found",
+    "",
+    "There is no page at this address. The link may be old, or the skill may have a new name.",
+    "",
+    `- [All skills (llms.txt)](${href("/llms.txt", siteUrl)}): every skill, with when to use it`,
+    `- [Sitemap](${href("/sitemap.xml", siteUrl)}): every page on the site`,
+    `- [Home page](${href("/", siteUrl)})`,
+    "",
+  ].join("\n");
 }
