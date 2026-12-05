@@ -1,5 +1,12 @@
 {
   "skills": {
+    "next-performance": {
+      "commit": "51b0760161feed544c10b83d4b4400088b159745",
+      "computedHash": "2fb210201ecac38fa78da58ddeab7df296212f9522426ab4f69a010521c33123",
+      "skillPath": "skills/next-performance/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
     "portless": {
       "commit": "27b052a7922422877165df326464f51bdd7cddf3",
       "computedHash": "e2feef73cf718a7f367847d3cbc3e6be417a66fe1131b73fc694f1e87bdcf32d",
