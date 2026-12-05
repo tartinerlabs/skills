@@ -33,7 +33,11 @@ jobs:
         with:
           cache: true
 
+      # HeroUI Pro's post-install step downloads the site's chart components
+      # with this token. Forks get no secrets, so their site build fails.
       - run: pnpm install --frozen-lockfile
+        env:
+          HEROUI_AUTH_TOKEN: ${{ secrets.HEROUI_AUTH_TOKEN }}
 
       # Skipped until the TURBO_TEAM repository variable and the Vercel OIDC
       # policy exist, and on forks, which get no OIDC token. Turborepo then

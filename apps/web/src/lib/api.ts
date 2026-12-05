@@ -343,7 +343,7 @@ export function openApiDocument(siteUrl: URL) {
         },
         Metrics: {
           type: "object",
-          required: ["installs", "copies", "repo"],
+          required: ["installs", "copies", "weekly", "repo"],
           properties: {
             installs: {
               type: "object",
@@ -359,6 +359,23 @@ export function openApiDocument(siteUrl: URL) {
               },
               description:
                 "Copies of the install steps per skill name, then per agent.",
+            },
+            weekly: {
+              type: "array",
+              description:
+                "Copies of any install steps in each of the last twelve full weeks, oldest first.",
+              items: {
+                type: "object",
+                required: ["week", "copies"],
+                properties: {
+                  week: {
+                    type: "string",
+                    format: "date",
+                    description: "The day the week starts.",
+                  },
+                  copies: { type: "integer", minimum: 0 },
+                },
+              },
             },
             repo: {
               oneOf: [

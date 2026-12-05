@@ -17,6 +17,8 @@ savePrefix: ""
 minimumReleaseAge: 1440
 
 allowBuilds:
+  "@heroui-pro/react": true
+  "@zowe/secrets-for-zowe-sdk": false
   core-js: false
 
 permissions:

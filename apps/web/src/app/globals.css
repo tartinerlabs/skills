@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "@heroui/styles";
+/* HeroUI Pro: only the charts the stats use. They read the tokens below. */
+@import "@heroui-pro/react/css/components/area-chart.css";
+@import "@heroui-pro/react/css/components/bar-chart.css";
+@import "@heroui-pro/react/css/components/chart-tooltip.css";
 
 /*
  * Tartiner Labs tokens, mapped onto HeroUI v3's theme variables, with the v3
@@ -305,6 +309,22 @@
     background: var(--ink);
     color: var(--ink-foreground);
   }
+}
+
+/* HeroUI Pro sets chart axis text at 10px, below the site's smallest text.
+   The names beside the bars are labels, so they take the text colour. */
+.area-chart
+  .recharts-cartesian-axis-tick-labels
+  .recharts-cartesian-axis-tick-value,
+.bar-chart
+  .recharts-cartesian-axis-tick-labels
+  .recharts-cartesian-axis-tick-value {
+  font-size: 0.75rem;
+}
+
+.bar-chart .recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value {
+  font-size: 0.8125rem;
+  fill: var(--foreground) !important;
 }
 
 @layer base {

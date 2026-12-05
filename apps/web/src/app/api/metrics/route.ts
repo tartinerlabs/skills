@@ -12,6 +12,8 @@ import {
   toCopyCounts,
   toInstallCounts,
   toRelease,
+  toWeeklyCopies,
+  type WeekCopies,
 } from "@/lib/metrics";
 
 // The pages are prerendered from the skill files at build time, so the counts
@@ -105,6 +107,46 @@ async function getCopyCounts(): Promise<CopyCounts> {
   }
 }
 
+// Copies of any install steps (skills, plugins and mods alike) in each of the
+// last twelve full weeks. The week still running is left out, so the last
+// point never reads as a drop.
+async function getWeeklyCopies(): Promise<WeekCopies[]> {
+  "use cache";
+  cacheLife("max");
+
+  const key = process.env.POSTHOG_PERSONAL_API_KEY;
+  const project = process.env.POSTHOG_PROJECT_ID;
+  if (!key || !project) {
+    return [];
+  }
+  const host = process.env.POSTHOG_API_HOST || "https://us.posthog.com";
+  try {
+    const response = await fetch(`${host}/api/projects/${project}/query/`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        query: {
+          kind: "HogQLQuery",
+          query:
+            "SELECT toString(toDate(toStartOfWeek(timestamp))) AS week, count() FROM events WHERE event = 'install_command_copied' AND timestamp >= toStartOfWeek(now()) - INTERVAL 12 WEEK AND timestamp < toStartOfWeek(now()) GROUP BY week ORDER BY week LIMIT 100",
+        },
+      }),
+      signal: AbortSignal.timeout(timeout),
+    });
+    if (!response.ok) {
+      console.warn(`PostHog weekly copies: HTTP ${response.status}`);
+      return [];
+    }
+    return toWeeklyCopies(await response.json());
+  } catch (error) {
+    console.warn("PostHog weekly copies:", error);
+    return [];
+  }
+}
+
 // The requests carry a short-lived installation token for the `github/skills`
 // connector, which Vercel Connect issues against the deployment's OIDC token,
 // rather than sharing the 60-an-hour limit for unauthenticated requests.
@@ -137,10 +179,11 @@ async function getRepoStats(): Promise<RepoStats | null> {
 }
 
 export async function GET() {
-  const [installs, copies, repo] = await Promise.all([
+  const [installs, copies, weekly, repo] = await Promise.all([
     getInstallCounts(),
     getCopyCounts(),
+    getWeeklyCopies(),
     getRepoStats(),
   ]);
-  return json({ installs, copies, repo } satisfies Metrics);
+  return json({ installs, copies, weekly, repo } satisfies Metrics);
 }

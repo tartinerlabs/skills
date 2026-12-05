@@ -157,7 +157,7 @@ export const infoPages = {
       {
         heading: "Hosting and other services",
         paragraphs: [
-          "The site is hosted on Vercel, which, like any web host, processes your IP address and browser details to deliver pages and keeps short-lived request logs. The install counts, GitHub stars and latest release shown on the pages are fetched by our server from skills.sh and GitHub, so your browser does not contact those services until you follow a link to them. The copy counts on skill pages are totals our server reads from PostHog, with nothing about any one visitor.",
+          "The site is hosted on Vercel, which, like any web host, processes your IP address and browser details to deliver pages and keeps short-lived request logs. The install counts, GitHub stars and latest release shown on the pages are fetched by our server from skills.sh and GitHub, so your browser does not contact those services until you follow a link to them. The copy counts on skill pages and the stats page (per skill, per agent and per week) are totals our server reads from PostHog, with nothing about any one visitor.",
         ],
         links: [
           {
