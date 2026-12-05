@@ -108,8 +108,8 @@ async function writeManifest({ slug, url, alt, prompt }: Publish) {
 
 // Resolves once the store's public address serves the manifest with this
 // entry, which is what the next build reads. After an overwrite the Blob CDN
-// can keep the old copy for up to a minute; a build that read it would
-// prerender without the new picture. Until then the step asks to be retried,
+// can keep the old copy for up to a minute; a site that read it would
+// cache the manifest without the new picture. Until then the step asks to be retried,
 // so the workflow waits on the retry without holding compute.
 async function manifestIsLive({ slug, url, alt }: Publish): Promise<void> {
   "use step";
@@ -130,26 +130,32 @@ async function manifestIsLive({ slug, url, alt }: Publish): Promise<void> {
   }
 }
 // Nine checks over 80 seconds, past the minute the CDN may take. When they
-// run out the publish fails and no redeploy starts.
+// run out the publish fails and the site is not refreshed.
 manifestIsLive.maxRetries = 8;
 
-async function triggerRedeploy(): Promise<"started" | "needed"> {
+// Asks the production site to read the manifest again, signed with this
+// project's own Vercel OIDC token, so no secret is involved. Off Vercel there
+// is no production address to call, and the site keeps its cached copy.
+async function refreshSite(): Promise<"started" | "needed"> {
   "use step";
-  const hook = process.env.MODS_DEPLOY_HOOK_URL;
-  if (!hook) {
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (!host) {
     return "needed";
   }
-  const response = await fetch(hook, { method: "POST" });
+  const { getVercelOidcToken } = await import("@vercel/oidc");
+  const response = await fetch(`https://${host}/api/revalidate/mods`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${await getVercelOidcToken()}` },
+  });
   if (!response.ok) {
-    // The hook URL is a secret, so only the status goes in the error.
-    throw new Error(`The deploy hook answered HTTP ${response.status}.`);
+    throw new Error(`The site answered HTTP ${response.status}.`);
   }
   return "started";
 }
 
 export default defineWorkflowTool({
   description:
-    "Publish a draft as a mod's illustration: write it into the site's manifest, then redeploy the site. Only for a URL that draw-illustration returned in this conversation and that passed every check.",
+    "Publish a draft as a mod's illustration: write it into the site's manifest, then have the site read it again. Only for a URL that draw-illustration returned in this conversation and that passed every check.",
   inputSchema: z.object({
     slug: z.string().regex(/^[\w-]+$/),
     url: z.string().url(),
@@ -166,16 +172,16 @@ export default defineWorkflowTool({
     "use workflow";
     await writeManifest(input);
     await manifestIsLive(input);
-    const redeploy = await triggerRedeploy();
+    const refresh = await refreshSite();
     return {
       slug: input.slug,
       url: input.url,
       published: true,
-      redeploy,
+      refresh,
       note:
-        redeploy === "started"
-          ? "The site is redeploying with the new picture."
-          : "MODS_DEPLOY_HOOK_URL is not set: redeploy the site to show the new picture.",
+        refresh === "started"
+          ? "The site shows the new picture once its pages regenerate, usually on the second visit."
+          : "This agent is not running on Vercel, so the site was not told: redeploy the site to show the new picture.",
     };
   },
 });

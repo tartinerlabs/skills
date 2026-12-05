@@ -11,8 +11,7 @@ const draft = {
 
 // Starts from a draft that passed its checks, so no image is drawn or
 // fetched, and checks the publish runs straight away instead of parking on
-// the person. Both tools are stubbed, so nothing touches Blob or the deploy
-// hook.
+// the person. Both tools are stubbed, so nothing touches Blob or the site.
 export default defineEval({
   description: "A draft that passed its checks is published without waiting.",
   async test(t) {
@@ -31,7 +30,7 @@ export default defineEval({
               slug: draft.slug,
               url: draft.url,
               published: true,
-              redeploy: "started",
+              refresh: "started",
             },
           },
         },

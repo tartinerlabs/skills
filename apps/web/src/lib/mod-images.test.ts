@@ -5,9 +5,10 @@ import {
   illustrationPrompt,
   illustrationStyle,
   isIllustrationPathname,
+  modImagesHost,
+  modImageViews,
   parseModImages,
   readIllustrationSubject,
-  readModImageViews,
   readModSlugs,
 } from "./mod-images";
 
@@ -64,18 +65,36 @@ test("parseModImages gives nothing for a non-object", () => {
   assert.deepEqual(parseModImages([entry]), {});
 });
 
-test("readModImageViews reads only url and alt, and nothing from bad input", () => {
-  assert.deepEqual(readModImageViews(undefined), {});
-  assert.deepEqual(readModImageViews(""), {});
-  assert.deepEqual(readModImageViews("{not json"), {});
-  assert.deepEqual(readModImageViews("[]"), {});
+test("modImagesHost is the public store's address, or nothing without a store", () => {
+  assert.equal(
+    modImagesHost("store_AbC123"),
+    "abc123.public.blob.vercel-storage.com",
+  );
+  assert.equal(
+    modImagesHost("abc123"),
+    "abc123.public.blob.vercel-storage.com",
+  );
+  assert.equal(modImagesHost(undefined), null);
+  assert.equal(modImagesHost("not a store"), null);
+});
+
+test("modImageViews keeps url and alt of the store's own mod images only", () => {
+  const host = "abc.public.blob.vercel-storage.com";
+  assert.deepEqual(modImageViews(undefined, host), {});
+  assert.deepEqual(modImageViews([], host), {});
   assert.deepEqual(
-    readModImageViews(
-      JSON.stringify({
+    modImageViews(
+      {
         "git-status": entry,
         "no-url": { alt: "x" },
-        "plain-http": { url: "http://example.com/a.webp", alt: "x" },
-      }),
+        "other-store": {
+          ...entry,
+          url: "https://xyz.public.blob.vercel-storage.com/mods/a-0123456789ab.webp",
+        },
+        "other-folder": { ...entry, url: `https://${host}/drafts/a.webp` },
+        "with-query": { ...entry, url: `${entry.url}?v=2` },
+      },
+      host,
     ),
     { "git-status": { url: entry.url, alt: entry.alt } },
   );

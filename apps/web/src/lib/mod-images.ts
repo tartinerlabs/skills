@@ -107,7 +107,7 @@ function isText(value: unknown): value is string {
   return typeof value === "string" && value.length > 0;
 }
 
-// A manifest as read from Blob or the build: entries that are not well
+// A manifest as read from Blob: entries that are not well
 // formed are dropped, and anything that is not an object gives none.
 export function parseModImages(input: unknown): ModImages {
   if (input === null || typeof input !== "object" || Array.isArray(input)) {
@@ -137,28 +137,32 @@ export function parseModImages(input: unknown): ModImages {
   return images;
 }
 
-// The slug → image map the pages read, set at build by next.config.ts in
-// `MOD_IMAGES` (only url and alt, as JSON). Missing or unreadable means no
-// images.
-export function readModImageViews(
-  json: string | undefined,
+// The cache tag on the pages' read of the manifest. A publish revalidates it.
+export const modImagesTag = "mod:images";
+
+// The host of the public Blob store the agent publishes to, from the
+// `BLOB_STORE_ID` that connecting the store sets (`store_…`). A public store
+// answers at its ID, lowercased and without the prefix.
+export function modImagesHost(storeId: string | undefined): string | null {
+  const store = /^(?:store_)?([a-z0-9]+)$/i.exec(storeId ?? "")?.[1];
+  return store ? `${store.toLowerCase()}.public.blob.vercel-storage.com` : null;
+}
+
+// The slug → image map the pages read, from a manifest: only url and alt, and
+// only images under mods/ on the store's own host, which is all that
+// `images.remotePatterns` in next.config.ts allows. Any other URL would make
+// next/image throw in development and answer 400 in production.
+export function modImageViews(
+  manifest: unknown,
+  host: string,
 ): Record<string, ModImageView> {
-  if (!json) {
-    return {};
-  }
-  let input: unknown;
-  try {
-    input = JSON.parse(json);
-  } catch {
-    return {};
-  }
-  if (input === null || typeof input !== "object" || Array.isArray(input)) {
-    return {};
-  }
   const views: Record<string, ModImageView> = {};
-  for (const [slug, entry] of Object.entries(input)) {
-    const { url, alt } = (entry ?? {}) as Record<string, unknown>;
-    if (isText(url) && url.startsWith("https://") && isText(alt)) {
+  for (const [slug, { url, alt }] of Object.entries(parseModImages(manifest))) {
+    if (!URL.canParse(url)) {
+      continue;
+    }
+    const { hostname, pathname, search } = new URL(url);
+    if (hostname === host && pathname.startsWith("/mods/") && search === "") {
       views[slug] = { url, alt };
     }
   }

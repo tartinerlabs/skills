@@ -2,6 +2,14 @@ import "server-only";
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { cacheLife, cacheTag } from "next/cache";
+import {
+  type ModImageView,
+  manifestPathname,
+  modImagesHost,
+  modImagesTag,
+  modImageViews,
+} from "./mod-images";
 
 // Reads the Claude Code mods straight from the repository at build time: the
 // marketplace says which mods ship and in what order, each mod's plugin.json
@@ -227,4 +235,36 @@ export function modInstallCommands(name: string): string[] {
     "claude plugin marketplace add tartinerlabs/skills",
     `claude plugin install ${name}@tartinerlabs`,
   ];
+}
+
+// The published mod illustrations, from the manifest in the public Blob
+// store. The pages stay prerendered: the read is cached, and a publish
+// revalidates its tag (see /api/revalidate/mods), so a new picture shows
+// without a redeploy. The read is a plain request for a public file and
+// needs no Blob credentials. Without a store or a manifest the mods show no
+// image: a missing or broken one must never fail a build or `next dev`.
+export async function getModImages(): Promise<Record<string, ModImageView>> {
+  "use cache";
+  cacheLife("max");
+  cacheTag(modImagesTag);
+
+  const host = modImagesHost(process.env.BLOB_STORE_ID);
+  if (!host) {
+    return {};
+  }
+  const source = `https://${host}/${manifestPathname}`;
+  try {
+    const response = await fetch(source, { signal: AbortSignal.timeout(5000) });
+    // Nothing is published yet.
+    if (response.status === 404) {
+      return {};
+    }
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return modImageViews(await response.json(), host);
+  } catch (error) {
+    console.warn(`Mod images: no manifest read from ${source} (${error}).`);
+    return {};
+  }
 }
