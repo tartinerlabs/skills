@@ -128,7 +128,18 @@ Agents invoke skills autonomously with an isolated worktree. The `deps-hardening
 
 ## Installation
 
-### [Claude Code Plugin](https://docs.anthropic.com/en/docs/claude-code/plugins)
+Every channel except skills.sh installs a whole collection — installing `workflow` brings in all six of its skills. skills.sh installs one skill at a time. The directory site reads the same steps from [`apps/web/src/lib/channels.ts`](apps/web/src/lib/channels.ts); change both together.
+
+### [Claude App](https://claude.com/docs/cowork/guide/plugins)
+
+No terminal needed. In the Claude desktop app:
+
+1. Open **Customize**, then **Plugins**
+2. Select **Add marketplace** and enter `tartinerlabs/skills`
+3. Find `workflow`, `quality`, `security`, `tooling`, and/or `design` and select **Install**
+4. Start a new chat and ask for what you need — Claude uses a skill when it fits
+
+### [Claude Code Plugin](https://code.claude.com/docs/en/discover-plugins)
 
 Add the marketplace, then install the collections you need:
 
@@ -144,24 +155,28 @@ claude plugin install design@tartinerlabs
 
 The same marketplace lists the Claude Code mods in [`mods/`](mods/README.md) — live panes, prompt bands, status line entries, toasts, and tool-call hooks — each installable as `<mod>@tartinerlabs`.
 
-### Codex Plugin
+### [Codex Plugin](https://developers.openai.com/codex/plugins/build)
 
-This repository includes repo-scoped Codex plugin metadata in `plugins/<collection>/.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`. Codex reads each collection's root [Agent Plugins](https://agent-plugins.org) `plugin.json` first and layers the `.codex-plugin` manifest on top.
+Add the marketplace, then install the collections you need, and start a new Codex session so it loads the skills:
 
-To use it in Codex:
+```bash
+codex plugin marketplace add tartinerlabs/skills
 
-1. Open this repository in Codex
-2. Restart Codex if needed so it reloads the repo marketplace
-3. Open the plugin directory and install `workflow`, `quality`, `security`, `tooling`, and/or `design` from the repo marketplace
+codex plugin add workflow@tartinerlabs
+codex plugin add quality@tartinerlabs
+codex plugin add security@tartinerlabs
+codex plugin add tooling@tartinerlabs
+codex plugin add design@tartinerlabs
+```
 
-### Cursor Plugin
+Codex reads the marketplace from `.agents/plugins/marketplace.json`, then each collection's root [Agent Plugins](https://agent-plugins.org) `plugin.json` with the `.codex-plugin/plugin.json` manifest layered on top. In a checkout of this repository, Codex also offers the collections from the repo marketplace in its plugin directory.
 
-This repository includes Cursor plugin metadata in `plugins/<collection>/.cursor-plugin/plugin.json` and a repo-scoped marketplace at `.cursor-plugin/marketplace.json`.
+### [Cursor Plugin](https://cursor.com/docs/plugins)
 
-To use it in Cursor:
+Cursor reads the repo marketplace at `.cursor-plugin/marketplace.json` and each collection's `plugins/<collection>/.cursor-plugin/plugin.json`. To install:
 
-1. Open this repository in Cursor
-2. Install `workflow`, `quality`, `security`, `tooling`, and/or `design` from the repo marketplace
+1. Open **Customize**, choose **From GitHub Repository**, and paste `https://github.com/tartinerlabs/skills`
+2. Find `workflow`, `quality`, `security`, `tooling`, and/or `design`, select **Install**, and choose project or user scope
 
 For a local plugin-directory install, symlink each collection plugin — not the repository root. Cursor loads `plugin.json` from the symlink target, and the plugins live under `plugins/<collection>/`:
 
@@ -188,7 +203,21 @@ opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/tooling'
 opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/design'
 ```
 
-OpenCode needs the ref before `::path:` — the form without one fails to install. To pin a release, swap `main` for a tag from v2.0.0 onward, the first release to include these plugins. The plugins register skills only; the `deps-hardening`, `ux-audit`, `visual-audit`, and `a11y-audit` agents are Claude Code-only.
+OpenCode needs the ref before `::path:` — the form without one fails to install. To pin a release, swap `main` for a tag from v2.0.0 onward, the first release to include these plugins. The plugins register skills only; the `deps-hardening`, `ux-audit`, `visual-audit`, and `a11y-audit` agents are Claude Code-only. Load an installed skill in OpenCode with `@<skill>`, e.g. `@commit`.
+
+### [Antigravity](https://antigravity.google/docs/plugins) Plugin
+
+Each collection carries an Antigravity manifest at `plugins/<collection>/.antigravity-plugin/plugin.json`. The Antigravity CLI installs a plugin from a local directory, so clone the repository and install the collections you need, then start a new conversation so Antigravity loads the skills:
+
+```bash
+git clone https://github.com/tartinerlabs/skills.git
+
+agy plugin install ./skills/plugins/workflow
+agy plugin install ./skills/plugins/quality
+agy plugin install ./skills/plugins/security
+agy plugin install ./skills/plugins/tooling
+agy plugin install ./skills/plugins/design
+```
 
 ### [Skills](https://skills.sh)
 
