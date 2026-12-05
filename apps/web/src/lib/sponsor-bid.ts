@@ -1,6 +1,8 @@
-// A sponsor bid is a public GitHub issue: the /sponsor form's Server Action
-// checks the fields, then sends the browser to a prefilled new issue. The
-// site stores nothing.
+// A sponsor bid or booking is a public GitHub issue: the /sponsor form's
+// Server Action checks the fields, then sends the browser to a prefilled new
+// issue. The site stores nothing. A booking takes the month at the fixed
+// price once confirmed, and bidding for that month closes; a bid already at
+// that price or more beats it.
 
 const newIssueUrl = "https://github.com/tartinerlabs/skills/issues/new";
 const urlLimit = 200;
@@ -28,15 +30,20 @@ function field(value: FormDataEntryValue | null): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+// "intent" is the button pressed: "book" books at the fixed price, anything
+// else is a bid.
 export function bidIssue(
   fields: {
+    intent: FormDataEntryValue | null;
     url: FormDataEntryValue | null;
     line: FormDataEntryValue | null;
     bid: FormDataEntryValue | null;
   },
-  minimumBid: number,
+  prices: { minimumBid: number; bookingPrice: number },
   now: Date,
 ): BidState | { href: string } {
+  const booking = fields.intent === "book";
+  const { minimumBid, bookingPrice } = prices;
   const errors: Record<string, string> = {};
 
   const url = field(fields.url);
@@ -55,8 +62,11 @@ export function bidIssue(
     errors.line = `Write one line, up to ${lineLimit} characters.`;
   }
 
-  const bid = Number(field(fields.bid));
-  if (!Number.isInteger(bid) || bid < minimumBid || bid > bidLimit) {
+  const amount = booking ? bookingPrice : Number(field(fields.bid));
+  if (
+    !booking &&
+    (!Number.isInteger(amount) || amount < minimumBid || amount > bidLimit)
+  ) {
     errors.bid = `Bid whole dollars, at least $${minimumBid}.`;
   }
 
@@ -72,14 +82,18 @@ export function bidIssue(
     };
   }
 
-  const title = `Sponsor bid: ${product.host} — $${bid}`;
+  const title = `Sponsor ${booking ? "booking" : "bid"}: ${product.host} — $${amount}`;
   const body = [
     `- **Month:** ${biddingMonth(now)}`,
     `- **Product URL:** ${product.href}`,
     `- **Line:** ${line}`,
-    `- **Bid:** $${bid} a month`,
+    booking
+      ? `- **Booking:** $${amount} a month, the fixed price`
+      : `- **Bid:** $${amount} a month`,
     "",
-    "Bids are public. We reply on this issue to approve the bid and, if it wins, to send the invoice.",
+    booking
+      ? `Bookings are public. We reply on this issue to confirm the booking and send the invoice; once confirmed, the month is yours and bidding for it closes. If a bid of $${amount} or more is already in, the bid wins and the booking is declined.`
+      : "Bids are public. We reply on this issue to approve the bid and, if it wins, to send the invoice.",
   ].join("\n");
   return {
     href: `${newIssueUrl}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,

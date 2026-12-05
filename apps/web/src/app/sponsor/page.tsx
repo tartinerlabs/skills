@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SponsorBidForm } from "@/components/sponsor-bid-form";
 import { SponsorSlotPreview } from "@/components/sponsor-slot";
-import { getSponsor, sponsorMinimumBid } from "@/lib/sponsor";
+import {
+  getSponsor,
+  sponsorBookingPrice,
+  sponsorMinimumBid,
+} from "@/lib/sponsor";
 
 // The sponsor comes from a flag read at build time, so the page is static.
 export const ensureStatic = "navigation";
@@ -10,25 +14,29 @@ export const ensureStatic = "navigation";
 export const metadata: Metadata = {
   title: "Sponsor the directory",
   description:
-    "One quiet sponsor slot on the skills directory, one month at a time. Bid in public on GitHub; you pay only if you win.",
+    "One quiet sponsor slot on the skills directory, one month at a time. Bid in public on GitHub, or book the month outright at a fixed price.",
   alternates: { canonical: "/sponsor" },
 };
 
 const bidsUrl =
-  "https://github.com/tartinerlabs/skills/issues?q=is%3Aissue+%22Sponsor+bid%22";
+  "https://github.com/tartinerlabs/skills/issues?q=is%3Aissue+%28%22Sponsor+bid%22+OR+%22Sponsor+booking%22%29";
 
 const steps = [
   {
     title: "Bid by the 25th",
-    text: "Bids are open until the 25th of each month for the month after. You can raise your bid until then.",
+    text: `Bids are open until the 25th of each month for the month after, from $${sponsorMinimumBid} a month. You can raise your bid until then, or until the month is booked.`,
   },
   {
     title: "The highest approved bid wins",
-    text: "We only approve tools for people building with agents. If the top bid is not a fit, the next one wins.",
+    text: "We only approve tools for people building with agents, for bids and bookings alike. If the top bid is not a fit, the next one wins.",
   },
   {
-    title: "Paid only if you win",
-    text: "We send an invoice once the month is decided. Nothing is charged to bid.",
+    title: "Or book it outright",
+    text: `$${sponsorBookingPrice} a month takes the month once we confirm it, and bidding for that month closes. If a bid of $${sponsorBookingPrice} or more is already in, the bid wins and the booking is declined.`,
+  },
+  {
+    title: "Paid only once the month is yours",
+    text: "We send an invoice once the month is decided, or once a booking is confirmed. Nothing is charged to bid.",
   },
   {
     title: "Shown for the whole month",
@@ -121,11 +129,14 @@ export default async function Page() {
         className="flex max-w-[720px] flex-col gap-4"
       >
         <h2 id="bid-heading" className="type-path m-0 text-muted">
-          /bid
+          /bid or book
         </h2>
-        <SponsorBidForm minimumBid={sponsorMinimumBid} />
+        <SponsorBidForm
+          minimumBid={sponsorMinimumBid}
+          bookingPrice={sponsorBookingPrice}
+        />
         <a href={bidsUrl} className="link-mark type-cta self-start">
-          See the bids <span aria-hidden="true">→</span>
+          See the bids and bookings <span aria-hidden="true">→</span>
         </a>
       </section>
     </main>

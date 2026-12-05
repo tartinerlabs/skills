@@ -15,8 +15,10 @@ export type Sponsor = {
   logo?: string;
 };
 
-// US dollars per month.
+// US dollars per month: the lowest bid, and the fixed price that books a
+// month without bidding.
 export const sponsorMinimumBid = 100;
+export const sponsorBookingPrice = 300;
 
 const flagKey = "sponsor";
 
