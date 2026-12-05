@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@heroui/styles";
+@import "@heroui-pro/react/css";
 
 /*
  * Tartiner Labs tokens, mapped onto HeroUI v3's theme variables, with the v3
@@ -81,6 +82,9 @@
   --overlay-shadow:
     0 4px 16px 0 rgba(0, 0, 0, 0.08), 0 8px 24px 0 rgba(0, 0, 0, 0.09);
   --field-shadow: 0 1px 0 oklch(0.88 0.01 240);
+
+  /* Charts draw their single series in ink; the accent stays a brand mark */
+  --chart-1: var(--foreground);
 }
 
 [data-theme="dark"] {
@@ -144,6 +148,9 @@
   --overlay-shadow:
     0 4px 16px 0 rgba(0, 0, 0, 0.3), 0 8px 24px 0 rgba(0, 0, 0, 0.4);
   --field-shadow: 0 1px 0 oklch(0.28 0.014 250);
+
+  /* Charts draw their single series in ink; the accent stays a brand mark */
+  --chart-1: var(--foreground);
 }
 
 :root {
