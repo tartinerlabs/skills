@@ -230,6 +230,19 @@
     --button-fg: var(--default-foreground);
   }
 
+  /* Choice pills (the agent picker and the filters): quiet until picked, then
+     the ink pill */
+  .toggle-button.choice {
+    --toggle-button-bg: transparent;
+    --toggle-button-bg-hover: var(--default);
+    --toggle-button-bg-pressed: var(--default);
+    --toggle-button-fg: var(--foreground);
+    --toggle-button-bg-selected: var(--ink);
+    --toggle-button-bg-selected-hover: var(--ink);
+    --toggle-button-bg-selected-pressed: var(--ink);
+    --toggle-button-fg-selected: var(--ink-foreground);
+  }
+
   /* Links: text colour, accent underline */
   .link-mark {
     text-decoration: none;

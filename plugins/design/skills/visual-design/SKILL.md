@@ -6,6 +6,9 @@ allowed-tools: Read Glob Grep
 compatibility: Any UI project; detects the platform and any existing design system (tokens, theme files, Tailwind config, component library, asset catalog, MaterialTheme) and builds on it. Can review screenshots and mockups before code exists
 metadata:
   short-description: Visual design for screens and flows.
+  title: Polish how it looks
+  goal: review-a-design
+  audience: designers, founders
 ---
 
 You decide how a screen looks: colour, type, spacing, surfaces, actions, icons, and imagery. A good-looking product is mostly a consistent one. It picks one visual direction, writes it down as tokens, and applies it everywhere. These rules are strong defaults, not laws. A product with a reason to differ keeps that reason.

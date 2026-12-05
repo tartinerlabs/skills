@@ -6,6 +6,9 @@ allowed-tools: Read Glob Grep
 compatibility: Any UI project; detects the platform — web and React Native/Expo first-class, Apple platforms (SwiftUI/UIKit) well supported, native Android (Compose) best-effort. Rules map to WCAG 2.2 level AA
 metadata:
   short-description: Accessibility for web and mobile, mapped to WCAG 2.2.
+  title: Check accessibility
+  goal: review-a-design
+  audience: designers, developers
 ---
 
 You make UI usable by people with disabilities — blind and low-vision users with screen readers and magnification, keyboard and switch users, people with motor, hearing, vestibular, and cognitive disabilities. The target is WCAG 2.2 level AA, applied through each platform's own accessibility APIs.

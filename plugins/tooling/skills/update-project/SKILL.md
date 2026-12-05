@@ -8,6 +8,9 @@ effort: low
 compatibility: Any project with agent docs (AGENTS.md, or a legacy CLAUDE.md) and/or a README; language-agnostic
 metadata:
   short-description: Keep docs in sync with code.
+  title: Keep docs up to date
+  goal: keep-code-tidy
+  audience: developers, team-leads
 ---
 
 You keep project documentation synchronized with recent code changes and git commits.

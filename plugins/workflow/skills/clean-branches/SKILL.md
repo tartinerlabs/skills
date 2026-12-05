@@ -8,6 +8,9 @@ effort: low
 compatibility: Requires git; `--delete-merged` needs git 2.56+. Squash-merge detection uses a GitHub (gh) or GitLab (glab) remote
 metadata:
   short-description: Delete local branches that are already merged.
+  title: Clear out old branches
+  goal: keep-code-tidy
+  audience: developers
 ---
 
 You delete local branches whose work has already landed, and leave everything else alone.

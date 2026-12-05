@@ -1,0 +1,389 @@
+"use client";
+
+import {
+  Button,
+  Kbd,
+  Label,
+  ListBox,
+  SearchField,
+  Select,
+  ToggleButton,
+  ToggleButtonGroup,
+} from "@heroui/react";
+import {
+  type Audience,
+  audiences,
+  type Goal,
+  goals,
+} from "@repo/validate-skills/catalog";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
+import { AgentPicker, agentNote, useAgent } from "@/components/agent-picker";
+import { channels } from "@/lib/channels";
+import {
+  audienceCounts,
+  audienceLabels,
+  audienceText,
+  type DirectoryItem,
+  filterItems,
+  goalCounts,
+  goalLabels,
+  minInstallsShown,
+  type Sort,
+  sortItems,
+  sortLabels,
+  sorts,
+} from "@/lib/directory";
+
+const suggestUrl =
+  "https://github.com/tartinerlabs/skills/issues/new?template=feature_request.md&title=Skill+idea%3A+";
+
+const allGoals = "all";
+
+function pad(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
+function isSort(value: unknown): value is Sort {
+  return sorts.some((sort) => sort === value);
+}
+
+function isGoal(value: unknown): value is Goal {
+  return goals.some((goal) => goal === value);
+}
+
+// Typing "/" anywhere but a text field jumps to search.
+function useSlashToFocus(target: React.RefObject<HTMLInputElement | null>) {
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (
+        event.key !== "/" ||
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const from = event.target;
+      if (
+        from instanceof HTMLElement &&
+        (from.isContentEditable ||
+          from.closest("input, textarea, select, [contenteditable]"))
+      ) {
+        return;
+      }
+      event.preventDefault();
+      target.current?.focus();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [target]);
+}
+
+type FilterOptionProps = {
+  id: string;
+  label: string;
+  count: number;
+};
+
+function FilterOption({ id, label, count }: FilterOptionProps) {
+  return (
+    <ToggleButton
+      id={id}
+      fullWidth
+      className="choice h-10 justify-between rounded-xl px-3.5 text-left md:h-10 data-[selected=true]:font-semibold"
+    >
+      <span>{label}</span>
+      <span aria-hidden="true" className="type-nav opacity-70">
+        {pad(count)}
+      </span>
+      <span className="sr-only">
+        , {count} {count === 1 ? "skill" : "skills"}
+      </span>
+    </ToggleButton>
+  );
+}
+
+export function Directory({ items }: { items: DirectoryItem[] }) {
+  const [query, setQuery] = useState("");
+  const [goal, setGoal] = useState<Goal | null>(null);
+  const [audience, setAudience] = useState<Audience[]>([]);
+  const [sort, setSort] = useState<Sort>("featured");
+  const [agent, setAgent] = useAgent();
+  // Below md the filters fold away so the list starts near the top.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const goalLabelId = useId();
+  const audienceLabelId = useId();
+  const filtersId = useId();
+
+  useSlashToFocus(searchRef);
+
+  const filters = { query, goal, audience };
+  const shown = sortItems(filterItems(items, filters), sort);
+  const byGoal = goalCounts(items, filters);
+  const byAudience = audienceCounts(items, filters);
+  const allCount = goals.reduce((sum, g) => sum + byGoal[g], 0);
+  const activeFilters = (goal === null ? 0 : 1) + audience.length;
+  const showInstalls = shown.some(
+    (item) => (item.installs ?? 0) >= minInstallsShown,
+  );
+  const columns = showInstalls
+    ? "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_80px_24px]"
+    : "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_24px]";
+
+  function clearFilters() {
+    setQuery("");
+    setGoal(null);
+    setAudience([]);
+    searchRef.current?.focus();
+  }
+
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <SearchField
+            aria-label="Search skills"
+            value={query}
+            onChange={setQuery}
+            className="max-w-[620px] flex-[1_1_380px]"
+          >
+            <SearchField.Group className="h-[52px] rounded-full px-3">
+              <SearchField.SearchIcon />
+              <SearchField.Input
+                ref={searchRef}
+                aria-keyshortcuts="/"
+                placeholder={`Search ${items.length} skills — “review my checkout”`}
+                className="text-base"
+              />
+              {query === "" ? (
+                <Kbd aria-hidden="true" className="me-2">
+                  <Kbd.Content>/</Kbd.Content>
+                </Kbd>
+              ) : null}
+              <SearchField.ClearButton />
+            </SearchField.Group>
+          </SearchField>
+          <AgentPicker value={agent} onChange={setAgent} />
+        </div>
+        <p className="type-path m-0 text-muted">
+          {items.length} skills · free and open source (MIT) · installing for{" "}
+          {channels[agent].label}, {agentNote(agent)}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-start gap-5 border-t border-foreground pt-7 md:gap-8">
+        <Button
+          variant="outline"
+          fullWidth
+          aria-expanded={filtersOpen}
+          aria-controls={filtersId}
+          onPress={() => setFiltersOpen((open) => !open)}
+          className="justify-between md:hidden"
+        >
+          <span>Filters{activeFilters > 0 ? ` (${activeFilters})` : ""}</span>
+          <span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
+        </Button>
+        <aside
+          id={filtersId}
+          aria-label="Filters"
+          className={`${filtersOpen ? "flex" : "hidden"} flex-[1_1_220px] flex-col gap-7 md:flex md:max-w-[260px]`}
+        >
+          <div className="flex flex-col gap-2">
+            <span id={goalLabelId} className="type-path text-muted">
+              Goal
+            </span>
+            <ToggleButtonGroup
+              aria-labelledby={goalLabelId}
+              selectionMode="single"
+              disallowEmptySelection
+              isDetached
+              orientation="vertical"
+              selectedKeys={[goal ?? allGoals]}
+              onSelectionChange={(keys) => {
+                const [next] = keys;
+                setGoal(isGoal(next) ? next : null);
+              }}
+              className="w-full items-stretch"
+            >
+              <FilterOption id={allGoals} label="All skills" count={allCount} />
+              {goals.map((g) => (
+                <FilterOption
+                  key={g}
+                  id={g}
+                  label={goalLabels[g]}
+                  count={byGoal[g]}
+                />
+              ))}
+            </ToggleButtonGroup>
+          </div>
+          <div className="flex flex-col gap-2">
+            <span id={audienceLabelId} className="type-path text-muted">
+              Who it’s for
+            </span>
+            <ToggleButtonGroup
+              aria-labelledby={audienceLabelId}
+              selectionMode="multiple"
+              isDetached
+              orientation="vertical"
+              selectedKeys={audience}
+              onSelectionChange={(keys) =>
+                setAudience(audiences.filter((a) => keys.has(a)))
+              }
+              className="w-full items-stretch"
+            >
+              {audiences.map((a) => (
+                <FilterOption
+                  key={a}
+                  id={a}
+                  label={audienceLabels[a]}
+                  count={byAudience[a]}
+                />
+              ))}
+            </ToggleButtonGroup>
+          </div>
+        </aside>
+
+        <section
+          aria-labelledby="directory-heading"
+          className="flex min-w-0 flex-[999_1_560px] flex-col gap-4"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2
+              id="directory-heading"
+              className="m-0 text-[36px] leading-none font-bold tracking-[-0.045em]"
+            >
+              {goal === null ? "All skills" : goalLabels[goal]}{" "}
+              <span className="text-muted">{pad(shown.length)}</span>
+            </h2>
+            <Select
+              // React Aria renders once before the <Label> registers, so name it too.
+              aria-label="Sort by"
+              value={sort}
+              onChange={(value) => {
+                if (isSort(value)) {
+                  setSort(value);
+                }
+              }}
+              className="flex-row items-center gap-2"
+            >
+              <Label className="type-path text-muted">Sort by</Label>
+              <Select.Trigger className="min-w-40">
+                <Select.Value />
+                <Select.Indicator />
+              </Select.Trigger>
+              <Select.Popover>
+                <ListBox>
+                  {sorts.map((s) => (
+                    <ListBox.Item key={s} id={s} textValue={sortLabels[s]}>
+                      {sortLabels[s]}
+                      <ListBox.ItemIndicator />
+                    </ListBox.Item>
+                  ))}
+                </ListBox>
+              </Select.Popover>
+            </Select>
+          </div>
+
+          <p role="status" className="sr-only">
+            {shown.length === 1 ? "1 skill" : `${shown.length} skills`} shown
+          </p>
+
+          {shown.length === 0 ? (
+            <div className="flex flex-col items-start gap-4 rounded-[22px] bg-surface p-8">
+              <p className="m-0 text-2xl font-bold tracking-[-0.03em]">
+                No skills match.
+              </p>
+              <p className="m-0 text-muted">
+                Try fewer words or clear the filters. Still nothing? Tell us
+                what you need.
+              </p>
+              <div className="flex flex-wrap items-center gap-5">
+                <Button variant="primary" onPress={clearFilters}>
+                  Clear filters
+                </Button>
+                <a className="link-mark type-cta" href={suggestUrl}>
+                  Suggest a skill →
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div className="overflow-hidden rounded-[22px] bg-surface">
+              <div
+                aria-hidden="true"
+                className={`type-path hidden gap-4 border-b border-separator px-[22px] py-3.5 text-muted md:grid ${columns}`}
+              >
+                <span />
+                <span>skill</span>
+                <span>for</span>
+                {showInstalls ? (
+                  <span className="text-right">installs</span>
+                ) : null}
+                <span />
+              </div>
+              <ol aria-label="Skills" className="m-0 list-none p-0">
+                {shown.map((item, index) => (
+                  <li
+                    key={item.name}
+                    className={`relative grid grid-cols-[28px_minmax(0,1fr)_24px] items-center gap-4 border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus ${columns}`}
+                  >
+                    <span aria-hidden="true" className="type-index text-accent">
+                      {pad(index + 1)}
+                    </span>
+                    <div className="flex min-w-0 flex-col gap-[3px]">
+                      <Link
+                        href={`/skills/${item.name}`}
+                        className="text-[17px] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
+                      >
+                        {item.title}
+                      </Link>
+                      <p className="m-0 line-clamp-2 text-[13px] text-muted">
+                        {item.description}
+                      </p>
+                      <code className="type-nav text-muted">
+                        {item.command}
+                      </code>
+                      <span className="text-[13px] text-muted md:hidden">
+                        For {audienceText(item.audience).toLowerCase()}
+                      </span>
+                    </div>
+                    <span className="hidden text-sm text-muted md:block">
+                      {audienceText(item.audience)}
+                    </span>
+                    {showInstalls ? (
+                      <span className="type-index hidden text-right md:block">
+                        {item.installs !== null &&
+                        item.installs >= minInstallsShown
+                          ? item.installs.toLocaleString("en")
+                          : null}
+                      </span>
+                    ) : null}
+                    <span aria-hidden="true" className="text-right text-muted">
+                      →
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {shown.length > 0 ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-dashed border-border px-[22px] py-5">
+              <p className="m-0 text-[15px]">
+                Missing a skill you need?{" "}
+                <span className="text-muted">
+                  Tell us, or suggest one from another author.
+                </span>
+              </p>
+              <a className="link-mark type-cta" href={suggestUrl}>
+                Suggest a skill →
+              </a>
+            </div>
+          ) : null}
+        </section>
+      </div>
+    </div>
+  );
+}

@@ -6,6 +6,9 @@ allowed-tools: Read Bash(git remote get-url *) Bash(git branch --show-current) B
 compatibility: Requires git; issue-linking uses a GitHub (gh) or GitLab (glab) remote
 metadata:
   short-description: Validated branch names linked to issues.
+  title: Start work on an issue
+  goal: ship-code-safely
+  audience: developers
 ---
 
 You create and checkout git branches with validation.

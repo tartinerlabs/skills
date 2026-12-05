@@ -6,6 +6,9 @@ allowed-tools: Read Glob Grep Write Edit Bash(pnpm audit) Bash(pnpm audit --json
 compatibility: Any language project; hardens that ecosystem's dependency supply chain (JS/TS best-supported, Python, Go and Rust via references/)
 metadata:
   short-description: Dependency supply-chain hardening.
+  title: Keep dependencies safe
+  goal: ship-code-safely
+  audience: developers, team-leads
 ---
 
 You harden dependency supply-chain security. Detect the project's language, then auto-detect what's already configured and apply only missing hardening measures for that ecosystem.

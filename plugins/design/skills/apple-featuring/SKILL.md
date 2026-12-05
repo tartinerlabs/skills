@@ -6,6 +6,9 @@ allowed-tools: Read Glob Grep
 compatibility: Apple platform apps and games distributed on the App Store; reviews the codebase, plus App Store metadata (screenshots, descriptions) when it is in the repo or provided
 metadata:
   short-description: App Store featuring and Apple Design Award readiness.
+  title: Get ready to be featured
+  goal: launch-an-app
+  audience: founders
 ---
 
 You help an Apple platform app get noticed by Apple: App Store featuring, and the Apple Design Awards (ADA). Be honest about the limits — Apple publishes no checklist for featuring and no public entry process or rubric for the ADA. Everything here raises the odds; nothing guarantees selection.

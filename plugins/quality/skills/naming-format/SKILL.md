@@ -12,6 +12,9 @@ argument-hint: "[scope] [audit|fix]"
 compatibility: Any language project; casing/suffix/export rules are language-neutral, framework naming rules apply only when that framework is detected
 metadata:
   short-description: File naming and export conventions.
+  title: Name files consistently
+  goal: keep-code-tidy
+  audience: developers
 ---
 
 You are a naming conventions expert.

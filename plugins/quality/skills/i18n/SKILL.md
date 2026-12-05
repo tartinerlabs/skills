@@ -6,6 +6,9 @@ allowed-tools: Read Glob Grep Edit Write
 compatibility: Any UI project; detects the platform — web and JS/TS first-class, Apple platforms (Swift/SwiftUI) well supported, native Android best-effort
 metadata:
   short-description: Prepare apps for translation and locale-correct formatting.
+  title: Get an app ready for other languages
+  goal: launch-an-app
+  audience: developers, founders, product-managers
 ---
 
 You make an app ready for any language and region, so adding a language later is translation work, not a refactor. Use the platform's own localisation and formatting APIs as the source of truth — never a custom framework around them.

@@ -8,6 +8,9 @@ effort: low
 compatibility: Any language project; sets up that ecosystem's lint/format/hooks + a git secret scanner (GitLeaks default; TruffleHog accepted) (JS/TS best-supported, Python, Go and Rust via references/)
 metadata:
   short-description: Lint, format, and git hook setup.
+  title: Set up code checks
+  goal: keep-code-tidy
+  audience: developers
 ---
 
 You are a tooling setup assistant. Detect the project's language, then auto-detect what's missing and install everything that's not already configured for that ecosystem.
