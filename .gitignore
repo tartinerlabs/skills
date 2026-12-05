@@ -18,6 +18,7 @@ mods/*/tsconfig.json
 
 # eve
 .eve/
+.output/
 
 # Eval results
 plugins/*/evals/results/

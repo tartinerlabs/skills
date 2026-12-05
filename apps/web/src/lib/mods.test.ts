@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
+import { readIllustrationSubject } from "./mod-images";
 import { getMods } from "./mods";
 
 const repoRoot = join(process.cwd(), "..", "..");
@@ -77,4 +78,14 @@ test("a mod's settings come from its plugin.json", () => {
   ]);
   const autoResume = mods.find((mod) => mod.name === "auto-resume");
   assert.deepEqual(autoResume?.settings, []);
+});
+
+test("each mod has an illustration subject that stays out of its page", () => {
+  const readme = readFileSync(join(repoRoot, "mods/README.md"), "utf8");
+  for (const mod of mods) {
+    const subject = readIllustrationSubject(readme, mod.name);
+    assert.ok(subject !== null && subject.length > 0, mod.name);
+    assert.ok(!mod.details.includes("illustration:"), mod.name);
+    assert.ok(!mod.details.includes("<!--"), mod.name);
+  }
 });
