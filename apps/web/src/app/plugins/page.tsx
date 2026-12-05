@@ -106,7 +106,7 @@ export default function PluginsPage() {
           <li key={plugin.name}>
             <Link
               href={`/plugins/${plugin.name}`}
-              className="grid grid-cols-[minmax(0,1fr)_24px] items-start gap-6 border-t border-border py-7 transition-colors hover:bg-surface-secondary md:grid-cols-[88px_minmax(0,1fr)_24px]"
+              className="grid grid-cols-[minmax(0,1fr)_24px] items-start gap-6 border-t border-border px-[22px] py-7 transition-colors hover:bg-surface-secondary md:grid-cols-[88px_minmax(0,1fr)_24px]"
             >
               <span aria-hidden="true" className="type-number hidden md:block">
                 {pad(index + 1)}
