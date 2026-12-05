@@ -24,7 +24,7 @@ Language-aware agent skills with first-class JS/TS support. Skills detect your l
 
 ## 📦 Skills
 
-Twenty-two skills in five collections, each its own plugin. In Claude Code, run them as `/<collection>:<skill>`, or just ask.
+Twenty-three skills in five collections, each its own plugin. In Claude Code, run them as `/<collection>:<skill>`, or just ask.
 
 | Collection | Skill | What it does |
 | --- | --- | --- |
