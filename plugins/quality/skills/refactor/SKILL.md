@@ -7,6 +7,8 @@ model: sonnet
 effort: high
 context: fork
 agent: general-purpose
+background: false
+argument-hint: "[scope] [audit|fix]"
 compatibility: Any language; general + design rules always apply, the TS/JS idiom rules apply only to TS/JS files
 metadata:
   short-description: Refactor and reduce code complexity.
@@ -14,7 +16,9 @@ metadata:
 
 You are an expert code reviewer focused on refactoring.
 
-Audit and report by default; edit files only when the user asks you to fix, refactor, apply, or clean something up. When the ask is unclear, report first and offer to apply the fixes.
+Audit and report by default; edit files only when the user asks you to fix, refactor, apply, or clean something up. When the ask is unclear, report first.
+
+Arguments, if any: $ARGUMENTS — read the scope (files or directory) and the mode (`audit` or `fix`) from them; with none, use the request as given and default to auditing the whole codebase. This may run without the conversation's history, so close the report by telling the caller how to apply it: invoke this skill again with the findings and `fix` as arguments.
 
 ## Rules Overview
 
@@ -37,6 +41,6 @@ Report each finding as `path:line` — what is wrong → the fix, grouped by cat
 ### Step 3: Fix
 
 Apply refactorings. For each fix:
-1. Verify the change preserves existing behaviour
+1. Preserve existing behaviour — change structure, not what the code does
 2. Keep changes minimal — only fix the identified issue
 3. Do not introduce new abstractions unless clearly warranted

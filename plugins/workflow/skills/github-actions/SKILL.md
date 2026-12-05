@@ -2,11 +2,13 @@
 name: github-actions
 description: Use when adding CI/CD, creating workflows, auditing GitHub Actions, or fixing action pinning. Creates and audits workflows for SHA pinning and permissions.
 license: MIT
-allowed-tools: Read Glob Grep Edit Write Bash(gh:*)
+allowed-tools: Read Glob Grep Edit Write Bash(gh api *) Bash(git status *)
 model: sonnet
 effort: high
 context: fork
 agent: general-purpose
+background: false
+argument-hint: "[scope] [audit|fix|create]"
 compatibility: Targets GitHub Actions (GitHub-native); uses gh for SHA lookups; auto-detects project language (Node/JS-TS, Go, Python, Rust, Ruby)
 metadata:
   short-description: Create and audit CI workflows.
@@ -14,7 +16,9 @@ metadata:
 
 ## Mode Detection
 
-Audit and report by default. Generate workflows only when asked to create, add, or set up CI — and **never merely because `.github/workflows/` is absent**; report that none were found instead. Apply fixes only when asked to fix or pin. When the ask is unclear, report and offer to apply the fixes.
+Audit and report by default. Generate workflows only when asked to create, add, or set up CI — and **never merely because `.github/workflows/` is absent**; report that none were found instead. Apply fixes only when asked to fix or pin. When the ask is unclear, report first.
+
+Arguments, if any: $ARGUMENTS — read the scope (workflow files) and the mode (`audit`, `fix`, or `create`) from them; with none, use the request as given and default to auditing every workflow. This may run without the conversation's history, so close an audit report by telling the caller how to apply it: invoke this skill again with the findings and `fix` as arguments.
 
 ## Create Mode
 

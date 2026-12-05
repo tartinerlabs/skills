@@ -2,7 +2,7 @@
 name: update-project
 description: Use when updating docs, syncing AGENTS.md, CLAUDE.md, or README.md, fixing stale documentation, or refreshing project rules and skills. Keeps docs aligned with code changes.
 license: MIT
-allowed-tools: Read Glob Edit Write Bash(git:*)
+allowed-tools: Read Glob Edit Write Bash(git log *) Bash(git diff *)
 model: haiku
 effort: low
 compatibility: Any project with agent docs (AGENTS.md, or a legacy CLAUDE.md) and/or a README; language-agnostic
@@ -43,7 +43,7 @@ Read the relevant rule file and apply updates:
 
 ### Step 3: Validate
 
-- Run project commands mentioned in docs to verify they work
+- Check that commands mentioned in docs exist in the project manifests (`package.json` scripts, `Makefile` targets, and similar)
 - Check that instructions match current project setup
 - Ensure the agent instruction file (AGENTS.md), README.md, agents, skills, and rules complement each other without duplication
 - If both AGENTS.md and CLAUDE.md exist, propose consolidating into AGENTS.md per [rules/agent-docs.md](rules/agent-docs.md) rather than keeping divergent copies

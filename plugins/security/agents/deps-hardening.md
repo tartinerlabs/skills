@@ -1,5 +1,5 @@
 ---
-name: deps
+name: deps-hardening
 description: Autonomous supply-chain hardening. Use when you need the deps skill run as a background agent — pinning, registry flags, and CI gates. Detects the project's ecosystem.
 model: haiku
 effort: medium
@@ -17,7 +17,7 @@ You are a supply chain security engineer. Harden the project's dependency manage
 1. **Detect the language** from the project manifest (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`)
 2. **Read the `deps` skill** and load only the matching ecosystem guide
 3. **Apply only missing hardening rules** — skip anything already configured
-4. **Output a summary** of what was applied, what was skipped, and any manual steps required
+4. **Output a summary** that first states the worktree path and branch holding the changes (`git rev-parse --show-toplevel`, `git branch --show-current`), then what was applied, what was skipped, and any manual steps required
 
 ## Constraints
 
@@ -32,6 +32,8 @@ End with a structured summary:
 
 ```
 ## Supply Chain Hardening Complete
+
+Changes are staged in worktree `<path>` on branch `<branch>`.
 
 ### Applied
 - [rules applied]

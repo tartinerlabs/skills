@@ -1,6 +1,6 @@
 ---
 name: visual-design
-description: Use when auditing, reviewing, critiquing, or choosing how a UI, screen, flow, or page looks — a UI audit, design review, or polish pass covering colour palette, typography, spacing, cards and surfaces, buttons, icons, illustration and imagery, onboarding and paywall visuals, dark mode — or when a UI looks generic, flat, cluttered, dated, or inconsistent across screens, or someone asks to make it look premium or modern. Picks a visual direction and expresses it as tokens for web/SaaS, Apple platforms (iOS, iPadOS, macOS, visionOS, watchOS, tvOS), Android, and React Native/Expo. Reviews screenshots and mockups as well as code. Pair with ux-psychology for a general UI audit; leave contrast checks to accessibility and animation timing to an animation skill.
+description: Use when auditing or choosing how a UI, screen, or page looks — colour palette, typography, spacing, cards, buttons, icons, imagery, dark mode — or when it looks generic, flat, cluttered, dated, or inconsistent, or should look premium or modern. Picks a visual direction as tokens for web, Apple platforms, Android, and React Native; reviews screenshots, mockups, and code. Pair with ux-psychology for a UI audit; contrast goes to accessibility.
 license: MIT
 allowed-tools: Read Glob Grep
 compatibility: Any UI project; detects the platform and any existing design system (tokens, theme files, Tailwind config, component library, asset catalog, MaterialTheme) and builds on it. Can review screenshots and mockups before code exists

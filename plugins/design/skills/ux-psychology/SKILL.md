@@ -1,6 +1,6 @@
 ---
 name: ux-psychology
-description: Use when auditing, reviewing, designing, or building a UI, screen, flow, or page — a UX audit, UI review, or design critique of landing and marketing pages, onboarding, sign-up, navigation, forms, settings, dashboards, tables, pricing, paywalls and subscription flows, checkout, empty states, error messages, permission prompts — or when a UI feels confusing, cluttered, or slow, or users drop off. Applies UX psychology (Hick, Fitts, cognitive load, Gestalt, defaults, reciprocity) to web/SaaS, Apple platforms (iOS, iPadOS, macOS, visionOS, watchOS, tvOS), Android, and React Native/Expo apps. Pair with visual-design for a general UI audit; not for choosing colours, type, or animation timing.
+description: Use when auditing, reviewing, designing, or building a UI, screen, or flow — a UX audit or design critique of landing pages, onboarding, sign-up, forms, navigation, dashboards, pricing, paywalls, checkout, empty states, or errors — or when it feels confusing or slow, or users drop off. Applies UX psychology (Hick, Fitts, cognitive load, Gestalt, defaults) to web, Apple platforms, Android, and React Native. Pair with visual-design; not for colours or type.
 license: MIT
 allowed-tools: Read Glob Grep
 compatibility: Any UI project; detects the platform — web/SaaS and React Native/Expo first-class, Apple platforms (SwiftUI/UIKit/AppKit) well supported, native Android (Compose) best-effort

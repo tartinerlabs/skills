@@ -8,7 +8,7 @@ Covers the structured component files hosts actually load: `.claude/` for Claude
 
 ## Agents — `.claude/agents/*.md`
 
-**Rule**: Keep agent definitions reflecting actual project state. YAML frontmatter plus a markdown body that serves as the agent's system prompt; Claude Code reads `name`, `description`, `tools`, `model`, `permissionMode`, `maxTurns`, `skills`, `mcpServers`, `hooks`, `memory`.
+**Rule**: Keep agent definitions reflecting actual project state. YAML frontmatter plus a markdown body that serves as the agent's system prompt; Claude Code reads `name`, `description`, `tools`, `disallowedTools`, `model`, `effort`, `permissionMode`, `maxTurns`, `skills`, `mcpServers`, `hooks`, `memory`, `isolation`, `background`, `color`, `omitClaudeMd` (source: https://code.claude.com/docs/en/sub-agents). Agents shipped inside a plugin ignore `permissionMode`, `hooks`, and `mcpServers`, so do not rely on them there.
 
 Scan the body for stale file paths, commands, and conventions; check `tools`/`disallowedTools` against what the agent actually needs; verify skills listed in `skills` still exist. Update `model` when the agent's complexity no longer matches it.
 
@@ -16,7 +16,7 @@ Treat `permissionMode: bypassPermissions` as requiring explicit justification �
 
 ## Skills — `.claude/skills/<name>/SKILL.md`, `.agents/skills/<name>/SKILL.md`
 
-**Rule**: Keep project-scoped skills reflecting actual project state. Frontmatter (`name`, `description`, `allowed-tools`, `model`, `context`, `agent`, `user-invocable`, `disable-model-invocation`, `argument-hint`, `hooks`) plus a body; may include a `rules/` subdirectory.
+**Rule**: Keep project-scoped skills reflecting actual project state. Frontmatter (`name`, `description`, `when_to_use`, `allowed-tools`, `disallowed-tools`, `model`, `effort`, `context`, `agent`, `background`, `user-invocable`, `disable-model-invocation`, `argument-hint`, `arguments`, `paths`, `shell`, `hooks`; source: https://code.claude.com/docs/en/skills) plus a body; may include a `rules/` subdirectory.
 
 `description` is the activation trigger, not display text — verify it matches what the skill actually does, and refresh its trigger phrases when scope changes. Check `allowed-tools` against what the instructions actually require. Fix stale commands and paths. Remove rule files no longer referenced by `SKILL.md`, since an unreferenced rule file never loads.
 

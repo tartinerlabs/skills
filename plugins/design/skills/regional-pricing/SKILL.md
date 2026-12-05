@@ -2,7 +2,7 @@
 name: regional-pricing
 description: Use when setting or reviewing App Store prices by country — regional pricing, price localization, purchasing power parity (PPP), prices that feel too high in India, Brazil, or Türkiye, Apple's equalized prices, pricing a subscription or in-app purchase across territories, or checking whether a regional price change worked. Covers paid apps, in-app purchases, and auto-renewable subscriptions on the App Store.
 license: MIT
-allowed-tools: Read Glob Grep WebFetch WebSearch Bash(asc:*)
+allowed-tools: Read Glob Grep WebFetch WebSearch Bash(asc *)
 compatibility: Apps sold on the App Store (paid apps, in-app purchases, auto-renewable subscriptions); reads public App Store product pages, and uses the asc CLI or App Store Connect when the user has access
 metadata:
   short-description: Set and test App Store prices country by country.

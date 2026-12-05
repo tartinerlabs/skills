@@ -2,7 +2,7 @@
 name: commit
 description: Use when committing changes, staging files, saving work, or making a git commit. Creates clean commits in the repository's own convention (conventional commits, area prefix, tracker ID, or plain) with secret scanning (GitLeaks).
 license: MIT
-allowed-tools: Read Skill Bash(git:*) Bash(gitleaks:*) Bash(trufflehog:*)
+allowed-tools: Read Skill Bash(git status *) Bash(git diff *) Bash(git log *) Bash(git show *) Bash(git add *) Bash(git commit *) Bash(git symbolic-ref *) Bash(git rev-parse *) Bash(git merge-base *) Bash(git branch --show-current) Bash(git remote get-url *) Bash(gitleaks *) Bash(trufflehog *)
 model: sonnet
 effort: high
 compatibility: Requires git and a secret scanner (GitLeaks default; TruffleHog accepted); detects the repository's commit convention from tooling, history, and ecosystem

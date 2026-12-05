@@ -2,7 +2,7 @@
 name: github-issues
 description: Use when filing a bug, requesting a feature, creating an issue, or updating issue details. Manages issues on GitHub (and GitLab via glab) with templates, formatting, and auto-assignment.
 license: MIT
-allowed-tools: Read Bash(git remote get-url origin) Bash(gh:*) Bash(glab:*)
+allowed-tools: Read Bash(git remote get-url origin) Bash(gh issue list *) Bash(gh issue view *) Bash(gh issue create *) Bash(gh issue edit *) Bash(gh api *) Bash(glab issue list *) Bash(glab issue view *) Bash(glab issue create *) Bash(glab issue update *) Bash(glab api *)
 model: haiku
 effort: medium
 compatibility: Requires a GitHub (gh) or GitLab (glab) remote; GitHub is best-supported (issue types, sub-issues, templates); a GitHub MCP server is optional and unlocks typed issue-field support
