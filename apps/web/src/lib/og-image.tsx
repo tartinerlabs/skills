@@ -16,20 +16,22 @@ const muted = "#4c5760"; // --muted
 const accent = "#2867e4"; // --accent
 const accentInk = "#f9fcff"; // --accent-foreground
 
-// The geist package stays for these font files only; pages load Geist
-// through next/font/google.
-const fontDir = join(process.cwd(), "node_modules", "geist", "dist", "fonts");
+// The card's fonts are files in assets/, read once at module scope as the
+// Next.js ImageResponse docs show. Three files keep the fonts under the
+// documented 500KB limit, so the brand line uses Bold rather than SemiBold.
+const fontDir = join(process.cwd(), "assets");
 
-const fonts = Promise.all(
-  [
-    ["geist-sans/Geist-Regular.ttf", "Geist", 400],
-    ["geist-sans/Geist-SemiBold.ttf", "Geist", 600],
-    ["geist-sans/Geist-Bold.ttf", "Geist", 700],
-    ["geist-mono/GeistMono-Regular.ttf", "Geist Mono", 400],
-  ].map(async ([file, name, weight]) => ({
-    name: name as string,
-    data: await readFile(join(fontDir, file as string)),
-    weight: weight as 400 | 600 | 700,
+const fonts = await Promise.all(
+  (
+    [
+      ["Geist-Regular.ttf", "Geist", 400],
+      ["Geist-Bold.ttf", "Geist", 700],
+      ["GeistMono-Regular.ttf", "Geist Mono", 400],
+    ] as const
+  ).map(async ([file, name, weight]) => ({
+    name,
+    data: await readFile(join(fontDir, file)),
+    weight,
     style: "normal" as const,
   })),
 );
@@ -82,7 +84,7 @@ export async function ogImage({ path, title, line }: OgImageProps) {
             alignItems: "center",
             gap: 14,
             fontSize: 30,
-            fontWeight: 600,
+            fontWeight: 700,
           }}
         >
           <svg
@@ -163,6 +165,6 @@ export async function ogImage({ path, title, line }: OgImageProps) {
         {clip(line, 120)}
       </div>
     </div>,
-    { ...ogSize, fonts: await fonts },
+    { ...ogSize, fonts },
   );
 }
