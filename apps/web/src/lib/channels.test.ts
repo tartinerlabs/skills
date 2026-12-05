@@ -3,7 +3,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { collections } from "@repo/validate-skills/catalog";
-import { channelIds, channels, installSummary } from "./channels.ts";
+import {
+  channelIds,
+  channels,
+  installSummary,
+  installText,
+} from "./channels.ts";
 
 const repoRoot = join(process.cwd(), "..", "..");
 
@@ -79,6 +84,23 @@ test("says what one install brings in", () => {
     installSummary("skills-sh", commit),
     "Installs commit on its own",
   );
+});
+
+test("copies the install codes, not the ones that use the skill", () => {
+  const commit = { collection: "workflow", skill: "commit" };
+  assert.equal(
+    installText("claude-code", commit),
+    "claude plugin marketplace add tartinerlabs/skills\nclaude plugin install workflow@tartinerlabs",
+  );
+  assert.equal(
+    installText("opencode", commit),
+    "opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/workflow'",
+  );
+  for (const id of channelIds) {
+    for (const target of targets) {
+      assert.notEqual(installText(id, target), "", id);
+    }
+  }
 });
 
 test("marks only the channels tried on a real client as verified", () => {

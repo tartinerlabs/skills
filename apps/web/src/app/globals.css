@@ -65,6 +65,16 @@
   --danger: oklch(0.5 0.12 25);
   --danger-foreground: oklch(0.99 0 0);
 
+  /* Install panel: an ink card on the light canvas, its pills light */
+  --panel: oklch(0.21 0.006 286);
+  --panel-foreground: oklch(0.985 0.008 240);
+  --panel-muted: oklch(0.78 0.015 240);
+  --panel-code: oklch(0.27 0.008 260);
+  --panel-line: oklch(0.4 0.01 240);
+  --panel-border: transparent;
+  --panel-pill: oklch(0.985 0.008 240);
+  --panel-pill-foreground: oklch(0.21 0.006 286);
+
   --surface-shadow:
     0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
   --overlay-shadow:
@@ -117,6 +127,16 @@
   --warning-foreground: oklch(0.18 0.012 250);
   --danger: oklch(0.5 0.12 25);
   --danger-foreground: oklch(0.99 0 0);
+
+  /* Install panel: a raised card in the dark, its pills still light */
+  --panel: oklch(0.24 0.016 250);
+  --panel-foreground: oklch(0.95 0.008 240);
+  --panel-muted: oklch(0.78 0.014 245);
+  --panel-code: oklch(0.17 0.012 250);
+  --panel-line: oklch(0.4 0.014 250);
+  --panel-border: oklch(0.32 0.014 250);
+  --panel-pill: oklch(0.95 0.008 240);
+  --panel-pill-foreground: oklch(0.18 0.012 250);
 
   --surface-shadow:
     0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
@@ -248,6 +268,33 @@
     text-decoration: none;
     border-bottom: 2px solid var(--accent);
     padding-bottom: 2px;
+  }
+
+  /* Install panel: re-points the theme variables, so the ink pill, the agent
+     picker and focus rings inside it read as light pills on the panel */
+  .install-panel {
+    --background: var(--panel);
+    --foreground: var(--panel-foreground);
+    --muted: var(--panel-muted);
+    --default: var(--panel-code);
+    --ink: var(--panel-pill);
+    --ink-foreground: var(--panel-pill-foreground);
+    --focus: var(--panel-foreground);
+    /* The agent picker sits straight on the panel, without its own card */
+    --surface: transparent;
+    --field-shadow: none;
+
+    background: var(--panel);
+    color: var(--panel-foreground);
+    border: 1px solid var(--panel-border);
+  }
+
+  .install-panel .toggle-button.choice {
+    border: 1px solid var(--panel-line);
+  }
+
+  .install-panel .toggle-button.choice[data-selected="true"] {
+    border-color: var(--panel-pill);
   }
 
   /* Theme pill: the active side follows <html data-theme>, so it never flashes */

@@ -30,9 +30,12 @@ export type InstallTarget = {
 };
 
 // `code` is the exact text to type or paste, when the step has one.
+// `afterInstall` marks a step that uses the skill once it is in, so the copy
+// button leaves its code out of the install text.
 export type InstallStep = {
   text: string;
   code?: string;
+  afterInstall?: true;
 };
 
 export type Channel = {
@@ -78,6 +81,7 @@ export const channels: Record<ChannelId, Channel> = {
       {
         text: "Run the skill in Claude Code:",
         code: `/${collection}:${skill}`,
+        afterInstall: true,
       },
     ],
   },
@@ -123,7 +127,11 @@ export const channels: Record<ChannelId, Channel> = {
         text: `Install the ${collection} collection (needs OpenCode v2):`,
         code: `opencode plugin add 'github:${repo}#main::path:plugins/${collection}'`,
       },
-      { text: "Load the skill in OpenCode:", code: `@${skill}` },
+      {
+        text: "Load the skill in OpenCode:",
+        code: `@${skill}`,
+        afterInstall: true,
+      },
     ],
   },
   antigravity: {
@@ -194,4 +202,15 @@ export function installSummary(id: ChannelId, target: InstallTarget): string {
   const skills =
     size === 2 ? "both skills" : `all ${counts[size] ?? size} skills`;
   return `Installs the ${name} collection — ${skills}`;
+}
+
+// The text the install panel's copy button puts on the clipboard: every code
+// a step installs with, one per line.
+export function installText(id: ChannelId, target: InstallTarget): string {
+  return channels[id]
+    .steps(target)
+    .flatMap((step) =>
+      step.code === undefined || step.afterInstall ? [] : [step.code],
+    )
+    .join("\n");
 }

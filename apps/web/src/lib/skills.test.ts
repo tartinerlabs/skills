@@ -43,6 +43,37 @@ test("reads site metadata, rules and the release version", () => {
   assert.equal(security.author, "Tartiner Labs");
 });
 
+test("sums up each rule in one sentence, from its Rule line or intro", () => {
+  const skills = getSkills();
+  const commit = skills.find((skill) => skill.name === "commit");
+  const scope = commit?.rules.find((rule) => rule.name === "change-scope");
+  assert.equal(scope?.summary, "Keep related changes in a single commit.");
+  const setup = skills.find((skill) => skill.name === "setup");
+  const biome = setup?.rules.find((rule) => rule.name === "biome");
+  assert.equal(
+    biome?.summary,
+    "Linting + formatting replacement for ESLint and Prettier.",
+  );
+  for (const skill of skills) {
+    for (const rule of skill.rules) {
+      assert.ok(rule.summary, `${skill.name}/${rule.name} has no summary`);
+      assert.doesNotMatch(rule.summary, /\*\*|`/);
+    }
+  }
+});
+
+test("reads the licence, a plain description and any sample output", () => {
+  const skills = getSkills();
+  const commit = skills.find((skill) => skill.name === "commit");
+  assert.ok(commit);
+  assert.equal(commit.license, "MIT");
+  assert.match(commit.about, /^Creates clean commits/);
+  assert.equal(commit.sampleOutput, null);
+  assert.ok(skills.every((skill) => !skill.about.startsWith("Use when")));
+  const setup = skills.find((skill) => skill.name === "setup");
+  assert.match(setup?.sampleOutput ?? "", /^## Setup Complete/);
+});
+
 // buildFixture copies the shipped skills and the release manifest into a
 // temporary root, so a test can break one file without touching the repo.
 function buildFixture(t: TestContext): string {
