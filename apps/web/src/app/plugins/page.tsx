@@ -1,8 +1,10 @@
 import { collections } from "@repo/catalog";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
+import { getImages } from "@/lib/mods";
 import { getPlugins, pluginsLead } from "@/lib/plugins";
 import { siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
@@ -39,10 +41,14 @@ function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-export default function PluginsPage() {
+export default async function PluginsPage() {
   const skills = getSkills();
   const plugins = getPlugins(skills);
   const pageUrl = new URL("/plugins", siteUrl).href;
+  // A cached read, so the page stays fully prerendered. The picture column
+  // shows from md up once any plugin has a picture, so the rows stay aligned.
+  const images = await getImages("plugins");
+  const pictured = plugins.some((plugin) => images[plugin.name] !== undefined);
 
   return (
     <main
@@ -107,7 +113,7 @@ export default function PluginsPage() {
           <li key={plugin.name}>
             <Link
               href={`/plugins/${plugin.name}`}
-              className="grid grid-cols-[minmax(0,1fr)_24px] items-start gap-6 border-t border-border px-6 py-7 transition-colors hover:bg-surface-secondary md:grid-cols-[88px_minmax(0,1fr)_24px]"
+              className={`grid grid-cols-[minmax(0,1fr)_24px] items-start gap-6 border-t border-border px-6 py-7 transition-colors hover:bg-surface-secondary ${pictured ? "md:grid-cols-[88px_minmax(0,1fr)_minmax(0,240px)_24px]" : "md:grid-cols-[88px_minmax(0,1fr)_24px]"}`}
             >
               <span aria-hidden="true" className="type-number hidden md:block">
                 {pad(index + 1)}
@@ -135,6 +141,22 @@ export default function PluginsPage() {
                   ))}
                 </span>
               </span>
+              {pictured ? (
+                // The title already names the link, so the picture stays
+                // decorative here; its alt text is on the plugin's own page.
+                <span className="hidden md:block">
+                  {images[plugin.name] === undefined ? null : (
+                    <Image
+                      src={images[plugin.name].url}
+                      alt=""
+                      width={1536}
+                      height={1024}
+                      sizes="240px"
+                      className="aspect-[3/2] h-auto w-full rounded-2xl object-cover"
+                    />
+                  )}
+                </span>
+              ) : null}
               <span
                 aria-hidden="true"
                 className="text-muted inline-flex items-center gap-1"

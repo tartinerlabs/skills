@@ -1,10 +1,12 @@
 import { collections } from "@repo/catalog";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InstallPanel } from "@/components/install-panel";
 import { JsonLd } from "@/components/json-ld";
+import { getImages } from "@/lib/mods";
 import { getPlugins } from "@/lib/plugins";
 import { siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
@@ -75,6 +77,8 @@ export default async function PluginPage({
     notFound();
   }
 
+  // A cached read, so the page stays fully prerendered.
+  const image = (await getImages("plugins"))[plugin.name];
   const others = plugins.filter((p) => p.name !== plugin.name);
   const size = plugin.skills.length;
   const pageUrl = new URL(`/plugins/${plugin.name}`, siteUrl).href;
@@ -166,6 +170,19 @@ export default async function PluginPage({
               {plugin.license} licence
             </li>
           </ul>
+          {image === undefined ? null : (
+            <figure className="m-0 max-w-[560px] overflow-hidden rounded-3xl bg-surface">
+              <Image
+                src={image.url}
+                alt={image.alt}
+                width={1536}
+                height={1024}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                loading="eager"
+                className="aspect-[3/2] h-auto w-full object-cover"
+              />
+            </figure>
+          )}
         </div>
 
         <InstallPanel collection={plugin.name} collectionSize={size} />

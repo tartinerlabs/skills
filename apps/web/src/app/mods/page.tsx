@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { ModList } from "@/components/mod-list";
 import {
-  getModImages,
+  getImages,
   getMods,
   modInstallCommands,
   modsLead,
@@ -34,7 +34,7 @@ export default async function ModsPage() {
   const [version] = mods.map((mod) => mod.version);
   const commands = modInstallCommands("<mod>");
   // A cached read, so the page stays fully prerendered.
-  const images = await getModImages();
+  const images = await getImages("mods");
 
   return (
     <main

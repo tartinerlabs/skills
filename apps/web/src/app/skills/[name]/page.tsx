@@ -1,6 +1,7 @@
 import { collections } from "@repo/catalog";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Answer } from "@/components/answer";
@@ -8,6 +9,7 @@ import { InstallCount } from "@/components/install-count";
 import { InstallPanel } from "@/components/install-panel";
 import { JsonLd } from "@/components/json-ld";
 import { findLanding, type Landing } from "@/lib/landing";
+import { getImages } from "@/lib/mods";
 import { skillQuestions } from "@/lib/questions";
 import { siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
@@ -80,6 +82,8 @@ export default async function SkillPage({
     notFound();
   }
 
+  // A cached read, so the page stays fully prerendered.
+  const image = (await getImages("skills"))[skill.name];
   const related = skills.filter(
     (s) => s.collection === skill.collection && s.name !== skill.name,
   );
@@ -264,6 +268,19 @@ export default async function SkillPage({
         ) : null}
 
         <div className="flex flex-col gap-12">
+          {image === undefined ? null : (
+            <figure className="m-0 overflow-hidden rounded-3xl bg-surface">
+              <Image
+                src={image.url}
+                alt={image.alt}
+                width={1536}
+                height={1024}
+                sizes="(min-width: 1024px) 580px, 100vw"
+                className="aspect-[3/2] h-auto w-full object-cover"
+              />
+            </figure>
+          )}
+
           {skill.sampleOutput === null ? null : (
             <section
               aria-labelledby="sample-heading"

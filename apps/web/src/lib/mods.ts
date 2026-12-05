@@ -4,10 +4,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cacheLife, cacheTag } from "next/cache";
 import {
+  type IllustrationKind,
+  illustrationTags,
   type ModImageView,
-  manifestPathname,
+  manifestPathnameFor,
   modImagesHost,
-  modImagesTag,
   modImageViews,
 } from "./mod-images";
 
@@ -237,22 +238,25 @@ export function modInstallCommands(name: string): string[] {
   ];
 }
 
-// The published mod illustrations, from the manifest in the public Blob
-// store. The pages stay prerendered: the read is cached, and a publish
-// revalidates its tag (see /api/revalidate/mods), so a new picture shows
-// without a redeploy. The read is a plain request for a public file and
-// needs no Blob credentials. Without a store or a manifest the mods show no
-// image: a missing or broken one must never fail a build or `next dev`.
-export async function getModImages(): Promise<Record<string, ModImageView>> {
+// The published illustrations of one kind (mods, skills or plugins), from
+// that kind's manifest in the public Blob store. The pages stay prerendered:
+// the read is cached, and a publish revalidates the kind's tag (see
+// /api/revalidate/[kind]), so a new picture shows without a redeploy. The read
+// is a plain request for a public file and needs no Blob credentials. Without
+// a store or a manifest nothing shows an image: a missing or broken one must
+// never fail a build or `next dev`.
+export async function getImages(
+  kind: IllustrationKind,
+): Promise<Record<string, ModImageView>> {
   "use cache";
   cacheLife("max");
-  cacheTag(modImagesTag);
+  cacheTag(illustrationTags[kind]);
 
   const host = modImagesHost(process.env.BLOB_STORE_ID);
   if (!host) {
     return {};
   }
-  const source = `https://${host}/${manifestPathname}`;
+  const source = `https://${host}/${manifestPathnameFor(kind)}`;
   try {
     const response = await fetch(source, { signal: AbortSignal.timeout(5000) });
     // Nothing is published yet.
@@ -262,9 +266,9 @@ export async function getModImages(): Promise<Record<string, ModImageView>> {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    return modImageViews(await response.json(), host);
+    return modImageViews(await response.json(), host, kind);
   } catch (error) {
-    console.warn(`Mod images: no manifest read from ${source} (${error}).`);
+    console.warn(`Images: no manifest read from ${source} (${error}).`);
     return {};
   }
 }

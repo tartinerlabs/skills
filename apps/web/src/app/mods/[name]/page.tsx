@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { ModInstall } from "@/components/mod-install";
-import { getModImages, getMods, modInstallCommands } from "@/lib/mods";
+import { getImages, getMods, modInstallCommands } from "@/lib/mods";
 import { siteUrl } from "@/lib/site";
 
 // Every mod page comes from the prerender: the mod files are read at build
@@ -76,7 +76,7 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
   }
 
   // A cached read, so the page stays fully prerendered.
-  const image = (await getModImages())[mod.name];
+  const image = (await getImages("mods"))[mod.name];
   const others = mods.filter((m) => m.name !== mod.name);
   const pageUrl = new URL(`/mods/${mod.name}`, siteUrl).href;
   const words = mod.title.split(" ");

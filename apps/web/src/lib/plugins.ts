@@ -15,37 +15,53 @@ export type Plugin = {
   about: string;
   // The line on the home page's plugin cards.
   short: string;
+  // What the plugin's illustration shows: the subject the drawing agent adds
+  // to the shared style in src/lib/mod-images.ts.
+  illustration: string;
   // In catalog order.
   skills: Skill[];
   version: string;
   license: string;
 };
 
-const pluginCopy: Record<string, { about: string; short: string }> = {
+const pluginCopy: Record<
+  string,
+  { about: string; short: string; illustration: string }
+> = {
   workflow: {
     about:
       "Git and GitHub: clean commits, branches linked to issues, pull requests, clear issues, safe CI workflows and tidying old branches.",
     short: "Commits, branches, pull requests, issues and CI.",
+    illustration:
+      "a short conveyor carrying a sealed parcel from a workbench, past a fork in the track, to a small dispatch window where a hand receives it — work moving from the first change to a reviewed pull request. The parcel is the single cobalt accent.",
   },
   quality: {
     about:
       "Keep code tidy: simplify messy code, name files consistently, organise a project and get an app ready for other languages.",
     short: "Tidy code, consistent names, other languages.",
+    illustration:
+      "a hand plane gliding along a wooden board, curls of shaving falling away to leave a smooth, even surface — tidying code until it reads cleanly. The plane's blade is the single cobalt accent.",
   },
   security: {
     about:
       "Check a project for security problems and keep its dependencies safe from supply-chain attacks.",
     short: "Security checks and safe dependencies.",
+    illustration:
+      "a small stone tower with its drawbridge raised over a narrow moat, a lantern glowing in its one window — a project and its supply chain kept safe. The lantern is the single cobalt accent.",
   },
   tooling: {
     about:
       "Set up linting, formatting and type checks, write and review tests, and keep the docs in step with the code.",
     short: "Code checks, tests and up-to-date docs.",
+    illustration:
+      "a pegboard of neatly hung tools, a spirit level, a ruler, a magnifying glass and a pencil, each in its own outlined spot — the right tools set up and ready. The spirit level is the single cobalt accent.",
   },
   design: {
     about:
       "Review a design for UX problems, polish how it looks, check accessibility, and get an app ready for the App Store.",
     short: "UX, looks, accessibility and the App Store.",
+    illustration:
+      "an architect's desk with a set square, a drawing compass and a sketch of a screen laid out in simple rectangles and circles — designing screens that work and look right. The set square is the single cobalt accent.",
   },
 };
 

@@ -35,3 +35,9 @@ test("the words are plain sentences", () => {
     }
   }
 });
+
+test("every plugin has an illustration subject with one cobalt accent", () => {
+  for (const plugin of plugins) {
+    assert.match(plugin.illustration, /single cobalt accent\.$/, plugin.name);
+  }
+});

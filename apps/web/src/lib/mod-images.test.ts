@@ -2,9 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "vitest";
 import {
   illustrationHash,
+  illustrationPathname,
   illustrationPrompt,
   illustrationStyle,
+  illustrationTags,
   isIllustrationPathname,
+  manifestPathname,
+  manifestPathnameFor,
   modImagesHost,
   modImageViews,
   parseModImages,
@@ -97,6 +101,53 @@ test("modImageViews keeps url and alt of the store's own mod images only", () =>
       host,
     ),
     { "git-status": { url: entry.url, alt: entry.alt } },
+  );
+});
+
+test("modImageViews keeps a kind's images under its own folder only", () => {
+  const host = "abc.public.blob.vercel-storage.com";
+  const skill = {
+    ...entry,
+    url: `https://${host}/skills/commit-0123456789ab.webp`,
+  };
+  const manifest = { commit: skill, "git-status": entry };
+  assert.deepEqual(modImageViews(manifest, host, "skills"), {
+    commit: { url: skill.url, alt: skill.alt },
+  });
+  assert.deepEqual(modImageViews(manifest, host, "plugins"), {});
+  assert.deepEqual(Object.keys(modImageViews(manifest, host)), ["git-status"]);
+});
+
+test("each kind has its own folder, manifest and colon-separated tag", () => {
+  assert.equal(manifestPathname, "mods/manifest.json");
+  assert.equal(manifestPathnameFor("skills"), "skills/manifest.json");
+  assert.equal(manifestPathnameFor("plugins"), "plugins/manifest.json");
+  assert.deepEqual(illustrationTags, {
+    mods: "mod:images",
+    skills: "skill:images",
+    plugins: "plugin:images",
+  });
+  assert.equal(
+    illustrationPathname("commit", "0123456789ab"),
+    "mods/commit-0123456789ab.webp",
+  );
+  assert.equal(
+    illustrationPathname("commit", "0123456789ab", "skills"),
+    "skills/commit-0123456789ab.webp",
+  );
+  assert.ok(
+    isIllustrationPathname(
+      "workflow",
+      "plugins/workflow-0123456789ab.webp",
+      "plugins",
+    ),
+  );
+  assert.ok(
+    !isIllustrationPathname(
+      "workflow",
+      "mods/workflow-0123456789ab.webp",
+      "plugins",
+    ),
   );
 });
 

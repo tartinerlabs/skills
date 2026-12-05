@@ -1,6 +1,6 @@
 import { withEve } from "eve/next";
 import type { NextConfig } from "next";
-import { modImagesHost } from "./src/lib/mod-images";
+import { illustrationKinds, modImagesHost } from "./src/lib/mod-images";
 
 const acceptsMarkdown = [
   { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" },
@@ -107,19 +107,17 @@ export const nextConfig: NextConfig = {
       "../../mods/*/.claude-plugin/plugin.json",
     ],
   },
-  // Only the mod illustrations the eve agent publishes under mods/ in the
-  // project's own store; none without a store.
+  // Only the illustrations the eve agent publishes under mods/, skills/ and
+  // plugins/ in the project's own store; none without a store.
   images: {
     remotePatterns: modImagesStoreHost
-      ? [
-          {
-            protocol: "https",
-            hostname: modImagesStoreHost,
-            port: "",
-            pathname: "/mods/**",
-            search: "",
-          },
-        ]
+      ? illustrationKinds.map((kind) => ({
+          protocol: "https" as const,
+          hostname: modImagesStoreHost,
+          port: "",
+          pathname: `/${kind}/**`,
+          search: "",
+        }))
       : [],
   },
   turbopack: {

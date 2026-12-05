@@ -1,6 +1,6 @@
-// The mod illustrations: what the eve agent draws and publishes, and what the
-// site shows. The agent (apps/web/agent) and the site both import this file,
-// so it stays free of Next.js and server-only imports.
+// The illustrations of mods, skills and plugins: what the eve agent draws and
+// publishes, and what the site shows. The agent (apps/web/agent) and the site
+// both import this file, so it stays free of Next.js and server-only imports.
 
 import { createHash } from "node:crypto";
 
@@ -9,16 +9,28 @@ export const illustrationModel = "openai/gpt-image-2.6-flare";
 
 export const illustrationSize = "1536x1024";
 
-// The look every mod shares. Each mod's README section adds its own subject,
-// in an `<!-- illustration: … -->` comment under its heading.
+// The look every illustration shares. Each adds its own subject: a mod in an
+// `<!-- illustration: … -->` comment under its heading in mods/README.md, a
+// skill in its SKILL.md's `metadata.illustration`, and a plugin in the site's
+// words for it (`pluginCopy` in src/lib/plugins.ts).
 export const illustrationStyle =
   "Minimal flat editorial illustration, wide 3:2 landscape composition with generous empty space. " +
   "Pale cool blue-grey background (#EEF2F7). Shapes drawn in deep navy ink (#1B2333) with exactly one " +
   "cobalt blue accent (#3D5AFE), subtle paper grain, soft rounded geometry, no gradients, no text, " +
   "no letters, no numbers, no logos, no brand marks, no UI screenshots.";
 
-// Where the agent publishes, in the public Blob store.
-export const manifestPathname = "mods/manifest.json";
+// What can have an illustration. Each kind is a folder in the public Blob
+// store, with its images and its own manifest, keyed by slug.
+export const illustrationKinds = ["mods", "skills", "plugins"] as const;
+
+export type IllustrationKind = (typeof illustrationKinds)[number];
+
+export function manifestPathnameFor(kind: IllustrationKind): string {
+  return `${kind}/manifest.json`;
+}
+
+// Where the agent publishes the mods' manifest, in the public Blob store.
+export const manifestPathname = manifestPathnameFor("mods");
 
 // The mods' README on main, which the deployed agent reads for subjects.
 export const modsReadmeUrl =
@@ -59,17 +71,22 @@ export function illustrationHash(prompt: string): string {
     .slice(0, 12);
 }
 
-export function illustrationPathname(slug: string, hash: string): string {
-  return `mods/${slug}-${hash}.webp`;
+export function illustrationPathname(
+  slug: string,
+  hash: string,
+  kind: IllustrationKind = "mods",
+): string {
+  return `${kind}/${slug}-${hash}.webp`;
 }
 
 // A published image's pathname, checked against the slug it is for.
 export function isIllustrationPathname(
   slug: string,
   pathname: string,
+  kind: IllustrationKind = "mods",
 ): boolean {
   return new RegExp(
-    `^mods/${slug.replace(/[^\w-]/g, "")}-[0-9a-f]{12}\\.webp$`,
+    `^${kind}/${slug.replace(/[^\w-]/g, "")}-[0-9a-f]{12}\\.webp$`,
   ).test(pathname);
 }
 
@@ -137,8 +154,15 @@ export function parseModImages(input: unknown): ModImages {
   return images;
 }
 
-// The cache tag on the pages' read of the manifest. A publish revalidates it.
-export const modImagesTag = "mod:images";
+// The cache tag on the pages' read of each kind's manifest. A publish
+// revalidates its kind's tag.
+export const illustrationTags: Record<IllustrationKind, string> = {
+  mods: "mod:images",
+  skills: "skill:images",
+  plugins: "plugin:images",
+};
+
+export const modImagesTag = illustrationTags.mods;
 
 // The host of the public Blob store the agent publishes to, from the
 // `BLOB_STORE_ID` that connecting the store sets (`store_…`). A public store
@@ -148,13 +172,14 @@ export function modImagesHost(storeId: string | undefined): string | null {
   return store ? `${store.toLowerCase()}.public.blob.vercel-storage.com` : null;
 }
 
-// The slug → image map the pages read, from a manifest: only url and alt, and
-// only images under mods/ on the store's own host, which is all that
-// `images.remotePatterns` in next.config.ts allows. Any other URL would make
-// next/image throw in development and answer 400 in production.
+// The slug → image map the pages read, from a kind's manifest: only url and
+// alt, and only images under the kind's folder on the store's own host, which
+// is all that `images.remotePatterns` in next.config.ts allows. Any other URL
+// would make next/image throw in development and answer 400 in production.
 export function modImageViews(
   manifest: unknown,
   host: string,
+  kind: IllustrationKind = "mods",
 ): Record<string, ModImageView> {
   const views: Record<string, ModImageView> = {};
   for (const [slug, { url, alt }] of Object.entries(parseModImages(manifest))) {
@@ -162,7 +187,11 @@ export function modImageViews(
       continue;
     }
     const { hostname, pathname, search } = new URL(url);
-    if (hostname === host && pathname.startsWith("/mods/") && search === "") {
+    if (
+      hostname === host &&
+      pathname.startsWith(`/${kind}/`) &&
+      search === ""
+    ) {
       views[slug] = { url, alt };
     }
   }
