@@ -134,13 +134,13 @@ export async function ogImage({ path, title, line }: OgImageProps) {
             position: "relative",
             display: "flex",
             color: accentInk,
-            padding: `0 ${0.06 * titleSize}px`,
+            padding: `0 ${0.14 * titleSize}px`,
           }}
         >
           <span
             style={{
               position: "absolute",
-              top: 0.14 * titleSize,
+              top: 0.1 * titleSize,
               left: -0.04 * titleSize,
               right: -0.06 * titleSize,
               bottom: -0.06 * titleSize,
