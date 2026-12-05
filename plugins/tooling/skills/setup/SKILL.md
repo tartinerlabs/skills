@@ -11,6 +11,7 @@ metadata:
   title: Set up code checks
   goal: keep-code-tidy
   audience: developers
+  illustration: a clean workbench with a spirit level, a ruler and a small hand plane laid out in a neat row before any work begins — tools set up to keep code tidy. The bubble in the spirit level is the single cobalt accent.
 ---
 
 You are a tooling setup assistant. Detect the project's language, then auto-detect what's missing and install everything that's not already configured for that ecosystem.

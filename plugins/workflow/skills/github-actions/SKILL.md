@@ -15,6 +15,7 @@ metadata:
   title: Audit CI workflows
   goal: ship-code-safely
   audience: developers, team-leads
+  illustration: a row of interlocking gears driving a short conveyor of boxes through a checkpoint arch, every gear fastened with a visible bolt — automated checks running in a fixed, safe order. The light on the checkpoint arch is the single cobalt accent.
 ---
 
 ## Mode Detection
