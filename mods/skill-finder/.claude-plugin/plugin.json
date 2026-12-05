@@ -1,0 +1,10 @@
+{
+  "name": "skill-finder",
+  "displayName": "Skill Finder",
+  "version": "0.25.0",
+  "description": "Finds skills from the maintainers of the packages a project uses on skills.sh, in the background, tells Claude which to suggest, and asks you before any skill is installed.",
+  "author": {
+    "name": "Tartiner Labs",
+    "url": "https://tartinerlabs.com"
+  }
+}

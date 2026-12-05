@@ -28,6 +28,7 @@
 | 📦 | [package-manager](#-package-manager) | Terminal and desktop | Blocked tool calls | Holds Claude to the project's package manager and stops it weakening the supply-chain guards |
 | 📝 | [release-notes](#-release-notes) | Terminal and desktop | Band above the prompt, toast | Drafts App Store release notes for Xcode projects when the version is bumped |
 | 📱 | [resource-watch](#-resource-watch) | Terminal and desktop | Band above the prompt, toast | Shows which session is using each simulator, Claude Design project or the Xcode app, and messages the other session on a clash |
+| 🧭 | [skill-finder](#-skill-finder) | Terminal and desktop | Toast, Claude's context, permission prompt | Finds skills from the maintainers of the packages a project uses, and asks you before any skill is installed |
 | ⛅ | [token-weather](#-token-weather) | Terminal and desktop | Band above the prompt | Forecasts how full the context window is |
 | ▲ | [vercel-watch](#-vercel-watch) | Terminal and desktop | Band above the prompt, toasts, Claude's context | Follows the Vercel deploy of a push, preview or production, or a merge, and tells Claude when one fails |
 | ▶️ | [youtube](#️-youtube) | Terminal and desktop | Toast, Claude's context | Hands Claude the transcript, chapters and description of YouTube links in a prompt |
@@ -173,6 +174,27 @@ iPhone 18 Pro is in use by the web session; asked it, waiting                   
 ```
 
 <sub>📁 [`mods/resource-watch`](resource-watch)</sub>
+
+### 🧭 skill-finder
+
+<!-- illustration: a small compass resting on an open toolbox, its needle pointing at one labelled drawer among several — finding the right tool that came with a new part. The needle is the single cobalt accent. -->
+
+Finds [skills.sh](https://skills.sh) skills published by the maintainers of the packages a project uses: the GitHub owner in each package's npm `repository` field, searched with `skills find --owner` through the project's package manager (pnpm in strict release-age mode). It looks in the background, in two places:
+
+- **When a session starts**, the dependencies already in `package.json`, workspace packages included, up to 50, leaving out `@types/*` and workspace, path and git dependencies.
+- **When Claude adds a package** (`pnpm add`, `npm install <pkg>`, `yarn add`, `bun add`) and the install succeeds.
+
+Community skills by anyone else are left out, as are an owner's skills with under 100 installs, which are most often repository chores. When it finds some, it toasts and tells Claude the top three per package, so Claude can mention one that fits the work and is not already installed. A project hears of each skill once. Each package is looked up once and remembered across sessions, a package npm does not have included.
+
+The mod installs nothing itself. Any `skills add` or `skills install` Claude runs goes to you first, whatever the permission mode or allow rules, auto mode included.
+
+```text
+> add hono to the api
+Skill Finder: official skills for hono                                          ← toast
+hono (by honojs): honojs/skills@hono (5.3K installs), honojs/skills@hono-jsx …   ← Claude's context
+```
+
+<sub>📁 [`mods/skill-finder`](skill-finder)</sub>
 
 ### ⛅ token-weather
 
