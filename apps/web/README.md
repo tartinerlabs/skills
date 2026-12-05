@@ -56,7 +56,7 @@ One-time setup, in the Vercel dashboard:
 
 ## Deploying to Vercel
 
-The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` sets one thing: functions run in Singapore (`sin1`). Install and build use Vercel's defaults.
+The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` sets two things: functions run in Singapore (`sin1`), and an `ignoreCommand` skips the build when a commit changes only skill files (`plugins/*/skills/**` or `xcode-skills/`). Skill changes reach the site with the next deployment, at the latest when the release PR merges, since it bumps `plugins/*/plugin.json` and `.release-please-manifest.json`. Install and build use Vercel's defaults.
 
 - **Node.js**: no pin is needed. New Vercel projects default to Node.js 26.x, which matches the root `devEngines`; if the project's setting ever differs, change it under Settings → Build and Deployment.
 
@@ -66,7 +66,7 @@ These happen in the Vercel dashboard, once, by someone with access to the team:
 
 1. **Create the project.** Add New → Project, import `tartinerlabs/skills` from GitHub, and set **Root Directory** to `apps/web`. The Next.js preset is detected; leave the build, install and output settings on their defaults.
 2. **Keep files outside the root directory.** Under Settings → Build and Deployment → Root Directory, leave **Include files outside the root directory in the Build Step** on. The build reads the skill files under `plugins/`, the mods under `mods/`, the catalog in `packages/catalog/`, `.claude-plugin/marketplace.json` and `.release-please-manifest.json`.
-3. **Turn off Vercel's own monorepo skipping.** In the same Root Directory section, set **Skip deployment** (skipping unaffected projects) to disabled. It decides by workspace dependencies, and the site does not depend on the plugin packages whose skill files it reads, so it would skip skill-only commits.
+3. **Turn off Vercel's own monorepo skipping.** In the same Root Directory section, set **Skip deployment** (skipping unaffected projects) to disabled. It decides by workspace dependencies, and the site does not depend on the plugin packages whose files it reads, so it would skip mod, manifest and release commits too. The `ignoreCommand` in `vercel.ts` does the skipping instead.
 4. **Add the environment variables** from the table above, for Production and Preview. Leave `SITE_URL` unset until a custom domain is live. `NEXT_PUBLIC_` variables need a redeploy to take effect.
 5. **Check OIDC.** Under Settings → Security, make sure **Secure Backend Access with OIDC Federation** is on (the default), so deployments get the token the skills.sh install counts and Vercel Connect need.
 6. **Connect GitHub.** From `apps/web`, run `vercel connect create github --name skills --triggers --trigger-event release --trigger-path /api/revalidate` and install the GitHub App it creates on `tartinerlabs/skills`, giving it only **Contents: read** and **Metadata: read**. The connector, `github/skills`, issues the tokens for the GitHub API and forwards each release to `/api/revalidate` on the production deployment. Without it the stars and latest release stay hidden.
