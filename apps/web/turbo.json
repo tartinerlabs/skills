@@ -19,7 +19,13 @@
       "outputs": [".next/**", "!.next/cache/**"],
       "cache": false,
       "env": ["SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL"],
-      "passThroughEnv": ["BLOB_STORE_ID", "VERCEL"]
+      "passThroughEnv": [
+        "BLOB_STORE_ID",
+        "POSTHOG_API_HOST",
+        "POSTHOG_PERSONAL_API_KEY",
+        "POSTHOG_PROJECT_ID",
+        "VERCEL"
+      ]
     },
     "test": {
       "inputs": [
