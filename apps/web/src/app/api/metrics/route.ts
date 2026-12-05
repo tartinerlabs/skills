@@ -1,5 +1,6 @@
 import { getVercelOidcToken } from "@vercel/oidc";
 import { cacheLife } from "next/cache";
+import { json } from "@/lib/api";
 import {
   type CopyCounts,
   hasMore,
@@ -14,10 +15,11 @@ import {
 // The pages are prerendered from the skill files at build time, so the counts
 // load in the browser from here rather than re-rendering those pages. Install
 // counts move slowly, so they refresh daily; copies and GitHub refresh hourly,
-// so a new release shows soon after it ships. A missing token or a failed request gives
-// no counts or no repository stats. A failure is retried after 15 minutes:
-// soon enough that one bad request doesn't hide the numbers for long, and
-// slow enough not to keep spending a rate limit that has run out.
+// so a new release shows soon after it ships. A missing token gives no counts;
+// a failed request gives no counts or no repository stats and logs a warning
+// naming the source. A failure is retried after 15 minutes: soon enough that
+// one bad request doesn't hide the numbers for long, and slow enough not to
+// keep spending a rate limit that has run out.
 
 const source = "tartinerlabs/skills";
 const timeout = 5000;
@@ -46,6 +48,7 @@ async function getInstallCounts(): Promise<InstallCounts> {
         signal: AbortSignal.timeout(timeout),
       });
       if (!response.ok) {
+        console.warn(`skills.sh install counts: HTTP ${response.status}`);
         cacheLife(failure);
         return {};
       }
@@ -59,7 +62,8 @@ async function getInstallCounts(): Promise<InstallCounts> {
     }
     cacheLife("days");
     return counts;
-  } catch {
+  } catch (error) {
+    console.warn("skills.sh install counts:", error);
     cacheLife(failure);
     return {};
   }
@@ -96,12 +100,14 @@ async function getCopyCounts(): Promise<CopyCounts> {
       signal: AbortSignal.timeout(timeout),
     });
     if (!response.ok) {
+      console.warn(`PostHog copy counts: HTTP ${response.status}`);
       cacheLife(failure);
       return {};
     }
     cacheLife("hours");
     return toCopyCounts(await response.json());
-  } catch {
+  } catch (error) {
+    console.warn("PostHog copy counts:", error);
     cacheLife(failure);
     return {};
   }
@@ -123,7 +129,11 @@ async function github(path: string): Promise<unknown> {
       signal: AbortSignal.timeout(timeout),
     },
   );
-  return response.ok ? response.json() : null;
+  if (!response.ok) {
+    console.warn(`GitHub ${path || "/"}: HTTP ${response.status}`);
+    return null;
+  }
+  return response.json();
 }
 
 async function getRepoStats(): Promise<RepoStats | null> {
@@ -148,7 +158,8 @@ async function getRepoStats(): Promise<RepoStats | null> {
       cacheLife("hours");
     }
     return stars === null && release === null ? null : { stars, release };
-  } catch {
+  } catch (error) {
+    console.warn("GitHub repository stats:", error);
     cacheLife(failure);
     return null;
   }
@@ -160,5 +171,5 @@ export async function GET() {
     getCopyCounts(),
     getRepoStats(),
   ]);
-  return Response.json({ installs, copies, repo } satisfies Metrics);
+  return json({ installs, copies, repo } satisfies Metrics);
 }

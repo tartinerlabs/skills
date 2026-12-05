@@ -406,12 +406,13 @@ export const apiCatalogType =
   'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"';
 
 // The API catalog (RFC 9727) as an RFC 9264 linkset: the API's base, its
-// OpenAPI description and the docs written for agents.
+// OpenAPI description and the docs written for agents. The base is the site's
+// origin, as in the OpenAPI `servers`: /api itself answers with a 404 problem.
 export function apiCatalog(siteUrl: URL) {
   return {
     linkset: [
       {
-        anchor: href("/api", siteUrl),
+        anchor: href("/", siteUrl),
         "service-desc": [
           { href: href("/openapi.json", siteUrl), type: openApiMediaType },
         ],
