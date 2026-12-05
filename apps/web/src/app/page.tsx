@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Directory } from "@/components/directory";
 import { JsonLd } from "@/components/json-ld";
 import { LandingLinks } from "@/components/landing-page";
+import { StatsSummary } from "@/components/stats-summary";
 import { toDirectoryItem } from "@/lib/directory";
 import { landingSkills, landings } from "@/lib/landing";
 import { getMods } from "@/lib/mods";
@@ -36,6 +37,13 @@ export default function Home() {
       <h1 className="type-display-sm m-0">
         Skills that teach Claude how you <span className="smear">work.</span>
       </h1>
+      <StatsSummary
+        skills={skills.map(({ name, title, collection }) => ({
+          name,
+          title,
+          collection,
+        }))}
+      />
       <Directory items={items} />
       <div className="pt-11">
         <nav aria-labelledby="plugins-heading" className="flex flex-col gap-5">
