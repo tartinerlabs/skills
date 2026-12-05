@@ -16,9 +16,9 @@ You push branches and create pull/merge requests.
 
 | Rule | Impact | File |
 |------|--------|------|
-| PR title | HIGH | `rules/pr-title.md` |
-| Migration drift | HIGH | `rules/migration-drift.md` |
-| PR description | MEDIUM | `rules/pr-description.md` |
+| PR title | HIGH | [rules/pr-title.md](rules/pr-title.md) |
+| Migration drift | HIGH | [rules/migration-drift.md](rules/migration-drift.md) |
+| PR description | MEDIUM | [rules/pr-description.md](rules/pr-description.md) |
 
 ## Workflow
 
@@ -27,9 +27,9 @@ You push branches and create pull/merge requests.
    - Uncommitted changes carry over to the new branch on checkout
    - Commits already on the local base branch (ahead of `origin/<base>`) are on the new branch too, since it starts at the same HEAD. Tell the user their local base is still ahead of the remote; do not reset or rewrite it
 3. If there are uncommitted changes, commit them via the `commit` skill (`workflow:commit` in Claude Code) — never with a raw `git commit` here. Ask first only if some changes look unrelated to the rest
-4. Run the migration drift pre-flight per `rules/migration-drift.md`. If a schema changed without a migration, stop and ask before pushing
+4. Run the migration drift pre-flight per [rules/migration-drift.md](rules/migration-drift.md). If a schema changed without a migration, stop and ask before pushing
 5. Push the current branch to remote (with `-u` flag if needed)
 6. Analyse recent commits to generate PR title and description
-7. Detect the forge from the remote (`git remote get-url origin`) and create the PR/MR with its CLI, following **only** the matching guide: `references/github.md` for a `github.com` remote (the default), `references/gitlab.md` for GitLab. Target the base from step 1 and assign the PR/MR to the current user. The body is concise bullet points only (no `## Summary`, `## Test Plan`, checklists, or other heading sections)
+7. Detect the forge from the remote (`git remote get-url origin`) and create the PR/MR with its CLI, following **only** the matching guide: [references/github.md](references/github.md) for a `github.com` remote (the default), [references/gitlab.md](references/gitlab.md) for GitLab. Target the base from step 1 and assign the PR/MR to the current user. The body is concise bullet points only (no `## Summary`, `## Test Plan`, checklists, or other heading sections)
 
 If assignment fails (user not a collaborator/member), the PR/MR is still created without assignment.

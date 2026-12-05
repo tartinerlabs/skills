@@ -18,11 +18,11 @@ Audit and report by default; rename files or edit exports only when the user ask
 
 | Rule | Impact | File |
 |------|--------|------|
-| Case consistency | HIGH | `rules/case-consistency.md` |
-| File suffixes | HIGH | `rules/file-suffixes.md` |
-| Export naming | HIGH | `rules/export-naming.md` |
-| Index files | HIGH | `rules/index-files.md` |
-| Framework conventions | MEDIUM | `rules/framework-conventions.md` (only when a supported framework is detected) |
+| Case consistency | HIGH | [rules/case-consistency.md](rules/case-consistency.md) |
+| File suffixes | HIGH | [rules/file-suffixes.md](rules/file-suffixes.md) |
+| Export naming | HIGH | [rules/export-naming.md](rules/export-naming.md) |
+| Index files | HIGH | [rules/index-files.md](rules/index-files.md) |
+| Framework conventions | MEDIUM | [rules/framework-conventions.md](rules/framework-conventions.md) (only when a supported framework is detected) |
 
 ## Workflow
 
@@ -31,11 +31,11 @@ Audit and report by default; rename files or edit exports only when the user ask
 Scan the project to identify:
 
 - Dominant filename casing convention (count files by pattern)
-- Framework indicators (e.g. Next.js/Expo in `package.json`) — used only to decide whether to load `rules/framework-conventions.md`
+- Framework indicators (e.g. Next.js/Expo in `package.json`) — used only to decide whether to load [rules/framework-conventions.md](rules/framework-conventions.md)
 - Existing suffix patterns (`.test.ts` vs `.spec.ts`, etc.)
 - Export naming patterns across the codebase
 
-The casing, suffix, export-naming, and index-file rules are language-neutral and always apply. Load `rules/framework-conventions.md` **only when a supported framework (Next.js / Expo) is detected**.
+The casing, suffix, export-naming, and index-file rules are language-neutral and always apply. Load [rules/framework-conventions.md](rules/framework-conventions.md) **only when a supported framework (Next.js / Expo) is detected**.
 
 ### Step 2: Audit
 

@@ -16,10 +16,10 @@ You create, update, query, and comment on issues, on whichever forge hosts the r
 
 | Rule | Impact | File |
 |------|--------|------|
-| Issue title | HIGH | `rules/issue-title.md` |
-| Template adherence | MEDIUM | `rules/template-adherence.md` |
-| No checklists | MEDIUM | `rules/no-checklists.md` |
-| Agent brief | MEDIUM | `rules/agent-brief.md` |
+| Issue title | HIGH | [rules/issue-title.md](rules/issue-title.md) |
+| Template adherence | MEDIUM | [rules/template-adherence.md](rules/template-adherence.md) |
+| No checklists | MEDIUM | [rules/no-checklists.md](rules/no-checklists.md) |
+| Agent brief | MEDIUM | [rules/agent-brief.md](rules/agent-brief.md) |
 
 ## Detect the Forge
 
@@ -27,8 +27,8 @@ Read the remote (`git remote get-url origin`) and load **only** the matching gui
 
 | Forge | Detected by | Guide |
 |-------|-------------|-------|
-| **GitHub** (default) | `github.com` remote | `references/github.md` |
-| **GitLab** | `gitlab.com` or a self-hosted GitLab remote | `references/gitlab.md` |
+| **GitHub** (default) | `github.com` remote | [references/github.md](references/github.md) |
+| **GitLab** | `gitlab.com` or a self-hosted GitLab remote | [references/gitlab.md](references/gitlab.md) |
 
 Use the forge's CLI for every operation it natively supports. Where the CLI has no subcommand, the guide gives the fallback order; when nothing can do the job, finish the rest of the operation and report what was skipped.
 
@@ -43,9 +43,9 @@ Use the forge's CLI for every operation it natively supports. Where the CLI has 
    - When issue types are available, select the most appropriate type (e.g. Bug for defects, Feature for new functionality, Task for general work)
    - When the user specifies field values (priority, effort, dates, custom), set them — values must match the field's declared type
    - When priority and effort fields exist but the user did not specify them, propose a value for each from the issue's content — severity and blast radius for priority, expected scope of the change for effort — and say what you picked. Leave a field unset rather than guessing when the issue is too vague to judge; do not set dates unless the user asks
-   - Generate title following `rules/issue-title.md`
-   - Generate body following template if found (see `rules/template-adherence.md`), otherwise use clear structured format; either way follow `rules/no-checklists.md`
-   - When the work is concrete enough to start on, end the body with an agent brief per `rules/agent-brief.md`; skip it when the starting point or verification is not known
+   - Generate title following [rules/issue-title.md](rules/issue-title.md)
+   - Generate body following template if found (see [rules/template-adherence.md](rules/template-adherence.md)), otherwise use clear structured format; either way follow [rules/no-checklists.md](rules/no-checklists.md)
+   - When the work is concrete enough to start on, end the body with an agent brief per [rules/agent-brief.md](rules/agent-brief.md); skip it when the starting point or verification is not known
    - For creation: assign the issue to the current user
    - If the user specifies a parent issue, link the created or updated issue as its child
 6. For parent/child management: list, add, remove, and reorder child issues as the forge guide describes. When creating multiple related issues, prefer a parent with child issues over flat independent ones
@@ -62,10 +62,10 @@ Use the forge's CLI for every operation it natively supports. Where the CLI has 
 
 ## Validation
 
-- For titles: follow `rules/issue-title.md`
-- For body with template: follow `rules/template-adherence.md`
-- For body lists: follow `rules/no-checklists.md`
-- For an agent brief: follow `rules/agent-brief.md` — only facts known from the conversation or the codebase, never invented paths or commands
+- For titles: follow [rules/issue-title.md](rules/issue-title.md)
+- For body with template: follow [rules/template-adherence.md](rules/template-adherence.md)
+- For body lists: follow [rules/no-checklists.md](rules/no-checklists.md)
+- For an agent brief: follow [rules/agent-brief.md](rules/agent-brief.md) — only facts known from the conversation or the codebase, never invented paths or commands
 - For labels: only use labels that already exist in the repository
 - For fields: only set fields that already exist in the organisation or repository; never invent field names or single-select options
 - For assignees: only assign valid repository collaborators

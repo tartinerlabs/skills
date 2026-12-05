@@ -4,6 +4,14 @@ impact: MEDIUM
 tags: quality, edge-cases, snapshots, mocking, coverage
 ---
 
+**Contents**
+
+- Test Behaviour, Not Implementation
+- Cover Edge Cases
+- Avoid Snapshot Overuse
+- Don't Mock What You Don't Own
+- No Skipped Tests Without Justification
+
 **Rule**: Test behaviour, cover edge cases, and avoid brittle patterns.
 
 ### Test Behaviour, Not Implementation

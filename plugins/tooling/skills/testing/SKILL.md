@@ -21,7 +21,7 @@ Determine the test type from the user's request:
 
 ## Mode Detection
 
-Review by default: read the tests and source and report gaps, weak assertions, and missing edge cases without editing — stopping after Step 2. Run the suite when asked to run it (Step 4), reporting failures without editing. Write or edit tests only when asked to write, fix, or improve coverage — then Steps 3-4 both apply, and running tests to observe failures before editing them is expected. When fixing a bug, write a failing regression test before changing the implementation (`rules/test-integrity.md` → Regression Test First for Bug Fixes). When the ask is unclear, review and offer to write or run them.
+Review by default: read the tests and source and report gaps, weak assertions, and missing edge cases without editing — stopping after Step 2. Run the suite when asked to run it (Step 4), reporting failures without editing. Write or edit tests only when asked to write, fix, or improve coverage — then Steps 3-4 both apply, and running tests to observe failures before editing them is expected. When fixing a bug, write a failing regression test before changing the implementation ([rules/test-integrity.md](rules/test-integrity.md) → Regression Test First for Bug Fixes). When the ask is unclear, review and offer to write or run them.
 
 ## Universal Rules (apply to every language)
 
@@ -29,9 +29,9 @@ These rules carry the language-neutral principles — read them regardless of ec
 
 | Rule | Impact | File |
 |------|--------|------|
-| Test integrity | HIGH | `rules/test-integrity.md` |
-| Test structure | HIGH | `rules/test-structure.md` |
-| Test quality | MEDIUM | `rules/test-quality.md` |
+| Test integrity | HIGH | [rules/test-integrity.md](rules/test-integrity.md) |
+| Test structure | HIGH | [rules/test-structure.md](rules/test-structure.md) |
+| Test quality | MEDIUM | [rules/test-quality.md](rules/test-quality.md) |
 
 ## Workflow
 
@@ -41,10 +41,10 @@ Detect the project's language from its manifest/lockfile, then load the matching
 
 | Language | Detected by | Runner(s) | Ecosystem guide |
 |----------|-------------|-----------|-----------------|
-| **JS/TS** | `package.json` | Vitest · Jest · node:test | `rules/js-runner-patterns.md` (+ `rules/component-testing.md` for UI components) |
-| **Python** | `pyproject.toml`, `requirements*.txt`, `setup.py`, `setup.cfg`, `tox.ini` | pytest · unittest | `references/python.md` |
-| **Go** | `go.mod` | `go test` (stdlib `testing`) | `references/go.md` |
-| **Rust** | `Cargo.toml` | `cargo test` (built-in `#[test]`) | `references/rust.md` |
+| **JS/TS** | `package.json` | Vitest · Jest · node:test | [rules/js-runner-patterns.md](rules/js-runner-patterns.md) (+ [rules/component-testing.md](rules/component-testing.md) for UI components) |
+| **Python** | `pyproject.toml`, `requirements*.txt`, `setup.py`, `setup.cfg`, `tox.ini` | pytest · unittest | [references/python.md](references/python.md) |
+| **Go** | `go.mod` | `go test` (stdlib `testing`) | [references/go.md](references/go.md) |
+| **Rust** | `Cargo.toml` | `cargo test` (built-in `#[test]`) | [references/rust.md](references/rust.md) |
 
 Load **only** the guide for the detected language — do not read the others. If a project mixes languages, handle the one the user's target file belongs to. For a language not listed above (e.g. Ruby), apply the Universal Rules and the project's existing test conventions; note that first-class support for it is not yet bundled.
 
@@ -70,7 +70,7 @@ Create the test file following project conventions:
 
 Run the tests with the project's own test command — the script in its manifest if there is one, otherwise the runner's default from the ecosystem guide.
 
-When writing or fixing, read the error output of a failure and work out whether the test or the implementation is wrong before editing either. Fix the implementation by default, and change the test only when the test itself is wrong (`rules/test-integrity.md` → Fix the Code, Not the Test). Then re-run.
+When writing or fixing, read the error output of a failure and work out whether the test or the implementation is wrong before editing either. Fix the implementation by default, and change the test only when the test itself is wrong ([rules/test-integrity.md](rules/test-integrity.md) → Fix the Code, Not the Test). Then re-run.
 
 Report the results as they are:
 

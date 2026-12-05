@@ -4,6 +4,16 @@ impact: HIGH
 tags: type-assertions, optional-chaining, nullish-coalescing, barrel-files, enum, async-await, function-declarations, arrow-functions
 ---
 
+**Contents**
+
+- Type assertions (HIGH)
+- Nullish coalescing (HIGH)
+- Barrel re-exports (HIGH)
+- Optional chaining (MEDIUM)
+- Union types over string enums (MEDIUM)
+- Async/await over .then() chains (MEDIUM)
+- Function declarations for named functions (LOW)
+
 Applies **only to TS/JS files** (`.ts`/`.tsx`/`.js`/`.jsx`/`.mts`/`.cts`).
 
 ## Type assertions (HIGH)

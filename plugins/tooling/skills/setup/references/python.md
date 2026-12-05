@@ -1,5 +1,14 @@
 # Python Project Setup
 
+**Contents**
+
+- Detect Existing Tooling
+- Package/Environment Manager
+- Ruff — Lint + Format
+- mypy — Type Checking
+- pre-commit — Git Hooks
+- Output
+
 Toolchain setup for Python projects — the ecosystem equivalent of the JS/TS `rules/*.md`. Detect what's already configured and install only what's missing. GitLeaks (secret scanning) is cross-ecosystem and set up the same way as elsewhere; the rest is Python-specific.
 
 ## Detect Existing Tooling

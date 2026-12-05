@@ -4,6 +4,17 @@ impact: HIGH
 tags: commit, message, format, conventional, area-prefix, 50-char
 ---
 
+**Contents**
+
+- Universal Rules (all families)
+- Family 1 — Conventional Commits
+- Family 2 — Area Prefix
+- Family 3 — Bracket Tag
+- Family 4 — Tracker ID
+- Family 5 — Plain
+- Commit Body
+- Trailers
+
 **Rule**: Write the subject in the family `rules/convention-detection.md` identified. Use imperative mood, no trailing period, and keep the subject within that family's length budget.
 
 Detection comes first — this rule only describes how to render each outcome.

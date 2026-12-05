@@ -20,9 +20,9 @@ Audit and report by default; edit files only when the user asks you to fix, refa
 
 | Rules | Scope | File |
 |---|---|---|
-| General patterns | any language | `rules/general-patterns.md` |
-| TypeScript/JS idioms | `.ts`/`.tsx`/`.js`/`.jsx`/`.mts`/`.cts` only | `rules/ts-idioms.md` |
-| Design principles | any language | `rules/design-principles.md` |
+| General patterns | any language | [rules/general-patterns.md](rules/general-patterns.md) |
+| TypeScript/JS idioms | `.ts`/`.tsx`/`.js`/`.jsx`/`.mts`/`.cts` only | [rules/ts-idioms.md](rules/ts-idioms.md) |
+| Design principles | any language | [rules/design-principles.md](rules/design-principles.md) |
 
 ## Workflow
 

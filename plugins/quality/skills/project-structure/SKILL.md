@@ -18,11 +18,11 @@ Audit and report by default; move files only when the user asks you to fix, reor
 
 | Rule | Impact | File |
 |------|--------|------|
-| Colocation | HIGH | `rules/colocation.md` |
-| Anti-patterns | HIGH | `rules/anti-patterns.md` |
-| Feature-based grouping | MEDIUM | `rules/feature-based.md` |
-| Layer-based grouping | MEDIUM | `rules/layer-based.md` |
-| Framework structure | MEDIUM | `rules/framework-structure.md` (only when a supported framework is detected) |
+| Colocation | HIGH | [rules/colocation.md](rules/colocation.md) |
+| Anti-patterns | HIGH | [rules/anti-patterns.md](rules/anti-patterns.md) |
+| Feature-based grouping | MEDIUM | [rules/feature-based.md](rules/feature-based.md) |
+| Layer-based grouping | MEDIUM | [rules/layer-based.md](rules/layer-based.md) |
+| Framework structure | MEDIUM | [rules/framework-structure.md](rules/framework-structure.md) (only when a supported framework is detected) |
 
 ## Workflow
 
@@ -35,7 +35,7 @@ Scan for project indicators to determine the appropriate organisation approach:
 - Monorepo (`apps/` + `packages/`, or workspace manifests) → hybrid
 - Existing structure → respect and extend current patterns
 
-Load `rules/framework-structure.md` **only when a framework it covers is detected** (currently Next.js / Expo); otherwise the language-neutral colocation and grouping rules apply on their own.
+Load [rules/framework-structure.md](rules/framework-structure.md) **only when a framework it covers is detected** (currently Next.js / Expo); otherwise the language-neutral colocation and grouping rules apply on their own.
 
 ### Step 2: Audit
 

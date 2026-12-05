@@ -1,5 +1,15 @@
 # Rust Testing
 
+**Contents**
+
+- Runner
+- File Naming and Location
+- Table-Driven Tests
+- Errors and Failure Reporting
+- Setup and Fixtures
+- Mocking
+- Running Tests
+
 Idiomatic unit testing for Rust projects using the built-in test framework. The universal principles in `rules/test-structure.md` and `rules/test-quality.md` still apply (behaviour over implementation, edge cases, one concept per test) — this reference covers the Rust-specific expression of them.
 
 ## Runner

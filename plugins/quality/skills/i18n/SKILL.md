@@ -27,22 +27,22 @@ Read the manifest as prose and load **only** the matching guide:
 
 | Platform | Detected by | Load |
 |---|---|---|
-| **Web / JS / TS** | `package.json` | `references/js.md` |
-| **Apple platforms** | `*.xcodeproj`, `Package.swift` with an app target | `references/apple.md` |
-| **Android** | `build.gradle(.kts)` | `references/android.md` |
+| **Web / JS / TS** | `package.json` | [references/js.md](references/js.md) |
+| **Apple platforms** | `*.xcodeproj`, `Package.swift` with an app target | [references/apple.md](references/apple.md) |
+| **Android** | `build.gradle(.kts)` | [references/android.md](references/android.md) |
 
-If the project already uses an i18n library (`next-intl`, `react-i18next`, `vue-i18n`, `FormatJS`, …), keep it and follow its conventions; the guide covers what to check, not which library to swap to. React Native/Expo uses `references/js.md` for strings and formatting. Other stacks: apply the rules using that platform's ICU/CLDR-backed APIs.
+If the project already uses an i18n library (`next-intl`, `react-i18next`, `vue-i18n`, `FormatJS`, …), keep it and follow its conventions; the guide covers what to check, not which library to swap to. React Native/Expo uses [references/js.md](references/js.md) for strings and formatting. Other stacks: apply the rules using that platform's ICU/CLDR-backed APIs.
 
 ## 3. Rules
 
 | Rule | Impact | Applies to | File |
 |---|---|---|---|
-| Localisable strings | CRITICAL | every user-facing string, plurals, interpolation | `rules/localisable-strings.md` |
-| Time zones and timestamps | CRITICAL | stored events, history, timelines, schedules | `rules/time-zones.md` |
-| Locale-aware formatting | HIGH | dates, times, numbers, percentages, currency, durations | `rules/locale-formatting.md` |
-| Units and measurements | HIGH | distance, speed, weight, temperature | `rules/units.md` |
-| Text and layout | HIGH | user-generated text, layout, RTL, long translations | `rules/text-and-layout.md` |
-| Deterministic tests | MEDIUM | tests touching dates, numbers, or strings | `rules/deterministic-tests.md` |
+| Localisable strings | CRITICAL | every user-facing string, plurals, interpolation | [rules/localisable-strings.md](rules/localisable-strings.md) |
+| Time zones and timestamps | CRITICAL | stored events, history, timelines, schedules | [rules/time-zones.md](rules/time-zones.md) |
+| Locale-aware formatting | HIGH | dates, times, numbers, percentages, currency, durations | [rules/locale-formatting.md](rules/locale-formatting.md) |
+| Units and measurements | HIGH | distance, speed, weight, temperature | [rules/units.md](rules/units.md) |
+| Text and layout | HIGH | user-generated text, layout, RTL, long translations | [rules/text-and-layout.md](rules/text-and-layout.md) |
+| Deterministic tests | MEDIUM | tests touching dates, numbers, or strings | [rules/deterministic-tests.md](rules/deterministic-tests.md) |
 
 ## 4. Adopt Mode
 
@@ -50,7 +50,7 @@ If the project already uses an i18n library (`next-intl`, `react-i18next`, `vue-
 2. **Set up the resource** — one string catalog or message file in the platform's native format, English (or the project's development language) only
 3. **Fix in impact order** — CRITICAL first. Change only what international correctness needs; keep the existing design and behaviour
 4. **Never change persisted data semantics** (timestamp meaning, stored units) without an explicit migration the user has approved — propose it instead
-5. **Test** — add the deterministic tests from `rules/deterministic-tests.md`; build and run the suite, and report real results
+5. **Test** — add the deterministic tests from [rules/deterministic-tests.md](rules/deterministic-tests.md); build and run the suite, and report real results
 6. **Validate the UI** — pseudolocalisation, the longest text expansion, RTL, and the largest text size, using the tools in the platform guide
 
 End with what changed, what is still hardcoded and why, and any migration you proposed but did not apply.

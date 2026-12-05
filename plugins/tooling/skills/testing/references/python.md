@@ -1,5 +1,14 @@
 # Python Testing
 
+**Contents**
+
+- Runner Detection
+- File Naming and Location
+- pytest Patterns
+- unittest Patterns (when the project uses it)
+- Running Tests
+- Coverage
+
 Idiomatic unit testing for Python projects. The universal principles in `rules/test-structure.md` and `rules/test-quality.md` still apply (AAA, behaviour over implementation, edge cases) — this reference covers the Python-specific expression of them.
 
 ## Runner Detection
