@@ -15,7 +15,7 @@ import {
   pushTouchesModsReadme,
   staleModSlugs,
 } from "../../../lib/mod-images";
-import { illustrate } from "../../../workflows/illustrate";
+import { illustrate, illustrateToken } from "../../../workflows/illustrate";
 
 // Vercel Connect forwards GitHub events here from the `github/skills`
 // connector. Connect signs each forwarded request with a Vercel OIDC token for
@@ -121,7 +121,7 @@ export async function POST(request: Request) {
   const held = await Promise.all(
     candidates.map(async (slug) => {
       try {
-        await getHookByToken(`illustrate:mods:${slug}`);
+        await getHookByToken(illustrateToken("mods", slug));
         return true;
       } catch {
         // HookNotFoundError means no run holds it. Any other failure is left
@@ -151,7 +151,8 @@ export async function POST(request: Request) {
   // throws HookConflictError before any run is created. A mod already
   // published for its subject is not stale, so a retry after a run finished
   // does not draw it again either. Runs live in Singapore, beside the
-  // functions.
+  // functions. The attributes tag each run with what it draws, so runs can be
+  // filtered by kind in the Workflow dashboard and CLI.
   const started: { slug: string; runId: string }[] = [];
   const skipped: string[] = [...drawing];
   const failed: string[] = [];
@@ -161,8 +162,9 @@ export async function POST(request: Request) {
         illustrate,
         [{ kind: "mods", slug, ref: push.sha }],
         {
-          hook: { token: `illustrate:mods:${slug}` },
+          hook: { token: illustrateToken("mods", slug) },
           region: "sin1",
+          attributes: { kind: "mods", slug, ref: push.sha },
         },
       );
       started.push({ slug, runId: run.runId });

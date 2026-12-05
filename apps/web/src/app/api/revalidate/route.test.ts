@@ -163,7 +163,11 @@ test("a push that changes the mods README starts a draw per stale mod", async ()
     [
       illustrate,
       [{ kind: "mods", slug: "alpha", ref: sha }],
-      { hook: { token: "illustrate:mods:alpha" }, region: "sin1" },
+      {
+        hook: { token: "illustrate:mods:alpha" },
+        region: "sin1",
+        attributes: { kind: "mods", slug: "alpha", ref: sha },
+      },
     ],
   ]);
 });

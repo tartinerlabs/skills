@@ -22,6 +22,13 @@ export type IllustrateResult =
     }
   | { slug: string; published: false; drafts: number; failed: string[] };
 
+// The start token of an item's run. /api/revalidate starts the run with it,
+// and the run disposes the start Hook through it; a different string would
+// open an unrelated Hook and keep the token held, so both build it here.
+export function illustrateToken(kind: string, slug: string): string {
+  return `illustrate:${kind}:${slug}`;
+}
+
 // Draws, reviews and publishes one item's illustration from its subject at
 // `ref`, the commit of the push that started the run. /api/revalidate starts
 // one run per item with the hook token `illustrate:<kind>:<slug>`, so a second
@@ -83,7 +90,7 @@ export async function illustrate({
   // The picture is live, so the token can go: a push that edits this
   // subject again during the wait below is drawn rather than refused.
   // Disposing the start hook releases its token at once.
-  createHook({ token: `illustrate:${kind}:${slug}` }).dispose();
+  createHook({ token: illustrateToken(kind, slug) }).dispose();
 
   // The picture is already published, so a refresh that keeps failing must
   // not fail the run or skip the second refresh below; it is reported as
