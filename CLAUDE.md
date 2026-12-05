@@ -70,19 +70,19 @@ license: MIT
 compatibility: Requires git # real requirements, max 500 chars
 metadata:
   short-description: ...    # what Codex shows in its UI
-allowed-tools: Bash(git status) Read
+allowed-tools: Bash(git status *) Read
 model: haiku
 effort: medium
 ---
 ```
 
 - **Portable** fields (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) come from the spec; the validator requires `name`, `description`, `license`, `compatibility`, and `metadata.short-description`.
-- **Claude-Code-only** fields (`model`, `effort`, `context`, `agent`) are ignored elsewhere.
-- `model`: `haiku` for low/medium effort, `sonnet` for high effort (forked subagents, complex audits). Skills that may load passively mid-task (`ux-psychology`, `visual-design`, `accessibility`, `apple-featuring`, `deps`) set **neither** `model` nor `effort`, since the override would switch the user's session model. Judgment-heavy user-triggered agents (`ux-audit`, `visual-audit`, `a11y-audit`) use `opus` with an explicit `effort: medium`.
-- `effort` (`low`, `medium`, `high`, `max`) overrides the session effort while the skill is active.
-- `allowed-tools` is spec-optional and experimental: Claude Code honours it, Cursor and Codex ignore it.
+- **Claude-Code-only** fields (`model`, `effort`, `context`, `agent`, `arguments`, `argument-hint`, `when_to_use`, `disable-model-invocation`, `user-invocable`, `disallowed-tools`, `hooks`, `paths`, `shell`, `background`) are ignored elsewhere.
+- `model` applies only when the user runs the skill with `/name`; when Claude invokes it automatically, the session keeps its model. `effort` applies for the rest of the turn however the skill is invoked. So skills that may load passively mid-task (`ux-psychology`, `visual-design`, `accessibility`, `apple-featuring`, `deps`, `create-branch`, `testing`, `i18n`) set **neither** `model` nor `effort`. User-triggered skills keep `model` as a `/name` override: `haiku` for low/medium effort, `sonnet` for high effort (complex audits). In forked skills (`context: fork`), `model` and `effort` apply to the subagent. Judgment-heavy user-triggered agents (`ux-audit`, `visual-audit`, `a11y-audit`) use `opus` with an explicit `effort: medium`.
+- `effort` (`low`, `medium`, `high`, `xhigh`, `max`) overrides the session effort.
+- `allowed-tools` is spec-optional: Claude Code grants the listed tools while the skill is active; Cursor and Codex ignore it.
 - `context: fork` + `agent:` runs a skill as an isolated subagent (used by `refactor`, `security`, `github-actions`).
-- Grant the minimum `allowed-tools`; prefer specific commands (`Bash(git status)`) over blanket access.
+- Grant the minimum `allowed-tools`; prefer specific commands (`Bash(git status *)`) over blanket access.
 
 ### `rules/` and `references/`
 
