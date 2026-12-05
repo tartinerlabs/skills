@@ -23,7 +23,10 @@ test("a skill's Markdown says what it does and how to install it", () => {
   assert.ok(text.includes(`> ${commit.about}`));
   assert.ok(text.includes("### Claude Code"));
   assert.ok(text.includes("claude plugin install workflow@tartinerlabs"));
-  assert.ok(text.includes("https://skills.example.com/skills/commit"));
+  assert.match(
+    text,
+    /^- Page: https:\/\/skills\.example\.com\/skills\/commit$/m,
+  );
   for (const rule of commit.rules) {
     assert.ok(text.includes(`**${rule.title}**`), rule.name);
   }
