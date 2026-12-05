@@ -14,8 +14,11 @@ export function SiteHeader() {
           fill="currentColor"
           aria-hidden="true"
         >
-          <polygon points="8,10 92,20 92,32 8,38" />
-          <rect x="40" y="28" width="20" height="62" />
+          <path d="M4.2 21.2L64.6 28.4V37L4.2 41.4ZM27.2 34.2H41.6V78.8H27.2Z" />
+          <path
+            className="fill-accent"
+            d="M95.7 22.7L79.7 80.7A6.5 6.5 0 0 1 67.1 77.3L83.1 19.3A6.5 6.5 0 0 1 95.7 22.7Z"
+          />
         </svg>
         Tartiner Labs
         <span className="type-nav text-muted">/skills</span>
