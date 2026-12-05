@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
 import { collections } from "@repo/validate-skills/catalog";
+import { test } from "vitest";
 import {
   audienceCounts,
   audienceText,
@@ -11,8 +11,8 @@ import {
   goalCounts,
   sortItems,
   toDirectoryItem,
-} from "./directory.ts";
-import { getSkills } from "./skills.ts";
+} from "./directory";
+import { getSkills } from "./skills";
 
 const items = getSkills().map(toDirectoryItem);
 
