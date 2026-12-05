@@ -71,15 +71,13 @@ export function InstallPanel({
     navigator.clipboard.writeText(text).then(
       () => {
         setCopied({ agent, ok: true });
-        // Only when analytics is set up (see instrumentation-client.ts).
-        if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
-          posthog.capture(
-            "install_command_copied",
-            skill === undefined
-              ? { plugin: collection, channel: agent }
-              : { skill, channel: agent },
-          );
-        }
+        // A no-op when analytics is off (see instrumentation-client.ts).
+        posthog.capture(
+          "install_command_copied",
+          skill === undefined
+            ? { plugin: collection, channel: agent }
+            : { skill, channel: agent },
+        );
       },
       () => setCopied({ agent, ok: false }),
     );

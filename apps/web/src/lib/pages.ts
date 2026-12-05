@@ -133,13 +133,13 @@ export const infoPages = {
       {
         heading: "The short version",
         paragraphs: [
-          "This site has no accounts, no forms and no advertising, and it sets no cookies. You can read every page and copy every install command without telling us who you are. We do not sell or share data about visitors.",
+          "This site has no accounts and no ad networks, and it sets no cookies. Its one form, the sponsor bid form on /sponsor, only fills in a public GitHub issue in a new tab and sends nothing to us. The directory may show one sponsor: a plain link with a short line, and sometimes a logo image. We choose it ourselves; no ad network is involved. A sponsor's logo loads from the sponsor's own server, which sees your IP address and browser details like any image request, but not which page you are on. You can read every page and copy every install command without telling us who you are. We do not sell or share data about visitors.",
         ],
       },
       {
         heading: "Analytics",
         paragraphs: [
-          "We use PostHog in cookieless mode to count page views, and to count when someone copies an install command (which skill, and which agent's steps). It also records how fast each page loads and responds (its web vitals), and any error the site's code hits in your browser, with the error message, the page and your browser type, so we can fix it. Nothing is stored in your browser for this and no profile of you is kept. PostHog tells visitors apart with a hash made on its servers that changes every day, instead of an identifier kept on your device.",
+          "We use PostHog in cookieless mode to count page views, and to count when someone copies an install command (which skill, and which agent's steps). It also records how fast each page loads and responds (its web vitals), and any error the site's code hits in your browser, with the error message, the page and your browser type, so we can fix it. When there is a sponsor, a click on its link is counted as a sponsor_clicked event with the sponsor's name; the link opens without telling the sponsor which page you came from. Nothing is stored in your browser for this and no profile of you is kept. PostHog tells visitors apart with a hash made on its servers that changes every day, instead of an identifier kept on your device.",
         ],
         links: [
           {
@@ -157,7 +157,7 @@ export const infoPages = {
       {
         heading: "Hosting and other services",
         paragraphs: [
-          "The site is hosted on Vercel, which, like any web host, processes your IP address and browser details to deliver pages and keeps short-lived request logs. The install counts, GitHub stars and latest release shown on the pages are fetched by our server from skills.sh and GitHub, so your browser does not contact those services until you follow a link to them. The copy counts on skill pages are totals our server reads from PostHog, with nothing about any one visitor.",
+          "The site is hosted on Vercel, which, like any web host, processes your IP address and browser details to deliver pages and keeps short-lived request logs. The install counts, GitHub stars and latest release shown on the pages are fetched by our server from skills.sh and GitHub, so your browser does not contact those services until you follow a link to them. The one exception is a sponsor's logo, when there is one, which your browser loads from the sponsor's own server without a referrer. The copy counts on skill pages and the stats page (per skill, per agent and per week) are totals our server reads from PostHog, with nothing about any one visitor.",
         ],
         links: [
           {

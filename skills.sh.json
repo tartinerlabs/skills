@@ -16,13 +16,14 @@
     },
     {
       "title": "Quality",
-      "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, and AI integration.",
+      "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, AI integration, and SDK environment checks.",
       "skills": [
         "refactor",
         "naming-format",
         "project-structure",
         "i18n",
-        "ai-integration"
+        "ai-integration",
+        "sdk-config"
       ]
     },
     {
@@ -37,10 +38,11 @@
     },
     {
       "title": "Design",
-      "description": "Design skills — UX psychology, visual design, accessibility, and Apple featuring readiness.",
+      "description": "Design skills — UX psychology, visual design, logo design, accessibility, and Apple featuring readiness.",
       "skills": [
         "ux-psychology",
         "visual-design",
+        "logo-design",
         "accessibility",
         "apple-featuring",
         "regional-pricing"

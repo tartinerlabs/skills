@@ -1,6 +1,6 @@
 # quality
 
-Code quality skills — refactoring, naming conventions, project structure, internationalisation, and AI integration.
+Code quality skills — refactoring, naming conventions, project structure, internationalisation, AI integration, and SDK environment checks.
 
 One of the five [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/quality:refactor` in Claude Code.
 
@@ -13,6 +13,7 @@ One of the five [Tartiner Labs skill collections](../../README.md). Once the plu
 | [project-structure](skills/project-structure) | Audit project directory structure for colocation, grouping, and anti-pattern detection |
 | [i18n](skills/i18n) | Prepare apps for translation — string catalogs, locale-aware dates, numbers, and units, time zones, and RTL-ready layout (JS/TS, Apple, Android) |
 | [ai-integration](skills/ai-integration) | Review and build LLM code so a model swap is a config change — one model registry, gateway routing and fallbacks, validated output, safe tools, cost limits |
+| [sdk-config](skills/sdk-config) | Drop `process.env` checks in front of SDKs that resolve their own credentials, handle the failure once, and keep guards where nothing else checks (JS/TS, Python, Go) |
 
 ## Installation
 

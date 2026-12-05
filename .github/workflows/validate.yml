@@ -23,17 +23,38 @@ jobs:
       contents: read
       # Exchanged for a short-lived Turborepo Remote Cache token below.
       id-token: write
+    env:
+      # `test` and `plugin:validate` both call `claude`; keep it from
+      # updating itself in the middle of a run.
+      DISABLE_AUTOUPDATER: "1"
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10  # v6
         with:
           persist-credentials: false
 
-      # pnpm and Node come from `devEngines` in the root package.json.
+      # HeroUI Pro's post-install step downloads the site's chart components
+      # from its CDN, which counts each download against a daily limit per
+      # token. The pnpm store alone does not stop that: an empty node_modules
+      # reruns the step, so the installed node_modules are cached too, keyed
+      # on the lockfile as HeroUI's CI caching guide advises.
+      - name: Cache installed dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: |
+            node_modules
+            **/node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-node-modules-
+
+      # pnpm and Node come from `devEngines` in the root package.json, and the
+      # action runs `pnpm install` itself. The token is for
+      # the HeroUI Pro download; forks get no secrets, so their site build
+      # fails.
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
         with:
           cache: true
-
-      - run: pnpm install --frozen-lockfile
+        env:
+          HEROUI_AUTH_TOKEN: ${{ secrets.HEROUI_AUTH_TOKEN }}
 
       # Skipped until the TURBO_TEAM repository variable and the Vercel OIDC
       # policy exist, and on forks, which get no OIDC token. Turborepo then
@@ -53,12 +74,13 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/claude" --version
 
-      # Biome, typecheck, tests, the skill validator and `claude plugin
-      # validate` for each plugin, through Turborepo.
-      - run: pnpm check
-        env:
-          # Keep the CLI from updating itself in the middle of a run.
-          DISABLE_AUTOUPDATER: "1"
+      # `pnpm check` without `build`: Vercel builds the site on deploy.
+      - parallel:
+          - run: pnpm lint
+          - run: pnpm typecheck
+          - run: pnpm test
+          - run: pnpm validate
+          - run: pnpm plugin:validate
 
   secrets:
     runs-on: ubuntu-latest

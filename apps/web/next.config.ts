@@ -1,4 +1,6 @@
+import { withEve } from "eve/next";
 import type { NextConfig } from "next";
+import { type ModImageView, parseModImages } from "./src/lib/mod-images";
 
 const acceptsMarkdown = [
   { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" },
@@ -10,7 +12,50 @@ const cors = [
   { key: "Access-Control-Allow-Headers", value: "Content-Type" },
 ];
 
-const nextConfig: NextConfig = {
+// The public Blob store the manifest lives in. Images are allowed from it
+// alone, so the site's image optimizer serves no one else's store.
+const modImagesHost = URL.canParse(process.env.MOD_IMAGES_MANIFEST_URL ?? "")
+  ? new URL(process.env.MOD_IMAGES_MANIFEST_URL ?? "").hostname
+  : null;
+
+// The published mod illustrations, read once per build from the manifest in
+// the public Blob store and handed to the pages as MOD_IMAGES, so rendering
+// never fetches. Without a manifest the mods simply show no image: a missing
+// or broken one must never fail a build or `next dev`.
+async function readModImages(): Promise<Record<string, ModImageView>> {
+  const source = process.env.MOD_IMAGES_MANIFEST_URL;
+  if (!source) {
+    return {};
+  }
+  try {
+    const response = await fetch(source, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const images = parseModImages(await response.json());
+    // Only images that `images.remotePatterns` below allows: any other URL
+    // would make next/image throw in development and 400 in production.
+    return Object.fromEntries(
+      Object.entries(images)
+        .filter(([, { url }]) => {
+          const { hostname, pathname, search } = new URL(url);
+          return (
+            hostname === modImagesHost &&
+            pathname.startsWith("/mods/") &&
+            search === ""
+          );
+        })
+        .map(([slug, { url, alt }]) => [slug, { url, alt }]),
+    );
+  } catch (error) {
+    console.warn(`Mod images: no manifest read from ${source} (${error}).`);
+    return {};
+  }
+}
+
+// Exported on its own so tests can read the rewrites and headers without
+// starting eve.
+export const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
@@ -87,6 +132,21 @@ const nextConfig: NextConfig = {
       ),
     ];
   },
+  // Only the mod illustrations the eve agent publishes under mods/ in the
+  // manifest's own store; none without a manifest.
+  images: {
+    remotePatterns: modImagesHost
+      ? [
+          {
+            protocol: "https",
+            hostname: modImagesHost,
+            port: "",
+            pathname: "/mods/**",
+            search: "",
+          },
+        ]
+      : [],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -97,4 +157,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// withEve awaits the config function and proxies the agent's endpoints in
+// apps/web/agent.
+export default withEve(
+  async (): Promise<NextConfig> => ({
+    ...nextConfig,
+    env: { MOD_IMAGES: JSON.stringify(await readModImages()) },
+  }),
+);

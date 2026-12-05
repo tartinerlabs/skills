@@ -5,8 +5,10 @@
     "build": {
       "dependsOn": ["^build", "typecheck"],
       "inputs": [
-        "$TURBO_DEFAULT$",
+        "$TURBO_EXTENDS$",
+        "!evals/**",
         "$TURBO_ROOT$/plugins/*/skills/**",
+        "!$TURBO_ROOT$/plugins/xcode-skills/**",
         "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
         "$TURBO_ROOT$/.release-please-manifest.json",
         "$TURBO_ROOT$/.claude-plugin/marketplace.json",
@@ -15,13 +17,16 @@
         "$TURBO_ROOT$/mods/*/.claude-plugin/plugin.json"
       ],
       "outputs": [".next/**", "!.next/cache/**"],
+      "cache": false,
       "env": ["SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL"],
-      "passThroughEnv": ["GITHUB_TOKEN"]
+      "passThroughEnv": ["MOD_IMAGES_MANIFEST_URL", "VERCEL"]
     },
     "test": {
       "inputs": [
-        "$TURBO_DEFAULT$",
+        "$TURBO_EXTENDS$",
+        "!evals/**",
         "$TURBO_ROOT$/plugins/*/skills/**",
+        "!$TURBO_ROOT$/plugins/xcode-skills/**",
         "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
         "$TURBO_ROOT$/.release-please-manifest.json",
         "$TURBO_ROOT$/.claude-plugin/marketplace.json",

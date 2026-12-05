@@ -8,7 +8,7 @@ pnpm --filter @repo/web build
 pnpm --filter @repo/web test
 ```
 
-The pages are prerendered from the skill files at build time. Besides the directory and the skill pages there is a guide page per audience (`/for/designers`) and per goal (`/goals/launch-an-app`): the skills on each come from the `audience` and `goal` in their `SKILL.md`, and the words written for each page are in `src/lib/landing.ts`. Each collection is also a plugin, with an index at `/plugins` and a page per plugin (`/plugins/workflow`) that lists its skills and installs them all in one go. xcode-skills is left out. The plain-language words for each plugin are in `src/lib/plugins.ts`; the skills and counts come from the catalog. The mods have an index at `/mods` and a page each (`/mods/git-status`), read by `src/lib/mods.ts`: the mods in `.claude-plugin/marketplace.json` in its order, each mod's name, description and settings from its `plugin.json`, where it shows, its first paragraph and its sample output from `mods/README.md`, and their version from the `mods` line of `.release-please-manifest.json`. Install counts, copy counts, GitHub stars and the latest release load in the browser from `/api/metrics`, which caches install counts for a day and the rest for an hour (a failed request is retried after 15 minutes).
+The pages are prerendered from the skill files at build time. Besides the directory and the skill pages there is a guide page per audience (`/for/designers`) and per goal (`/goals/launch-an-app`): the skills on each come from the `audience` and `goal` in their `SKILL.md`, and the words written for each page are in `src/lib/landing.ts`. Each collection is also a plugin, with an index at `/plugins` and a page per plugin (`/plugins/workflow`) that lists its skills and installs them all in one go. xcode-skills is left out. The plain-language words for each plugin are in `src/lib/plugins.ts`; the skills and counts come from the catalog. The mods have an index at `/mods` and a page each (`/mods/git-status`), read by `src/lib/mods.ts`: the mods in `.claude-plugin/marketplace.json` in its order, each mod's name, description and settings from its `plugin.json`, where it shows, its first paragraph and its sample output from `mods/README.md`, and their version from the `mods` line of `.release-please-manifest.json`. `/stats` gathers the numbers on one page: headline totals, install-step copies per week, every skill ranked by installs, installs per plugin and copies per agent, with a three-card summary of it on the home page. Its charts are HeroUI Pro's (`@heroui-pro/react`, drawn with recharts); `globals.css` imports only the chart styles. Install counts, copy counts, GitHub stars and the latest release load in the browser from `/api/metrics`, which caches each source, failures included, for up to 30 days and refreshes with every deployment. Vercel Connect forwards GitHub release events to `/api/revalidate`, so the latest release shows as soon as it ships.
 
 For AI assistants and other programs that read pages as text, each skill, plugin and mod page has a Markdown version at its address plus `.md` (`/skills/commit.md`, `/plugins/workflow.md`, `/mods/git-status.md`), `/plugins` has `/plugins.md`, `/mods` has `/mods.md`, and `/llms.txt` lists every skill, plugin and mod. Both are prerendered too, from `src/lib/markdown.ts`. A request with `Accept: text/markdown` gets Markdown at the page's own address (rewrites in `next.config.ts`): the home page answers with `/llms.txt`, a skill, plugin or mod page (`/skills/<name>`, `/plugins/<name>`, `/mods/<name>`) with its Markdown version, `/plugins` with `/plugins.md`, `/mods` with `/mods.md`, and a missing page with a Markdown 404. `/llms.txt` also says when to use the skills. The About, Contact and Privacy pages come from `src/lib/pages.ts`; the privacy text describes what the code does, so change them together. The pages also carry schema.org JSON-LD: the lists of skills, plugins and mods on the home page, the list of plugins on `/plugins` and of mods on `/mods`, the plugin, its skills and its breadcrumb on each plugin page, the mod and its breadcrumb on each mod page, and the skill, its common questions and its breadcrumb (through its plugin) on each skill page. The questions and their answers come from `src/lib/questions.ts`, for the page and its Markdown version alike.
 
@@ -24,19 +24,74 @@ Every external service is optional. Without its variables the site still builds 
 | `POSTHOG_PROJECT_ID` | The PostHog project to read the copy counts from. | No copy counts. |
 | `POSTHOG_API_HOST` | PostHog app host for reading, e.g. `https://eu.posthog.com`. | `https://us.posthog.com`. |
 | `SITE_URL` | The site's address for canonical links, the sitemap and social images, e.g. `skills.example.com`. Set it once a custom domain is live. | The project's production `*.vercel.app` address on Vercel, `http://localhost:3000` elsewhere. |
-| `GITHUB_TOKEN` | A GitHub token with read access to public repositories, for the star count and latest release. | Requests go without a token, limited to 60 an hour per IP address. Build machines and functions share IPs, so the limit can run out and hide the stars and release. |
 
 `NEXT_PUBLIC_` variables are read at build time, so a change needs a new build. Cookieless mode must also be turned on in the PostHog project settings, or PostHog drops the events.
 
 Where the other numbers come from:
 
 - **Install counts** come from the [skills.sh API](https://skills.sh/docs/api), which requires the Vercel OIDC token. A Vercel deployment has it once OIDC Federation is on for the project; locally, `vercel link` then `vercel env pull` writes `VERCEL_OIDC_TOKEN` to `.env.local`. Without a token, counts stay hidden. Skills with fewer than 50 installs never show a count.
-- **Copy counts** come from PostHog: the `install_command_copied` events counted by skill and agent. A skill page shows the count for the agent picked, from 10 copies up.
-- **Stars and the latest release** come from the GitHub API, with `GITHUB_TOKEN` when it is set.
+- **Copy counts** come from PostHog: the `install_command_copied` events counted by skill and agent. A skill page shows the count for the agent picked, from 10 copies up. The stats page adds them up per agent, and shows the events of any kind (skill, plugin or mod) per week for the last twelve full weeks.
+- **HeroUI Pro** is a licensed package: its post-install step downloads the components, using your `heroui-pro login` locally and the `HEROUI_AUTH_TOKEN` environment variable (a CI/CD token from the HeroUI dashboard) in GitHub Actions and on Vercel. Without either, the install succeeds but the build cannot find the chart components.
+- **Stars and the latest release** come from the GitHub API. The requests carry a short-lived installation token from the `github/skills` Vercel Connect connector, which lifts the 60-an-hour limit for unauthenticated requests that build machines and functions share. Like the install counts, this needs the Vercel OIDC token; without it the stars and release stay hidden.
+
+## Sponsor
+
+The directory can show one sponsor at a time: under the filters on wide screens, and as a row after the third skill on narrow ones, with a link to `/sponsor`. It comes from a Vercel Flags JSON flag with the key `sponsor`, read at build time by `src/lib/sponsor.ts` from the flag definitions Vercel bundles into the build. Its default is `null`, no sponsor. The value has this shape:
+
+```json
+{
+  "name": "Example",
+  "url": "https://example.com",
+  "line": "One plain line about what they make.",
+  "logo": "https://example.com/logo.svg"
+}
+```
+
+- `name`: 1 to 40 characters.
+- `url`: an absolute `https:` address. The link opens in a new tab with `rel="sponsored noopener noreferrer"`, and a click sends a `sponsor_clicked` event (`sponsor`, the name) to PostHog.
+- `line`: 1 to 80 characters.
+- `logo`: optional, an absolute `https:` address. Without it the slot shows the first letter of the name.
+
+Text is trimmed and other fields are ignored. When the flag is missing, is `null`, or has the wrong shape, or the build cannot read the flags (a local build without a token), the slot is hidden on the directory pages and the build carries on.
+
+The value is fixed when the site builds, so a change shows after a redeploy. With the Vercel CLI, from `apps/web` once it is linked:
+
+```bash
+vercel flags update sponsor --add-variant '<json>=Sponsor'   # the first sponsor
+vercel flags inspect sponsor                                  # lists the variant ids
+vercel flags update sponsor --variant <id> --value '<json>'   # a later sponsor
+vercel flags set sponsor -e production --variant <id>         # or the None variant to hide the slot
+vercel redeploy <production-deployment-url>
+```
+
+The flag already exists. Production and preview serve `None` (`null`); development always serves the `Example` variant, a sample sponsor, so the slot shows when you work locally.
+
+`/sponsor` sells that slot a month at a time in two ways, both through a prefilled public GitHub issue: a bid, where the highest approved bid by the 25th wins the month after, or a booking at a fixed price, which takes the month once confirmed and closes bidding for it, unless a bid has already reached that price. The minimum bid and the booking price are `sponsorMinimumBid` and `sponsorBookingPrice` in `src/lib/sponsor.ts`.
+
+## Mod illustrations
+
+A mod page can show an illustration. An eve agent in `agent/` draws one only when you ask for a mod: it builds the prompt from the shared style in `src/lib/mod-images.ts` and the subject in the `<!-- illustration: … -->` comment under the mod's heading in `mods/README.md`, draws it with AI SDK `generateImage` through AI Gateway, and uploads the draft to `mods/<slug>-<hash>.webp` in the public Blob store. It then checks the draft itself (no text, no logos, only the three colours, nothing cropped) and redraws with a correction when one fails, up to three drafts per mod. The first draft that passes is published without waiting for you: the agent rewrites `mods/manifest.json` in the store and, a minute later, calls the deploy hook. A draft that never passes is not published. Ask for changes afterwards and it draws, checks and publishes again. The agent reads `mods/README.md` from `main` on GitHub, so a changed subject counts once it is merged. The hash changes with the prompt, so every image URL can be cached forever. At build, `next.config.ts` reads the manifest once and hands each mod's image to the pages; a missing manifest or entry means no image, never a failed build. Turborepo never caches the site's build (`cache: false` in `turbo.json`): the manifest lives outside the repo, so Turbo could replay a build with old images, and eve writes the agent's Vercel service config during the build, which a cache hit would skip.
+
+To talk to the agent:
+
+- **Locally**: `pnpm --filter @repo/web dev` starts the agent with `next dev` and serves it under `/eve/v1`. For the terminal chat, run `pnpm --filter @repo/web exec eve dev` instead. AI Gateway needs `VERCEL_OIDC_TOKEN` in `.env.local`, from `vercel env pull` (it lasts about 12 hours), or `AI_GATEWAY_API_KEY`. Drawing also needs Blob access: `BLOB_STORE_ID` with that OIDC token, or `BLOB_READ_WRITE_TOKEN`. The local dev server admits any caller that reaches it as local, so keep it on your own machine, and keep `MODS_DEPLOY_HOOK_URL` out of the Development environment so a local session cannot redeploy production.
+- **On Vercel**: `pnpm --filter @repo/web exec eve remote connect --url https://<deployment>`. Set `VERCEL_AUTOMATION_BYPASS_SECRET` first if the deployment has Deployment Protection on.
+
+| Variable | Read by | Used for |
+| --- | --- | --- |
+| `MOD_IMAGES_MANIFEST_URL` | The build (`next.config.ts`) | The public URL of `mods/manifest.json` in the Blob store, `https://<store id without store_, lowercased>.public.blob.vercel-storage.com/mods/manifest.json`; copy it from the store's file browser after the first publish. Without it, no mod has an image, and images are allowed from this store only. |
+| `BLOB_STORE_ID` | The agent | The Blob store to publish to, as `store_…`. `@vercel/blob` uses it with the project's OIDC token, so no read-write token is needed. Add it by hand if connecting the store does not set it. |
+| `MODS_DEPLOY_HOOK_URL` | The agent | A deploy hook on `main`, called after publishing so the pages pick up the new manifest. |
+
+One-time setup, in the Vercel dashboard:
+
+1. **Create a public Blob store** under Storage and connect it to this project, for Production, Preview and Development, so `vercel env pull` brings `BLOB_STORE_ID` for drawing locally.
+2. **Create a deploy hook** under Settings → Git → Deploy Hooks for the `main` branch, and add its URL as `MODS_DEPLOY_HOOK_URL`.
+3. **Add `MOD_IMAGES_MANIFEST_URL`** once the store exists. The manifest is written on the first publish; until then the build finds nothing and shows no images.
 
 ## Deploying to Vercel
 
-The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` sets one thing: functions run in Singapore (`sin1`). Install and build use Vercel's defaults.
+The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` sets two things: functions run in Singapore (`sin1`), and an `ignoreCommand` skips the build when a commit changes only skill files (`plugins/*/skills/**` or `xcode-skills/`). Skill changes reach the site with the next deployment, at the latest when the release PR merges, since it bumps `plugins/*/plugin.json` and `.release-please-manifest.json`. Install and build use Vercel's defaults.
 
 - **Node.js**: no pin is needed. New Vercel projects default to Node.js 26.x, which matches the root `devEngines`; if the project's setting ever differs, change it under Settings → Build and Deployment.
 
@@ -46,8 +101,9 @@ These happen in the Vercel dashboard, once, by someone with access to the team:
 
 1. **Create the project.** Add New → Project, import `tartinerlabs/skills` from GitHub, and set **Root Directory** to `apps/web`. The Next.js preset is detected; leave the build, install and output settings on their defaults.
 2. **Keep files outside the root directory.** Under Settings → Build and Deployment → Root Directory, leave **Include files outside the root directory in the Build Step** on. The build reads the skill files under `plugins/`, the mods under `mods/`, the catalog in `packages/catalog/`, `.claude-plugin/marketplace.json` and `.release-please-manifest.json`.
-3. **Turn off Vercel's own monorepo skipping.** In the same Root Directory section, set **Skip deployment** (skipping unaffected projects) to disabled. It decides by workspace dependencies, and the site does not depend on the plugin packages whose skill files it reads, so it would skip skill-only commits.
+3. **Turn off Vercel's own monorepo skipping.** In the same Root Directory section, set **Skip deployment** (skipping unaffected projects) to disabled. It decides by workspace dependencies, and the site does not depend on the plugin packages whose files it reads, so it would skip mod, manifest and release commits too. The `ignoreCommand` in `vercel.ts` does the skipping instead.
 4. **Add the environment variables** from the table above, for Production and Preview. Leave `SITE_URL` unset until a custom domain is live. `NEXT_PUBLIC_` variables need a redeploy to take effect.
-5. **Check OIDC.** Under Settings → Security, make sure **Secure Backend Access with OIDC Federation** is on (the default), so deployments get the token the skills.sh install counts need.
+5. **Check OIDC.** Under Settings → Security, make sure **Secure Backend Access with OIDC Federation** is on (the default), so deployments get the token the skills.sh install counts and Vercel Connect need.
+6. **Connect GitHub.** From `apps/web`, run `vercel connect create github --name skills --triggers --trigger-event release --trigger-path /api/revalidate` and install the GitHub App it creates on `tartinerlabs/skills`, giving it only **Contents: read** and **Metadata: read**. The connector, `github/skills`, issues the tokens for the GitHub API and forwards each release to `/api/revalidate` on the production deployment. Without it the stars and latest release stay hidden.
 
 Pull requests then get a preview deployment and a comment with its link from the Vercel GitHub app; merges to `main` deploy to production.

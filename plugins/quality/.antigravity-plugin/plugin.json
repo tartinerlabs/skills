@@ -2,7 +2,7 @@
   "name": "quality",
   "displayName": "quality",
   "version": "2.20.1",
-  "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, and AI integration",
+  "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, AI integration, and SDK environment checks",
   "author": {
     "name": "Tartiner Labs",
     "url": "https://github.com/tartinerlabs"

@@ -18,6 +18,7 @@ mods/*/tsconfig.json
 
 # eve
 .eve/
+.output/
 
 # Eval results
 plugins/*/evals/results/
@@ -28,7 +29,6 @@ node_modules/
 # Turborepo
 .turbo/
 
-# Turborepo
-.turbo
-.vercel
+# Vercel
+.vercel/
 .env*

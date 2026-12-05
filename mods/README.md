@@ -28,6 +28,7 @@
 | 📦 | [package-manager](#-package-manager) | Terminal and desktop | Blocked tool calls | Holds Claude to the project's package manager and stops it weakening the supply-chain guards |
 | 📝 | [release-notes](#-release-notes) | Terminal and desktop | Band above the prompt, toast | Drafts App Store release notes for Xcode projects when the version is bumped |
 | 📱 | [resource-watch](#-resource-watch) | Terminal and desktop | Band above the prompt, toast | Shows which session is using each simulator, Claude Design project or the Xcode app, and messages the other session on a clash |
+| 🧭 | [skill-finder](#-skill-finder) | Terminal and desktop | Toast, Claude's context, permission prompt | Finds skills from the maintainers of the packages a project uses, in JavaScript, Python, Go, Rust and Swift, and asks you before any skill is installed |
 | ⛅ | [token-weather](#-token-weather) | Terminal and desktop | Band above the prompt | Forecasts how full the context window is |
 | ▲ | [vercel-watch](#-vercel-watch) | Terminal and desktop | Band above the prompt, toasts, Claude's context | Follows the Vercel deploy of a push, preview or production, or a merge, and tells Claude when one fails |
 | ▶️ | [youtube](#️-youtube) | Terminal and desktop | Toast, Claude's context | Hands Claude the transcript, chapters and description of YouTube links in a prompt |
@@ -35,6 +36,8 @@
 ---
 
 ### ⏸ auto-resume
+
+<!-- illustration: an hourglass whose last grains are falling, beside a large pause sign that is turning into a play arrow — a paused task picking itself back up once time runs out. The play arrow is the single cobalt accent. -->
 
 When a turn stops on a usage limit, waits until the limit resets and sends `continue`. It reads the reset time from the usage windows and from the limit's own message, so it also waits out a limit the windows don't report, such as one model's own. When neither says, it tries again after 5 minutes, doubling up to an hour while the limit holds. Typing a prompt yourself or running `/auto-resume cancel` stops the wait. Claude Code now continues a terminal session itself when the reset is within a day, so there the mod waits without a countdown and sends `continue` only if the built-in has not resumed a minute after the reset; it stands down as soon as the built-in resumes. The countdown shows for what the built-in leaves alone: a reset more than a day away, `-p` and background sessions, the desktop app, or `autoContinueAtUsageLimit` turned off.
 
@@ -47,6 +50,8 @@ Usage limit reset, resuming                                 ← toast
 
 ### 🏷 auto-session-name
 
+<!-- illustration: a neat row of closed notebooks, the front one wearing a tied luggage tag with abstract wavy lines instead of words — each piece of work getting its own name. The tag is the single cobalt accent. -->
+
 Names each session from its first prompt using Haiku and can give it a prompt bar colour, so it is easy to find with `claude -r` after a crash. When the first prompt is short, such as `continue` or `look at this`, it titles the session again from the last four prompts on the fourth. Every eighth prompt it checks the title against the last four prompts and renames the session only when the work has moved to a different task; small shifts keep the title. Sessions already named with `-n` or `/rename` are left alone, and a rename stops any re-title. Set the `color` option to `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink` or `cyan` to colour named sessions; `default` leaves the colour alone. Terminal only: in the desktop app it does nothing, as the app names its own sessions.
 
 ```text
@@ -58,6 +63,8 @@ Names each session from its first prompt using Haiku and can give it a prompt ba
 
 ### ⏱ cache-clock
 
+<!-- illustration: a simple stopwatch whose hand sweeps toward zero, beside a small stack of blocks slowly frosting over with ice crystals — a cache going cold. The stopwatch hand is the single cobalt accent. -->
+
 Draws a countdown above the prompt to when the prompt cache goes cold, with the last request's hit rate. Once cold, it shows how much the next turn re-writes. Set the `ttl` option to `1h` when extended caching is on.
 
 ```text
@@ -68,6 +75,8 @@ Draws a countdown above the prompt to when the prompt cache goes cold, with the 
 <sub>📁 [`mods/cache-clock`](cache-clock)</sub>
 
 ### 🌿 git-status
+
+<!-- illustration: a slender young tree whose branches split and rejoin like version-control branches, with round nodes along them and a small signpost at its base — seeing where your branch stands. One merging branch and its node are the single cobalt accent. -->
 
 Draws the branch and working tree above the prompt, refreshed after every tool call and every 15 seconds, in plain words grouped by what they are about: commits ahead and behind the upstream as of the last fetch; staged, changed and new files; a rebase, merge, cherry-pick, revert or bisect in progress and its conflicts; and stashes. Each part has its own colour, and a clean tree reads `✓ clean`. Toasts when an operation stops on conflicts. It never fetches.
 
@@ -88,6 +97,8 @@ PR #42 checks passed, ready to /merge                                        ←
 
 ### 📊 limit-watch
 
+<!-- illustration: two round gauges side by side, one small and one large, their needles part-way round, on a quiet desk — keeping an eye on a short and a long allowance. The needle of the small gauge is the single cobalt accent. -->
+
 Draws the 5-hour and weekly usage limits above the prompt with live reset countdowns, green under 60%, yellow to 80% and red past it. Toasts once a window passes 80% and again at 95%. Any other window the API reports, such as a gateway spend limit, shows under its own name. Terminal only: in the desktop app it does nothing, as the usage card shows the limits.
 
 ```text
@@ -98,6 +109,8 @@ Draws the 5-hour and weekly usage limits above the prompt with live reset countd
 <sub>📁 [`mods/limit-watch`](limit-watch)</sub>
 
 ### 📦 package-manager
+
+<!-- illustration: sealed parcels moving along a short conveyor through a small gate with a padlock, one stray parcel set aside — only the right packages getting through. The padlock is the single cobalt accent. -->
 
 Stops shell commands that use a different package manager from the project's, read from its lockfile or manifest: npm, pnpm, yarn or bun; pip, uv, poetry, pdm or pipenv; Maven or Gradle. The block names the exact command to run instead. A tool the project has installed runs with the manager's `exec`, any other with its `dlx`. Where the project ships a Maven or Gradle wrapper, it holds Claude to the wrapper. The `fallback` option names managers to hold to in a project with no lockfile, like `pnpm, uv`.
 
@@ -132,6 +145,8 @@ package-manager: this edit adds react@19.1.0 to minimumReleaseAgeExclude. The re
 
 ### 📝 release-notes
 
+<!-- illustration: a plain smartphone silhouette with a small pennant flag rising from it, beside a folded paper note covered in abstract wavy lines — a new version shipping with its notes. The pennant is the single cobalt accent. -->
+
 In an Xcode project, draws the app's `MARKETING_VERSION` and build above the prompt with the commits since the last release. When a turn, or anything between sessions, changes the version, Haiku drafts App Store "What's New" notes from those commits and a toast says where they went. With fastlane they go to `fastlane/metadata/<locale>/release_notes.txt` for the `default` locale, else `en-US`, else the first. Without fastlane they become a `## <version>` section in `CHANGELOG.md`, and a section that is already there is left alone. The last release is the newest tag, or the commit that set the previous version when the repository has no tags. The first time it sees a repository it only records the version. `/draft-release-notes` drafts the notes again, replacing what is there.
 
 ```text
@@ -142,6 +157,8 @@ Release notes for 2.4.0 drafted in fastlane/metadata/en-US/release_notes.txt   �
 <sub>📁 [`mods/release-notes`](release-notes)</sub>
 
 ### 📱 resource-watch
+
+<!-- illustration: a small reservation board holding three device silhouettes — a phone, a tablet and a laptop — each with a round badge, and two hands reaching for the same phone — sharing devices without clashing. The badge on the contested phone is the single cobalt accent. -->
 
 Shows which Claude Code session is using each shared thing on the machine, so parallel agents do not fight over one. Booted Apple simulators and Claude Design projects are the baseline; the Xcode app sits on top.
 
@@ -158,7 +175,40 @@ iPhone 18 Pro is in use by the web session; asked it, waiting                   
 
 <sub>📁 [`mods/resource-watch`](resource-watch)</sub>
 
+### 🧭 skill-finder
+
+<!-- illustration: a small compass resting on an open toolbox, its needle pointing at one labelled drawer among several — finding the right tool that came with a new part. The needle is the single cobalt accent. -->
+
+Finds [skills.sh](https://skills.sh) skills published by the maintainers of the packages a project uses, in every ecosystem it detects. A skill counts as official when it sits under the GitHub owner of the package's own repository:
+
+| Ecosystem | Manifests read | Installs it follows | Where the owner comes from |
+| --- | --- | --- | --- |
+| JavaScript | `package.json`, workspace packages included | `pnpm add`, `npm install <pkg>`, `yarn add`, `bun add` | npm's `repository` field |
+| Python | `pyproject.toml` (PEP 621, dependency groups, Poetry), uv workspace members included, `requirements.txt` | `uv add`, `uv pip install`, `pip install`, `poetry add`, `pdm add`, `pipenv install` | PyPI's source links, past funding links |
+| Go | `go.mod` (direct requirements) | `go get` | the module path, for modules on GitHub |
+| Rust | `Cargo.toml`, workspace members and target tables included | `cargo add` | crates.io's `repository` field |
+| Swift | `Package.swift` | `swift package add-dependency` | the package URL |
+
+It searches with `skills find --owner`, run through the project's JavaScript package manager, or else the first of pnpm, Bun and npm installed (pnpm in strict release-age mode). Community skills by anyone else are left out, as are an owner's skills with under 100 installs, which are most often repository chores. When it finds some, it toasts and tells Claude the top three per package, so Claude can mention one that fits the work and is not already installed. A project hears of each skill once.
+
+Nothing runs on a timer. The lookups run in the background at two moments:
+
+- **After Claude installs a package** and the install succeeds.
+- **When a session starts**, for the dependencies already in the project, up to 50. Once a project is scanned, a session start checks only each ecosystem's lockfile, one file each, and scans again only once one of them changes. Each package is looked up once and remembered across sessions, a package its registry does not have included.
+
+The mod installs nothing itself. Any `skills add` or `skills install` Claude runs goes to you first, whatever the permission mode or allow rules, auto mode included.
+
+```text
+> add hono to the api
+Skill Finder: official skills for hono                                          ← toast
+hono (by honojs): honojs/skills@hono (5.3K installs), honojs/skills@hono-jsx …   ← Claude's context
+```
+
+<sub>📁 [`mods/skill-finder`](skill-finder)</sub>
+
 ### ⛅ token-weather
+
+<!-- illustration: a tall rain gauge partly filled, under a sky of small clouds with a sun half behind one of them — forecasting how full a space is getting. The fill line in the gauge is the single cobalt accent. -->
 
 Draws a forecast of the context window above the prompt, with tokens used, a sparkline of the last 12 turns and the change since the last turn. In the desktop app, where the composer shows the fill, it draws the sparkline and change alone.
 
@@ -174,6 +224,8 @@ Draws a forecast of the context window above the prompt, with tokens used, a spa
 
 ### ▲ vercel-watch
 
+<!-- illustration: a small lighthouse keeping watch over a rocket lifting off from a launch pad, with a little flag by the pad — following a launch until it is safely up. No triangles used as a symbol. The rocket's flame is the single cobalt accent. -->
+
 After a `git push`, a pull request's branch included, or a `gh pr merge`, whether Claude runs it or you run it yourself with `!` in the prompt, follows the Vercel deployments of that commit (the default branch's new head after a merge) above the prompt, one entry per Vercel project, checked every 15 seconds. Toasts when each finishes. When one fails, it also tells Claude the project, commit, inspector link and deployment id, so Claude can tell you and read the build logs with the Vercel tools before changing anything. On a pull request's branch this sits beside the desktop app's pull request card, which counts the same Vercel check; the mod adds a toast per project as each preview finishes. It reads the commit statuses Vercel reports to GitHub, so it needs the [GitHub CLI](https://cli.github.com), signed in, and no Vercel login. It stays quiet about a commit that had already finished deploying, gives up after 3 minutes on a repository Vercel does not deploy, and stops following after 30 minutes.
 
 ```text
@@ -184,6 +236,8 @@ After a `git push`, a pull request's branch included, or a `gh pr merge`, whethe
 <sub>📁 [`mods/vercel-watch`](vercel-watch)</sub>
 
 ### ▶️ youtube
+
+<!-- illustration: a simple video screen with a play triangle, from which a ribbon of film unspools and turns into stacked sheets of paper with abstract wavy lines and small bookmark tabs for chapters — a video handed over as its transcript and chapters. No red play button. The play triangle is the single cobalt accent. -->
 
 Finds YouTube links in a prompt (`watch`, `youtu.be`, `shorts`, `live` and `embed`, up to three per prompt) and fetches each video's title, channel, length, description, chapters and English transcript with [yt-dlp](https://github.com/yt-dlp/yt-dlp). They reach Claude beside the prompt, so you can ask it to apply a tutorial to your code. The transcript is in timestamped paragraphs, one every 30 seconds or so. If yt-dlp is not installed, the mod offers to install it with Homebrew, uv or pipx, and stops asking for the rest of the session if you say no.
 

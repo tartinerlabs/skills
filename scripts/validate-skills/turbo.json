@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "test": {
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/release-please-config.json"]
+      "inputs": ["$TURBO_EXTENDS$", "$TURBO_ROOT$/release-please-config.json"]
     },
     "validate": {
       "inputs": [

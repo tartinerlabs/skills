@@ -6,8 +6,8 @@ import { infoPages } from "@/lib/pages";
 import { siteUrl } from "@/lib/site";
 
 // The directory, the guide pages, one page per shipped skill, the plugins
-// and mods pages with one page per plugin and per mod, and the pages about
-// the site.
+// and mods pages with one page per plugin and per mod, the stats and sponsor
+// pages, and the pages about the site.
 export default function sitemap(): MetadataRoute.Sitemap {
   const skills = collections.flatMap((collection) => collection.skills);
   return [
@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getMods().map(({ name }) => ({
       url: new URL(`/mods/${name}`, siteUrl).href,
     })),
+    { url: new URL("/stats", siteUrl).href },
+    { url: new URL("/sponsor", siteUrl).href },
     ...Object.values(infoPages).map((page) => ({
       url: new URL(page.path, siteUrl).href,
     })),

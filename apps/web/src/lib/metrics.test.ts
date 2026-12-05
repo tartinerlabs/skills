@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { toCopyCounts, toInstallCounts, toRelease } from "./metrics";
+import {
+  toCopyCounts,
+  toInstallCounts,
+  toRelease,
+  toWeeklyCopies,
+} from "./metrics";
 
 test("keeps install counts for shipped skills only", () => {
   const body = {
@@ -59,4 +64,29 @@ test("gives no copy counts for an unexpected reply", () => {
   assert.deepEqual(toCopyCounts(null), {});
   assert.deepEqual(toCopyCounts({ detail: "Invalid token" }), {});
   assert.deepEqual(toCopyCounts({ results: "nope" }), {});
+});
+
+test("fills the weeks with no copies between the first and the last", () => {
+  const body = {
+    results: [
+      ["2026-11-01", 4],
+      ["2026-11-22", 9],
+      ["2026-11-08T00:00:00Z", 2],
+      ["not a date", 5],
+      ["2026-11-15", "3"],
+      "nope",
+    ],
+  };
+  assert.deepEqual(toWeeklyCopies(body), [
+    { week: "2026-11-01", copies: 4 },
+    { week: "2026-11-08", copies: 2 },
+    { week: "2026-11-15", copies: 0 },
+    { week: "2026-11-22", copies: 9 },
+  ]);
+});
+
+test("gives no weekly copies for an unexpected reply", () => {
+  assert.deepEqual(toWeeklyCopies(null), []);
+  assert.deepEqual(toWeeklyCopies({ detail: "Invalid token" }), []);
+  assert.deepEqual(toWeeklyCopies({ results: [] }), []);
 });

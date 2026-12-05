@@ -15,7 +15,7 @@
       "name": "quality",
       "source": "./plugins/quality",
       "category": "skills",
-      "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, and AI integration"
+      "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, AI integration, and SDK environment checks"
     },
     {
       "name": "security",
@@ -33,7 +33,7 @@
       "name": "design",
       "source": "./plugins/design",
       "category": "skills",
-      "description": "Design skills — UX psychology, visual design, accessibility, Apple featuring readiness, and App Store regional pricing for web, SaaS, and mobile apps"
+      "description": "Design skills — UX psychology, visual design, logo design, accessibility, Apple featuring readiness, and App Store regional pricing for web, SaaS, and mobile apps"
     },
     {
       "name": "xcode-skills",
@@ -88,6 +88,12 @@
       "source": "./mods/resource-watch",
       "category": "mods",
       "description": "Which session is using each booted Apple simulator, Claude Design project and the Xcode app, above the prompt, messaging the other session when two want the same one."
+    },
+    {
+      "name": "skill-finder",
+      "source": "./mods/skill-finder",
+      "category": "mods",
+      "description": "Finds skills from the maintainers of the packages a project uses on skills.sh, in JavaScript, Python, Go, Rust and Swift, tells Claude which to suggest, and asks you before any skill is installed."
     },
     {
       "name": "token-weather",
