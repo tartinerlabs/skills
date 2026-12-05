@@ -15,7 +15,7 @@
       "name": "quality",
       "source": "./plugins/quality",
       "category": "skills",
-      "description": "Code quality skills — refactoring, naming conventions, project structure, and internationalisation"
+      "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, and AI integration"
     },
     {
       "name": "security",

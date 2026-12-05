@@ -2,7 +2,7 @@
   "name": "quality",
   "displayName": "quality",
   "version": "2.20.1",
-  "description": "Code quality skills — refactoring, naming conventions, project structure, and internationalisation",
+  "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, and AI integration",
   "author": {
     "name": "Tartiner Labs",
     "email": "ruchern.chong@tartinerlabs.com"
@@ -15,6 +15,7 @@
     "naming",
     "project-structure",
     "i18n",
+    "ai",
     "code-quality"
   ],
   "category": "Coding",
@@ -22,7 +23,8 @@
     "refactoring",
     "naming",
     "project-structure",
-    "i18n"
+    "i18n",
+    "ai"
   ],
   "skills": "./skills/"
 }
