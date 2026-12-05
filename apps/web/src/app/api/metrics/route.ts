@@ -1,3 +1,4 @@
+import { getToken } from "@vercel/connect";
 import { getVercelOidcToken } from "@vercel/oidc";
 import { cacheLife, cacheTag } from "next/cache";
 import { json } from "@/lib/api";
@@ -115,10 +116,29 @@ async function getCopyCounts(): Promise<CopyCounts> {
 }
 
 // Without a token the GitHub API allows 60 requests an hour per IP address,
-// and build machines and functions share theirs, so an optional GITHUB_TOKEN
-// raises the limit.
-async function github(path: string): Promise<unknown> {
-  const token = process.env.GITHUB_TOKEN;
+// and build machines and functions share theirs, so on Vercel the requests
+// carry a short-lived installation token for the `github/skills` connector,
+// which Vercel Connect issues against the deployment's OIDC token. Off Vercel,
+// or when Connect fails, they go without one.
+async function githubToken(): Promise<string | undefined> {
+  if (
+    process.env.VERCEL === undefined &&
+    process.env.VERCEL_OIDC_TOKEN === undefined
+  ) {
+    return undefined;
+  }
+  try {
+    return await getToken("github/skills", { subject: { type: "app" } });
+  } catch (error) {
+    console.warn("Vercel Connect GitHub token:", error);
+    return undefined;
+  }
+}
+
+async function github(
+  path: string,
+  token: string | undefined,
+): Promise<unknown> {
   const response = await fetch(
     `https://api.github.com/repos/${source}${path}`,
     {
@@ -142,9 +162,10 @@ async function getRepoStats(): Promise<RepoStats | null> {
   cacheTag("github");
 
   try {
+    const token = await githubToken();
     const [repo, releases] = await Promise.all([
-      github(""),
-      github("/releases?per_page=20"),
+      github("", token),
+      github("/releases?per_page=20", token),
     ]);
     const stars =
       repo !== null &&

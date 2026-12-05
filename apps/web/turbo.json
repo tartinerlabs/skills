@@ -15,8 +15,7 @@
         "$TURBO_ROOT$/mods/*/.claude-plugin/plugin.json"
       ],
       "outputs": [".next/**", "!.next/cache/**"],
-      "env": ["SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL"],
-      "passThroughEnv": ["GITHUB_TOKEN"]
+      "env": ["SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL"]
     },
     "test": {
       "inputs": [
