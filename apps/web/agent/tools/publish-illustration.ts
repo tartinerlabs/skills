@@ -68,9 +68,14 @@ async function writeManifest({ slug, url, alt, prompt }: Publish) {
   // The content and its etag come from the same read. A public read can be a
   // CDN copy up to a minute old; its etag is then stale too, so `ifMatch`
   // refuses the write instead of dropping an entry published meanwhile, and
-  // the step retries until the CDN catches up.
+  // the step retries until the CDN catches up. The CDN compresses the file
+  // and marks its etag weak (`W/"…"`), which `ifMatch` never accepts, so the
+  // mark comes off: what is left is the store's own etag.
   const current = await get(manifestPathname, { access: "public" });
-  const etag = current?.statusCode === 200 ? current.blob.etag : undefined;
+  const etag =
+    current?.statusCode === 200
+      ? current.blob.etag.replace(/^W\//, "")
+      : undefined;
   const manifest = parseModImages(
     current?.statusCode === 200
       ? await new Response(current.stream).json()

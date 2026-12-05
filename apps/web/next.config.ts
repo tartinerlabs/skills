@@ -95,6 +95,18 @@ export const nextConfig: NextConfig = {
       ),
     ];
   },
+  // The mods pages read these repository files (src/lib/mods.ts). A publish
+  // revalidates the pages, so they render again on the server and need the
+  // files there; a path built from `process.cwd()` is not traced on its own.
+  outputFileTracingIncludes: {
+    "/mods{,/**}": [
+      "../../.claude-plugin/marketplace.json",
+      "../../.release-please-manifest.json",
+      "../../mods/package.json",
+      "../../mods/README.md",
+      "../../mods/*/.claude-plugin/plugin.json",
+    ],
+  },
   // Only the mod illustrations the eve agent publishes under mods/ in the
   // project's own store; none without a store.
   images: {
