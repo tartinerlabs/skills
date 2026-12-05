@@ -4,6 +4,16 @@ impact: HIGH
 tags: vitest, jest, node-test, mocking, setup, teardown, globals
 ---
 
+**Contents**
+
+- Runner Cheat-Sheet
+- Globals Mode
+- Mocking with `vi`
+- Setup and Teardown
+- Assertions
+- Async Testing
+- Config Detection
+
 **Rule**: Use the detected JS/TS runner's idioms correctly — globals/imports, mock utilities, and proper setup/teardown. The examples below use Vitest; the equivalents for **Jest** and **node:test** are noted inline.
 
 ### Runner Cheat-Sheet

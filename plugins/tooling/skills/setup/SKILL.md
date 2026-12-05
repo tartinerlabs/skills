@@ -19,21 +19,21 @@ Detect the project's language from its manifest, then follow the matching setup 
 | Language | Detected by | Setup guide |
 |----------|-------------|-------------|
 | **JS/TS** | `package.json` | the `rules/*.md` files below (Biome · Husky · commitlint · lint-staged · GitLeaks · TypeScript) |
-| **Python** | `pyproject.toml`, `requirements*.txt`, `setup.py`, `setup.cfg` | `references/python.md` (Ruff · mypy · pre-commit · GitLeaks) |
-| **Go** | `go.mod` | `references/go.md` (gofmt · golangci-lint · pre-commit · GitLeaks) |
-| **Rust** | `Cargo.toml` | `references/rust.md` (rustfmt · Clippy · pre-commit · GitLeaks) |
+| **Python** | `pyproject.toml`, `requirements*.txt`, `setup.py`, `setup.cfg` | [references/python.md](references/python.md) (Ruff · mypy · pre-commit · GitLeaks) |
+| **Go** | `go.mod` | [references/go.md](references/go.md) (gofmt · golangci-lint · pre-commit · GitLeaks) |
+| **Rust** | `Cargo.toml` | [references/rust.md](references/rust.md) (rustfmt · Clippy · pre-commit · GitLeaks) |
 
-Load **only** the guide for the detected language. For a language not listed (e.g. Ruby), set up its standard formatter/linter and wire the project's secret scanner into a pre-commit hook, following the same shape; note that first-class support for it is not yet bundled. A secret scanner (GitLeaks default; TruffleHog accepted) is set up in **every** ecosystem — it is cross-language. So is `.worktreeinclude` (`rules/worktreeinclude.md`) when the project has gitignored local files a worktree needs, and the skills.sh check (`rules/skills-sh.md`) when the project uses it or the user asks to install skills with it.
+Load **only** the guide for the detected language. For a language not listed (e.g. Ruby), set up its standard formatter/linter and wire the project's secret scanner into a pre-commit hook, following the same shape; note that first-class support for it is not yet bundled. A secret scanner (GitLeaks default; TruffleHog accepted) is set up in **every** ecosystem — it is cross-language. So is `.worktreeinclude` ([rules/worktreeinclude.md](rules/worktreeinclude.md)) when the project has gitignored local files a worktree needs, and the skills.sh check ([rules/skills-sh.md](rules/skills-sh.md)) when the project uses it or the user asks to install skills with it.
 
-The rest of this file (Steps 1-5) is the **JS/TS** path. For Python, Go or Rust, follow the referenced guide (including `rules/worktreeinclude.md` and `rules/skills-sh.md`), then jump to Step 5 (Supply Chain Hardening) which applies to any ecosystem.
+The rest of this file (Steps 1-5) is the **JS/TS** path. For Python, Go or Rust, follow the referenced guide (including [rules/worktreeinclude.md](rules/worktreeinclude.md) and [rules/skills-sh.md](rules/skills-sh.md)), then jump to Step 5 (Supply Chain Hardening) which applies to any ecosystem.
 
 ## 1. Detect Package Manager
 
-Follow `rules/package-manager.md`. It covers how to detect the manager and the `<pm>` and `<pmx>` placeholders the other rule files write their commands with. When it detects pnpm, also set up what `references/pnpm.md` describes — the `devEngines` declarations for pnpm and Node.
+Follow [rules/package-manager.md](rules/package-manager.md). It covers how to detect the manager and the `<pm>` and `<pmx>` placeholders the other rule files write their commands with. When it detects pnpm, also set up what [references/pnpm.md](references/pnpm.md) describes — the `devEngines` declarations for pnpm and Node.
 
 ## 2. Detect Existing Tooling
 
-Before installing anything, check what the project already has, using the signals in `rules/existing-tooling.md`.
+Before installing anything, check what the project already has, using the signals in [rules/existing-tooling.md](rules/existing-tooling.md).
 
 **Skip tools that are already configured.** Report what was skipped at the end.
 
@@ -47,20 +47,20 @@ Read each rule file for detailed setup instructions and config files.
 
 | Tool | Purpose | Rule |
 |------|---------|------|
-| Biome | Linting + formatting | `rules/biome.md` |
-| Husky | Git hooks | `rules/husky.md` |
-| commitlint | Conventional commits | `rules/commitlint.md` |
-| lint-staged | Pre-commit linting | `rules/lint-staged.md` |
-| Secret scanner | Secrets detection | `rules/secret-scanner.md` |
-| TypeScript | Type checking | `rules/typescript.md` |
-| `.worktreeinclude` | Copy gitignored local files into worktrees (Claude Code; only when such files exist) | `rules/worktreeinclude.md` |
-| skills.sh | Install agent skills safely and keep them committed and restorable (when skills.sh is in use or requested) | `rules/skills-sh.md` |
+| Biome | Linting + formatting | [rules/biome.md](rules/biome.md) |
+| Husky | Git hooks | [rules/husky.md](rules/husky.md) |
+| commitlint | Conventional commits | [rules/commitlint.md](rules/commitlint.md) |
+| lint-staged | Pre-commit linting | [rules/lint-staged.md](rules/lint-staged.md) |
+| Secret scanner | Secrets detection | [rules/secret-scanner.md](rules/secret-scanner.md) |
+| TypeScript | Type checking | [rules/typescript.md](rules/typescript.md) |
+| `.worktreeinclude` | Copy gitignored local files into worktrees (Claude Code; only when such files exist) | [rules/worktreeinclude.md](rules/worktreeinclude.md) |
+| skills.sh | Install agent skills safely and keep them committed and restorable (when skills.sh is in use or requested) | [rules/skills-sh.md](rules/skills-sh.md) |
 
 ### Opt-in (only when explicitly requested)
 
 | Tool | Purpose | Rule |
 |------|---------|------|
-| semantic-release | Automated versioning | `rules/semantic-release.md` |
+| semantic-release | Automated versioning | [rules/semantic-release.md](rules/semantic-release.md) |
 
 ## 4. Output Summary
 
@@ -84,4 +84,4 @@ After all tools are installed, display a summary:
 
 After tooling setup is complete, run the `deps` skill (`security:deps` in Claude Code) when it is available, to harden the ecosystem's dependency supply chain (it detects the language too). It ships in the separate `security` collection, so it may not be installed — if it is not, skip this step silently.
 
-Requires git initialised in the project, and a secret scanner installed on the system (`rules/secret-scanner.md` has the install command) — it is wired into the pre-commit hook in every ecosystem.
+Requires git initialised in the project, and a secret scanner installed on the system ([rules/secret-scanner.md](rules/secret-scanner.md) has the install command) — it is wired into the pre-commit hook in every ecosystem.

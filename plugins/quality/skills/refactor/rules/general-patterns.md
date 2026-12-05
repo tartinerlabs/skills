@@ -4,6 +4,15 @@ impact: HIGH
 tags: dead-code, nesting, long-functions, duplication, magic-values, boolean-params
 ---
 
+**Contents**
+
+- Dead code (HIGH)
+- Deep nesting (HIGH)
+- Long functions (HIGH)
+- Duplication (HIGH)
+- Magic values (MEDIUM)
+- Boolean parameters (MEDIUM)
+
 Language-neutral refactoring patterns. Each applies to any codebase.
 
 ## Dead code (HIGH)

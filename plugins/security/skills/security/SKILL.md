@@ -36,32 +36,32 @@ Where no such reviewer is present — Codex, Cursor, Antigravity, skills.sh, CI,
 
 | Rule | Impact | File |
 |------|--------|------|
-| Insecure dependencies | HIGH | `rules/insecure-dependencies.md` |
-| Hardcoded secrets | HIGH | `rules/hardcoded-secrets.md` |
-| Secret scanning & pre-commit hook | HIGH | `rules/secret-scanning.md` |
-| OWASP Top 10 | HIGH | `rules/owasp-top-10.md` |
-| Auth & access control | HIGH | `rules/auth-access-control.md` |
-| Data protection | MEDIUM | `rules/data-protection.md` |
+| Insecure dependencies | HIGH | [rules/insecure-dependencies.md](rules/insecure-dependencies.md) |
+| Hardcoded secrets | HIGH | [rules/hardcoded-secrets.md](rules/hardcoded-secrets.md) |
+| Secret scanning & pre-commit hook | HIGH | [rules/secret-scanning.md](rules/secret-scanning.md) |
+| OWASP Top 10 | HIGH | [rules/owasp-top-10.md](rules/owasp-top-10.md) |
+| Auth & access control | HIGH | [rules/auth-access-control.md](rules/auth-access-control.md) |
+| Data protection | MEDIUM | [rules/data-protection.md](rules/data-protection.md) |
 
 ## Workflow
 
 ### Step 1: Dependency Audit
 
-Follow `rules/insecure-dependencies.md`. Detect the ecosystem from its manifest and run that ecosystem's auditor — auditing only npm on a Python or Go project silently misses CVEs. Report Critical and High CVEs, then abandoned or badly outdated packages.
+Follow [rules/insecure-dependencies.md](rules/insecure-dependencies.md). Detect the ecosystem from its manifest and run that ecosystem's auditor — auditing only npm on a Python or Go project silently misses CVEs. Report Critical and High CVEs, then abandoned or badly outdated packages.
 
 ### Step 2: Secret Scanning
 
-Scan the working tree with the project's scanner, and check `rules/hardcoded-secrets.md` for what regexes miss — an `.env` absent from `.gitignore`, a connection string in a config file, a committed private key.
+Scan the working tree with the project's scanner, and check [rules/hardcoded-secrets.md](rules/hardcoded-secrets.md) for what regexes miss — an `.env` absent from `.gitignore`, a connection string in a config file, a committed private key.
 
-Scan git history as part of every audit, following `rules/secret-scanning.md`: a secret in history is already public to anyone with clone access. History scans can be slow — warn before starting, and if the user skips one, report it as skipped.
+Scan git history as part of every audit, following [rules/secret-scanning.md](rules/secret-scanning.md): a secret in history is already public to anyone with clone access. History scans can be slow — warn before starting, and if the user skips one, report it as skipped.
 
 ### Step 3: Pre-Commit Hardening
 
-Check whether a secret scanner runs in the project's pre-commit hook, and report its absence as a HIGH finding — it is the control that stops Step 2 from recurring. Wire it up only when asked, per `rules/secret-scanning.md`; a project that deliberately uses a different scanner already has the control.
+Check whether a secret scanner runs in the project's pre-commit hook, and report its absence as a HIGH finding — it is the control that stops Step 2 from recurring. Wire it up only when asked, per [rules/secret-scanning.md](rules/secret-scanning.md); a project that deliberately uses a different scanner already has the control.
 
 ### Step 4: Full-Repo Code Audit
 
-Scan the codebase against `rules/owasp-top-10.md`, `rules/auth-access-control.md`, and `rules/data-protection.md` — these checks are language-agnostic. Cover the whole tree, including code that predates the current work: untouched code is the part no diff reviewer will ever look at, and it is the reason this step exists.
+Scan the codebase against [rules/owasp-top-10.md](rules/owasp-top-10.md), [rules/auth-access-control.md](rules/auth-access-control.md), and [rules/data-protection.md](rules/data-protection.md) — these checks are language-agnostic. Cover the whole tree, including code that predates the current work: untouched code is the part no diff reviewer will ever look at, and it is the reason this step exists.
 
 ### Step 5: Report
 

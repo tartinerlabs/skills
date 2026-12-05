@@ -28,20 +28,20 @@ Read the project's manifest and load **only** the matching template guide:
 
 | Language | Detected by | Template |
 |----------|-------------|----------|
-| **JS/TS with pnpm** | pnpm detected per `rules/package-manager.md` | `references/pnpm.md` |
-| **JS/TS, other managers** | `package.json` | `references/js.md` |
-| **Go** | `go.mod` | `references/go.md` |
-| **Python** | `requirements.txt` / `pyproject.toml` / `setup.py` | `references/python.md` |
-| **Rust** | `Cargo.toml` | `references/rust.md` |
-| **Ruby** | `Gemfile` | `references/ruby.md` |
+| **JS/TS with pnpm** | pnpm detected per [rules/package-manager.md](rules/package-manager.md) | [references/pnpm.md](references/pnpm.md) |
+| **JS/TS, other managers** | `package.json` | [references/js.md](references/js.md) |
+| **Go** | `go.mod` | [references/go.md](references/go.md) |
+| **Python** | `requirements.txt` / `pyproject.toml` / `setup.py` | [references/python.md](references/python.md) |
+| **Rust** | `Cargo.toml` | [references/rust.md](references/rust.md) |
+| **Ruby** | `Gemfile` | [references/ruby.md](references/ruby.md) |
 
 ### 2. Generate Workflow
 
 Read each rule file in `rules/` and apply all of them when generating workflows — every template applies the same rules (action pinning, `permissions`, concurrency).
 
-Pin every action per `rules/action-pinning.md` before writing the workflow, including GitHub-owned `actions/*`. Resolve each to a full commit SHA and keep the release or source ref in a comment, as the rule describes.
+Pin every action per [rules/action-pinning.md](rules/action-pinning.md) before writing the workflow, including GitHub-owned `actions/*`. Resolve each to a full commit SHA and keep the release or source ref in a comment, as the rule describes.
 
-When the project commits migrations from a migration tool, also add a separate `migration-drift` job per `rules/migration-drift.md`, and tell the user to make it a required status check.
+When the project commits migrations from a migration tool, also add a separate `migration-drift` job per [rules/migration-drift.md](rules/migration-drift.md), and tell the user to make it a required status check.
 
 ## Audit Mode
 
@@ -57,19 +57,19 @@ Report **all** rule violations found, not just pinning and permissions — migra
 
 ### 3. Auto-Fix
 
-When fixing, look up commit SHAs for pinning as `rules/action-pinning.md` describes.
+When fixing, look up commit SHAs for pinning as [rules/action-pinning.md](rules/action-pinning.md) describes.
 
 ## Rules
 
 | Rule | Impact | File |
 |------|--------|------|
-| Action pinning | HIGH | `rules/action-pinning.md` |
-| Permissions | HIGH | `rules/permissions.md` |
-| Migration drift | HIGH | `rules/migration-drift.md` |
-| Package manager | HIGH | `rules/package-manager.md` |
-| Concurrency | MEDIUM | `rules/concurrency.md` |
-| Node version | MEDIUM | `rules/node-version.md` |
-| Caching | MEDIUM | `rules/caching.md` |
-| Triggers | LOW | `rules/triggers.md` |
-| Matrix strategy | LOW | `rules/matrix.md` |
-| Parallel steps | LOW | `rules/parallel-steps.md` |
+| Action pinning | HIGH | [rules/action-pinning.md](rules/action-pinning.md) |
+| Permissions | HIGH | [rules/permissions.md](rules/permissions.md) |
+| Migration drift | HIGH | [rules/migration-drift.md](rules/migration-drift.md) |
+| Package manager | HIGH | [rules/package-manager.md](rules/package-manager.md) |
+| Concurrency | MEDIUM | [rules/concurrency.md](rules/concurrency.md) |
+| Node version | MEDIUM | [rules/node-version.md](rules/node-version.md) |
+| Caching | MEDIUM | [rules/caching.md](rules/caching.md) |
+| Triggers | LOW | [rules/triggers.md](rules/triggers.md) |
+| Matrix strategy | LOW | [rules/matrix.md](rules/matrix.md) |
+| Parallel steps | LOW | [rules/parallel-steps.md](rules/parallel-steps.md) |

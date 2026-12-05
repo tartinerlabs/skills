@@ -238,6 +238,28 @@ test("passes when skill references existing references file", (t) => {
   assertNoErrors(validateFixture(root));
 });
 
+test("passes when skill links a references file as Markdown", (t) => {
+  const root = buildFixture(t);
+  writeTextFile(
+    join(root, demoDir, "SKILL.md"),
+    `${validSkill}\nSee [references/python.md](references/python.md).\n`,
+  );
+  writeTextFile(join(root, demoDir, "references/python.md"), "# Python\n");
+  assertNoErrors(validateFixture(root));
+});
+
+test("flags Markdown link to a references file that does not exist", (t) => {
+  const root = buildFixture(t);
+  writeTextFile(
+    join(root, demoDir, "SKILL.md"),
+    `${validSkill}\nSee [Python](references/python.md).\n`,
+  );
+  assertSomeError(
+    validateFixture(root),
+    "references `references/python.md` which does not exist",
+  );
+});
+
 test("flags referenced references file that does not exist", (t) => {
   const root = buildFixture(t);
   writeTextFile(

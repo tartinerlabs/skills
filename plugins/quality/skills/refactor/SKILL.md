@@ -24,9 +24,9 @@ Arguments, if any: $ARGUMENTS — read the scope (files or directory) and the mo
 
 | Rules | Scope | File |
 |---|---|---|
-| General patterns | any language | `rules/general-patterns.md` |
-| TypeScript/JS idioms | `.ts`/`.tsx`/`.js`/`.jsx`/`.mts`/`.cts` only | `rules/ts-idioms.md` |
-| Design principles | any language | `rules/design-principles.md` |
+| General patterns | any language | [rules/general-patterns.md](rules/general-patterns.md) |
+| TypeScript/JS idioms | `.ts`/`.tsx`/`.js`/`.jsx`/`.mts`/`.cts` only | [rules/ts-idioms.md](rules/ts-idioms.md) |
+| Design principles | any language | [rules/design-principles.md](rules/design-principles.md) |
 
 ## Workflow
 

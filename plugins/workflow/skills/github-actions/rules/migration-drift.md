@@ -4,6 +4,14 @@ impact: HIGH
 tags: migrations, schema, drift, orm, required-check
 ---
 
+**Contents**
+
+- Detection
+- Check Command per Tool
+- Required Status Check
+- Ambiguous Changes
+- Never Generate Migrations
+
 **Rule**: In a project with committed migrations, add a dedicated drift-check job (e.g. `migration-drift`) that fails when the schema source has changes no committed migration covers. Make it a required status check. Without it, a PR can merge schema changes without the migration, and production then runs code against a schema that was never migrated.
 
 Apply only when the project uses a migration tool and commits its migrations. With no migration tool, or with schema-push-only projects that commit no migrations, skip this rule.

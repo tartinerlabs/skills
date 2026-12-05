@@ -17,10 +17,10 @@ Decide from the request; ask only when it is unclear.
 | Request | Do |
 |---|---|
 | "Is my app ready?" / readiness review | Steps 2–4, then the report |
-| "How do I nominate?" / timing | `references/nomination.md` only |
-| "Which ADA category fits?" | `references/criteria.md`, then Step 3 |
-| "Write the nomination pitch" | Step 2, then the pitch section of `references/nomination.md` |
-| In-App Events — planning, metadata, media, review | Step 2, then `references/in-app-events.md` |
+| "How do I nominate?" / timing | [references/nomination.md](references/nomination.md) only |
+| "Which ADA category fits?" | [references/criteria.md](references/criteria.md), then Step 3 |
+| "Write the nomination pitch" | Step 2, then the pitch section of [references/nomination.md](references/nomination.md) |
+| In-App Events — planning, metadata, media, review | Step 2, then [references/in-app-events.md](references/in-app-events.md) |
 
 ## 2. Understand the App
 
@@ -28,11 +28,11 @@ From the codebase, README, and App Store metadata if present: what the app does,
 
 ## 3. Map to Apple's Criteria
 
-Read `references/criteria.md`. For each of Apple's seven featuring considerations, note where the app is strong and where it is weak. Then rank the six ADA categories by fit — a strong candidate targets one category and is the best in its genre at that category's description, not average at all six. Games also get Apple's game-specific considerations.
+Read [references/criteria.md](references/criteria.md). For each of Apple's seven featuring considerations, note where the app is strong and where it is weak. Then rank the six ADA categories by fit — a strong candidate targets one category and is the best in its genre at that category's description, not average at all six. Games also get Apple's game-specific considerations.
 
 ## 4. Readiness Review
 
-Work through `references/readiness.md`: first-launch impression, platform fit, accessibility, localization, quality, and the product page. When the `ux-psychology` skill is available, use it for depth on the UX findings rather than repeating its rules here.
+Work through [references/readiness.md](references/readiness.md): first-launch impression, platform fit, accessibility, localization, quality, and the product page. When the `ux-psychology` skill is available, use it for depth on the UX findings rather than repeating its rules here.
 
 ## 5. Report
 
