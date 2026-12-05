@@ -1,4 +1,5 @@
 import { collections } from "@repo/catalog";
+import { channelIds } from "./channels";
 import type { Skill } from "./skills";
 
 // The site's read-only JSON API, for agents and scripts: the skill list at
@@ -265,9 +266,9 @@ export function openApiDocument(siteUrl: URL) {
       "/api/metrics": {
         get: {
           operationId: "getMetrics",
-          summary: "Get install counts and repository stats",
+          summary: "Get install counts, copy counts and repository stats",
           description:
-            "Install counts per skill from skills.sh and the repository's stars and latest release from GitHub, cached for an hour. A source that fails gives an empty object or null rather than an error.",
+            "Install counts per skill from skills.sh (cached for a day), copies of the install steps per skill and agent from this site's analytics, and the repository's stars and latest release from GitHub (both cached for an hour). A source that fails gives an empty object or null rather than an error.",
           tags: ["metrics"],
           responses: {
             "200": {
@@ -342,12 +343,22 @@ export function openApiDocument(siteUrl: URL) {
         },
         Metrics: {
           type: "object",
-          required: ["installs", "repo"],
+          required: ["installs", "copies", "repo"],
           properties: {
             installs: {
               type: "object",
               additionalProperties: { type: "integer", minimum: 0 },
               description: "Installs per skill name.",
+            },
+            copies: {
+              type: "object",
+              additionalProperties: {
+                type: "object",
+                propertyNames: { enum: [...channelIds] },
+                additionalProperties: { type: "integer", minimum: 0 },
+              },
+              description:
+                "Copies of the install steps per skill name, then per agent.",
             },
             repo: {
               oneOf: [

@@ -10,6 +10,8 @@ import {
   installSummary,
   installText,
 } from "@/lib/channels";
+import { minCopiesShown } from "@/lib/directory";
+import { useMetrics } from "@/lib/use-metrics";
 
 type InstallPanelProps = {
   collection: string;
@@ -45,6 +47,10 @@ export function InstallPanel({
         .filter((step) => skill !== undefined || !step.afterInstall);
   const text = perSkill ? "" : installText(agent, target);
   const lines = text === "" ? 0 : text.split("\n").length;
+  // Copies are counted per skill, so a plugin page shows none.
+  const metrics = useMetrics();
+  const copies =
+    skill === undefined ? 0 : (metrics?.copies[skill]?.[agent] ?? 0);
   // A result shows only for the agent it was copied for.
   const result = copied?.agent === agent ? copied : null;
 
@@ -149,6 +155,9 @@ export function InstallPanel({
                 .
               </>
             )}
+            {copies < minCopiesShown
+              ? null
+              : ` Copied ${copies.toLocaleString("en")} times for ${channel.label}.`}
           </p>
         </>
       )}

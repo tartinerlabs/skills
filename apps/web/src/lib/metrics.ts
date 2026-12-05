@@ -1,14 +1,23 @@
 import { collections } from "@repo/catalog";
+import { type ChannelId, channelIds } from "./channels";
 
-// Install counts from skills.sh and the repository's stars and latest release
-// from GitHub, as app/api/metrics serves them. Each fails soft: an unexpected
+// Install counts from skills.sh, install-command copies from PostHog, and the
+// repository's stars and latest release from GitHub, as app/api/metrics serves
+// them. Each fails soft: an unexpected
 // reply gives no counts or no release, never an error.
 
 export type InstallCounts = Record<string, number>;
 
 export type RepoStats = { stars: number | null; release: string | null };
 
-export type Metrics = { installs: InstallCounts; repo: RepoStats | null };
+// Copies of the install steps per skill, then per agent.
+export type CopyCounts = Record<string, Partial<Record<ChannelId, number>>>;
+
+export type Metrics = {
+  installs: InstallCounts;
+  copies: CopyCounts;
+  repo: RepoStats | null;
+};
 
 const shipped = new Set(
   collections.flatMap((collection) =>
@@ -39,6 +48,41 @@ export function toInstallCounts(body: unknown): InstallCounts {
       Number.isFinite(installs)
     ) {
       counts[slug] = (counts[slug] ?? 0) + installs;
+    }
+  }
+  return counts;
+}
+
+const channels = new Set<string>(channelIds);
+
+// PostHog answers a HogQL query with one [skill, channel, count] row per
+// pair. Only shipped skills and known agents count.
+export function toCopyCounts(body: unknown): CopyCounts {
+  const rows =
+    body !== null && typeof body === "object" && "results" in body
+      ? body.results
+      : null;
+  if (!Array.isArray(rows)) {
+    return {};
+  }
+  const counts: CopyCounts = {};
+  for (const row of rows) {
+    if (!Array.isArray(row)) {
+      continue;
+    }
+    const [skill, channel, copies] = row as unknown[];
+    if (
+      typeof skill === "string" &&
+      shipped.has(skill) &&
+      typeof channel === "string" &&
+      channels.has(channel) &&
+      typeof copies === "number" &&
+      Number.isFinite(copies)
+    ) {
+      const id = channel as ChannelId;
+      const bySkill = counts[skill] ?? {};
+      bySkill[id] = (bySkill[id] ?? 0) + copies;
+      counts[skill] = bySkill;
     }
   }
   return counts;
