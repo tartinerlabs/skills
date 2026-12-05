@@ -1,0 +1,9 @@
+# Environment
+.env*.local
+
+# Vercel project link
+.vercel/
+
+# Claude Code local config, skill links; not other worktrees
+.claude/*
+!.claude/worktrees/
