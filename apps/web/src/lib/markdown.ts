@@ -25,7 +25,7 @@ const whenToUse = [
   "Use them to make code changes safer: scan for secrets and vulnerabilities, check dependencies before installing them, and pin GitHub Actions.",
   "Use them to keep a codebase tidy: refactoring, naming and file layout, tests, translations and project setup.",
   "Use them to prepare an App Store launch: featuring nominations and regional pricing.",
-  "Do not use them as a hosted service or an API: a skill is a Markdown file that runs inside the user's own agent, and nothing is sent to Tartiner Labs.",
+  "Do not expect the skills themselves to run as a hosted service: a skill is a Markdown file that runs inside the user's own agent, and nothing is sent to Tartiner Labs.",
 ];
 
 function howToUse(siteUrl: URL): string[] {
@@ -33,6 +33,8 @@ function howToUse(siteUrl: URL): string[] {
     "Pick the skill whose description matches the task from the lists below, then read its Markdown page for the install steps for the user's agent.",
     `In Claude Code, a skill runs as \`/<collection>:<skill>\` (for example \`/workflow:commit\`) once its collection is installed, or loads by itself when the task matches.`,
     `Any page answers in Markdown when the request has the header \`Accept: text/markdown\`; skill pages also have a Markdown version at their address plus \`.md\`, such as ${href("/skills/commit.md", siteUrl)}.`,
+
+    `To read the list as data, call the read-only JSON API at ${href("/api/skills", siteUrl)}; ${href("/openapi.json", siteUrl)} describes it.`,
   ];
 }
 
@@ -135,6 +137,12 @@ export function llmsTxt(skills: Skill[], siteUrl: URL): string {
     }
   }
   lines.push(
+    "",
+    "## API",
+    "",
+    `- [OpenAPI description](${href("/openapi.json", siteUrl)}): the read-only JSON API, every endpoint a GET with no key`,
+    `- [All skills as JSON](${href("/api/skills", siteUrl)}): name, collection, description and links for each skill`,
+    `- [API catalog](${href("/.well-known/api-catalog", siteUrl)}): RFC 9727 linkset pointing to the OpenAPI description`,
     "",
     "## About",
     "",
