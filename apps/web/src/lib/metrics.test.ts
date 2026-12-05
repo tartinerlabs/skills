@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { toInstallCounts, toRelease } from "./metrics";
+import { toCopyCounts, toInstallCounts, toRelease } from "./metrics";
 
 test("keeps install counts for shipped skills only", () => {
   const body = {
@@ -35,4 +35,28 @@ test("picks the latest skills release, not a mods one", () => {
   assert.equal(toRelease(releases), "v2.20.1");
   assert.equal(toRelease([]), null);
   assert.equal(toRelease({ message: "API rate limit exceeded" }), null);
+});
+
+test("keeps copy counts for shipped skills and known agents", () => {
+  const body = {
+    columns: ["properties.skill", "properties.channel", "count()"],
+    results: [
+      ["commit", "codex", 12],
+      ["commit", "claude-code", 40],
+      ["commit", "some-other-agent", 9],
+      ["removed-skill", "codex", 5],
+      ["testing", "cursor", "3"],
+      [null, "codex", 2],
+      "nope",
+    ],
+  };
+  assert.deepEqual(toCopyCounts(body), {
+    commit: { codex: 12, "claude-code": 40 },
+  });
+});
+
+test("gives no copy counts for an unexpected reply", () => {
+  assert.deepEqual(toCopyCounts(null), {});
+  assert.deepEqual(toCopyCounts({ detail: "Invalid token" }), {});
+  assert.deepEqual(toCopyCounts({ results: "nope" }), {});
 });

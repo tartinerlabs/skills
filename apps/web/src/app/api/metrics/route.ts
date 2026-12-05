@@ -1,18 +1,20 @@
 import { getVercelOidcToken } from "@vercel/oidc";
 import { cacheLife } from "next/cache";
 import {
+  type CopyCounts,
   hasMore,
   type InstallCounts,
   type Metrics,
   type RepoStats,
+  toCopyCounts,
   toInstallCounts,
   toRelease,
 } from "@/lib/metrics";
 
 // The pages are prerendered from the skill files at build time, so the counts
 // load in the browser from here rather than re-rendering those pages. Install
-// counts move slowly, so they refresh daily; GitHub refreshes hourly so a new
-// release shows soon after it ships. A missing token or a failed request gives
+// counts move slowly, so they refresh daily; copies and GitHub refresh hourly,
+// so a new release shows soon after it ships. A missing token or a failed request gives
 // no counts or no repository stats. A failure is retried after 15 minutes:
 // soon enough that one bad request doesn't hide the numbers for long, and
 // slow enough not to keep spending a rate limit that has run out.
@@ -57,6 +59,48 @@ async function getInstallCounts(): Promise<InstallCounts> {
     }
     cacheLife("days");
     return counts;
+  } catch {
+    cacheLife(failure);
+    return {};
+  }
+}
+
+// Reading events back takes a PostHog personal API key with the query:read
+// scope, which stays on the server; without one this returns no copies. The
+// explicit LIMIT lifts HogQL's default of 100 rows, fewer than one row per
+// skill and agent.
+async function getCopyCounts(): Promise<CopyCounts> {
+  "use cache";
+
+  const key = process.env.POSTHOG_PERSONAL_API_KEY;
+  const project = process.env.POSTHOG_PROJECT_ID;
+  if (!key || !project) {
+    cacheLife("hours");
+    return {};
+  }
+  const host = process.env.POSTHOG_API_HOST || "https://us.posthog.com";
+  try {
+    const response = await fetch(`${host}/api/projects/${project}/query/`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        query: {
+          kind: "HogQLQuery",
+          query:
+            "SELECT properties.skill, properties.channel, count() FROM events WHERE event = 'install_command_copied' GROUP BY properties.skill, properties.channel LIMIT 1000",
+        },
+      }),
+      signal: AbortSignal.timeout(timeout),
+    });
+    if (!response.ok) {
+      cacheLife(failure);
+      return {};
+    }
+    cacheLife("hours");
+    return toCopyCounts(await response.json());
   } catch {
     cacheLife(failure);
     return {};
@@ -111,9 +155,10 @@ async function getRepoStats(): Promise<RepoStats | null> {
 }
 
 export async function GET() {
-  const [installs, repo] = await Promise.all([
+  const [installs, copies, repo] = await Promise.all([
     getInstallCounts(),
+    getCopyCounts(),
     getRepoStats(),
   ]);
-  return Response.json({ installs, repo } satisfies Metrics);
+  return Response.json({ installs, copies, repo } satisfies Metrics);
 }

@@ -80,6 +80,10 @@ export const sortLabels: Record<Sort, string> = {
 // Counts below this are too small to help anyone choose, so rows hide them.
 export const minInstallsShown = 50;
 
+// Copies are rarer than installs, so they show from a lower count, still above
+// the odd test click.
+export const minCopiesShown = 10;
+
 export type Filters = {
   query: string;
   goal: Goal | null;
