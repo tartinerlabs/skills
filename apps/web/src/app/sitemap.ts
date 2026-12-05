@@ -1,13 +1,18 @@
 import { collections } from "@repo/catalog";
 import type { MetadataRoute } from "next";
+import { landings } from "@/lib/landing";
 import { infoPages } from "@/lib/pages";
 import { siteUrl } from "@/lib/site";
 
-// The directory, one page per shipped skill, and the pages about the site.
+// The directory, the guide pages, one page per shipped skill, and the pages
+// about the site.
 export default function sitemap(): MetadataRoute.Sitemap {
   const skills = collections.flatMap((collection) => collection.skills);
   return [
     { url: new URL("/", siteUrl).href },
+    ...landings.map((landing) => ({
+      url: new URL(landing.path, siteUrl).href,
+    })),
     ...skills.map(({ name }) => ({
       url: new URL(`/skills/${name}`, siteUrl).href,
     })),
