@@ -158,7 +158,7 @@ async function lookup($: EngineInterface, manager: Manager, name: string): Promi
   const cached = (await $.store.get(key)) as Lookup | undefined
   if (cached !== undefined) return cached
 
-  const registry = await $.http.fetch(`https://registry.npmjs.org/${name.replace('/', '%2F')}/latest`)
+  const registry = await $.http.fetch(`https://registry.npmjs.org/${name.replaceAll('/', '%2F')}/latest`)
   // A package npm does not have (a private registry's) is stored as none; any other failure is tried again next time.
   if (registry.status === 404) {
     await $.store.set(key, null)
