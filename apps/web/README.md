@@ -63,7 +63,7 @@ vercel flags set sponsor -e production --variant <id>         # or the None vari
 vercel redeploy <production-deployment-url>
 ```
 
-The flag already exists and serves `None` (`null`) in every environment.
+The flag already exists. Production and preview serve `None` (`null`); development always serves the `Example` variant, a sample sponsor, so the slot shows when you work locally.
 
 ## Mod illustrations
 
