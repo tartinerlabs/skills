@@ -1,4 +1,5 @@
 import { collections } from "@repo/catalog";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -167,9 +168,9 @@ export default async function SkillPage({
         <div className="flex flex-col gap-6">
           <Link
             href="/"
-            className="type-path self-start text-muted hover:text-foreground"
+            className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <span aria-hidden="true">← </span>All skills
+            <ArrowLeft /> All skills
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">{skill.command}</code>
@@ -211,7 +212,7 @@ export default async function SkillPage({
                       className="type-path flex min-h-11 items-center rounded-full bg-surface px-4 shadow-field transition-colors hover:bg-surface-secondary"
                     >
                       {guide.label}
-                      <span aria-hidden="true">&nbsp;→</span>
+                      <ArrowRight className="ms-1.5" />
                     </Link>
                   </li>
                 ))}
@@ -290,8 +291,11 @@ export default async function SkillPage({
             </h2>
             <div className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3">
               <span className="type-index text-muted">v{skill.version}</span>
-              <a className="link-mark type-cta self-start" href={releaseUrl}>
-                What changed in this release <span aria-hidden="true">→</span>
+              <a
+                className="link-mark type-cta self-start inline-flex items-center gap-1"
+                href={releaseUrl}
+              >
+                What changed in this release <ArrowRight />
               </a>
             </div>
           </section>
@@ -335,8 +339,11 @@ export default async function SkillPage({
                 The rest of {capitalise(skill.collection)}.
               </span>
             </h2>
-            <Link href="/" className="link-mark type-cta">
-              See all {skills.length} skills <span aria-hidden="true">→</span>
+            <Link
+              href="/"
+              className="link-mark type-cta inline-flex items-center gap-1"
+            >
+              See all {skills.length} skills <ArrowRight />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">

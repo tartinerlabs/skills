@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import { ArrowDown, Check, Copy } from "lucide-react";
 import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 import { AgentPicker, useAgent } from "@/components/agent-picker";
@@ -85,8 +86,9 @@ export function InstallPanel({
 
   let label = channel.copyLabel;
   if (result !== null) {
-    label = result.ok ? "Copied ✓" : "Couldn’t copy";
+    label = result.ok ? "Copied" : "Couldn’t copy";
   }
+  const copyIcon = result?.ok ? <Check /> : <Copy />;
 
   return (
     <section
@@ -114,8 +116,11 @@ export function InstallPanel({
             {channel.label} installs one skill at a time and has no plugins.
             Each skill has its own command on its page.
           </p>
-          <a href="#skills" className="link-mark type-cta self-start">
-            See the {collectionSize} skills <span aria-hidden="true">↓</span>
+          <a
+            href="#skills"
+            className="link-mark type-cta self-start inline-flex items-center gap-1"
+          >
+            See the {collectionSize} skills <ArrowDown />
           </a>
         </>
       ) : (
@@ -167,6 +172,7 @@ export function InstallPanel({
           onPress={copy}
           className="h-[52px] text-base font-semibold md:h-[52px]"
         >
+          {copyIcon}
           {label}
         </Button>
       )}

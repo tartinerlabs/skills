@@ -11,6 +11,7 @@ import {
   ToggleButtonGroup,
 } from "@heroui/react";
 import { audiences, type Goal, goals } from "@repo/catalog";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useQueryStates } from "nuqs";
 import { debounce } from "nuqs/server";
@@ -268,7 +269,7 @@ function DirectoryView({
           className="justify-between md:hidden"
         >
           <span>Filters{activeFilters > 0 ? ` (${activeFilters})` : ""}</span>
-          <span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
+          {filtersOpen ? <Minus /> : <Plus />}
         </Button>
         <aside
           id={filtersId}
@@ -389,8 +390,11 @@ function DirectoryView({
                 <Button variant="primary" onPress={clearFilters}>
                   Clear filters
                 </Button>
-                <a className="link-mark type-cta" href={suggestUrl}>
-                  Suggest a skill <span aria-hidden="true">→</span>
+                <a
+                  className="link-mark type-cta inline-flex items-center gap-1"
+                  href={suggestUrl}
+                >
+                  Suggest a skill <ArrowRight />
                 </a>
               </div>
             </div>
@@ -452,9 +456,9 @@ function DirectoryView({
                       ) : null}
                       <span
                         aria-hidden="true"
-                        className="text-right text-muted"
+                        className="text-right text-muted flex justify-end"
                       >
-                        →
+                        <ArrowRight />
                       </span>
                     </li>
                     {sponsor !== null && index === sponsorIndex ? (
@@ -474,8 +478,11 @@ function DirectoryView({
                   Tell us, or suggest one from another author.
                 </span>
               </p>
-              <a className="link-mark type-cta" href={suggestUrl}>
-                Suggest a skill <span aria-hidden="true">→</span>
+              <a
+                className="link-mark type-cta inline-flex items-center gap-1"
+                href={suggestUrl}
+              >
+                Suggest a skill <ArrowRight />
               </a>
             </div>
           ) : null}

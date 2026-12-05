@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { InfoPage as InfoPageContent } from "@/lib/pages";
 
@@ -14,9 +15,9 @@ export function InfoPage({ page }: { page: InfoPageContent }) {
       <div className="flex flex-col gap-6">
         <Link
           href="/"
-          className="type-path self-start text-muted hover:text-foreground"
+          className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
         >
-          <span aria-hidden="true">← </span>All skills
+          <ArrowLeft /> All skills
         </Link>
         <h1 className="type-display-sm m-0">
           {words.join(" ")} <span className="smear">{lastWord}.</span>
@@ -39,8 +40,11 @@ export function InfoPage({ page }: { page: InfoPageContent }) {
             <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
               {section.links.map((link) => (
                 <li key={link.href}>
-                  <a className="link-mark type-cta" href={link.href}>
-                    {link.label} <span aria-hidden="true">→</span>
+                  <a
+                    className="link-mark type-cta inline-flex items-center gap-1"
+                    href={link.href}
+                  >
+                    {link.label} <ArrowRight />
                   </a>
                 </li>
               ))}

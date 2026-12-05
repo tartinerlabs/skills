@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import { Check, Copy } from "lucide-react";
 import Link from "next/link";
 import posthog from "posthog-js";
 import { useEffect, useState } from "react";
@@ -44,8 +45,9 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
 
   let label = "Copy both commands";
   if (copied !== null) {
-    label = copied ? "Copied ✓" : "Couldn’t copy";
+    label = copied ? "Copied" : "Couldn’t copy";
   }
+  const copyIcon = copied ? <Check /> : <Copy />;
 
   return (
     <section
@@ -94,6 +96,7 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
         onPress={copy}
         className="h-[52px] text-base font-semibold md:h-[52px]"
       >
+        {copyIcon}
         {label}
       </Button>
       <p role="status" className="sr-only">

@@ -1,4 +1,5 @@
 import { Chip } from "@heroui/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -140,9 +141,9 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
         <div className="flex flex-col gap-6">
           <Link
             href="/mods"
-            className="type-path self-start text-muted hover:text-foreground"
+            className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <span aria-hidden="true">← </span>All mods
+            <ArrowLeft /> All mods
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">/mods/{mod.name}</code>
@@ -192,8 +193,11 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
           <p className="m-0 text-[1.0625rem] leading-relaxed text-muted">
             {inline(mod.details)}
           </p>
-          <a href={mod.notesUrl} className="link-mark type-cta self-start">
-            Read the full notes on GitHub <span aria-hidden="true">↗</span>
+          <a
+            href={mod.notesUrl}
+            className="link-mark type-cta self-start inline-flex items-center gap-1"
+          >
+            Read the full notes on GitHub <ArrowUpRight />
           </a>
         </section>
 
@@ -297,8 +301,11 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
           <h2 id="others-heading" className="type-heading m-0">
             Other mods.
           </h2>
-          <Link href="/mods" className="link-mark type-cta">
-            See all {mods.length} mods <span aria-hidden="true">→</span>
+          <Link
+            href="/mods"
+            className="link-mark type-cta inline-flex items-center gap-1"
+          >
+            See all {mods.length} mods <ArrowRight />
           </Link>
         </div>
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">

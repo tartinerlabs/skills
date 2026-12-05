@@ -1,6 +1,7 @@
 "use client";
 
 import { Chip, ToggleButton, ToggleButtonGroup } from "@heroui/react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
@@ -96,8 +97,11 @@ export function ModList({ mods }: { mods: ModCard[] }) {
                 <span className="text-xl font-semibold tracking-[-0.02em]">
                   {mod.title}
                 </span>
-                <span aria-hidden="true" className="text-muted">
-                  →
+                <span
+                  aria-hidden="true"
+                  className="text-muted inline-flex items-center gap-1"
+                >
+                  <ArrowRight />
                 </span>
               </span>
               <span className="text-[0.9375rem] leading-normal text-muted">

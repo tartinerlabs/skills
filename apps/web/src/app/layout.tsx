@@ -1,3 +1,4 @@
+import { LucideProvider } from "lucide-react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
@@ -48,9 +49,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <ThemeProvider defaultTheme="system">
-            <SiteHeader />
-            {children}
-            <SiteFooter />
+            <LucideProvider size={16}>
+              <SiteHeader />
+              {children}
+              <SiteFooter />
+            </LucideProvider>
           </ThemeProvider>
         </NuqsAdapter>
       </body>

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useId } from "react";
@@ -96,8 +97,11 @@ export function StatsSummary({ skills }: { skills: StatsSkill[] }) {
     <section aria-label="Stats" className={`flex flex-col gap-3 ${height}`}>
       <div className="flex items-center justify-between gap-3">
         <code className="type-path text-muted">/stats · who installs what</code>
-        <Link href="/stats" className="link-mark type-cta">
-          All stats <span aria-hidden="true">→</span>
+        <Link
+          href="/stats"
+          className="link-mark type-cta inline-flex items-center gap-1"
+        >
+          All stats <ArrowRight />
         </Link>
       </div>
       <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
