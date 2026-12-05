@@ -47,11 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <ThemeProvider
-            attribute="data-theme"
-            storageKey="skills-theme"
-            disableTransitionOnChange
-          >
+          <ThemeProvider defaultTheme="system">
             <SiteHeader />
             {children}
             <SiteFooter />
