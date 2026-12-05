@@ -38,6 +38,7 @@ Twenty skills in five collections, each its own plugin. In Claude Code, run them
 | | [naming-format](plugins/quality/skills/naming-format) | Audit and fix filename and export naming |
 | | [project-structure](plugins/quality/skills/project-structure) | Audit directory structure for colocation and anti-patterns |
 | | [i18n](plugins/quality/skills/i18n) | Prepare apps for translation — catalogs, locale formats, time zones, RTL |
+| | [ai-integration](plugins/quality/skills/ai-integration) | Build and review LLM code that swaps models with one config change |
 | 🛡️ **security** | [security](plugins/security/skills/security) | OWASP Top 10 audit with secret and dependency scanning |
 | | [deps](plugins/security/skills/deps) | Harden the dependency supply chain (JS/TS, Python, Go) |
 | 🛠️ **tooling** | [setup](plugins/tooling/skills/setup) | Set up lint, format, git hooks, and secret scanning (JS/TS, Python, Go) |

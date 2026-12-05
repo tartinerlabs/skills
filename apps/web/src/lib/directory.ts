@@ -53,6 +53,7 @@ export const featured = [
   "create-pr",
   "github-issues",
   "i18n",
+  "ai-integration",
   "testing",
   "regional-pricing",
   "deps",

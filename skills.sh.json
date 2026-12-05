@@ -16,8 +16,14 @@
     },
     {
       "title": "Quality",
-      "description": "Code quality skills — refactoring, naming conventions, project structure, and internationalisation.",
-      "skills": ["refactor", "naming-format", "project-structure", "i18n"]
+      "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, and AI integration.",
+      "skills": [
+        "refactor",
+        "naming-format",
+        "project-structure",
+        "i18n",
+        "ai-integration"
+      ]
     },
     {
       "title": "Security",
