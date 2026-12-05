@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test --conditions=react-server src/lib/skills.test.ts src/lib/channels.test.ts src/lib/directory.test.ts"
+    "test": "node --test --conditions=react-server src/lib/skills.test.ts src/lib/channels.test.ts src/lib/directory.test.ts src/lib/metrics.test.ts"
   },
   "dependencies": {
     "@heroui/react": "3.2.8",
@@ -16,8 +16,10 @@
     "@react-aria/ssr": "3.10.1",
     "@react-aria/utils": "3.34.1",
     "@repo/validate-skills": "workspace:*",
+    "@vercel/oidc": "5.0.1",
     "geist": "1.9.1",
     "next": "16.5.0",
+    "posthog-js": "1.457.6",
     "react": "19.3.1",
     "react-aria": "3.54.0",
     "react-aria-components": "1.23.0",

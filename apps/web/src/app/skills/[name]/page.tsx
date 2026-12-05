@@ -2,6 +2,7 @@ import { collections } from "@repo/validate-skills/catalog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { InstallCount } from "@/components/install-count";
 import { InstallPanel } from "@/components/install-panel";
 import { getSkills } from "@/lib/skills";
 
@@ -82,7 +83,6 @@ export default async function SkillPage({
           <p className="m-0 max-w-[560px] text-[21px] leading-normal text-muted">
             {skill.about}
           </p>
-          {/* The install count joins these with the metrics work (#210). */}
           <ul
             aria-label="About this skill"
             className="type-path m-0 flex list-none flex-wrap gap-2 p-0"
@@ -90,6 +90,7 @@ export default async function SkillPage({
             <li className="rounded-full bg-surface px-3.5 py-2">
               v{skill.version}
             </li>
+            <InstallCount skill={skill.name} />
             <li className="rounded-full bg-surface px-3.5 py-2">
               {skill.license} licence
             </li>

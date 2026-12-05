@@ -34,6 +34,7 @@ import {
   sortLabels,
   sorts,
 } from "@/lib/directory";
+import { useMetrics } from "@/lib/use-metrics";
 
 const suggestUrl =
   "https://github.com/tartinerlabs/skills/issues/new?template=feature_request.md&title=Skill+idea%3A+";
@@ -105,7 +106,14 @@ function FilterOption({ id, label, count }: FilterOptionProps) {
   );
 }
 
-export function Directory({ items }: { items: DirectoryItem[] }) {
+export function Directory({ items: skills }: { items: DirectoryItem[] }) {
+  const metrics = useMetrics();
+  // Counts arrive after the page loads; until then, or when they can't load,
+  // every skill has none and "Most installed" keeps the featured order.
+  const items = skills.map((item) => ({
+    ...item,
+    installs: metrics?.installs[item.name] ?? null,
+  }));
   const [query, setQuery] = useState("");
   const [goal, setGoal] = useState<Goal | null>(null);
   const [audience, setAudience] = useState<Audience[]>([]);

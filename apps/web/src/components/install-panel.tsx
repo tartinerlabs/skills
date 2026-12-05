@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 import { AgentPicker, useAgent } from "@/components/agent-picker";
 import {
@@ -54,7 +55,13 @@ export function InstallPanel({
       return;
     }
     navigator.clipboard.writeText(text).then(
-      () => setCopied({ agent, ok: true }),
+      () => {
+        setCopied({ agent, ok: true });
+        // Only when analytics is set up (see instrumentation-client.ts).
+        if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
+          posthog.capture("install_command_copied", { skill, channel: agent });
+        }
+      },
       () => setCopied({ agent, ok: false }),
     );
   }
