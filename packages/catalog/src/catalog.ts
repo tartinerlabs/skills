@@ -39,6 +39,7 @@ export const collections: Collection[] = [
       { name: "naming-format", added: "2026-02-15" },
       { name: "project-structure", added: "2026-02-14" },
       { name: "i18n", added: "2026-10-19" },
+      { name: "ai-integration", added: "2026-12-05" },
     ],
   },
   {

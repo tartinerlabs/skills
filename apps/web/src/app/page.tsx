@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { LandingLinks } from "@/components/landing-page";
 import { toDirectoryItem } from "@/lib/directory";
 import { landingSkills, landings } from "@/lib/landing";
+import { getMods } from "@/lib/mods";
 import { getPlugins } from "@/lib/plugins";
 import { siteName, siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
@@ -27,6 +28,7 @@ export default async function Home() {
   const skills = getSkills();
   const items = skills.map(toDirectoryItem);
   const plugins = getPlugins(skills);
+  const mods = getMods();
 
   return (
     <main
@@ -69,6 +71,41 @@ export default async function Home() {
                   </span>
                   <span className="text-sm leading-normal text-muted">
                     {plugin.short}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div className="pt-11">
+        <nav aria-labelledby="mods-heading" className="flex flex-col gap-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="flex flex-col gap-2">
+              <code className="type-path text-muted">
+                /mods · {pad(mods.length)} · Claude Code only
+              </code>
+              <h2 id="mods-heading" className="type-heading m-0">
+                Change Claude Code itself.{" "}
+                <span className="text-muted">Mods.</span>
+              </h2>
+            </div>
+            <Link href="/mods" className="link-mark type-cta">
+              All {mods.length} mods <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 p-0">
+            {mods.map((mod) => (
+              <li key={mod.name}>
+                <Link
+                  href={`/mods/${mod.name}`}
+                  className="flex h-full flex-col gap-2 rounded-[22px] bg-surface p-5 shadow-field transition-colors hover:bg-surface-secondary"
+                >
+                  <span className="text-lg font-semibold tracking-[-0.02em]">
+                    {mod.title}
+                  </span>
+                  <span className="text-sm leading-normal text-muted">
+                    {mod.summary}
                   </span>
                 </Link>
               </li>
@@ -121,6 +158,17 @@ export default async function Home() {
                 position: index + 1,
                 name: `${plugin.title} plugin`,
                 url: new URL(`/plugins/${plugin.name}`, siteUrl).href,
+              })),
+            },
+            {
+              "@type": "ItemList",
+              name: "Mods for Claude Code",
+              numberOfItems: mods.length,
+              itemListElement: mods.map((mod, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: mod.title,
+                url: new URL(`/mods/${mod.name}`, siteUrl).href,
               })),
             },
           ],

@@ -16,10 +16,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   // Programs that ask for Markdown (Accept: text/markdown) get it at the
-  // page's own address: the home page answers with /llms.txt, a skill or
-  // plugin page with its Markdown version, /plugins with /plugins.md, and a
-  // missing page with a Markdown 404. Each skill and plugin page also has a
-  // Markdown version at its address plus ".md".
+  // page's own address: the home page answers with /llms.txt, a skill, plugin
+  // or mod page with its Markdown version, /plugins with /plugins.md, /mods
+  // with /mods.md, and a missing page with a Markdown 404. Each skill, plugin
+  // and mod page also has a Markdown version at its address plus ".md".
   async rewrites() {
     return {
       beforeFiles: [
@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
           has: acceptsMarkdown,
           destination: "/plugins/:name/markdown",
         },
+        { source: "/mods", has: acceptsMarkdown, destination: "/mods.md" },
+        {
+          source: "/mods/:name([a-z0-9-]+)",
+          has: acceptsMarkdown,
+          destination: "/mods/:name/markdown",
+        },
       ],
       afterFiles: [
         {
@@ -48,6 +54,10 @@ const nextConfig: NextConfig = {
         {
           source: "/plugins/:name([a-z0-9-]+).md",
           destination: "/plugins/:name/markdown",
+        },
+        {
+          source: "/mods/:name([a-z0-9-]+).md",
+          destination: "/mods/:name/markdown",
         },
       ],
       fallback: [

@@ -38,7 +38,7 @@ export const infoPages = {
       {
         heading: "Where the skills work",
         paragraphs: [
-          "The skills follow the open Agent Skills format, so one file works in many agents. They install in Claude Code and the Claude app, Codex, Cursor, OpenCode and Antigravity, and one at a time through skills.sh. They ship in themed plugins (workflow, quality, security, tooling and design), each installing its set of skills in one go, and every release is validated before it goes out.",
+          "The skills follow the open Agent Skills format, so one file works in many agents. They install in Claude Code and the Claude app, Codex, Cursor, OpenCode and Antigravity, and one at a time through skills.sh. They ship in themed plugins (workflow, quality, security, tooling and design), each installing its set of skills in one go, and every release is validated before it goes out. Alongside them are mods for Claude Code: small add-ons that change Claude Code itself, such as a line above the prompt showing usage limits or git status.",
         ],
         links: [
           { label: "Agent Skills format", href: "https://agentskills.io" },
@@ -63,7 +63,7 @@ export const infoPages = {
       {
         heading: "For AI assistants",
         paragraphs: [
-          "The site is built to be read by programs as well as people. /llms.txt lists every skill and plugin with guidance on when to use them, each skill and plugin page has a Markdown version at its address plus .md, /plugins answers as /plugins.md, and any page requested with the header Accept: text/markdown answers in Markdown.",
+          "The site is built to be read by programs as well as people. /llms.txt lists every skill, plugin and mod with guidance on when to use them, each skill, plugin and mod page has a Markdown version at its address plus .md, /plugins and /mods answer as /plugins.md and /mods.md, and any page requested with the header Accept: text/markdown answers in Markdown.",
         ],
         links: [{ label: "llms.txt", href: "/llms.txt" }],
       },

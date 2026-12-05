@@ -3,11 +3,14 @@ import { collections } from "@repo/catalog";
 import { test } from "vitest";
 import {
   llmsTxt,
+  modMarkdown,
+  modsMarkdown,
   notFoundMarkdown,
   pluginMarkdown,
   pluginsMarkdown,
   skillMarkdown,
 } from "./markdown";
+import { getMods } from "./mods";
 import { getPlugins } from "./plugins";
 import { getSkills } from "./skills";
 
@@ -15,7 +18,7 @@ const siteUrl = new URL("https://skills.example.com");
 
 test("llms.txt links every skill's Markdown page once", () => {
   const skills = getSkills();
-  const text = llmsTxt(skills, getPlugins(skills), siteUrl);
+  const text = llmsTxt(skills, getPlugins(skills), getMods(), siteUrl);
   assert.ok(text.startsWith("# Tartiner Labs skills\n\n> "));
   for (const skill of skills) {
     const link = `(https://skills.example.com/skills/${skill.name}.md)`;
@@ -47,7 +50,7 @@ test("a skill's Markdown says what it does and how to install it", () => {
 // it does not count here.
 test("llms.txt links every plugin's Markdown page once", () => {
   const skills = getSkills();
-  const text = llmsTxt(skills, getPlugins(skills), siteUrl);
+  const text = llmsTxt(skills, getPlugins(skills), getMods(), siteUrl);
   for (const { name } of collections) {
     const link = `(https://skills.example.com/plugins/${name}.md)`;
     assert.equal(text.split(link).length - 1, 1, name);
@@ -95,7 +98,7 @@ test("the plugins index links each plugin once", () => {
 
 test("llms.txt says when to use the skills, before the link lists", () => {
   const skills = getSkills();
-  const text = llmsTxt(skills, getPlugins(skills), siteUrl);
+  const text = llmsTxt(skills, getPlugins(skills), getMods(), siteUrl);
   const guidance = text.indexOf("When to use these skills:");
   assert.ok(guidance > 0);
   // llmstxt.org: free text comes before the first H2; H2s hold link lists.
@@ -110,7 +113,7 @@ test("llms.txt says when to use the skills, before the link lists", () => {
 
 test("llms.txt links the JSON API and its OpenAPI description", () => {
   const skills = getSkills();
-  const text = llmsTxt(skills, getPlugins(skills), siteUrl);
+  const text = llmsTxt(skills, getPlugins(skills), getMods(), siteUrl);
   assert.ok(text.includes("\n## API\n"));
   for (const path of [
     "/openapi.json",
@@ -128,4 +131,46 @@ test("the Markdown 404 explains the error and links the index", () => {
   assert.ok(text.includes("(https://skills.example.com/llms.txt)"));
   assert.ok(text.includes("(https://skills.example.com/sitemap.xml)"));
   assert.ok(text.includes("(https://skills.example.com/plugins.md)"));
+  assert.ok(text.includes("(https://skills.example.com/mods.md)"));
+});
+
+// howToUse names /mods/git-status.md as a bare address, not as (url), so it
+// does not count here.
+test("llms.txt links every mod's Markdown page once", () => {
+  const skills = getSkills();
+  const mods = getMods();
+  const text = llmsTxt(skills, getPlugins(skills), mods, siteUrl);
+  assert.ok(text.includes("\n## Mods\n"));
+  for (const { name } of mods) {
+    const link = `(https://skills.example.com/mods/${name}.md)`;
+    assert.equal(text.split(link).length - 1, 1, name);
+  }
+});
+
+test("a mod's Markdown says what it does, its settings and how to install it", () => {
+  const gitStatus = getMods().find((mod) => mod.name === "git-status");
+  assert.ok(gitStatus);
+  const text = modMarkdown(gitStatus, siteUrl);
+  assert.ok(text.startsWith("# Git Status (a Claude Code mod)\n"));
+  assert.ok(text.includes(`> ${gitStatus.about}`));
+  assert.ok(text.includes("Claude Code only"));
+  assert.match(text, /^- Works in: Terminal and desktop$/m);
+  assert.ok(text.includes("## What you see\n\n```text\n"));
+  assert.ok(text.includes("- **Merge method** (`method`): "));
+  assert.ok(text.includes("claude plugin install git-status@tartinerlabs"));
+  assert.match(
+    text,
+    /^- Page: https:\/\/skills\.example\.com\/mods\/git-status$/m,
+  );
+  assert.ok(!/\n{3,}/.test(text));
+});
+
+test("the mods index links each mod once", () => {
+  const mods = getMods();
+  const text = modsMarkdown(mods, siteUrl);
+  assert.ok(text.startsWith("# Mods for Claude Code\n"));
+  for (const { name } of mods) {
+    const link = `(https://skills.example.com/mods/${name}.md)`;
+    assert.equal(text.split(link).length - 1, 1, name);
+  }
 });
