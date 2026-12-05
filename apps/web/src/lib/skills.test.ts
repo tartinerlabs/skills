@@ -9,9 +9,9 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type TestContext, test } from "node:test";
 import { collections } from "@repo/validate-skills/catalog";
-import { getSkills } from "./skills.ts";
+import { onTestFinished, test } from "vitest";
+import { getSkills } from "./skills";
 
 const repoRoot = join(process.cwd(), "..", "..");
 
@@ -45,9 +45,9 @@ test("reads site metadata, rules and the release version", () => {
 
 // buildFixture copies the shipped skills and the release manifest into a
 // temporary root, so a test can break one file without touching the repo.
-function buildFixture(t: TestContext): string {
+function buildFixture(): string {
   const root = mkdtempSync(join(tmpdir(), "web-skills-"));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  onTestFinished(() => rmSync(root, { recursive: true, force: true }));
   for (const collection of collections) {
     const skills = join("plugins", collection.name, "skills");
     cpSync(join(repoRoot, skills), join(root, skills), { recursive: true });
@@ -67,8 +67,8 @@ function editFile(file: string, from: RegExp, to: string): void {
 
 const demoSkill = "plugins/security/skills/security/SKILL.md";
 
-test("takes a rule's title from its heading when it has no frontmatter", (t) => {
-  const root = buildFixture(t);
+test("takes a rule's title from its heading when it has no frontmatter", () => {
+  const root = buildFixture();
   const rulesDir = join(root, "plugins/security/skills/security/rules");
   const [file] = readdirSync(rulesDir).filter((name) => name.endsWith(".md"));
   assert.ok(file);
@@ -79,14 +79,14 @@ test("takes a rule's title from its heading when it has no frontmatter", (t) => 
   assert.equal(rule?.impact, null);
 });
 
-test("throws on an unknown goal", (t) => {
-  const root = buildFixture(t);
+test("throws on an unknown goal", () => {
+  const root = buildFixture();
   editFile(join(root, demoSkill), /^ {2}goal: .+$/m, "  goal: tidy");
   assert.throws(() => getSkills(root), /security: unknown goal `tidy`/);
 });
 
-test("throws on an unknown audience", (t) => {
-  const root = buildFixture(t);
+test("throws on an unknown audience", () => {
+  const root = buildFixture();
   editFile(
     join(root, demoSkill),
     /^ {2}audience: .+$/m,
@@ -98,8 +98,8 @@ test("throws on an unknown audience", (t) => {
   );
 });
 
-test("throws on a missing title", (t) => {
-  const root = buildFixture(t);
+test("throws on a missing title", () => {
+  const root = buildFixture();
   editFile(join(root, demoSkill), /^ {2}title: .+\n/m, "");
   assert.throws(
     () => getSkills(root),

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test --conditions=react-server src/lib/skills.test.ts"
+    "test": "vitest run"
   },
   "dependencies": {
     "@heroui/react": "3.2.8",
@@ -32,6 +32,7 @@
     "@types/react-dom": "19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
     "tailwindcss": "4.3.3",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "5.1.2"
   }
 }
