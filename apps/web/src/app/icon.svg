@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Tartiner Labs</title>
+  <rect width="100" height="100" rx="22" fill="#18181b"/>
+  <g fill="#f5fbff" transform="translate(18 16) scale(0.64)">
+    <polygon points="8,10 92,20 92,32 8,38"/>
+    <rect x="40" y="28" width="20" height="62"/>
+  </g>
+</svg>

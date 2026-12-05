@@ -34,6 +34,7 @@ import {
   sortLabels,
   sorts,
 } from "@/lib/directory";
+import { useMetrics } from "@/lib/use-metrics";
 
 const suggestUrl =
   "https://github.com/tartinerlabs/skills/issues/new?template=feature_request.md&title=Skill+idea%3A+";
@@ -105,7 +106,14 @@ function FilterOption({ id, label, count }: FilterOptionProps) {
   );
 }
 
-export function Directory({ items }: { items: DirectoryItem[] }) {
+export function Directory({ items: skills }: { items: DirectoryItem[] }) {
+  const metrics = useMetrics();
+  // Counts arrive after the page loads; until then, or when they can't load,
+  // every skill has none and "Most installed" isn't offered.
+  const items = skills.map((item) => ({
+    ...item,
+    installs: metrics?.installs[item.name] ?? null,
+  }));
   const [query, setQuery] = useState("");
   const [goal, setGoal] = useState<Goal | null>(null);
   const [audience, setAudience] = useState<Audience[]>([]);
@@ -126,9 +134,14 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
   const byAudience = audienceCounts(items, filters);
   const allCount = goals.reduce((sum, g) => sum + byGoal[g], 0);
   const activeFilters = (goal === null ? 0 : 1) + audience.length;
-  const showInstalls = shown.some(
-    (item) => (item.installs ?? 0) >= minInstallsShown,
-  );
+  const hasCount = (item: DirectoryItem) =>
+    (item.installs ?? 0) >= minInstallsShown;
+  const sortOptions = items.some(hasCount)
+    ? sorts
+    : sorts.filter((s) => s !== "installs");
+  // The column is kept while counts load, so the rows don't reflow when they
+  // arrive.
+  const showInstalls = metrics === undefined || shown.some(hasCount);
   const columns = showInstalls
     ? "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_80px_24px]"
     : "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_24px]";
@@ -163,7 +176,7 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
                   <Kbd.Content>/</Kbd.Content>
                 </Kbd>
               ) : null}
-              <SearchField.ClearButton />
+              <SearchField.ClearButton className="size-6" />
             </SearchField.Group>
           </SearchField>
           <AgentPicker value={agent} onChange={setAgent} />
@@ -253,7 +266,7 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2
               id="directory-heading"
-              className="m-0 text-[36px] leading-none font-bold tracking-[-0.045em]"
+              className="m-0 text-[2.25rem] leading-none font-bold tracking-[-0.045em]"
             >
               {goal === null ? "All skills" : goalLabels[goal]}{" "}
               <span className="text-muted">{pad(shown.length)}</span>
@@ -276,7 +289,7 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
               </Select.Trigger>
               <Select.Popover>
                 <ListBox>
-                  {sorts.map((s) => (
+                  {sortOptions.map((s) => (
                     <ListBox.Item key={s} id={s} textValue={sortLabels[s]}>
                       {sortLabels[s]}
                       <ListBox.ItemIndicator />
@@ -305,7 +318,7 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
                   Clear filters
                 </Button>
                 <a className="link-mark type-cta" href={suggestUrl}>
-                  Suggest a skill →
+                  Suggest a skill <span aria-hidden="true">→</span>
                 </a>
               </div>
             </div>
@@ -335,17 +348,17 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
                     <div className="flex min-w-0 flex-col gap-[3px]">
                       <Link
                         href={`/skills/${item.name}`}
-                        className="text-[17px] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
+                        className="text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
                       >
                         {item.title}
                       </Link>
-                      <p className="m-0 line-clamp-2 text-[13px] text-muted">
+                      <p className="m-0 line-clamp-2 text-[0.8125rem] text-muted">
                         {item.description}
                       </p>
                       <code className="type-nav text-muted">
                         {item.command}
                       </code>
-                      <span className="text-[13px] text-muted md:hidden">
+                      <span className="text-[0.8125rem] text-muted md:hidden">
                         For {audienceText(item.audience).toLowerCase()}
                       </span>
                     </div>
@@ -354,10 +367,12 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
                     </span>
                     {showInstalls ? (
                       <span className="type-index hidden text-right md:block">
-                        {item.installs !== null &&
-                        item.installs >= minInstallsShown
-                          ? item.installs.toLocaleString("en")
-                          : null}
+                        {item.installs !== null && hasCount(item) ? (
+                          <>
+                            {item.installs.toLocaleString("en")}
+                            <span className="sr-only"> installs</span>
+                          </>
+                        ) : null}
                       </span>
                     ) : null}
                     <span aria-hidden="true" className="text-right text-muted">
@@ -371,14 +386,14 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
 
           {shown.length > 0 ? (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-dashed border-border px-[22px] py-5">
-              <p className="m-0 text-[15px]">
+              <p className="m-0 text-[0.9375rem]">
                 Missing a skill you need?{" "}
                 <span className="text-muted">
                   Tell us, or suggest one from another author.
                 </span>
               </p>
               <a className="link-mark type-cta" href={suggestUrl}>
-                Suggest a skill →
+                Suggest a skill <span aria-hidden="true">→</span>
               </a>
             </div>
           ) : null}

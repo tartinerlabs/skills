@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RepoStats } from "@/components/repo-stats";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
@@ -18,7 +19,10 @@ export function SiteHeader() {
         Tartiner Labs
         <span className="type-nav text-muted">/skills</span>
       </Link>
-      <ThemeToggle />
+      <div className="flex flex-wrap items-center gap-5">
+        <RepoStats />
+        <ThemeToggle />
+      </div>
     </header>
   );
 }

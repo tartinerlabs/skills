@@ -1,0 +1,146 @@
+"use client";
+
+import { Button } from "@heroui/react";
+import posthog from "posthog-js";
+import { useEffect, useState } from "react";
+import { AgentPicker, useAgent } from "@/components/agent-picker";
+import {
+  type ChannelId,
+  channels,
+  installSummary,
+  installText,
+} from "@/lib/channels";
+
+type InstallPanelProps = {
+  collection: string;
+  skill: string;
+  collectionSize: number;
+};
+
+type CopyResult = { agent: ChannelId; ok: boolean };
+
+function pad(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
+// The install steps for the agent picked on any page, with one button that
+// copies what to paste.
+export function InstallPanel({
+  collection,
+  skill,
+  collectionSize,
+}: InstallPanelProps) {
+  const [agent, setAgent] = useAgent();
+  const [copied, setCopied] = useState<CopyResult | null>(null);
+  const target = { collection, skill };
+  const channel = channels[agent];
+  const steps = channel.steps(target);
+  const text = installText(agent, target);
+  const lines = text === "" ? 0 : text.split("\n").length;
+  // A result shows only for the agent it was copied for.
+  const result = copied?.agent === agent ? copied : null;
+
+  useEffect(() => {
+    if (copied === null) {
+      return;
+    }
+    const timer = setTimeout(() => setCopied(null), 2500);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  function copy() {
+    // Insecure origins and some webviews have no clipboard API at all.
+    if (navigator.clipboard === undefined) {
+      setCopied({ agent, ok: false });
+      return;
+    }
+    navigator.clipboard.writeText(text).then(
+      () => {
+        setCopied({ agent, ok: true });
+        // Only when analytics is set up (see instrumentation-client.ts).
+        if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
+          posthog.capture("install_command_copied", { skill, channel: agent });
+        }
+      },
+      () => setCopied({ agent, ok: false }),
+    );
+  }
+
+  let label = channel.copyLabel;
+  if (result !== null) {
+    label = result.ok ? "Copied ✓" : "Couldn’t copy";
+  }
+
+  return (
+    <section
+      id="install"
+      aria-labelledby="install-heading"
+      className="install-panel flex flex-col gap-[18px] rounded-[28px] p-7"
+    >
+      <div className="flex items-baseline justify-between gap-3">
+        <h2
+          id="install-heading"
+          className="m-0 text-[1.75rem] font-bold tracking-[-0.04em]"
+        >
+          Install
+        </h2>
+        <span className="type-path text-muted">
+          /{collection} · {pad(collectionSize)} skills
+        </span>
+      </div>
+
+      <AgentPicker value={agent} onChange={setAgent} />
+
+      <ol className="m-0 flex list-none flex-col gap-3.5 p-0">
+        {steps.map((step, index) => (
+          <li
+            key={step.text}
+            className="grid grid-cols-[24px_minmax(0,1fr)] gap-x-2 gap-y-2"
+          >
+            <span aria-hidden="true" className="type-index text-muted">
+              {index + 1}.
+            </span>
+            <p className="m-0 text-[0.9375rem] leading-normal">{step.text}</p>
+            {step.code === undefined ? null : (
+              <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] break-all whitespace-pre-wrap">
+                {step.code}
+              </code>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <p className="m-0 text-sm leading-normal text-muted">
+        {installSummary(agent, target)}.
+        {channel.verified ? null : (
+          <>
+            {" "}
+            Not yet tested in {channel.label}; these steps follow{" "}
+            <a className="underline" href={channel.source}>
+              its docs
+            </a>
+            .
+          </>
+        )}
+      </p>
+
+      {lines === 0 ? null : (
+        <Button
+          variant="primary"
+          fullWidth
+          onPress={copy}
+          className="h-[52px] text-base font-semibold md:h-[52px]"
+        >
+          {label}
+        </Button>
+      )}
+      <p role="status" className="sr-only">
+        {result === null
+          ? ""
+          : result.ok
+            ? `Copied the ${channel.label} install ${lines === 1 ? "text" : "lines"}.`
+            : "Couldn’t copy. Select the text above and copy it instead."}
+      </p>
+    </section>
+  );
+}

@@ -41,7 +41,8 @@
   --field-background: oklch(0.985 0.008 240);
   --field-foreground: var(--foreground);
   --field-placeholder: var(--muted);
-  --field-border: oklch(0.85 0.012 240);
+  /* 3:1 against the field and the canvas, so the search box has a visible edge */
+  --field-border: oklch(0.62 0.02 245);
 
   --border: oklch(0.85 0.012 240);
   --separator: oklch(0.92 0.008 240);
@@ -64,6 +65,16 @@
   --warning-foreground: var(--foreground);
   --danger: oklch(0.5 0.12 25);
   --danger-foreground: oklch(0.99 0 0);
+
+  /* Install panel: an ink card on the light canvas, its pills light */
+  --panel: oklch(0.21 0.006 286);
+  --panel-foreground: oklch(0.985 0.008 240);
+  --panel-muted: oklch(0.78 0.015 240);
+  --panel-code: oklch(0.27 0.008 260);
+  --panel-line: oklch(0.4 0.01 240);
+  --panel-border: transparent;
+  --panel-pill: oklch(0.985 0.008 240);
+  --panel-pill-foreground: oklch(0.21 0.006 286);
 
   --surface-shadow:
     0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
@@ -96,7 +107,7 @@
   --field-background: oklch(0.21 0.014 250);
   --field-foreground: var(--foreground);
   --field-placeholder: var(--muted);
-  --field-border: oklch(0.32 0.014 250);
+  --field-border: oklch(0.52 0.014 250);
 
   --border: oklch(0.32 0.014 250);
   --separator: oklch(0.25 0.014 250);
@@ -117,6 +128,16 @@
   --warning-foreground: oklch(0.18 0.012 250);
   --danger: oklch(0.5 0.12 25);
   --danger-foreground: oklch(0.99 0 0);
+
+  /* Install panel: a raised card in the dark, its pills still light */
+  --panel: oklch(0.24 0.016 250);
+  --panel-foreground: oklch(0.95 0.008 240);
+  --panel-muted: oklch(0.78 0.014 245);
+  --panel-code: oklch(0.17 0.012 250);
+  --panel-line: oklch(0.4 0.014 250);
+  --panel-border: oklch(0.32 0.014 250);
+  --panel-pill: oklch(0.95 0.008 240);
+  --panel-pill-foreground: oklch(0.18 0.012 250);
 
   --surface-shadow:
     0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
@@ -144,7 +165,7 @@
 @utility type-display {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: clamp(56px, 7vw, 96px);
+  font-size: clamp(3.5rem, 7vw, 6rem);
   line-height: 0.92;
   letter-spacing: -0.055em;
 }
@@ -152,7 +173,7 @@
 @utility type-display-sm {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: clamp(40px, 5vw, 64px);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 0.95;
   letter-spacing: -0.05em;
 }
@@ -160,7 +181,7 @@
 @utility type-heading {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1;
   letter-spacing: -0.045em;
 }
@@ -168,7 +189,7 @@
 @utility type-number {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 56px;
+  font-size: 3.5rem;
   line-height: 0.9;
   letter-spacing: -0.05em;
   color: transparent;
@@ -177,24 +198,24 @@
 
 /* Text styles from the Tartiner tokens */
 @utility type-brand {
-  font: 600 16px / 1.25 var(--font-sans);
+  font: 600 1rem / 1.25 var(--font-sans);
 }
 
 @utility type-cta {
-  font: 500 15px / 1.5 var(--font-sans);
+  font: 500 0.9375rem / 1.5 var(--font-sans);
 }
 
 @utility type-path {
-  font: 400 13px / 1.4 var(--font-mono);
+  font: 400 0.8125rem / 1.4 var(--font-mono);
 }
 
 @utility type-nav {
-  font: 400 12px / 1.4 var(--font-mono);
+  font: 400 0.75rem / 1.4 var(--font-mono);
   letter-spacing: 0.06em;
 }
 
 @utility type-index {
-  font: 400 14px / 1.4 var(--font-mono);
+  font: 400 0.875rem / 1.4 var(--font-mono);
 }
 
 @layer components {
@@ -250,10 +271,74 @@
     padding-bottom: 2px;
   }
 
+  /* Install panel: re-points the theme variables, so the ink pill, the agent
+     picker and focus rings inside it read as light pills on the panel */
+  .install-panel {
+    --background: var(--panel);
+    --foreground: var(--panel-foreground);
+    --muted: var(--panel-muted);
+    --default: var(--panel-code);
+    --ink: var(--panel-pill);
+    --ink-foreground: var(--panel-pill-foreground);
+    --focus: var(--panel-foreground);
+    /* The agent picker sits straight on the panel, without its own card */
+    --surface: transparent;
+    --field-shadow: none;
+
+    background: var(--panel);
+    color: var(--panel-foreground);
+    border: 1px solid var(--panel-border);
+  }
+
+  .install-panel .toggle-button.choice {
+    border: 1px solid var(--panel-line);
+  }
+
+  .install-panel .toggle-button.choice[data-selected="true"] {
+    border-color: var(--panel-pill);
+  }
+
   /* Theme pill: the active side follows <html data-theme>, so it never flashes */
   :root:not([data-theme="dark"]) .theme-pill [data-theme-option="light"],
   [data-theme="dark"] .theme-pill [data-theme-option="dark"] {
     background: var(--ink);
     color: var(--ink-foreground);
+  }
+}
+
+@layer base {
+  /* Plain links get the same focus ring as the HeroUI controls */
+  a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}
+
+/* More contrast asked for: field edges and dividers take the muted text colour */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --field-border: var(--muted);
+    --border: var(--muted);
+    --separator: var(--muted);
+  }
+}
+
+/* Forced colours drop box-shadow rings and fill colours, so focus becomes an
+   outline and a picked pill takes the system's selected colours */
+@media (forced-colors: active) {
+  :focus-visible,
+  [data-focus-visible="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .toggle-button.choice[data-selected="true"],
+  .theme-pill label:has(input:checked) {
+    forced-color-adjust: none;
+    background: SelectedItem;
+    color: SelectedItemText;
   }
 }
