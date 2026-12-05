@@ -1,4 +1,4 @@
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 import { skillMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
@@ -9,7 +9,7 @@ import { getSkills } from "@/lib/skills";
 
 export function generateStaticParams() {
   return collections.flatMap((collection) =>
-    collection.skills.map((name) => ({ name })),
+    collection.skills.map(({ name }) => ({ name })),
   );
 }
 
@@ -19,7 +19,11 @@ export async function GET(
 ) {
   const { name } = await params;
   // Unknown names stop here, before anything reads the skill files.
-  if (!collections.some((collection) => collection.skills.includes(name))) {
+  if (
+    !collections.some((collection) =>
+      collection.skills.some((skill) => skill.name === name),
+    )
+  ) {
     return new Response("Not found", { status: 404 });
   }
   const skill = getSkills().find((s) => s.name === name);

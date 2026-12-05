@@ -4,7 +4,7 @@ import {
   type Goal,
   goals,
   type Origin,
-} from "@repo/validate-skills/catalog";
+} from "@repo/catalog";
 import type { Skill } from "./skills";
 
 // What the home page lists, filters and sorts. Plain data, so the page builds

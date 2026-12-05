@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 import { test } from "vitest";
 import {
   audienceCounts,
@@ -23,7 +23,9 @@ function names(list: DirectoryItem[]): string[] {
 }
 
 test("features every shipped skill exactly once", () => {
-  const shipped = collections.flatMap((collection) => collection.skills);
+  const shipped = collections.flatMap((collection) =>
+    collection.skills.map((skill) => skill.name),
+  );
   assert.deepEqual([...featured].sort(), [...shipped].sort());
 });
 
