@@ -2,6 +2,9 @@
   "$schema": "https://turborepo.dev/schema.json",
   "tasks": {
     "//#lint": {},
+    "build": {
+      "dependsOn": ["^build"]
+    },
     "typecheck": {},
     "test": {},
     "validate": {},

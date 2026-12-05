@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "lint": "biome check .",
+    "build": "turbo run build",
     "format": "biome check --write .",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "validate": "turbo run validate",
     "plugin:validate": "turbo run plugin:validate",
-    "check": "turbo run lint typecheck test validate plugin:validate",
+    "check": "turbo run lint build typecheck test validate plugin:validate",
     "prepare": "husky"
   },
   "devEngines": {

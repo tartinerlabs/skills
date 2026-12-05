@@ -4,7 +4,7 @@
     ".": {
       "release-type": "simple",
       "changelog-path": "CHANGELOG.md",
-      "exclude-paths": ["mods"],
+      "exclude-paths": ["apps", "mods"],
       "extra-files": [
         {
           "type": "json",
