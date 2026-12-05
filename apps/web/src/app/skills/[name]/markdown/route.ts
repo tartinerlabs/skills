@@ -11,7 +11,10 @@ import { getSkills } from "@/lib/skills";
 function notFound() {
   return new Response(notFoundMarkdown(siteUrl), {
     status: 404,
-    headers: { "Content-Type": "text/markdown; charset=utf-8" },
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      Vary: "Accept",
+    },
   });
 }
 
@@ -41,6 +44,7 @@ export async function GET(
   return new Response(skillMarkdown(skill, siteUrl), {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      Vary: "Accept",
       // Search engines should list the page, not this copy of it.
       Link: `<${new URL(`/skills/${skill.name}`, siteUrl).href}>; rel="canonical"`,
     },

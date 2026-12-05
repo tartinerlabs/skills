@@ -6,6 +6,9 @@ import { getSkills } from "@/lib/skills";
 // part of the deployed server.
 export function GET() {
   return new Response(llmsTxt(getSkills(), siteUrl), {
-    headers: { "Content-Type": "text/markdown; charset=utf-8" },
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      Vary: "Accept",
+    },
   });
 }

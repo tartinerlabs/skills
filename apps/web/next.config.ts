@@ -39,7 +39,9 @@ const nextConfig: NextConfig = {
     };
   },
   // The answer depends on the Accept header, so caches must keep the
-  // Markdown and HTML versions apart.
+  // Markdown and HTML versions apart. The Markdown routes set the header
+  // themselves too: on Vercel a prerendered response keeps its own Vary and
+  // this rule does not reach it.
   async headers() {
     return [
       {

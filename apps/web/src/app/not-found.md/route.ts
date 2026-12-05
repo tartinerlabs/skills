@@ -6,6 +6,9 @@ import { siteUrl } from "@/lib/site";
 export function GET() {
   return new Response(notFoundMarkdown(siteUrl), {
     status: 404,
-    headers: { "Content-Type": "text/markdown; charset=utf-8" },
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      Vary: "Accept",
+    },
   });
 }
