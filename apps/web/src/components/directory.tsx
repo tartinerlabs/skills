@@ -259,6 +259,8 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
               <span className="text-muted">{pad(shown.length)}</span>
             </h2>
             <Select
+              // React Aria renders once before the <Label> registers, so name it too.
+              aria-label="Sort by"
               value={sort}
               onChange={(value) => {
                 if (isSort(value)) {
