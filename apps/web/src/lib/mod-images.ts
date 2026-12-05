@@ -1,6 +1,7 @@
-// The illustrations of mods, skills and plugins: what the eve agent draws and
-// publishes, and what the site shows. The agent (apps/web/agent) and the site
-// both import this file, so it stays free of Next.js and server-only imports.
+// The illustrations of mods, skills and plugins: what the illustrate-mod
+// workflow draws and publishes, and what the site shows. The workflow's steps
+// (src/workflows/illustrate-mod) and the site both import this file, so it
+// stays free of Next.js and server-only imports.
 
 import { createHash } from "node:crypto";
 
@@ -29,12 +30,38 @@ export function manifestPathnameFor(kind: IllustrationKind): string {
   return `${kind}/manifest.json`;
 }
 
-// Where the agent publishes the mods' manifest, in the public Blob store.
+// Where the illustrate-mod workflow publishes the mods' manifest, in the
+// public Blob store.
 export const manifestPathname = manifestPathnameFor("mods");
 
-// The mods' README on main, which the deployed agent reads for subjects.
-export const modsReadmeUrl =
-  "https://raw.githubusercontent.com/tartinerlabs/skills/main/mods/README.md";
+// The mods' README at a branch or commit, which the deployed site reads for
+// subjects. A push reads it at its own commit, so a later push to main cannot
+// change what an earlier one draws.
+export function modsReadmeUrl(ref = "main"): string {
+  if (!/^[\w.-]+$/.test(ref)) {
+    throw new Error(`Not a branch or commit: ${ref}`);
+  }
+  return `https://raw.githubusercontent.com/tartinerlabs/skills/${ref}/mods/README.md`;
+}
+
+// The mods' README on main through the GitHub REST API (src/lib/github.ts),
+// for checking a subject is still the current one. raw.githubusercontent.com
+// can serve a branch from a cache minutes old, so a check against it right
+// after a push would see the subject from before the push.
+export const modsReadmeOnMainPath = "/contents/mods/README.md?ref=main";
+
+// The text of a file from a GitHub contents API answer, or null when the
+// answer is not one.
+export function contentsText(value: unknown): string | null {
+  if (
+    !isRecord(value) ||
+    value.encoding !== "base64" ||
+    typeof value.content !== "string"
+  ) {
+    return null;
+  }
+  return Buffer.from(value.content, "base64").toString("utf8");
+}
 
 // One published illustration, keyed by the mod's slug in the manifest.
 export type ModImage = {
@@ -43,6 +70,9 @@ export type ModImage = {
   prompt: string;
   model: string;
   updatedAt: string;
+  // The README subject the picture was drawn from. Entries published before
+  // it was recorded have none.
+  subject?: string;
 };
 
 export type ModImages = Record<string, ModImage>;
@@ -135,7 +165,7 @@ export function parseModImages(input: unknown): ModImages {
     if (entry === null || typeof entry !== "object") {
       continue;
     }
-    const { url, alt, prompt, model, updatedAt } = entry as Record<
+    const { url, alt, prompt, model, updatedAt, subject } = entry as Record<
       string,
       unknown
     >;
@@ -148,10 +178,92 @@ export function parseModImages(input: unknown): ModImages {
       isText(model) &&
       isText(updatedAt)
     ) {
-      images[slug] = { url, alt, prompt, model, updatedAt };
+      images[slug] = isText(subject)
+        ? { url, alt, prompt, model, updatedAt, subject }
+        : { url, alt, prompt, model, updatedAt };
     }
   }
   return images;
+}
+
+function normalise(text: string): string {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+// Whether a mod needs a new picture for its README subject: it has none, or
+// the one it has was drawn from another subject. Entries without a recorded
+// subject are judged by their prompt, which redraw feedback may extend.
+export function isStale(entry: ModImage | undefined, subject: string): boolean {
+  if (!entry) {
+    return true;
+  }
+  if (entry.subject !== undefined) {
+    return normalise(entry.subject) !== normalise(subject);
+  }
+  const prompt = illustrationPrompt(normalise(subject));
+  return entry.prompt !== prompt && !entry.prompt.startsWith(`${prompt} `);
+}
+
+// The mods to draw: those with a subject whose picture is missing or stale,
+// in README order. With `main`, the README on main, only subjects that are
+// still the same there count: a late or repeated delivery of an older push,
+// or a push of a commit that never reached main, draws nothing over them.
+export function staleModSlugs(
+  readme: string,
+  manifest: ModImages,
+  main?: string,
+): string[] {
+  return readModSlugs(readme).filter((slug) => {
+    const subject = readIllustrationSubject(readme, slug);
+    return (
+      subject !== null &&
+      isStale(manifest[slug], subject) &&
+      (main === undefined || readIllustrationSubject(main, slug) === subject)
+    );
+  });
+}
+
+// The most pictures one push may draw. A push over it draws nothing, so a
+// mistaken README edit cannot spend a run of image calls.
+export const maxDrawsPerPush = 3;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+// A GitHub push payload that may have changed the mods README on main, as the
+// commit to read it at. A commit that adds or modifies the README counts; one
+// that only removes it cannot need a picture. The payload lists up to 2048
+// commits and may leave out a commit's file lists, so a push it cannot rule
+// out counts too: staleModSlugs then decides what, if anything, to draw.
+export function pushTouchesModsReadme(
+  payload: unknown,
+): { sha: string } | null {
+  if (
+    !isRecord(payload) ||
+    payload.ref !== "refs/heads/main" ||
+    payload.deleted === true ||
+    typeof payload.after !== "string" ||
+    !/^[0-9a-f]{40}$/.test(payload.after)
+  ) {
+    return null;
+  }
+  const sha = payload.after;
+  const commits = payload.commits;
+  if (!Array.isArray(commits)) {
+    return { sha };
+  }
+  const touches = commits.some((commit) => {
+    if (
+      !isRecord(commit) ||
+      !Array.isArray(commit.added) ||
+      !Array.isArray(commit.modified)
+    ) {
+      return true;
+    }
+    return [...commit.added, ...commit.modified].includes("mods/README.md");
+  });
+  return touches ? { sha } : null;
 }
 
 // The cache tag on the pages' read of each kind's manifest. A publish
@@ -164,9 +276,9 @@ export const illustrationTags: Record<IllustrationKind, string> = {
 
 export const modImagesTag = illustrationTags.mods;
 
-// The host of the public Blob store the agent publishes to, from the
-// `BLOB_STORE_ID` that connecting the store sets (`store_…`). A public store
-// answers at its ID, lowercased and without the prefix.
+// The host of the public Blob store the illustrate-mod workflow publishes to,
+// from the `BLOB_STORE_ID` that connecting the store sets (`store_…`). A
+// public store answers at its ID, lowercased and without the prefix.
 export function modImagesHost(storeId: string | undefined): string | null {
   const store = /^(?:store_)?([a-z0-9]+)$/i.exec(storeId ?? "")?.[1];
   return store ? `${store.toLowerCase()}.public.blob.vercel-storage.com` : null;

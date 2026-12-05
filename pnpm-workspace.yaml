@@ -18,8 +18,11 @@ minimumReleaseAge: 1440
 
 allowBuilds:
   "@heroui-pro/react": true
+  "@swc/core": false
   "@zowe/secrets-for-zowe-sdk": false
+  cbor-extract: false
   core-js: false
+  esbuild: false
 
 permissions:
   posthog-js:

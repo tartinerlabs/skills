@@ -16,9 +16,8 @@ Thumbs.db
 mods/*/.claude-plugin/types/
 mods/*/tsconfig.json
 
-# eve
-.eve/
-.output/
+# Workflow SDK local world
+.workflow-data/
 
 # Eval results
 plugins/*/evals/results/

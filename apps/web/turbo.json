@@ -6,7 +6,6 @@
       "dependsOn": ["^build", "typecheck"],
       "inputs": [
         "$TURBO_EXTENDS$",
-        "!evals/**",
         "$TURBO_ROOT$/plugins/*/skills/**",
         "!$TURBO_ROOT$/plugins/xcode-skills/**",
         "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
@@ -16,7 +15,11 @@
         "$TURBO_ROOT$/mods/package.json",
         "$TURBO_ROOT$/mods/*/.claude-plugin/plugin.json"
       ],
-      "outputs": [".next/**", "!.next/cache/**"],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "src/app/.well-known/workflow/**"
+      ],
       "cache": false,
       "env": ["SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL"],
       "passThroughEnv": [
@@ -30,7 +33,6 @@
     "test": {
       "inputs": [
         "$TURBO_EXTENDS$",
-        "!evals/**",
         "$TURBO_ROOT$/plugins/*/skills/**",
         "!$TURBO_ROOT$/plugins/xcode-skills/**",
         "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
