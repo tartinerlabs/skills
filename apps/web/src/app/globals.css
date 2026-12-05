@@ -225,13 +225,14 @@
     z-index: 0;
     display: inline-block;
     white-space: nowrap;
+    padding-inline: 0.14em;
     color: var(--accent-foreground);
   }
 
   .smear::before {
     content: "";
     position: absolute;
-    inset: 0.18em -0.1em 0.02em -0.08em;
+    inset: 0.1em -0.06em -0.04em -0.04em;
     z-index: -1;
     background: var(--accent);
     border-radius: 0.16em 0.4em 0.22em 0.5em;
