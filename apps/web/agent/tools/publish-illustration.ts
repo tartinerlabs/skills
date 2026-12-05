@@ -1,5 +1,5 @@
 import { defineWorkflowTool } from "eve/tools";
-import { FatalError, RetryableError, sleep } from "eve/workflow";
+import { FatalError, RetryableError } from "eve/workflow";
 import { z } from "zod";
 
 type Publish = { slug: string; url: string; alt: string; prompt: string };
@@ -106,26 +106,32 @@ async function writeManifest({ slug, url, alt, prompt }: Publish) {
   }
 }
 
-// Whether the store's public address serves the manifest with this entry,
-// which is what the next build reads. After an overwrite the Blob CDN can
-// keep the old copy for up to a minute; a build that read it would prerender
-// without the new picture.
-async function manifestIsLive({ slug, url, alt }: Publish): Promise<boolean> {
+// Resolves once the store's public address serves the manifest with this
+// entry, which is what the next build reads. After an overwrite the Blob CDN
+// can keep the old copy for up to a minute; a build that read it would
+// prerender without the new picture. Until then the step asks to be retried,
+// so the workflow waits on the retry without holding compute.
+async function manifestIsLive({ slug, url, alt }: Publish): Promise<void> {
   "use step";
   const { manifestPathname, parseModImages } = await import(
     "../../src/lib/mod-images"
   );
   // The draft's URL was checked to be in the public store, so the manifest
   // is at the same origin.
-  const response = await fetch(new URL(`/${manifestPathname}`, url), {
-    cache: "no-store",
-  });
-  if (!response.ok) {
-    return false;
+  const source = new URL(`/${manifestPathname}`, url);
+  const response = await fetch(source, { cache: "no-store" });
+  const entry = response.ok
+    ? parseModImages(await response.json())[slug]
+    : undefined;
+  if (entry?.url !== url || entry.alt !== alt) {
+    throw new RetryableError(`${source} still serves the old manifest.`, {
+      retryAfter: "10s",
+    });
   }
-  const entry = parseModImages(await response.json())[slug];
-  return entry?.url === url && entry.alt === alt;
 }
+// Nine checks over 80 seconds, past the minute the CDN may take. When they
+// run out the publish fails and no redeploy starts.
+manifestIsLive.maxRetries = 8;
 
 async function triggerRedeploy(): Promise<"started" | "needed"> {
   "use step";
@@ -159,16 +165,7 @@ export default defineWorkflowTool({
   async execute(input) {
     "use workflow";
     await writeManifest(input);
-    // Each check is a step and each pause a durable sleep, so the workflow
-    // holds no compute while the CDN catches up.
-    for (let check = 1; !(await manifestIsLive(input)); check++) {
-      if (check === 18) {
-        throw new FatalError(
-          "The store still serves the old manifest 90 seconds after the write, so no redeploy started.",
-        );
-      }
-      await sleep("5s");
-    }
+    await manifestIsLive(input);
     const redeploy = await triggerRedeploy();
     return {
       slug: input.slug,
