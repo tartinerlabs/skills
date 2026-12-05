@@ -2,7 +2,7 @@
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "extends": "//",
   "files": {
-    "includes": ["**", "!**/*.md", "!public/**/*.svg"]
+    "includes": ["**", "!**/*.md"]
   },
   "css": {
     "parser": {
