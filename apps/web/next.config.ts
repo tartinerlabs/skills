@@ -4,6 +4,12 @@ const acceptsMarkdown = [
   { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" },
 ];
 
+const cors = [
+  { key: "Access-Control-Allow-Origin", value: "*" },
+  { key: "Access-Control-Allow-Methods", value: "GET, HEAD, OPTIONS" },
+  { key: "Access-Control-Allow-Headers", value: "Content-Type" },
+];
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -42,12 +48,18 @@ const nextConfig: NextConfig = {
   // Markdown and HTML versions apart. The Markdown routes set the header
   // themselves too: on Vercel a prerendered response keeps its own Vary and
   // this rule does not reach it.
+  // The read-only JSON API, its OpenAPI description and the API catalog are
+  // public and need no key, so agents running in a browser on another site
+  // may read them too.
   async headers() {
     return [
       {
         source: "/:path*",
         headers: [{ key: "Vary", value: "Accept" }],
       },
+      ...["/api/:path*", "/openapi.json", "/.well-known/api-catalog"].map(
+        (source) => ({ source, headers: cors }),
+      ),
     ];
   },
   turbopack: {
