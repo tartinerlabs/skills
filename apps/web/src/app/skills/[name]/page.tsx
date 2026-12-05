@@ -2,6 +2,7 @@ import { collections } from "@repo/validate-skills/catalog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Answer } from "@/components/answer";
 import { InstallCount } from "@/components/install-count";
 import { InstallPanel } from "@/components/install-panel";
 import { JsonLd } from "@/components/json-ld";
@@ -49,20 +50,6 @@ export async function generateMetadata({
 
 function pad(n: number): string {
   return String(n).padStart(2, "0");
-}
-
-// An answer's text, with what's between backticks set as text to type.
-function Answer({ text }: { text: string }) {
-  return text.split("`").map((part, index) =>
-    index % 2 === 1 ? (
-      // biome-ignore lint/suspicious/noArrayIndexKey: the parts never reorder.
-      <code key={index} className="font-mono text-[0.875em] text-foreground">
-        {part}
-      </code>
-    ) : (
-      part
-    ),
-  );
 }
 
 function capitalise(name: string): string {
