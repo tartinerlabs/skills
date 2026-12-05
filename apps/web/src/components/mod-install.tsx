@@ -32,13 +32,11 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
     navigator.clipboard.writeText(commands.join("\n")).then(
       () => {
         setCopied(true);
-        // Only when analytics is set up (see instrumentation-client.ts).
-        if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
-          posthog.capture("install_command_copied", {
-            mod,
-            channel: "claude-code",
-          });
-        }
+        // A no-op when analytics is off (see instrumentation-client.ts).
+        posthog.capture("install_command_copied", {
+          mod,
+          channel: "claude-code",
+        });
       },
       () => setCopied(false),
     );

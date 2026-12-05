@@ -111,7 +111,7 @@ test("the API catalog is an RFC 9727 linkset to the OpenAPI document", () => {
   assert.ok(apiCatalogType.startsWith("application/linkset+json"));
   assert.ok(apiCatalogType.includes("rfc9727"));
   const [entry] = apiCatalog(siteUrl).linkset;
-  assert.equal(entry?.anchor, "https://skills.example.com/api");
+  assert.equal(entry?.anchor, "https://skills.example.com/");
   assert.deepEqual(entry?.["service-desc"], [
     {
       href: "https://skills.example.com/openapi.json",
