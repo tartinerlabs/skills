@@ -59,7 +59,7 @@ Write the direction down as tokens in the project's own format (`references/` sh
 - Radius, spacing, and shadow scales
 - One imagery mode
 
-Compare options on the real product ([rules/real-screenshots.md](rules/real-screenshots.md)), not on invented mockups.
+Compare options on the real product ([rules/real-screenshots.md](rules/real-screenshots.md)), not on invented mockups. When the accent is undecided, show ranked candidates rather than asking about colours ([rules/accent-choice.md](rules/accent-choice.md)).
 
 **Showcase screens and daily screens differ in volume.** Onboarding, empty states, paywalls, and store assets carry the full direction: oversized headlines, rotated tiles, doodles. Home, lists, and settings use the same tokens more quietly.
 
@@ -74,6 +74,7 @@ Each rule file has a **When building** constraint and a **When auditing** check.
 | Typography | HIGH | headlines, body text, numbers, font choice | [rules/typography.md](rules/typography.md) |
 | Spacing & layout | HIGH | layout, alignment, multi-screen flows | [rules/spacing-layout.md](rules/spacing-layout.md) |
 | Real screenshots | HIGH | comparing palettes, type, or token changes | [rules/real-screenshots.md](rules/real-screenshots.md) |
+| Accent choice | MEDIUM | choosing or changing the accent colour | [rules/accent-choice.md](rules/accent-choice.md) |
 | Surfaces | MEDIUM | cards, sheets, tab bars, modals, shadows, radii | [rules/surfaces.md](rules/surfaces.md) |
 | Actions | MEDIUM | buttons, CTAs, selection states | [rules/actions.md](rules/actions.md) |
 | Imagery | MEDIUM | heroes, onboarding, empty states, widgets, store assets | [rules/imagery.md](rules/imagery.md) |
