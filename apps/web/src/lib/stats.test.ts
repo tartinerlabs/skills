@@ -5,6 +5,7 @@ import {
   installsByPlugin,
   rankSkills,
   totalInstalls,
+  weekChange,
 } from "./stats";
 
 const skills = [
@@ -64,4 +65,18 @@ test("sums copies per agent across skills", () => {
     ],
   );
   assert.equal(rows.length, 7);
+});
+
+test("compares last week's copies with the week before", () => {
+  const weeks = (...copies: number[]) =>
+    copies.map((count, index) => ({
+      week: `2026-11-${String(index + 1).padStart(2, "0")}`,
+      copies: count,
+    }));
+  assert.equal(weekChange(weeks(58, 83, 97)), 17);
+  assert.equal(weekChange(weeks(50, 46)), -8);
+  assert.equal(weekChange(weeks(40, 40)), 0);
+  assert.equal(weekChange(weeks(0, 12)), null);
+  assert.equal(weekChange(weeks(12)), null);
+  assert.equal(weekChange([]), null);
 });

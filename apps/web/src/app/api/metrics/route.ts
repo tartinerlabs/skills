@@ -30,6 +30,20 @@ import {
 const source = "tartinerlabs/skills";
 const timeout = 5000;
 
+// Local development has no PostHog key, so the copy charts get made-up
+// numbers there instead of staying hidden.
+const mockCopies: CopyCounts = {
+  commit: { "claude-code": 212, codex: 64, cursor: 41, "skills-sh": 88 },
+  security: { "claude-code": 131, "claude-app": 57, opencode: 23 },
+  setup: { "claude-code": 96, cursor: 38, antigravity: 12, "skills-sh": 45 },
+};
+const mockWeekly: WeekCopies[] = [
+  18, 24, 21, 33, 40, 37, 52, 61, 58, 74, 83, 97,
+].map((copies, index) => ({
+  week: new Date(Date.UTC(2026, 8, 13 + index * 7)).toISOString().slice(0, 10),
+  copies,
+}));
+
 // skills.sh requires the Vercel OIDC token, which only a Vercel deployment (or
 // a local `vercel env pull`) has; anywhere else `getVercelOidcToken()` throws
 // and this returns no counts.
@@ -77,7 +91,7 @@ async function getCopyCounts(): Promise<CopyCounts> {
   const key = process.env.POSTHOG_PERSONAL_API_KEY;
   const project = process.env.POSTHOG_PROJECT_ID;
   if (!key || !project) {
-    return {};
+    return process.env.NODE_ENV === "development" ? mockCopies : {};
   }
   const host = process.env.POSTHOG_API_HOST || "https://us.posthog.com";
   try {
@@ -117,7 +131,7 @@ async function getWeeklyCopies(): Promise<WeekCopies[]> {
   const key = process.env.POSTHOG_PERSONAL_API_KEY;
   const project = process.env.POSTHOG_PROJECT_ID;
   if (!key || !project) {
-    return [];
+    return process.env.NODE_ENV === "development" ? mockWeekly : [];
   }
   const host = process.env.POSTHOG_API_HOST || "https://us.posthog.com";
   try {

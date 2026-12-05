@@ -46,6 +46,7 @@ export default async function Home() {
           title,
           collection,
         }))}
+        plugins={plugins.map(({ name, title }) => ({ name, title }))}
       />
       <Directory items={items} sponsor={sponsor} />
       <div className="pt-11">

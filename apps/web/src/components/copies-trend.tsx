@@ -9,7 +9,7 @@ const day = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-function weekOf(week: number | string): string {
+export function weekOf(week: number | string): string {
   return day.format(new Date(`${week}T00:00:00Z`));
 }
 
