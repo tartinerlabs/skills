@@ -16,6 +16,8 @@ pnpm --filter @repo/validate-skills test --test-name-pattern "orphaned reference
 pnpm typecheck                           # tsc --noEmit
 pnpm lint                                # biome check; `pnpm format` applies fixes
 pnpm plugin:validate                     # claude plugin validate on each plugin and mod (needs the Claude Code CLI)
+pnpm --filter @repo/web dev              # the skills directory site at http://localhost:3000
+pnpm build                               # next build for the site
 pnpm check                               # all of the above through Turborepo; CI runs this
 ```
 
@@ -26,7 +28,7 @@ claude plugin eval plugins/workflow --scaffold --allow-tools Bash
 claude plugin eval plugins/security --scaffold --allow-tools Bash Edit Write
 ```
 
-The repo is a pnpm workspace run by Turborepo (`turbo.json`): `plugins/*`, `mods` (`@repo/mods`) and the validator in `scripts/validate-skills` (`@repo/validate-skills`) are its packages. The validator's one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files stay private and dependency-free, since OpenCode's git install packs them. CI (`validate.yml`) runs `pnpm check` with the stable Claude Code CLI and, once the `TURBO_TEAM` repository variable is set, the Vercel Remote Cache through OIDC. Biome lints and formats TypeScript, JavaScript and JSON; the manifests release-please rewrites, Markdown, YAML, `xcode-skills/` and the mod sources (`mods/*/**`) are left out of it. In docs, write `pnpm dlx`, never `pnx`.
+The repo is a pnpm workspace run by Turborepo (`turbo.json`): `plugins/*`, `mods` (`@repo/mods`), the validator in `scripts/validate-skills` (`@repo/validate-skills`) and the directory site in `apps/web` (`@repo/web`) are its packages. The validator's one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files stay private and dependency-free, since OpenCode's git install packs them. CI (`validate.yml`) runs `pnpm check` with the stable Claude Code CLI and, once the `TURBO_TEAM` repository variable is set, the Vercel Remote Cache through OIDC. Biome lints and formats TypeScript, JavaScript and JSON; the manifests release-please rewrites, Markdown, YAML, `xcode-skills/` and the mod sources (`mods/*/**`) are left out of it. In docs, write `pnpm dlx`, never `pnx`.
 
 ## Architecture
 
@@ -48,13 +50,17 @@ Each collection follows the [Agent Plugins spec](https://agent-plugins.org): a r
 - Client-specific components live in the plugin too (e.g. agents under `plugins/security/agents/` and `plugins/design/agents/`). An agent's `skills:` preload lists the plugin's skills by bare name (`accessibility`, not `design:accessibility`): both forms resolve when the agent runs as a subagent. `claude --agent` doesn't preload either form, so test a preload by delegating to the agent and checking `--debug-file` for `Preloaded skill '<name>'`.
 - **Claude Code takes precedence**: a change that helps another channel must not regress Claude Code. When plugin copy changes, update every channel intentionally; don't expose Claude-only hooks in Cursor/Codex metadata.
 
+### Directory site
+
+`apps/web` (`@repo/web`) is the skills directory site: Next.js on Vercel with HeroUI, reading the skills from this repo at build time. Its `AGENTS.md` is written by `next dev` and points at the Next.js docs bundled in `node_modules/next/dist/docs/`; read those before writing Next.js code. Like every package, its `turbo.json` and `biome.json` extend the root `"//"`.
+
 ### Mods
 
 `mods/<name>/` holds Claude Code mods: plugins whose `hooks/hooks.json` loads a TypeScript hooks module. They are Claude-Code-only, so they appear in `.claude-plugin/marketplace.json` alone (as `./mods/<name>`), never in the Cursor or Codex marketplaces, and carry no per-channel adapters. The skill validator and the `collections` table do not cover them; `claude plugin validate --strict` and `claude plugin test` do. `mods/CLAUDE.md` has the layout, the desktop-first rule and the testing notes.
 
 ### Versions and releases
 
-`.release-please-manifest.json` is the canonical version: `.` for the skill plugins, `mods` for the mods, which release on their own 0.x line with `mods-v<version>` tags. The root package excludes `mods/`, so a mod commit never releases the skills. release-please (on push to `main`) maintains a release PR and syncs `plugins/**/plugin.json` and `plugins/<collection>/package.json` via `extra-files` in `release-please-config.json`. Never bump a version by hand.
+`.release-please-manifest.json` is the canonical version: `.` for the skill plugins, `mods` for the mods, which release on their own 0.x line with `mods-v<version>` tags. The root package excludes `mods/` and `apps/`, so a mod or site commit never releases the skills. release-please (on push to `main`) maintains a release PR and syncs `plugins/**/plugin.json` and `plugins/<collection>/package.json` via `extra-files` in `release-please-config.json`. Never bump a version by hand.
 
 ### `xcode-skills/`
 
