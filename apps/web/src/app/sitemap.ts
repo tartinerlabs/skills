@@ -5,7 +5,8 @@ import { infoPages } from "@/lib/pages";
 import { siteUrl } from "@/lib/site";
 
 // The directory, the guide pages, one page per shipped skill, the plugins
-// page and one page per plugin, and the pages about the site.
+// page and one page per plugin, the sponsor page, and the pages about the
+// site.
 export default function sitemap(): MetadataRoute.Sitemap {
   const skills = collections.flatMap((collection) => collection.skills);
   return [
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...collections.map(({ name }) => ({
       url: new URL(`/plugins/${name}`, siteUrl).href,
     })),
+    { url: new URL("/sponsor", siteUrl).href },
     ...Object.values(infoPages).map((page) => ({
       url: new URL(page.path, siteUrl).href,
     })),

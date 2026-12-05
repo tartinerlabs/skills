@@ -34,6 +34,38 @@ Where the other numbers come from:
 - **Copy counts** come from PostHog: the `install_command_copied` events counted by skill and agent. A skill page shows the count for the agent picked, from 10 copies up.
 - **Stars and the latest release** come from the GitHub API, with `GITHUB_TOKEN` when it is set.
 
+## Sponsor
+
+The directory can show one sponsor at a time: under the filters on wide screens, and as a row after the third skill on narrow ones, with a link to `/sponsor`. It comes from a Vercel Flags JSON flag with the key `sponsor`, read at build time by `src/lib/sponsor.ts` from the flag definitions Vercel bundles into the build. Its default is `null`, no sponsor. The value has this shape:
+
+```json
+{
+  "name": "Example",
+  "url": "https://example.com",
+  "line": "One plain line about what they make.",
+  "logo": "https://example.com/logo.svg"
+}
+```
+
+- `name`: 1 to 40 characters.
+- `url`: an absolute `https:` address. The link opens in a new tab with `rel="sponsored noopener noreferrer"`, and a click sends a `sponsor_clicked` event (`sponsor`, the name) to PostHog.
+- `line`: 1 to 80 characters.
+- `logo`: optional, an absolute `https:` address. Without it the slot shows the first letter of the name.
+
+Text is trimmed and other fields are ignored. When the flag is missing, is `null`, or has the wrong shape, or the build cannot read the flags (a local build without a token), the slot is hidden on the directory pages and the build carries on.
+
+The value is fixed when the site builds, so a change shows after a redeploy. With the Vercel CLI, from `apps/web` once it is linked:
+
+```bash
+vercel flags update sponsor --add-variant '<json>=Sponsor'   # the first sponsor
+vercel flags inspect sponsor                                  # lists the variant ids
+vercel flags update sponsor --variant <id> --value '<json>'   # a later sponsor
+vercel flags set sponsor -e production --variant <id>         # or the None variant to hide the slot
+vercel redeploy <production-deployment-url>
+```
+
+The flag already exists and serves `None` (`null`) in every environment.
+
 ## Deploying to Vercel
 
 The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` sets one thing: functions run in Singapore (`sin1`). Install and build use Vercel's defaults.
