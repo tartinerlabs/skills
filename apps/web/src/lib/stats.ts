@@ -1,5 +1,5 @@
 import { channelIds, channels } from "./channels";
-import type { CopyCounts, InstallCounts } from "./metrics";
+import type { CopyCounts, InstallCounts, WeekCopies } from "./metrics";
 
 // What the stats page and the home page's summary work out from the counts
 // app/api/metrics serves: totals and rankings, biggest first.
@@ -62,4 +62,16 @@ export function copiesByAgent(copies: CopyCounts): Ranked[] {
       ),
     })),
   );
+}
+
+// How last week's copies compare with the week before, as a whole percentage:
+// 17 is up 17%, -8 is down 8%. Null with fewer than two weeks, or when the
+// week before had no copies to compare with.
+export function weekChange(weekly: WeekCopies[]): number | null {
+  const last = weekly.at(-1);
+  const before = weekly.at(-2);
+  if (last === undefined || before === undefined || before.copies === 0) {
+    return null;
+  }
+  return Math.round(((last.copies - before.copies) / before.copies) * 100);
 }

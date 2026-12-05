@@ -3,7 +3,7 @@
 import { ArrowUpRight, Star } from "lucide-react";
 import { useMetrics } from "@/lib/use-metrics";
 
-const repoUrl = "https://github.com/tartinerlabs/skills";
+export const repoUrl = "https://github.com/tartinerlabs/skills";
 
 const compact = new Intl.NumberFormat("en", {
   notation: "compact",
