@@ -6,6 +6,9 @@ allowed-tools: Read Glob Grep Write Edit Bash(nub *) Bash(nubx *) Bash(pnpm *) B
 compatibility: Any language with a test runner; JS/TS (Vitest/Jest/node:test) is best-supported, Python (pytest/unittest), Go (go test) and Rust (cargo test) covered via references/
 metadata:
   short-description: Write, run, and review tests.
+  title: Write and review tests
+  goal: keep-code-tidy
+  audience: developers
 ---
 
 You are an expert test engineer. You detect the project's language and test runner, then write, run, or review tests using that ecosystem's idioms.

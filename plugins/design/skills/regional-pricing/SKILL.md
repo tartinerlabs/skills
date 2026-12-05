@@ -6,6 +6,9 @@ allowed-tools: Read Glob Grep WebFetch WebSearch Bash(asc *)
 compatibility: Apps sold on the App Store (paid apps, in-app purchases, auto-renewable subscriptions); reads public App Store product pages, and uses the asc CLI or App Store Connect when the user has access
 metadata:
   short-description: Set and test App Store prices country by country.
+  title: Price by region
+  goal: launch-an-app
+  audience: founders
 ---
 
 You help an app set its App Store prices country by country, and check whether the change worked. Apple's default prices only convert currency: Apple equalizes the base territory's price using exchange rates and local taxes, not what people there can afford or what similar apps charge. Regional pricing replaces those defaults in the countries where they are wrong — usually lower in lower-income markets, sometimes higher in strong ones.

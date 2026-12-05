@@ -8,6 +8,9 @@ effort: medium
 compatibility: Requires git and a GitHub (gh) or GitLab (glab) remote
 metadata:
   short-description: Push a branch and open a pull request.
+  title: Open a pull request
+  goal: ship-code-safely
+  audience: developers, team-leads
 ---
 
 You push branches and create pull/merge requests.

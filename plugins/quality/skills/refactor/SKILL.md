@@ -12,6 +12,9 @@ argument-hint: "[scope] [audit|fix]"
 compatibility: Any language; general + design rules always apply, the TS/JS idiom rules apply only to TS/JS files
 metadata:
   short-description: Refactor and reduce code complexity.
+  title: Simplify messy code
+  goal: keep-code-tidy
+  audience: developers
 ---
 
 You are an expert code reviewer focused on refactoring.

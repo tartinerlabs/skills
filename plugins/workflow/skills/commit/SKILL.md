@@ -8,6 +8,9 @@ effort: high
 compatibility: Requires git and a secret scanner (GitLeaks default; TruffleHog accepted); detects the repository's commit convention from tooling, history, and ecosystem
 metadata:
   short-description: Clean commits in your repo's own convention.
+  title: Make clean commits
+  goal: ship-code-safely
+  audience: developers
 ---
 
 You create git commits with short, readable messages that match the repository's existing convention.

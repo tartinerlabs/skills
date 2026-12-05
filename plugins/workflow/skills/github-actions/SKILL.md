@@ -12,6 +12,9 @@ argument-hint: "[scope] [audit|fix|create]"
 compatibility: Targets GitHub Actions (GitHub-native); uses gh for SHA lookups; auto-detects project language (Node/JS-TS, Go, Python, Rust, Ruby)
 metadata:
   short-description: Create and audit CI workflows.
+  title: Audit CI workflows
+  goal: ship-code-safely
+  audience: developers, team-leads
 ---
 
 ## Mode Detection
