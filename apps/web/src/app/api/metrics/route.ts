@@ -115,12 +115,6 @@ async function getCopyCounts(): Promise<CopyCounts> {
 // which Vercel Connect issues against the deployment's OIDC token. Off Vercel,
 // or when Connect fails, they go without one.
 async function githubToken(): Promise<string | undefined> {
-  if (
-    process.env.VERCEL === undefined &&
-    process.env.VERCEL_OIDC_TOKEN === undefined
-  ) {
-    return undefined;
-  }
   try {
     return await getToken("github/skills", { subject: { type: "app" } });
   } catch (error) {
