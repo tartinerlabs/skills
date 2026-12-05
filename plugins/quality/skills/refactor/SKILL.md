@@ -37,6 +37,6 @@ Report each finding as `path:line` — what is wrong → the fix, grouped by cat
 ### Step 3: Fix
 
 Apply refactorings. For each fix:
-1. Verify the change preserves existing behaviour
+1. Preserve existing behaviour — change structure, not what the code does
 2. Keep changes minimal — only fix the identified issue
 3. Do not introduce new abstractions unless clearly warranted
