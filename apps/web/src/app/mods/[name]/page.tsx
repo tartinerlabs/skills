@@ -1,3 +1,4 @@
+import { Chip } from "@heroui/react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -159,9 +160,13 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             <li className="rounded-full bg-surface px-3.5 py-2">
               Claude Code only
             </li>
-            <li className="rounded-full bg-ink px-3.5 py-2 text-ink-foreground">
-              {mod.worksIn}
-            </li>
+            {mod.places.map((place) => (
+              <li key={place} className="flex">
+                <Chip variant="primary" className="px-3.5 py-2">
+                  {place}
+                </Chip>
+              </li>
+            ))}
             <li className="rounded-full bg-surface px-3.5 py-2">
               {mod.license} licence
             </li>

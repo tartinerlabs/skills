@@ -97,11 +97,11 @@ export default function ModsPage() {
       </div>
 
       <ModList
-        mods={mods.map(({ name, title, summary, worksIn, shows }) => ({
+        mods={mods.map(({ name, title, summary, places, shows }) => ({
           name,
           title,
           summary,
-          worksIn,
+          places,
           shows,
         }))}
       />

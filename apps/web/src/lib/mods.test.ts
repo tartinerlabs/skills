@@ -48,6 +48,9 @@ test("each mod says whether it works in the terminal, the desktop app or both", 
   assert.deepEqual(terminalOnly, ["auto-session-name", "limit-watch"]);
   const gitStatus = mods.find((mod) => mod.name === "git-status");
   assert.equal(gitStatus?.worksIn, "Terminal and desktop");
+  assert.deepEqual(gitStatus?.places, ["Terminal", "Desktop"]);
+  const limitWatch = mods.find((mod) => mod.name === "limit-watch");
+  assert.deepEqual(limitWatch?.places, ["Terminal"]);
   assert.deepEqual(gitStatus?.shows, ["Band above the prompt", "toasts"]);
 });
 

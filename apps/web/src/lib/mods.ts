@@ -29,6 +29,15 @@ export const worksInValues = [
 
 export type WorksIn = (typeof worksInValues)[number];
 
+// The same, one entry per place: a chip each on the site.
+export type Place = "Terminal" | "Desktop";
+
+const placesFor: Record<WorksIn, Place[]> = {
+  "Terminal and desktop": ["Terminal", "Desktop"],
+  "Terminal only": ["Terminal"],
+  "Desktop only": ["Desktop"],
+};
+
 export type Mod = {
   name: string;
   title: string;
@@ -38,6 +47,7 @@ export type Mod = {
   about: string;
   // The terminal, the desktop app or both, from the README's table.
   worksIn: WorksIn;
+  places: Place[];
   // Where in Claude Code it shows, from the README's table, e.g. "Toast".
   shows: string[];
   // The first paragraph of the mod's README section, in Markdown.
@@ -184,12 +194,14 @@ export function getMods(root: string = repoRoot): Mod[] {
       if (row === undefined) {
         throw new Error(`${name}: no row in the mods/README.md table`);
       }
+      const worksIn = toWorksIn(row.worksIn, name);
       return {
         name,
         title: text(plugin.displayName) || name,
         summary: required(text(entry.description), "description", name),
         about: required(text(plugin.description), "description", name),
-        worksIn: toWorksIn(row.worksIn, name),
+        worksIn,
+        places: placesFor[worksIn],
         shows: row.shows,
         details,
         example,

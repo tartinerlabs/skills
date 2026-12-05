@@ -1,6 +1,6 @@
 "use client";
 
-import { ToggleButton, ToggleButtonGroup } from "@heroui/react";
+import { Chip, ToggleButton, ToggleButtonGroup } from "@heroui/react";
 import Link from "next/link";
 import { useId, useState } from "react";
 
@@ -8,22 +8,22 @@ type ModCard = {
   name: string;
   title: string;
   summary: string;
-  worksIn: string;
+  places: string[];
   shows: string[];
 };
 
 const everywhere = "all";
 
-// The /mods cards with a "Works in" filter. The filter offers only the values
+// The /mods cards with a "Works in" filter. The filter offers only the places
 // some mod uses, so it never leads to an empty list.
 export function ModList({ mods }: { mods: ModCard[] }) {
   const [worksIn, setWorksIn] = useState(everywhere);
   const labelId = useId();
-  const values = [...new Set(mods.map((mod) => mod.worksIn))];
+  const values = [...new Set(mods.flatMap((mod) => mod.places))];
   const shown =
     worksIn === everywhere
       ? mods
-      : mods.filter((mod) => mod.worksIn === worksIn);
+      : mods.filter((mod) => mod.places.includes(worksIn));
 
   return (
     <div className="flex flex-col gap-5">
@@ -48,7 +48,7 @@ export function ModList({ mods }: { mods: ModCard[] }) {
               const count =
                 value === everywhere
                   ? mods.length
-                  : mods.filter((mod) => mod.worksIn === value).length;
+                  : mods.filter((mod) => mod.places.includes(value)).length;
               return (
                 <ToggleButton
                   key={value}
@@ -88,9 +88,11 @@ export function ModList({ mods }: { mods: ModCard[] }) {
                 {mod.summary}
               </span>
               <span className="type-nav flex flex-wrap gap-1.5 pt-0.5 text-xs text-muted">
-                <span className="rounded-full bg-ink px-2.5 py-1 text-ink-foreground">
-                  {mod.worksIn}
-                </span>
+                {mod.places.map((place) => (
+                  <Chip key={place} variant="primary" size="sm">
+                    {place}
+                  </Chip>
+                ))}
                 {mod.shows.map((place) => (
                   <span
                     key={place}
