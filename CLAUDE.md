@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 pnpm install                             # pnpm and Node are pinned by devEngines; sets up husky hooks (needs gitleaks installed)
 pnpm validate                            # validate every skill, collection, and manifest
-pnpm test                                # validator and site data tests (node:test) and mod tests (claude plugin test)
+pnpm test                                # validator tests (node:test), site data tests (Vitest) and mod tests (claude plugin test)
 pnpm --filter @repo/validate-skills test --test-name-pattern "orphaned references"   # single test
 pnpm typecheck                           # tsc --noEmit
 pnpm lint                                # biome check; `pnpm format` applies fixes
