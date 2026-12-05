@@ -19,7 +19,10 @@ const geistMono = Geist_Mono({
 // the opengraph-image files next to them.
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: siteName, template: `%s · ${siteName}` },
+  title: {
+    default: "Agent skills for Claude Code, Codex and Cursor · Tartiner Labs",
+    template: `%s · ${siteName}`,
+  },
   description:
     "Free skills that teach Claude, Codex, Cursor and other AI agents how you work: design reviews, app launches, safer code changes and tidier code.",
   openGraph: { siteName, type: "website" },
