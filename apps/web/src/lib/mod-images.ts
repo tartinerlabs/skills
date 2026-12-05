@@ -1,6 +1,6 @@
-// The illustrations of mods, skills and plugins: what the illustrate-mod
+// The illustrations of mods, skills and plugins: what the illustrate
 // workflow draws and publishes, and what the site shows. The workflow's steps
-// (src/workflows/illustrate-mod) and the site both import this file, so it
+// (src/workflows/illustrate) and the site both import this file, so it
 // stays free of Next.js and server-only imports.
 
 import { createHash } from "node:crypto";
@@ -30,7 +30,7 @@ export function manifestPathnameFor(kind: IllustrationKind): string {
   return `${kind}/manifest.json`;
 }
 
-// Where the illustrate-mod workflow publishes the mods' manifest, in the
+// Where the illustrate workflow publishes the mods' manifest, in the
 // public Blob store.
 export const manifestPathname = manifestPathnameFor("mods");
 
@@ -276,7 +276,7 @@ export const illustrationTags: Record<IllustrationKind, string> = {
 
 export const modImagesTag = illustrationTags.mods;
 
-// The host of the public Blob store the illustrate-mod workflow publishes to,
+// The host of the public Blob store the illustrate workflow publishes to,
 // from the `BLOB_STORE_ID` that connecting the store sets (`store_…`). A
 // public store answers at its ID, lowercased and without the prefix.
 export function modImagesHost(storeId: string | undefined): string | null {

@@ -70,7 +70,7 @@ The flag already exists. Production and preview serve `None` (`null`); developme
 
 ## Mod illustrations
 
-A mod page can show an illustration. Pictures are drawn by a [Workflow SDK](https://workflow-sdk.dev) workflow in `src/workflows/illustrate-mod`, and only when a push to `main` changes `mods/README.md`. There is no chat and no button: to draw or redraw a mod's picture, edit its subject and push.
+A mod page can show an illustration. Pictures are drawn by a [Workflow SDK](https://workflow-sdk.dev) workflow in `src/workflows/illustrate`, and only when a push to `main` changes `mods/README.md`. There is no chat and no button: to draw or redraw a mod's picture, edit its subject and push.
 
 The subject is the `<!-- illustration: … -->` comment under the mod's heading in `mods/README.md`. When a push to `main` changes that file, Vercel Connect forwards the push to `/api/revalidate` on the production deployment. The route reads the README at that commit and on `main` (through the GitHub API, with the connector's token) and `mods/manifest.json` from the Blob store, and picks the mods whose subject changed or that have no picture yet. A subject that differs between the pushed commit and `main` is left alone, so a late or repeated delivery of an older push, or a commit that never reached `main`, draws nothing. A mod that already has a run drawing it is skipped and does not count towards the limit: only one run at a time may hold a mod's start token, so a second push while it draws does not start another. Of the rest, it draws at most three per push; with more than three it draws none, so a large rewrite never runs up a bill by itself. Split it over several pushes instead. Each picked mod gets its own workflow run, started in Singapore (`sin1`).
 

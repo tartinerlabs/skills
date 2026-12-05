@@ -1,7 +1,7 @@
 import { FatalError, RetryableError } from "workflow";
 import { z } from "zod";
 
-// The steps of the illustrateMod workflow. Each runs with full Node access,
+// The steps of the illustrate workflow. Each runs with full Node access,
 // but the workflow bundle imports this file too, so everything that needs
 // Node (src/lib/mod-images uses node:crypto, and the Blob, OIDC and AI SDKs)
 // is imported inside a step body rather than at the top.

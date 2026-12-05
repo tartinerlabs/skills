@@ -15,7 +15,7 @@ import {
   pushTouchesModsReadme,
   staleModSlugs,
 } from "../../../lib/mod-images";
-import { illustrateMod } from "../../../workflows/illustrate-mod";
+import { illustrate } from "../../../workflows/illustrate";
 
 // Vercel Connect forwards GitHub events here from the `github/skills`
 // connector. Connect signs each forwarded request with a Vercel OIDC token for
@@ -29,7 +29,7 @@ import { illustrateMod } from "../../../workflows/illustrate-mod";
 // out. `max` keeps serving the cached stats while the next request fetches
 // fresh ones.
 //
-// A push to main that changes mods/README.md starts one illustrateMod run per
+// A push to main that changes mods/README.md starts one illustrate run per
 // mod whose picture is missing or drawn from another subject. Other events are
 // acknowledged and ignored, so Connect does not retry them.
 
@@ -157,10 +157,14 @@ export async function POST(request: Request) {
   const failed: string[] = [];
   for (const slug of stale) {
     try {
-      const run = await start(illustrateMod, [{ slug, ref: push.sha }], {
-        hook: { token: `illustrate:mods:${slug}` },
-        region: "sin1",
-      });
+      const run = await start(
+        illustrate,
+        [{ kind: "mods", slug, ref: push.sha }],
+        {
+          hook: { token: `illustrate:mods:${slug}` },
+          region: "sin1",
+        },
+      );
       started.push({ slug, runId: run.runId });
     } catch (error) {
       if (HookConflictError.is(error)) {

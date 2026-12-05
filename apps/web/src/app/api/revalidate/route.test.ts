@@ -44,7 +44,7 @@ vi.mock("workflow/errors", () => ({ HookConflictError }));
 vi.stubGlobal("fetch", fetch);
 
 const { POST } = await import("./route");
-const { illustrateMod } = await import("../../../workflows/illustrate-mod");
+const { illustrate } = await import("../../../workflows/illustrate");
 
 const sha = "0123456789abcdef0123456789abcdef01234567";
 
@@ -161,8 +161,8 @@ test("a push that changes the mods README starts a draw per stale mod", async ()
   assert.equal(get.mock.calls[0]?.[1].access, "public");
   assert.deepEqual(start.mock.calls, [
     [
-      illustrateMod,
-      [{ slug: "alpha", ref: sha }],
+      illustrate,
+      [{ kind: "mods", slug: "alpha", ref: sha }],
       { hook: { token: "illustrate:mods:alpha" }, region: "sin1" },
     ],
   ]);

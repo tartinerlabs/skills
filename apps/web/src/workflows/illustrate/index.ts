@@ -22,14 +22,18 @@ export type IllustrateResult =
     }
   | { slug: string; published: false; drafts: number; failed: string[] };
 
-// Draws, reviews and publishes one mod's illustration from the README subject
-// at `ref`, the commit of the push that started the run. /api/revalidate
-// starts it with the hook token `illustrate:mods:<slug>`, so a second push
-// while this run holds the token is refused rather than drawing twice.
-export async function illustrateMod({
+// Draws, reviews and publishes one item's illustration from its subject at
+// `ref`, the commit of the push that started the run. /api/revalidate starts
+// one run per item with the hook token `illustrate:<kind>:<slug>`, so a second
+// push while this run holds the token is refused rather than drawing twice.
+// The steps handle mods only so far; skills and plugins join `kind` when the
+// steps learn their files and manifests.
+export async function illustrate({
+  kind,
   slug,
   ref,
 }: {
+  kind: "mods";
   slug: string;
   ref: string;
 }): Promise<IllustrateResult> {
@@ -79,7 +83,7 @@ export async function illustrateMod({
   // The picture is live, so the token can go: a push that edits this
   // subject again during the wait below is drawn rather than refused.
   // Disposing the start hook releases its token at once.
-  createHook({ token: `illustrate:mods:${slug}` }).dispose();
+  createHook({ token: `illustrate:${kind}:${slug}` }).dispose();
 
   // The picture is already published, so a refresh that keeps failing must
   // not fail the run or skip the second refresh below; it is reported as

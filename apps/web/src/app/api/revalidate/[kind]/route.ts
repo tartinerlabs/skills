@@ -5,7 +5,7 @@ import {
   illustrationTags,
 } from "../../../../lib/mod-images";
 
-// The illustrate-mod workflow calls this after it publishes an illustration,
+// The illustrate workflow calls this after it publishes an illustration,
 // at /api/revalidate/mods, /skills or /plugins, so that kind's pages read the
 // new manifest without a redeploy. `max` keeps serving the cached pages while
 // the next request fetches fresh ones. The workflow signs the call with this
