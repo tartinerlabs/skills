@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // The social card both opengraph-image routes draw, in the light theme: the
-// T logo, a big title with its last word smeared in cobalt, and a line under
+// T logo with its cobalt slash, a big title with its last word smeared in cobalt, and a line under
 // it. Colours are the oklch tokens from globals.css, in hex for the renderer.
 
 export const ogSize = { width: 1200, height: 630 };
@@ -95,8 +95,11 @@ export async function ogImage({ path, title, line }: OgImageProps) {
             role="img"
             aria-label="Tartiner Labs"
           >
-            <polygon points="8,10 92,20 92,32 8,38" />
-            <rect x="40" y="28" width="20" height="62" />
+            <path d="M4.2 21.2L64.6 28.4V37L4.2 41.4ZM27.2 34.2H41.6V78.8H27.2Z" />
+            <path
+              fill={accent}
+              d="M95.7 22.7L79.7 80.7A6.5 6.5 0 0 1 67.1 77.3L83.1 19.3A6.5 6.5 0 0 1 95.7 22.7Z"
+            />
           </svg>
           Tartiner Labs
           <span
