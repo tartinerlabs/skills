@@ -3,7 +3,16 @@
   "extends": ["//"],
   "tasks": {
     "build": {
+      "dependsOn": ["^build", "typecheck"],
       "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/plugins/*/skills/**",
+        "$TURBO_ROOT$/scripts/validate-skills/src/catalog.ts",
+        "$TURBO_ROOT$/.release-please-manifest.json"
+      ]
     }
   }
 }
