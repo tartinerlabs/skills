@@ -37,12 +37,17 @@ jobs:
 
       # Skipped until the TURBO_TEAM repository variable and the Vercel OIDC
       # policy exist, and on forks, which get no OIDC token. Turborepo then
-      # runs with its local cache only.
+      # runs with its local cache only. The cache is an optimisation, so a
+      # failed token exchange falls back to the local cache instead of
+      # failing the job. TURBO_OIDC_POLICY picks the policy when more than
+      # one on the team matches this repository's token.
       - name: Set up Turborepo Remote Cache
         if: vars.TURBO_TEAM != '' && github.event.pull_request.head.repo.fork != true
+        continue-on-error: true
         uses: vercel/setup-turborepo-remote-cache-action@49d7b1b46ba4c9251e1977986bfe18336feabc8f  # v1.1.0
         with:
           team: ${{ vars.TURBO_TEAM }}
+          policy: ${{ vars.TURBO_OIDC_POLICY }}
 
       # `plugin:validate` calls `claude`. The native installer is the
       # documented route; it puts the stable release in ~/.local/bin and
