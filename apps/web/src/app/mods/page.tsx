@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
+import { ModList } from "@/components/mod-list";
 import { getMods, modInstallCommands, modsLead, modsScope } from "@/lib/mods";
 import { siteUrl } from "@/lib/site";
 
@@ -96,38 +96,15 @@ export default function ModsPage() {
         </div>
       </div>
 
-      <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-3 p-0">
-        {mods.map((mod) => (
-          <li key={mod.name}>
-            <Link
-              href={`/mods/${mod.name}`}
-              className="flex h-full flex-col gap-2.5 rounded-[22px] bg-surface p-[22px] shadow-field transition-colors hover:bg-surface-secondary"
-            >
-              <span className="flex items-baseline justify-between gap-3">
-                <span className="text-xl font-semibold tracking-[-0.02em]">
-                  {mod.title}
-                </span>
-                <span aria-hidden="true" className="text-muted">
-                  →
-                </span>
-              </span>
-              <span className="text-[0.9375rem] leading-normal text-muted">
-                {mod.summary}
-              </span>
-              <span className="type-nav flex flex-wrap gap-1.5 pt-0.5 text-xs text-muted">
-                {mod.shows.map((place) => (
-                  <span
-                    key={place}
-                    className="rounded-full bg-surface-secondary px-2.5 py-1"
-                  >
-                    {place}
-                  </span>
-                ))}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ModList
+        mods={mods.map(({ name, title, summary, worksIn, shows }) => ({
+          name,
+          title,
+          summary,
+          worksIn,
+          shows,
+        }))}
+      />
 
       <section
         aria-labelledby="install-heading"

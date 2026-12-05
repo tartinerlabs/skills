@@ -19,6 +19,16 @@ export type ModSetting = {
   default: string;
 };
 
+// Where a mod does its job: the README table's "Works in" column. A mod that
+// shows less in one of them still counts as both.
+export const worksInValues = [
+  "Terminal and desktop",
+  "Terminal only",
+  "Desktop only",
+] as const;
+
+export type WorksIn = (typeof worksInValues)[number];
+
 export type Mod = {
   name: string;
   title: string;
@@ -26,6 +36,8 @@ export type Mod = {
   summary: string;
   // The fuller description from plugin.json: the mod page lead.
   about: string;
+  // The terminal, the desktop app or both, from the README's table.
+  worksIn: WorksIn;
   // Where in Claude Code it shows, from the README's table, e.g. "Toast".
   shows: string[];
   // The first paragraph of the mod's README section, in Markdown.
@@ -60,28 +72,39 @@ function required(value: string, field: string, mod: string): string {
   return value;
 }
 
-// The README's table: one row per mod, `| icon | [name](#anchor) | where |
-// line |`. The link is the anchor of the mod's section on GitHub.
-function readTable(
-  readme: string,
-): Map<string, { anchor: string; shows: string[] }> {
-  const rows = new Map<string, { anchor: string; shows: string[] }>();
+// The README's table: one row per mod, `| icon | [name](#anchor) | works in
+// | where | line |`. The link is the anchor of the mod's section on GitHub.
+type TableRow = { anchor: string; worksIn: string; shows: string[] };
+
+function readTable(readme: string): Map<string, TableRow> {
+  const rows = new Map<string, TableRow>();
   for (const line of readme.split("\n")) {
-    const row = /^\|[^|]*\|\s*\[([\w-]+)\]\((#[^)]*)\)\s*\|([^|]+)\|/.exec(
-      line,
-    );
+    const row =
+      /^\|[^|]*\|\s*\[([\w-]+)\]\((#[^)]*)\)\s*\|([^|]+)\|([^|]+)\|/.exec(line);
     if (
       row?.[1] !== undefined &&
       row[2] !== undefined &&
-      row[3] !== undefined
+      row[3] !== undefined &&
+      row[4] !== undefined
     ) {
       rows.set(row[1], {
         anchor: row[2],
-        shows: row[3].split(",").map((part) => part.trim()),
+        worksIn: row[3].trim(),
+        shows: row[4].split(",").map((part) => part.trim()),
       });
     }
   }
   return rows;
+}
+
+function toWorksIn(value: string, mod: string): WorksIn {
+  const worksIn = worksInValues.find((allowed) => allowed === value);
+  if (worksIn === undefined) {
+    throw new Error(
+      `${mod}: unknown "Works in" \`${value}\` in mods/README.md`,
+    );
+  }
+  return worksIn;
 }
 
 // The mod's README section runs from its `### <icon> <name>` heading to the
@@ -166,6 +189,7 @@ export function getMods(root: string = repoRoot): Mod[] {
         title: text(plugin.displayName) || name,
         summary: required(text(entry.description), "description", name),
         about: required(text(plugin.description), "description", name),
+        worksIn: toWorksIn(row.worksIn, name),
         shows: row.shows,
         details,
         example,
@@ -183,7 +207,7 @@ export const modsLead =
 
 // Where mods run, said once for the page and its Markdown.
 export const modsScope =
-  "Mods run in Claude Code only, in the terminal and the desktop app. They don't work in the Claude app, Codex, Cursor, OpenCode or Antigravity.";
+  "Mods run in Claude Code only: each says whether it works in the terminal, the desktop app or both. They don't work in the Claude app, Codex, Cursor, OpenCode or Antigravity.";
 
 // The commands that install one mod in Claude Code.
 export function modInstallCommands(name: string): string[] {

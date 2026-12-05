@@ -41,6 +41,16 @@ test("each mod says what it does, where it shows and what you see", () => {
   }
 });
 
+test("each mod says whether it works in the terminal, the desktop app or both", () => {
+  const terminalOnly = mods
+    .filter((mod) => mod.worksIn === "Terminal only")
+    .map((mod) => mod.name);
+  assert.deepEqual(terminalOnly, ["auto-session-name", "limit-watch"]);
+  const gitStatus = mods.find((mod) => mod.name === "git-status");
+  assert.equal(gitStatus?.worksIn, "Terminal and desktop");
+  assert.deepEqual(gitStatus?.shows, ["Band above the prompt", "toasts"]);
+});
+
 test("the mods carry their own version line and licence", () => {
   const manifest = JSON.parse(
     readFileSync(join(repoRoot, ".release-please-manifest.json"), "utf8"),

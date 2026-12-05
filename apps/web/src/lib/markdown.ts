@@ -191,6 +191,7 @@ export function modMarkdown(mod: Mod, siteUrl: URL): string {
     "",
     `A mod by Tartiner Labs. ${modsScope}`,
     "",
+    `- Works in: ${mod.worksIn}`,
     `- Shows in: ${mod.shows.join(", ")}`,
     `- Version: ${mod.version}`,
     `- Licence: ${mod.license}`,
@@ -252,7 +253,7 @@ export function modsMarkdown(mods: Mod[], siteUrl: URL): string {
     "",
     ...mods.map(
       (mod) =>
-        `- [${mod.title}](${href(`/mods/${mod.name}.md`, siteUrl)}): ${mod.summary}`,
+        `- [${mod.title}](${href(`/mods/${mod.name}.md`, siteUrl)}): ${mod.summary} Works in: ${mod.worksIn}.`,
     ),
     `- [All skills (llms.txt)](${href("/llms.txt", siteUrl)})`,
     "",
@@ -300,7 +301,7 @@ export function llmsTxt(
   lines.push("", "## Mods", "");
   for (const mod of mods) {
     lines.push(
-      `- [${mod.title}](${href(`/mods/${mod.name}.md`, siteUrl)}): ${mod.summary}`,
+      `- [${mod.title}](${href(`/mods/${mod.name}.md`, siteUrl)}): ${mod.summary} Works in: ${mod.worksIn}.`,
     );
   }
   lines.push(

@@ -154,6 +154,7 @@ test("a mod's Markdown says what it does, its settings and how to install it", (
   assert.ok(text.startsWith("# Git Status (a Claude Code mod)\n"));
   assert.ok(text.includes(`> ${gitStatus.about}`));
   assert.ok(text.includes("Claude Code only"));
+  assert.match(text, /^- Works in: Terminal and desktop$/m);
   assert.ok(text.includes("## What you see\n\n```text\n"));
   assert.ok(text.includes("- **Merge method** (`method`): "));
   assert.ok(text.includes("claude plugin install git-status@tartinerlabs"));

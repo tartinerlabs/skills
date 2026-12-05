@@ -159,6 +159,9 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             <li className="rounded-full bg-surface px-3.5 py-2">
               Claude Code only
             </li>
+            <li className="rounded-full bg-ink px-3.5 py-2 text-ink-foreground">
+              {mod.worksIn}
+            </li>
             <li className="rounded-full bg-surface px-3.5 py-2">
               {mod.license} licence
             </li>
