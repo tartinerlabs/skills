@@ -9,9 +9,9 @@
  * The main action is an ink pill. success, warning and danger are for state.
  * No colour per collection.
  *
- * The theme lives on <html data-theme>: an inline script in the root layout
- * sets it before first paint from the saved choice, else the system setting.
- * Light is the fallback when scripts don't run.
+ * The theme lives on <html data-theme>: next-themes (ThemeProvider in the root
+ * layout) sets it before first paint from the saved choice, else the system
+ * setting. Light is the fallback when scripts don't run.
  */
 
 :root,
