@@ -17,13 +17,12 @@ import {
 // counts move slowly, so they refresh daily; copies and GitHub refresh hourly,
 // so a new release shows soon after it ships. A missing token gives no counts;
 // a failed request gives no counts or no repository stats and logs a warning
-// naming the source. A failure is retried after 15 minutes: soon enough that
-// one bad request doesn't hide the numbers for long, and slow enough not to
-// keep spending a rate limit that has run out.
+// naming the source. A failure uses Next's default profile, which retries
+// after 15 minutes: soon enough that one bad request doesn't hide the numbers
+// for long, and slow enough not to keep spending a rate limit that has run out.
 
 const source = "tartinerlabs/skills";
 const timeout = 5000;
-const failure = { stale: 300, revalidate: 900, expire: 3600 };
 
 // skills.sh requires the Vercel OIDC token, which only a Vercel deployment (or
 // a local `vercel env pull`) has; anywhere else this returns no counts.
@@ -49,7 +48,7 @@ async function getInstallCounts(): Promise<InstallCounts> {
       });
       if (!response.ok) {
         console.warn(`skills.sh install counts: HTTP ${response.status}`);
-        cacheLife(failure);
+        cacheLife("default");
         return {};
       }
       const body: unknown = await response.json();
@@ -64,7 +63,7 @@ async function getInstallCounts(): Promise<InstallCounts> {
     return counts;
   } catch (error) {
     console.warn("skills.sh install counts:", error);
-    cacheLife(failure);
+    cacheLife("default");
     return {};
   }
 }
@@ -101,14 +100,14 @@ async function getCopyCounts(): Promise<CopyCounts> {
     });
     if (!response.ok) {
       console.warn(`PostHog copy counts: HTTP ${response.status}`);
-      cacheLife(failure);
+      cacheLife("default");
       return {};
     }
     cacheLife("hours");
     return toCopyCounts(await response.json());
   } catch (error) {
     console.warn("PostHog copy counts:", error);
-    cacheLife(failure);
+    cacheLife("default");
     return {};
   }
 }
@@ -153,14 +152,14 @@ async function getRepoStats(): Promise<RepoStats | null> {
         : null;
     const release = toRelease(releases);
     if (stars === null || release === null) {
-      cacheLife(failure);
+      cacheLife("default");
     } else {
       cacheLife("hours");
     }
     return stars === null && release === null ? null : { stars, release };
   } catch (error) {
     console.warn("GitHub repository stats:", error);
-    cacheLife(failure);
+    cacheLife("default");
     return null;
   }
 }
