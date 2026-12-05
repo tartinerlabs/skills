@@ -53,11 +53,10 @@ export function parseSponsor(value: unknown): Sponsor | null {
 
 export async function getSponsor(): Promise<Sponsor | null> {
   "use cache";
-  // Build-time data: the pages stay prerendered, and the value changes with a
-  // redeploy. "max" would regenerate the home page every 30 days, so the
-  // profile is set to a year; stale stays at 5 minutes so the page keeps its
-  // prerendered shell.
-  cacheLife({ stale: 300, revalidate: 31_536_000, expire: 315_360_000 });
+  // The pages stay prerendered. "max" regenerates them about every 30 days,
+  // but buildStep below reads the definitions bundled into that deployment,
+  // so the sponsor still changes only with a redeploy.
+  cacheLife("max");
 
   try {
     // buildStep reads the bundled definitions (with a one-time fetch only if
