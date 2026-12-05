@@ -87,6 +87,16 @@ One-time setup, in the Vercel dashboard:
 1. **Create a public Blob store** under Storage and connect it to this project, for Production, Preview and Development, so `vercel env pull` brings `BLOB_STORE_ID` for drawing locally.
 2. **Create a deploy hook** under Settings → Git → Deploy Hooks for the `main` branch, and add its URL as `MODS_DEPLOY_HOOK_URL`.
 
+## IndexNow
+
+IndexNow tells Bing, Yandex, Seznam, Naver and the other engines that take part (not Google) which pages changed, so they crawl them sooner. The key is public by design: the site serves it at `/37f11aa6bb3f9c4d83836d1dfe6d1e16.txt` from `public/`, and its contents must stay exactly the file's name without `.txt`.
+
+Submit from your own machine with the `index-now` command from [tartinerlabs/mcp](https://github.com/tartinerlabs/mcp) once the production deployment is live. IndexNow rate-limits requests from cloud addresses, so a Vercel function or a CI job gets HTTP 429. This sends every page in the sitemap; after a small change, pass only the changed URLs:
+
+```bash
+index-now submit $(curl -s https://skills.tartinerlabs.com/sitemap.xml | grep -o '<loc>[^<]*' | cut -c6-) --key 37f11aa6bb3f9c4d83836d1dfe6d1e16
+```
+
 ## Deploying to Vercel
 
 The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` sets two things: functions run in Singapore (`sin1`), and an `ignoreCommand` skips the build when a commit changes only skill files (`plugins/*/skills/**` or `xcode-skills/`). Skill changes reach the site with the next deployment, at the latest when the release PR merges, since it bumps `plugins/*/plugin.json` and `.release-please-manifest.json`. Install and build use Vercel's defaults.
