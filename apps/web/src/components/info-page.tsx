@@ -17,7 +17,7 @@ export function InfoPage({ page }: { page: InfoPageContent }) {
           href="/"
           className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
         >
-          <ArrowLeft size={16} aria-hidden="true" /> All skills
+          <ArrowLeft size={16} /> All skills
         </Link>
         <h1 className="type-display-sm m-0">
           {words.join(" ")} <span className="smear">{lastWord}.</span>
@@ -44,7 +44,7 @@ export function InfoPage({ page }: { page: InfoPageContent }) {
                     className="link-mark type-cta inline-flex items-center gap-1"
                     href={link.href}
                   >
-                    {link.label} <ArrowRight size={16} aria-hidden="true" />
+                    {link.label} <ArrowRight size={16} />
                   </a>
                 </li>
               ))}

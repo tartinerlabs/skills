@@ -33,7 +33,7 @@ export function RepoStats() {
             </span>
           </>
         )}{" "}
-        <ArrowUpRight size={16} aria-hidden="true" />
+        <ArrowUpRight size={16} />
       </a>
       {release === null ? null : (
         <a

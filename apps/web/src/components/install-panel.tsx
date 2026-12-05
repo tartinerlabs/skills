@@ -88,11 +88,7 @@ export function InstallPanel({
   if (result !== null) {
     label = result.ok ? "Copied" : "Couldn’t copy";
   }
-  const copyIcon = result?.ok ? (
-    <Check size={16} aria-hidden="true" />
-  ) : (
-    <Copy size={16} aria-hidden="true" />
-  );
+  const copyIcon = result?.ok ? <Check size={16} /> : <Copy size={16} />;
 
   return (
     <section
@@ -124,8 +120,7 @@ export function InstallPanel({
             href="#skills"
             className="link-mark type-cta self-start inline-flex items-center gap-1"
           >
-            See the {collectionSize} skills{" "}
-            <ArrowDown size={16} aria-hidden="true" />
+            See the {collectionSize} skills <ArrowDown size={16} />
           </a>
         </>
       ) : (

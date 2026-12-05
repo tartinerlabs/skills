@@ -101,7 +101,7 @@ export function StatsSummary({ skills }: { skills: StatsSkill[] }) {
           href="/stats"
           className="link-mark type-cta inline-flex items-center gap-1"
         >
-          All stats <ArrowRight size={16} aria-hidden="true" />
+          All stats <ArrowRight size={16} />
         </Link>
       </div>
       <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">

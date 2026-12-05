@@ -170,7 +170,7 @@ export default async function SkillPage({
             href="/"
             className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <ArrowLeft size={16} aria-hidden="true" /> All skills
+            <ArrowLeft size={16} /> All skills
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">{skill.command}</code>
@@ -212,11 +212,7 @@ export default async function SkillPage({
                       className="type-path flex min-h-11 items-center rounded-full bg-surface px-4 shadow-field transition-colors hover:bg-surface-secondary"
                     >
                       {guide.label}
-                      <ArrowRight
-                        size={16}
-                        aria-hidden="true"
-                        className="ms-1.5"
-                      />
+                      <ArrowRight size={16} className="ms-1.5" />
                     </Link>
                   </li>
                 ))}
@@ -299,8 +295,7 @@ export default async function SkillPage({
                 className="link-mark type-cta self-start inline-flex items-center gap-1"
                 href={releaseUrl}
               >
-                What changed in this release{" "}
-                <ArrowRight size={16} aria-hidden="true" />
+                What changed in this release <ArrowRight size={16} />
               </a>
             </div>
           </section>
@@ -348,8 +343,7 @@ export default async function SkillPage({
               href="/"
               className="link-mark type-cta inline-flex items-center gap-1"
             >
-              See all {skills.length} skills{" "}
-              <ArrowRight size={16} aria-hidden="true" />
+              See all {skills.length} skills <ArrowRight size={16} />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">

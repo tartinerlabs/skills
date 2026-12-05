@@ -143,7 +143,7 @@ export default async function PluginPage({
             href="/plugins"
             className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <ArrowLeft size={16} aria-hidden="true" /> All plugins
+            <ArrowLeft size={16} /> All plugins
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">/{plugin.name}</code>
@@ -224,8 +224,7 @@ export default async function PluginPage({
             href="/plugins"
             className="link-mark type-cta inline-flex items-center gap-1"
           >
-            See all {plugins.length} plugins{" "}
-            <ArrowRight size={16} aria-hidden="true" />
+            See all {plugins.length} plugins <ArrowRight size={16} />
           </Link>
         </div>
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">
