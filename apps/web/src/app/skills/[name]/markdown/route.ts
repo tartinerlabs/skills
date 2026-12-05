@@ -1,11 +1,19 @@
 import { collections } from "@repo/validate-skills/catalog";
-import { skillMarkdown } from "@/lib/markdown";
+import { notFoundMarkdown, skillMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
 
 // The Markdown version of a skill page, served at /skills/<name>.md (see the
 // rewrite in next.config.ts) and built with the pages: the skill files are
-// not part of the deployed server.
+// not part of the deployed server. A request for the page itself with
+// Accept: text/markdown is rewritten here too.
+
+function notFound() {
+  return new Response(notFoundMarkdown(siteUrl), {
+    status: 404,
+    headers: { "Content-Type": "text/markdown; charset=utf-8" },
+  });
+}
 
 export function generateStaticParams() {
   return collections.flatMap((collection) =>
@@ -20,11 +28,11 @@ export async function GET(
   const { name } = await params;
   // Unknown names stop here, before anything reads the skill files.
   if (!collections.some((collection) => collection.skills.includes(name))) {
-    return new Response("Not found", { status: 404 });
+    return notFound();
   }
   const skill = getSkills().find((s) => s.name === name);
   if (skill === undefined) {
-    return new Response("Not found", { status: 404 });
+    return notFound();
   }
   return new Response(skillMarkdown(skill, siteUrl), {
     headers: {
