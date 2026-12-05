@@ -40,21 +40,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <a
-          href="#main"
-          className="type-cta sr-only rounded-full bg-ink text-ink-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-5 focus:py-3"
-        >
-          Skip to content
-        </a>
-        <ThemeProvider
-          attribute="data-theme"
-          storageKey="skills-theme"
-          disableTransitionOnChange
-        >
-          <SiteHeader />
-          <NuqsAdapter>{children}</NuqsAdapter>
-          <SiteFooter />
-        </ThemeProvider>
+        <NuqsAdapter>
+          <a
+            href="#main"
+            className="type-cta sr-only rounded-full bg-ink text-ink-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-5 focus:py-3"
+          >
+            Skip to content
+          </a>
+          <ThemeProvider
+            attribute="data-theme"
+            storageKey="skills-theme"
+            disableTransitionOnChange
+          >
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </ThemeProvider>
+        </NuqsAdapter>
       </body>
     </html>
   );

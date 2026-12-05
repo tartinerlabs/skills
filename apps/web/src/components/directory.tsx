@@ -15,6 +15,11 @@ import Link from "next/link";
 import { useQueryStates } from "nuqs";
 import { debounce } from "nuqs/server";
 import { Fragment, Suspense, useEffect, useId, useRef, useState } from "react";
+import {
+  type DirectoryState,
+  directoryParsers,
+  directoryUrlKeys,
+} from "@/app/search-params";
 import { AgentPicker, agentNote, useAgent } from "@/components/agent-picker";
 import { SponsorRow, SponsorSlot } from "@/components/sponsor-slot";
 import { channels } from "@/lib/channels";
@@ -23,9 +28,6 @@ import {
   audienceLabels,
   audienceText,
   type DirectoryItem,
-  type DirectoryState,
-  directoryParsers,
-  directoryUrlKeys,
   filterItems,
   goalCounts,
   goalLabels,

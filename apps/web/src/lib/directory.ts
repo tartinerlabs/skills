@@ -5,13 +5,6 @@ import {
   goals,
   type Origin,
 } from "@repo/catalog";
-import {
-  type inferParserType,
-  parseAsArrayOf,
-  parseAsString,
-  parseAsStringLiteral,
-  type UrlKeys,
-} from "nuqs/server";
 import type { Skill } from "./skills";
 
 // What the home page lists, filters and sorts. Plain data, so the page builds
@@ -99,23 +92,6 @@ export type Filters = {
   goal: Goal | null;
   audience: Audience[];
 };
-
-// The home page keeps its search, filters and sort in the URL, so a filtered
-// list can be shared. Values it doesn't know read as the default, and defaults
-// stay out of the URL.
-export const directoryParsers = {
-  query: parseAsString.withDefault(""),
-  goal: parseAsStringLiteral(goals),
-  audience: parseAsArrayOf(parseAsStringLiteral(audiences)).withDefault([]),
-  sort: parseAsStringLiteral(sorts).withDefault("featured"),
-};
-
-export const directoryUrlKeys: UrlKeys<typeof directoryParsers> = {
-  query: "q",
-  audience: "for",
-};
-
-export type DirectoryState = inferParserType<typeof directoryParsers>;
 
 export function toDirectoryItem(skill: Skill): DirectoryItem {
   const search = [
