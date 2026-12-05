@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { toInstallCounts, toRelease } from "./metrics.ts";
+import { test } from "vitest";
+import { toInstallCounts, toRelease } from "./metrics";
 
 test("keeps install counts for shipped skills only", () => {
   const body = {
