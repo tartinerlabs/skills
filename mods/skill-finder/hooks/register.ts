@@ -296,6 +296,21 @@ export function swiftDependencies(manifest: string) {
     .map(r => `github.com/${r.owner}/${r.repo}`)
 }
 
+/** The `members` and `exclude` patterns of a TOML workspace table: `[workspace]` in Cargo.toml, `[tool.uv.workspace]` in pyproject.toml. */
+export function tomlWorkspace(text: string, table: 'workspace' | 'tool.uv.workspace') {
+  const lines = tomlTables(text).find(t => t.name === table)?.lines ?? []
+
+  return { members: tomlArrayStrings(lines, 'members'), exclude: tomlArrayStrings(lines, 'exclude') }
+}
+
+/** The normalised `[project] name` of a pyproject.toml, so a workspace's own packages are not looked up. */
+export function pythonProjectName(pyproject: string) {
+  const lines = tomlTables(pyproject).find(t => t.name === 'project')?.lines ?? []
+  const name = lines.map(l => /^\s*name\s*=\s*["']([^"']+)["']/.exec(l)?.[1]).find(n => n !== undefined)
+
+  return name === undefined ? undefined : pypiName(name)
+}
+
 // ---- Ecosystems ----
 
 type Ecosystem = {
@@ -325,20 +340,28 @@ async function registryJson($: EngineInterface, url: string, headers?: Record<st
 }
 
 /** The workspace folders a JavaScript project lists: plain folders and one-level `dir/*` globs. */
-async function jsWorkspaces($: EngineInterface, cwd: string, manifest: string) {
-  const pnpmWorkspace = await readIf($, `${cwd}/pnpm-workspace.yaml`)
-  const dirs: string[] = []
-  for (const pattern of workspacePatterns(pnpmWorkspace, manifest)) {
-    if (pattern.startsWith('!') || pattern.includes('**')) continue
-    if (!pattern.endsWith('/*')) dirs.push(pattern.replace(/\/$/, ''))
-    else {
-      const parent = pattern.slice(0, -2)
-      const entries = await $.fs.list(`${cwd}/${parent}`).catch(() => [])
-      dirs.push(...entries.filter(e => e.kind === 'dir').map(e => `${parent}/${e.name}`))
-    }
+/**
+ * The folders workspace patterns name: plain folders and one-level `dir/*` globs; deeper globs are left out.
+ * A `!pattern` (pnpm, npm) or an `exclude` entry (Cargo, uv) drops the folders it names.
+ */
+async function expandWorkspaces($: EngineInterface, cwd: string, patterns: string[], exclude: string[] = []) {
+  const expand = async (pattern: string) => {
+    const clean = pattern.replace(/^\.\//, '').replace(/\/$/, '')
+    if (clean.includes('**')) return []
+    if (!clean.endsWith('/*')) return [clean]
+    const parent = clean.slice(0, -2)
+    const entries = await $.fs.list(`${cwd}/${parent}`).catch(() => [])
+    return entries.filter(e => e.kind === 'dir').map(e => `${parent}/${e.name}`)
   }
+  const dirs: string[] = []
+  const dropped = new Set<string>()
+  for (const pattern of patterns) {
+    if (pattern.startsWith('!')) for (const dir of await expand(pattern.slice(1))) dropped.add(dir)
+    else dirs.push(...(await expand(pattern)))
+  }
+  for (const pattern of exclude) for (const dir of await expand(pattern)) dropped.add(dir)
 
-  return dirs
+  return [...new Set(dirs)].filter(dir => !dropped.has(dir))
 }
 
 /** The project's direct dependencies in one ecosystem, or [] when it has none of that ecosystem's manifests. */
@@ -348,21 +371,43 @@ async function dependenciesOf($: EngineInterface, id: EcosystemId, cwd: string):
       const manifest = await readIf($, `${cwd}/package.json`)
       if (!manifest) return []
       const names = npmDependencies(manifest)
-      for (const dir of await jsWorkspaces($, cwd, manifest)) {
+      const patterns = workspacePatterns(await readIf($, `${cwd}/pnpm-workspace.yaml`), manifest)
+      for (const dir of await expandWorkspaces($, cwd, patterns)) {
         const text = await readIf($, `${cwd}/${dir}/package.json`)
         if (text) names.push(...npmDependencies(text))
       }
       return names
     }
-    case 'pypi':
-      return pythonDependencies(await readIf($, `${cwd}/pyproject.toml`), await readIf($, `${cwd}/requirements.txt`))
+    case 'pypi': {
+      const pyproject = await readIf($, `${cwd}/pyproject.toml`)
+      const names = pythonDependencies(pyproject, await readIf($, `${cwd}/requirements.txt`))
+      if (!pyproject) return names
+      // A uv workspace: each member's own dependencies, without the members themselves.
+      const { members, exclude } = tomlWorkspace(pyproject, 'tool.uv.workspace')
+      const own = new Set([pythonProjectName(pyproject)])
+      for (const dir of await expandWorkspaces($, cwd, members, exclude)) {
+        const text = await readIf($, `${cwd}/${dir}/pyproject.toml`)
+        if (!text) continue
+        own.add(pythonProjectName(text))
+        names.push(...pythonDependencies(text, undefined))
+      }
+      return names.filter(n => !own.has(n))
+    }
     case 'go': {
       const gomod = await readIf($, `${cwd}/go.mod`)
       return gomod ? goDependencies(gomod) : []
     }
     case 'crates': {
       const cargo = await readIf($, `${cwd}/Cargo.toml`)
-      return cargo ? cargoDependencies(cargo) : []
+      if (!cargo) return []
+      // A Cargo workspace: each member crate's dependencies too; members depend on each other by path, which is left out.
+      const names = cargoDependencies(cargo)
+      const { members, exclude } = tomlWorkspace(cargo, 'workspace')
+      for (const dir of await expandWorkspaces($, cwd, members, exclude)) {
+        const text = await readIf($, `${cwd}/${dir}/Cargo.toml`)
+        if (text) names.push(...cargoDependencies(text))
+      }
+      return names
     }
     case 'swift': {
       const manifest = await readIf($, `${cwd}/Package.swift`)

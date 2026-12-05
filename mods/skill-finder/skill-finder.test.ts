@@ -509,6 +509,50 @@ describe('skill-finder', () => {
       expect(env.fetched).toHaveLength(4)
     })
 
+    it('should read the members of a Cargo workspace, without the crates they share by path', async ($, on) => {
+      const clock = mock.clock(on, { now: 0 })
+      const env = fake(on, {
+        find: '',
+        repository: 'https://github.com/serde-rs/serde',
+        files: {
+          '/work/app/Cargo.toml': '[workspace]\nmembers = ["crates/*", "./tools/cli"]\nexclude = ["crates/legacy"]\n\n[workspace.dependencies]\nserde = "1"\n',
+          '/work/app/Cargo.lock': 'version = 4',
+          '/work/app/crates/core/Cargo.toml': '[dependencies]\nserde.workspace = true\nthiserror = "2"\n',
+          '/work/app/crates/legacy/Cargo.toml': '[dependencies]\nold-crate = "0.1"\n',
+          '/work/app/tools/cli/Cargo.toml': '[dependencies]\nclap = "4"\ncore = { path = "../../crates/core" }\n',
+        },
+        dirs: { '/work/app/crates': ['core', 'legacy'] },
+      })
+
+      await start($)
+      await clock.advance(1)
+
+      expect(env.fetched).toEqual([
+        'https://crates.io/api/v1/crates/serde',
+        'https://crates.io/api/v1/crates/thiserror',
+        'https://crates.io/api/v1/crates/clap',
+      ])
+    })
+
+    it('should read the members of a uv workspace, without the members themselves', async ($, on) => {
+      const clock = mock.clock(on, { now: 0 })
+      const env = fake(on, {
+        find: '',
+        files: {
+          '/work/app/pyproject.toml':
+            '[project]\nname = "app"\ndependencies = ["app-core", "fastapi"]\n\n[tool.uv.workspace]\nmembers = ["packages/*"]\n\n[tool.uv.sources]\napp-core = { workspace = true }\n',
+          '/work/app/uv.lock': 'version = 1',
+          '/work/app/packages/core/pyproject.toml': '[project]\nname = "App_Core"\ndependencies = ["pydantic>=2"]\n',
+        },
+        dirs: { '/work/app/packages': ['core'] },
+      })
+
+      await start($)
+      await clock.advance(1)
+
+      expect(env.fetched).toEqual(['https://pypi.org/pypi/fastapi/json', 'https://pypi.org/pypi/pydantic/json'])
+    })
+
     it('should not scan a folder with no manifest it knows', async ($, on) => {
       const clock = mock.clock(on, { now: 0 })
       const env = fake(on)

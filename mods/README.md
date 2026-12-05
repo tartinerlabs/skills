@@ -184,9 +184,9 @@ Finds [skills.sh](https://skills.sh) skills published by the maintainers of the 
 | Ecosystem | Manifests read | Installs it follows | Where the owner comes from |
 | --- | --- | --- | --- |
 | JavaScript | `package.json`, workspace packages included | `pnpm add`, `npm install <pkg>`, `yarn add`, `bun add` | npm's `repository` field |
-| Python | `pyproject.toml` (PEP 621, dependency groups, Poetry), `requirements.txt` | `uv add`, `uv pip install`, `pip install`, `poetry add`, `pdm add`, `pipenv install` | PyPI's source links, past funding links |
+| Python | `pyproject.toml` (PEP 621, dependency groups, Poetry), uv workspace members included, `requirements.txt` | `uv add`, `uv pip install`, `pip install`, `poetry add`, `pdm add`, `pipenv install` | PyPI's source links, past funding links |
 | Go | `go.mod` (direct requirements) | `go get` | the module path, for modules on GitHub |
-| Rust | `Cargo.toml`, workspace and target tables included | `cargo add` | crates.io's `repository` field |
+| Rust | `Cargo.toml`, workspace members and target tables included | `cargo add` | crates.io's `repository` field |
 | Swift | `Package.swift` | `swift package add-dependency` | the package URL |
 
 It searches with `skills find --owner`, run through the project's JavaScript package manager, or else the first of pnpm, Bun and npm installed (pnpm in strict release-age mode). Community skills by anyone else are left out, as are an owner's skills with under 100 installs, which are most often repository chores. When it finds some, it toasts and tells Claude the top three per package, so Claude can mention one that fits the work and is not already installed. A project hears of each skill once.
