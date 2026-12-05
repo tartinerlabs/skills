@@ -16,8 +16,11 @@
     "@react-aria/ssr": "3.10.1",
     "@react-aria/utils": "3.34.1",
     "@repo/catalog": "workspace:*",
+    "@vercel/blob": "2.9.0",
     "@vercel/connect": "2.9.8",
     "@vercel/oidc": "5.0.1",
+    "ai": "7.1.0",
+    "eve": "1.9.0",
     "next": "16.5.0",
     "next-themes": "0.4.6",
     "posthog-js": "1.457.6",
@@ -26,7 +29,8 @@
     "react-aria-components": "1.23.0",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
-    "yaml": "catalog:"
+    "yaml": "catalog:",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

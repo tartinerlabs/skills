@@ -1,8 +1,10 @@
 "use client";
 
 import { Chip, ToggleButton, ToggleButtonGroup } from "@heroui/react";
+import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
+import type { ModImageView } from "@/lib/mod-images";
 
 type ModCard = {
   name: string;
@@ -10,6 +12,7 @@ type ModCard = {
   summary: string;
   places: string[];
   shows: string[];
+  image: ModImageView | null;
 };
 
 const everywhere = "all";
@@ -76,6 +79,19 @@ export function ModList({ mods }: { mods: ModCard[] }) {
               href={`/mods/${mod.name}`}
               className="flex h-full flex-col gap-2.5 rounded-[22px] bg-surface p-[22px] shadow-field transition-colors hover:bg-surface-secondary"
             >
+              {mod.image === null ? null : (
+                // Flush with the card's top edge and corners. The title
+                // already names the link, so the picture stays decorative
+                // here; its alt text is on the mod's own page.
+                <Image
+                  src={mod.image.url}
+                  alt=""
+                  width={1536}
+                  height={1024}
+                  sizes="(min-width: 1200px) 400px, (min-width: 760px) 50vw, 100vw"
+                  className="-mx-[22px] -mt-[22px] mb-1 aspect-[3/2] h-auto w-[calc(100%+44px)] max-w-none rounded-t-[22px] object-cover"
+                />
+              )}
               <span className="flex items-baseline justify-between gap-3">
                 <span className="text-xl font-semibold tracking-[-0.02em]">
                   {mod.title}

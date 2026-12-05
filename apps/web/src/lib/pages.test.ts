@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import nextConfig from "../../next.config";
+import { nextConfig } from "../../next.config";
 import { type InfoPage, infoPages } from "./pages";
 
 test("the About, Contact and Privacy pages each say enough", () => {

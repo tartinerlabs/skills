@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { ModList } from "@/components/mod-list";
+import { readModImageViews } from "@/lib/mod-images";
 import { getMods, modInstallCommands, modsLead, modsScope } from "@/lib/mods";
 import { siteUrl } from "@/lib/site";
 
@@ -27,6 +28,8 @@ export default function ModsPage() {
   const pageUrl = new URL("/mods", siteUrl).href;
   const [version] = mods.map((mod) => mod.version);
   const commands = modInstallCommands("<mod>");
+  // Set at build by next.config.ts, so the page stays fully prerendered.
+  const images = readModImageViews(process.env.MOD_IMAGES);
 
   return (
     <main
@@ -103,6 +106,7 @@ export default function ModsPage() {
           summary,
           places,
           shows,
+          image: images[name] ?? null,
         }))}
       />
 
