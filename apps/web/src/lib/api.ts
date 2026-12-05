@@ -268,7 +268,7 @@ export function openApiDocument(siteUrl: URL) {
           operationId: "getMetrics",
           summary: "Get install counts, copy counts and repository stats",
           description:
-            "Install counts per skill from skills.sh (cached for a day), copies of the install steps per skill and agent from this site's analytics, and the repository's stars and latest release from GitHub (both cached for an hour). A source that fails gives an empty object or null rather than an error.",
+            "Install counts per skill from skills.sh, copies of the install steps per skill and agent from this site's analytics, and the repository's stars and latest release from GitHub. Each is cached for up to 30 days and refreshed with every deployment; the latest release refreshes as soon as one is published. A source that fails gives an empty object or null rather than an error, until the next deployment.",
           tags: ["metrics"],
           responses: {
             "200": {
@@ -406,12 +406,13 @@ export const apiCatalogType =
   'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"';
 
 // The API catalog (RFC 9727) as an RFC 9264 linkset: the API's base, its
-// OpenAPI description and the docs written for agents.
+// OpenAPI description and the docs written for agents. The base is the site's
+// origin, as in the OpenAPI `servers`: /api itself answers with a 404 problem.
 export function apiCatalog(siteUrl: URL) {
   return {
     linkset: [
       {
-        anchor: href("/api", siteUrl),
+        anchor: href("/", siteUrl),
         "service-desc": [
           { href: href("/openapi.json", siteUrl), type: openApiMediaType },
         ],

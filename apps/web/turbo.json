@@ -17,7 +17,7 @@
       "outputs": [".next/**", "!.next/cache/**"],
       "cache": false,
       "env": ["SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL"],
-      "passThroughEnv": ["GITHUB_TOKEN", "MOD_IMAGES_MANIFEST_URL", "VERCEL"]
+      "passThroughEnv": ["MOD_IMAGES_MANIFEST_URL", "VERCEL"]
     },
     "test": {
       "inputs": [

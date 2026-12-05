@@ -32,10 +32,10 @@ test("a guide page lists its skills and how to install them", () => {
   const listed = landingSkills(designers, skills);
   assert.deepEqual(
     listed.map((skill) => skill.name),
-    ["ux-psychology", "accessibility", "visual-design"],
+    ["ux-psychology", "accessibility", "visual-design", "logo-design"],
   );
   assert.ok(
-    landingIntro(designers, 3).startsWith("Three free skills that teach"),
+    landingIntro(designers, 4).startsWith("Four free skills that teach"),
   );
   assert.deepEqual(landingInstall(listed), [
     "claude plugin marketplace add tartinerlabs/skills",
