@@ -30,13 +30,9 @@ Where the other numbers come from:
 
 ## Deploying to Vercel
 
-The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` holds the settings that live in code:
+The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` sets one thing: functions run in Singapore (`sin1`). Install and build use Vercel's defaults.
 
-- **Install command**: Vercel picks pnpm from the lockfile format, which gives pnpm 9 or 10 and skips the root `devEngines` pin, so the install runs the pinned pnpm through `pnpm dlx`.
-- **Ignored build step**: `turbo query affected` checks whether the site's `build` task is affected since the branch's last deployment. It reads the task inputs in `apps/web/turbo.json`, so a commit that changes only a `SKILL.md` still builds the site, while one that changes only a mod or the root docs is skipped. A branch's first deployment, or any error, builds.
 - **Node.js**: no pin is needed. New Vercel projects default to Node.js 26.x, which matches the root `devEngines`; if the project's setting ever differs, change it under Settings → Build and Deployment.
-
-Keep the pnpm and turbo versions in `vercel.ts` in step with the root `package.json`.
 
 ### One-time setup
 
@@ -44,7 +40,7 @@ These happen in the Vercel dashboard, once, by someone with access to the team:
 
 1. **Create the project.** Add New → Project, import `tartinerlabs/skills` from GitHub, and set **Root Directory** to `apps/web`. The Next.js preset is detected; leave the build, install and output settings on their defaults.
 2. **Keep files outside the root directory.** Under Settings → Build and Deployment → Root Directory, leave **Include files outside the root directory in the Build Step** on. The build reads the skill files under `plugins/`, the catalog in `scripts/validate-skills/` and `.release-please-manifest.json`.
-3. **Turn off Vercel's own monorepo skipping.** In the same Root Directory section, set **Skip deployment** (skipping unaffected projects) to disabled. It decides by workspace dependencies, and the site does not depend on the plugin packages whose skill files it reads, so it would skip skill-only commits. The ignored build step in `vercel.ts` does this job instead.
+3. **Turn off Vercel's own monorepo skipping.** In the same Root Directory section, set **Skip deployment** (skipping unaffected projects) to disabled. It decides by workspace dependencies, and the site does not depend on the plugin packages whose skill files it reads, so it would skip skill-only commits.
 4. **Add the environment variables** from the table above, for Production and Preview. Leave `SITE_URL` unset until a custom domain is live. `NEXT_PUBLIC_` variables need a redeploy to take effect.
 5. **Check OIDC.** Under Settings → Security, make sure **Secure Backend Access with OIDC Federation** is on (the default), so deployments get the token the skills.sh install counts need.
 
