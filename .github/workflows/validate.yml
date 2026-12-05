@@ -32,11 +32,6 @@ jobs:
         with:
           persist-credentials: false
 
-      # pnpm and Node come from `devEngines` in the root package.json.
-      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
-        with:
-          cache: true
-
       # HeroUI Pro's post-install step downloads the site's chart components
       # from its CDN, which counts each download against a daily limit per
       # token. The pnpm store alone does not stop that: an empty node_modules
@@ -51,9 +46,13 @@ jobs:
           key: ${{ runner.os }}-node-modules-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: ${{ runner.os }}-node-modules-
 
-      # The token is for that download. Forks get no secrets, so their site
-      # build fails.
-      - run: pnpm install --frozen-lockfile
+      # pnpm and Node come from `devEngines` in the root package.json, and the
+      # action runs `pnpm install` itself. The token is for
+      # the HeroUI Pro download; forks get no secrets, so their site build
+      # fails.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
+        with:
+          cache: true
         env:
           HEROUI_AUTH_TOKEN: ${{ secrets.HEROUI_AUTH_TOKEN }}
 
