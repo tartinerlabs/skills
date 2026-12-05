@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { siteName, siteUrl } from "@/lib/site";
@@ -39,21 +40,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <a
-          href="#main"
-          className="type-cta sr-only rounded-full bg-ink text-ink-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-5 focus:py-3"
-        >
-          Skip to content
-        </a>
-        <ThemeProvider
-          attribute="data-theme"
-          storageKey="skills-theme"
-          disableTransitionOnChange
-        >
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </ThemeProvider>
+        <NuqsAdapter>
+          <a
+            href="#main"
+            className="type-cta sr-only rounded-full bg-ink text-ink-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-5 focus:py-3"
+          >
+            Skip to content
+          </a>
+          <ThemeProvider defaultTheme="system">
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </ThemeProvider>
+        </NuqsAdapter>
       </body>
     </html>
   );
