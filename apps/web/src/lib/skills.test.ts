@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 import { onTestFinished, test } from "vitest";
 import { getSkills } from "./skills";
 
@@ -21,7 +21,7 @@ test("loads exactly the 20 skills in the collections table", () => {
   assert.deepEqual(
     skills.map((skill) => skill.command),
     collections.flatMap((collection) =>
-      collection.skills.map((name) => `/${collection.name}:${name}`),
+      collection.skills.map(({ name }) => `/${collection.name}:${name}`),
     ),
   );
 });
@@ -164,10 +164,8 @@ test("throws on a missing title", () => {
   );
 });
 
-test("dates each skill from git history, and gives null without it", () => {
+test("dates each skill from the catalog", () => {
   for (const skill of getSkills()) {
-    assert.match(skill.added ?? "", /^\d{4}-\d{2}-\d{2}T/, skill.name);
+    assert.match(skill.added, /^\d{4}-\d{2}-\d{2}$/, skill.name);
   }
-  const root = buildFixture();
-  assert.ok(getSkills(root).every((skill) => skill.added === null));
 });

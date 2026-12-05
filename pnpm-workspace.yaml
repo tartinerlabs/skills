@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "mods"
+  - "packages/*"
   - "plugins/*"
   - "scripts/*"
 

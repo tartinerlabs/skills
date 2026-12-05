@@ -1,6 +1,5 @@
 import "server-only";
 
-import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -9,11 +8,11 @@ import {
   collections,
   type Goal,
   goals,
-} from "@repo/validate-skills/catalog";
+} from "@repo/catalog";
 import { parse as parseYaml } from "yaml";
 
 // Reads the shipped skills straight from the repository at build time: the
-// validator's collections table says which skills ship, and each SKILL.md's
+// catalog's collections table says which skills ship, and each SKILL.md's
 // frontmatter says how the site lists it. Call it from prerendered routes only;
 // the skill files are not part of the deployed server.
 
@@ -49,9 +48,8 @@ export type Skill = {
   version: string;
   source: string;
   author: string;
-  // When the skill's SKILL.md first landed (ISO date), or null when git
-  // history isn't there to say.
-  added: string | null;
+  // The day the skill first shipped (YYYY-MM-DD), from the catalog.
+  added: string;
 };
 
 const source = "tartinerlabs/skills";
@@ -195,27 +193,11 @@ function readVersion(root: string): string {
   return required(text(manifest, "."), "version", ".release-please-manifest");
 }
 
-// The commit date that first added the file, following renames. A shallow
-// clone's boundary commit reads as adding every file, which only makes skills
-// tie; no git at all gives null.
-function firstAdded(root: string, file: string): string | null {
-  try {
-    const dates = execFileSync(
-      "git",
-      ["log", "--diff-filter=A", "--follow", "--format=%cI", "--", file],
-      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
-    ).trim();
-    return dates === "" ? null : (dates.split("\n").at(-1) ?? null);
-  } catch {
-    return null;
-  }
-}
-
 export function getSkills(root: string = repoRoot): Skill[] {
   const version = readVersion(root);
 
   return collections.flatMap((collection) =>
-    collection.skills.map((name) => {
+    collection.skills.map(({ name, added }) => {
       const dir = join(root, "plugins", collection.name, "skills", name);
       const { fields, body } = readFrontmatter(join(dir, "SKILL.md"));
       const { metadata } = fields;
@@ -255,7 +237,7 @@ export function getSkills(root: string = repoRoot): Skill[] {
         version,
         source,
         author,
-        added: firstAdded(root, join(dir, "SKILL.md")),
+        added,
       };
     }),
   );

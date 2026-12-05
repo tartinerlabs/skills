@@ -1,9 +1,4 @@
-import {
-  type Audience,
-  audiences,
-  type Goal,
-  goals,
-} from "@repo/validate-skills/catalog";
+import { type Audience, audiences, type Goal, goals } from "@repo/catalog";
 import type { Skill } from "./skills";
 
 // What the home page lists, filters and sorts. Plain data, so the page builds

@@ -10,12 +10,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
 } from "@heroui/react";
-import {
-  type Audience,
-  audiences,
-  type Goal,
-  goals,
-} from "@repo/validate-skills/catalog";
+import { type Audience, audiences, type Goal, goals } from "@repo/catalog";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { AgentPicker, agentNote, useAgent } from "@/components/agent-picker";

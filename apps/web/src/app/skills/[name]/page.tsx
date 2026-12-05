@@ -1,4 +1,4 @@
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -16,7 +16,7 @@ export const instant = false;
 
 export function generateStaticParams() {
   return collections.flatMap((collection) =>
-    collection.skills.map((name) => ({ name })),
+    collection.skills.map(({ name }) => ({ name })),
   );
 }
 
@@ -24,7 +24,11 @@ export async function generateMetadata({
   params,
 }: PageProps<"/skills/[name]">): Promise<Metadata> {
   const { name } = await params;
-  if (!collections.some((collection) => collection.skills.includes(name))) {
+  if (
+    !collections.some((collection) =>
+      collection.skills.some((skill) => skill.name === name),
+    )
+  ) {
     return {};
   }
   const skill = getSkills().find((s) => s.name === name);
@@ -51,7 +55,11 @@ export default async function SkillPage({
 }: PageProps<"/skills/[name]">) {
   const { name } = await params;
   // Unknown names stop here, before anything reads the skill files.
-  if (!collections.some((collection) => collection.skills.includes(name))) {
+  if (
+    !collections.some((collection) =>
+      collection.skills.some((skill) => skill.name === name),
+    )
+  ) {
     notFound();
   }
   const skills = getSkills();

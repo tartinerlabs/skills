@@ -1,4 +1,4 @@
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 
 // Install counts from skills.sh and the repository's stars and latest release
 // from GitHub, as app/api/metrics serves them. Each fails soft: an unexpected
@@ -10,7 +10,11 @@ export type RepoStats = { stars: number | null; release: string | null };
 
 export type Metrics = { installs: InstallCounts; repo: RepoStats | null };
 
-const shipped = new Set(collections.flatMap((collection) => collection.skills));
+const shipped = new Set(
+  collections.flatMap((collection) =>
+    collection.skills.map((skill) => skill.name),
+  ),
+);
 
 // skills.sh also lists skills this repository no longer ships, so only the
 // ones in the collections table count.

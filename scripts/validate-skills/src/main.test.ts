@@ -27,10 +27,12 @@ const version = "1.0.0";
 
 const demoDir = "plugins/workflow/skills/demo";
 
+const added = "2026-01-01";
+
 // The fixture ships a single skill (`demo`) in one collection plugin, standing
 // in for the real collections table.
 const fixtureCollections: Collection[] = [
-  { name: "workflow", skills: ["demo"] },
+  { name: "workflow", skills: [{ name: "demo", added }] },
 ];
 
 // Every fixture-backed validate call swaps the real collections table for the
@@ -477,12 +479,23 @@ test("flags skill not in collections table", (t) => {
 test("flags skill assigned to two collections", (t) => {
   const root = buildFixture(t);
   const errors = validate(root, [
-    { name: "workflow", skills: ["demo"] },
-    { name: "quality", skills: ["demo"] },
+    { name: "workflow", skills: [{ name: "demo", added }] },
+    { name: "quality", skills: [{ name: "demo", added }] },
   ]);
   assertSomeError(
     errors,
     "collections: `demo` assigned to both `workflow` and `quality`",
+  );
+});
+
+test("flags a skill whose added date is not YYYY-MM-DD", (t) => {
+  const root = buildFixture(t);
+  const errors = validate(root, [
+    { name: "workflow", skills: [{ name: "demo", added: "last week" }] },
+  ]);
+  assertSomeError(
+    errors,
+    "collections: `demo` has added date `last week`, want YYYY-MM-DD",
   );
 });
 
@@ -609,7 +622,13 @@ test("allows mutable refs only in action-pinning Incorrect section", (t) => {
     ].join("\n"),
   );
   const errors = validate(root, [
-    { name: "workflow", skills: ["demo", "github-actions"] },
+    {
+      name: "workflow",
+      skills: [
+        { name: "demo", added },
+        { name: "github-actions", added },
+      ],
+    },
   ]);
   assertNoErrors(errors);
 });
@@ -668,7 +687,15 @@ function addSecondSkill(root: string, name: string, body: string): void {
 }
 
 function twoSkillCollections(name: string): Collection[] {
-  return [{ name: "workflow", skills: ["demo", name] }];
+  return [
+    {
+      name: "workflow",
+      skills: [
+        { name: "demo", added },
+        { name, added },
+      ],
+    },
+  ];
 }
 
 const demoIntro =

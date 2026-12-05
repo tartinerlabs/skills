@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 import { test } from "vitest";
 import { channelIds, channels, installSummary, installText } from "./channels";
 
@@ -12,7 +12,10 @@ function readRepoFile(...path: string[]): string {
 }
 
 const targets = collections.flatMap((collection) =>
-  collection.skills.map((skill) => ({ collection: collection.name, skill })),
+  collection.skills.map(({ name }) => ({
+    collection: collection.name,
+    skill: name,
+  })),
 );
 
 test("lists the channels in the site's order, Claude app first", () => {
@@ -140,7 +143,7 @@ test("installs from the marketplace the manifests name", () => {
 test("keeps the README's install commands in step with the site", () => {
   const readme = readRepoFile("README.md");
   for (const collection of collections) {
-    const [first, second] = collection.skills;
+    const [first, second] = collection.skills.map((skill) => skill.name);
     for (const id of channelIds) {
       if (channels[id].scope !== "collection") continue;
       const codes = (skill: string) =>

@@ -1,4 +1,4 @@
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 
 // How to install the skills in each agent, in the order the site lists them.
 // The README's Installation section carries the same steps; change both
