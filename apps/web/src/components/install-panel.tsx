@@ -138,7 +138,7 @@ export function InstallPanel({
                   {step.text}
                 </p>
                 {step.code === undefined ? null : (
-                  <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] break-all whitespace-pre-wrap">
+                  <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] wrap-anywhere whitespace-pre-wrap">
                     {step.code}
                   </code>
                 )}

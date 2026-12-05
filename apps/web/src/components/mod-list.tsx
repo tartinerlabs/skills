@@ -46,7 +46,7 @@ export function ModList({ mods }: { mods: ModCard[] }) {
               const [next] = keys;
               setWorksIn(typeof next === "string" ? next : everywhere);
             }}
-            className="flex-wrap"
+            className="flex-wrap justify-start"
           >
             {[everywhere, ...values].map((value) => {
               const count =

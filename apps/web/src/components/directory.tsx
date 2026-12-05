@@ -266,7 +266,7 @@ function DirectoryView({
           aria-expanded={filtersOpen}
           aria-controls={filtersId}
           onPress={() => setFiltersOpen((open) => !open)}
-          className="justify-between md:hidden"
+          className="justify-between lg:hidden"
         >
           <span>Filters{activeFilters > 0 ? ` (${activeFilters})` : ""}</span>
           {filtersOpen ? <Minus /> : <Plus />}
@@ -274,7 +274,7 @@ function DirectoryView({
         <aside
           id={filtersId}
           aria-label="Filters"
-          className={`${filtersOpen ? "flex" : "hidden"} flex-[1_1_220px] flex-col gap-7 md:flex md:max-w-[260px]`}
+          className={`${filtersOpen ? "flex" : "hidden"} flex-[1_1_220px] flex-col gap-7 lg:flex lg:max-w-[260px]`}
         >
           <div className="flex flex-col gap-2">
             <span id={goalLabelId} className="type-path text-muted">
@@ -416,7 +416,7 @@ function DirectoryView({
                 {shown.map((item, index) => (
                   <Fragment key={item.name}>
                     <li
-                      className={`relative grid grid-cols-[28px_minmax(0,1fr)_24px] items-center gap-4 border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus md:[&:has(+[data-sponsor]:last-child)]:border-b-0 ${columns}`}
+                      className={`relative grid grid-cols-[28px_minmax(0,1fr)_24px] items-center gap-4 border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus lg:[&:has(+[data-sponsor]:last-child)]:border-b-0 ${columns}`}
                     >
                       <span
                         aria-hidden="true"
