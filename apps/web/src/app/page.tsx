@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Directory } from "@/components/directory";
 import { JsonLd } from "@/components/json-ld";
+import { LandingLinks } from "@/components/landing-page";
 import { toDirectoryItem } from "@/lib/directory";
+import { landingSkills, landings } from "@/lib/landing";
 import { siteName, siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
 
@@ -26,6 +28,16 @@ export default function Home() {
         Skills that teach Claude how you <span className="smear">work.</span>
       </h1>
       <Directory items={items} />
+      <div className="pt-11">
+        <LandingLinks
+          heading="Guides."
+          aside="The skills for your role or goal."
+          items={landings.map((landing) => ({
+            ...landing,
+            count: landingSkills(landing, skills).length,
+          }))}
+        />
+      </div>
       <JsonLd
         data={{
           "@context": "https://schema.org",
