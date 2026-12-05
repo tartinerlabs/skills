@@ -53,7 +53,7 @@ export function ThemeToggle() {
               onChange={() => choose(option)}
               className="sr-only"
             />
-            <Icon size={16} />/{option}
+            <Icon />/{option}
           </label>
         );
       })}

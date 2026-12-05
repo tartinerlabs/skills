@@ -19,7 +19,7 @@ export default function NotFound() {
         href="/"
         className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
       >
-        <ArrowLeft size={16} /> All skills
+        <ArrowLeft /> All skills
       </Link>
     </main>
   );

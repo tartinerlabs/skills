@@ -61,7 +61,7 @@ export default async function Page() {
           href="/"
           className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
         >
-          <ArrowLeft size={16} /> All skills
+          <ArrowLeft /> All skills
         </Link>
         <h1 className="type-display-sm m-0">
           Sponsor the <span className="smear">directory.</span>{" "}
@@ -140,7 +140,7 @@ export default async function Page() {
           href={bidsUrl}
           className="link-mark type-cta self-start inline-flex items-center gap-1"
         >
-          See the bids and bookings <ArrowRight size={16} />
+          See the bids and bookings <ArrowRight />
         </a>
       </section>
     </main>

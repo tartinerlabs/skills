@@ -64,7 +64,7 @@ export default async function Home() {
               href="/plugins"
               className="link-mark type-cta inline-flex items-center gap-1"
             >
-              All plugins <ArrowRight size={16} />
+              All plugins <ArrowRight />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 p-0">
@@ -106,7 +106,7 @@ export default async function Home() {
               href="/mods"
               className="link-mark type-cta inline-flex items-center gap-1"
             >
-              All {mods.length} mods <ArrowRight size={16} />
+              All {mods.length} mods <ArrowRight />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 p-0">

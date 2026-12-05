@@ -47,7 +47,7 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
   if (copied !== null) {
     label = copied ? "Copied" : "Couldn’t copy";
   }
-  const copyIcon = copied ? <Check size={16} /> : <Copy size={16} />;
+  const copyIcon = copied ? <Check /> : <Copy />;
 
   return (
     <section

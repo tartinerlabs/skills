@@ -139,7 +139,7 @@ export default function PluginsPage() {
                 aria-hidden="true"
                 className="text-muted inline-flex items-center gap-1"
               >
-                <ArrowRight size={16} />
+                <ArrowRight />
               </span>
             </Link>
           </li>

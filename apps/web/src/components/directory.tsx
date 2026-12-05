@@ -269,7 +269,7 @@ function DirectoryView({
           className="justify-between md:hidden"
         >
           <span>Filters{activeFilters > 0 ? ` (${activeFilters})` : ""}</span>
-          {filtersOpen ? <Minus size={16} /> : <Plus size={16} />}
+          {filtersOpen ? <Minus /> : <Plus />}
         </Button>
         <aside
           id={filtersId}
@@ -394,7 +394,7 @@ function DirectoryView({
                   className="link-mark type-cta inline-flex items-center gap-1"
                   href={suggestUrl}
                 >
-                  Suggest a skill <ArrowRight size={16} />
+                  Suggest a skill <ArrowRight />
                 </a>
               </div>
             </div>
@@ -458,7 +458,7 @@ function DirectoryView({
                         aria-hidden="true"
                         className="text-right text-muted flex justify-end"
                       >
-                        <ArrowRight size={16} />
+                        <ArrowRight />
                       </span>
                     </li>
                     {sponsor !== null && index === sponsorIndex ? (
@@ -482,7 +482,7 @@ function DirectoryView({
                 className="link-mark type-cta inline-flex items-center gap-1"
                 href={suggestUrl}
               >
-                Suggest a skill <ArrowRight size={16} />
+                Suggest a skill <ArrowRight />
               </a>
             </div>
           ) : null}

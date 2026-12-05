@@ -101,7 +101,7 @@ export function ModList({ mods }: { mods: ModCard[] }) {
                   aria-hidden="true"
                   className="text-muted inline-flex items-center gap-1"
                 >
-                  <ArrowRight size={16} />
+                  <ArrowRight />
                 </span>
               </span>
               <span className="text-[0.9375rem] leading-normal text-muted">

@@ -26,14 +26,14 @@ export function RepoStats() {
         {stars === null ? null : (
           <>
             <span aria-hidden="true" className="inline-flex items-center gap-1">
-              <Star size={16} fill="currentColor" /> {compact.format(stars)}
+              <Star fill="currentColor" /> {compact.format(stars)}
             </span>
             <span className="sr-only">
               , {stars.toLocaleString("en")} stars
             </span>
           </>
         )}{" "}
-        <ArrowUpRight size={16} />
+        <ArrowUpRight />
       </a>
       {release === null ? null : (
         <a
