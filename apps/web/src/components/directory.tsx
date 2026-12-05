@@ -111,9 +111,12 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
   const [audience, setAudience] = useState<Audience[]>([]);
   const [sort, setSort] = useState<Sort>("featured");
   const [agent, setAgent] = useAgent();
+  // Below md the filters fold away so the list starts near the top.
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const goalLabelId = useId();
   const audienceLabelId = useId();
+  const filtersId = useId();
 
   useSlashToFocus(searchRef);
 
@@ -122,6 +125,7 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
   const byGoal = goalCounts(items, filters);
   const byAudience = audienceCounts(items, filters);
   const allCount = goals.reduce((sum, g) => sum + byGoal[g], 0);
+  const activeFilters = (goal === null ? 0 : 1) + audience.length;
   const showInstalls = shown.some(
     (item) => (item.installs ?? 0) >= minInstallsShown,
   );
@@ -170,10 +174,22 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
         </p>
       </div>
 
-      <div className="flex flex-wrap items-start gap-8 border-t border-foreground pt-7">
+      <div className="flex flex-wrap items-start gap-5 border-t border-foreground pt-7 md:gap-8">
+        <Button
+          variant="outline"
+          fullWidth
+          aria-expanded={filtersOpen}
+          aria-controls={filtersId}
+          onPress={() => setFiltersOpen((open) => !open)}
+          className="justify-between md:hidden"
+        >
+          <span>Filters{activeFilters > 0 ? ` (${activeFilters})` : ""}</span>
+          <span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
+        </Button>
         <aside
+          id={filtersId}
           aria-label="Filters"
-          className="flex flex-[1_1_220px] flex-col gap-7 md:max-w-[260px]"
+          className={`${filtersOpen ? "flex" : "hidden"} flex-[1_1_220px] flex-col gap-7 md:flex md:max-w-[260px]`}
         >
           <div className="flex flex-col gap-2">
             <span id={goalLabelId} className="type-path text-muted">
@@ -351,17 +367,19 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-dashed border-border px-[22px] py-5">
-            <p className="m-0 text-[15px]">
-              Missing a skill you need?{" "}
-              <span className="text-muted">
-                Tell us, or suggest one from another author.
-              </span>
-            </p>
-            <a className="link-mark type-cta" href={suggestUrl}>
-              Suggest a skill →
-            </a>
-          </div>
+          {shown.length > 0 ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-dashed border-border px-[22px] py-5">
+              <p className="m-0 text-[15px]">
+                Missing a skill you need?{" "}
+                <span className="text-muted">
+                  Tell us, or suggest one from another author.
+                </span>
+              </p>
+              <a className="link-mark type-cta" href={suggestUrl}>
+                Suggest a skill →
+              </a>
+            </div>
+          ) : null}
         </section>
       </div>
     </div>

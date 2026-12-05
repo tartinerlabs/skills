@@ -169,8 +169,9 @@ export function filterItems(
   );
 }
 
-// Each option's count is how many skills picking it would show, given the
-// search and the other filter.
+// Each option's count is how many skills match it, given the search and the
+// other filter. For a goal that is what picking it would show; audiences
+// combine, so picking one more can show more than its own count.
 export function goalCounts(
   items: DirectoryItem[],
   filters: Filters,
