@@ -34,6 +34,27 @@ Where the other numbers come from:
 - **Copy counts** come from PostHog: the `install_command_copied` events counted by skill and agent. A skill page shows the count for the agent picked, from 10 copies up.
 - **Stars and the latest release** come from the GitHub API, with `GITHUB_TOKEN` when it is set.
 
+## Mod illustrations
+
+A mod page can show an illustration. An eve agent in `agent/` draws one only when you ask for a mod: it builds the prompt from the shared style in `src/lib/mod-images.ts` and the subject in the `<!-- illustration: … -->` comment under the mod's heading in `mods/README.md`, draws it with AI SDK `generateImage` through AI Gateway, and uploads the draft to `mods/<slug>-<hash>.webp` in the public Blob store to show it to you. Ask for changes and it draws again. A draft is not on the site: only once you approve does it publish, rewriting `mods/manifest.json` in the store and, a minute later, calling the deploy hook. The agent reads `mods/README.md` from `main` on GitHub, so a changed subject counts once it is merged. The hash changes with the prompt, so every image URL can be cached forever. At build, `next.config.ts` reads the manifest once and hands each mod's image to the pages; a missing manifest or entry means no image, never a failed build. Turborepo never caches the site's build (`cache: false` in `turbo.json`): the manifest lives outside the repo, so Turbo could replay a build with old images, and eve writes the agent's Vercel service config during the build, which a cache hit would skip.
+
+To talk to the agent:
+
+- **Locally**: `pnpm --filter @repo/web dev` starts the agent with `next dev` and serves it under `/eve/v1`. For the terminal chat, run `pnpm --filter @repo/web exec eve dev` instead. AI Gateway needs `VERCEL_OIDC_TOKEN` in `.env.local`, from `vercel env pull` (it lasts about 12 hours), or `AI_GATEWAY_API_KEY`. Drawing also needs Blob access: `BLOB_STORE_ID` with that OIDC token, or `BLOB_READ_WRITE_TOKEN`. The local dev server admits any caller that reaches it as local, so keep it on your own machine, and keep `MODS_DEPLOY_HOOK_URL` out of the Development environment so a local session cannot redeploy production.
+- **On Vercel**: `pnpm --filter @repo/web exec eve remote connect --url https://<deployment>`. Set `VERCEL_AUTOMATION_BYPASS_SECRET` first if the deployment has Deployment Protection on.
+
+| Variable | Read by | Used for |
+| --- | --- | --- |
+| `MOD_IMAGES_MANIFEST_URL` | The build (`next.config.ts`) | The public URL of `mods/manifest.json` in the Blob store, `https://<store id without store_, lowercased>.public.blob.vercel-storage.com/mods/manifest.json`; copy it from the store's file browser after the first publish. Without it, no mod has an image, and images are allowed from this store only. |
+| `BLOB_STORE_ID` | The agent | The Blob store to publish to, as `store_…`. `@vercel/blob` uses it with the project's OIDC token, so no read-write token is needed. Add it by hand if connecting the store does not set it. |
+| `MODS_DEPLOY_HOOK_URL` | The agent | A deploy hook on `main`, called after publishing so the pages pick up the new manifest. |
+
+One-time setup, in the Vercel dashboard:
+
+1. **Create a public Blob store** under Storage and connect it to this project, for Production, Preview and Development, so `vercel env pull` brings `BLOB_STORE_ID` for drawing locally.
+2. **Create a deploy hook** under Settings → Git → Deploy Hooks for the `main` branch, and add its URL as `MODS_DEPLOY_HOOK_URL`.
+3. **Add `MOD_IMAGES_MANIFEST_URL`** once the store exists. The manifest is written on the first publish; until then the build finds nothing and shows no images.
+
 ## Deploying to Vercel
 
 The site deploys as its own Vercel project, rooted at `apps/web`, with a preview deployment for every pull request and production on the `*.vercel.app` address until a custom domain is picked. `vercel.ts` sets one thing: functions run in Singapore (`sin1`). Install and build use Vercel's defaults.
