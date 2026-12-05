@@ -188,7 +188,7 @@ export default async function PluginPage({
             <li key={skill.name}>
               <Link
                 href={`/skills/${skill.name}`}
-                className="grid grid-cols-[28px_minmax(0,1fr)_24px] items-baseline gap-x-5 gap-y-1 border-t border-border py-5 transition-colors hover:bg-surface-secondary md:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_24px]"
+                className="grid grid-cols-[28px_minmax(0,1fr)_24px] items-baseline gap-x-5 gap-y-1 border-t border-border px-[22px] py-5 transition-colors hover:bg-surface-secondary md:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_24px]"
               >
                 <span aria-hidden="true" className="type-index text-muted">
                   {pad(index + 1)}
