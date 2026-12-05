@@ -1,6 +1,6 @@
 import { describe, expect, mock, test as it } from 'claude-code/testing'
 
-import { backoff, resetFromMessage } from './hooks/register'
+import { backoff, countdown, resetFromMessage, span } from './hooks/register'
 
 const NOW = Date.parse('2026-10-07T10:00:00Z')
 const RESET = '2026-10-07T12:00:00Z'
@@ -11,10 +11,10 @@ const EXHAUSTED = [
 ]
 
 describe('auto-resume', () => {
-  // The countdown ticks 7,260 times here, which takes a slow CI runner close to the default five seconds.
-  it('should send continue a minute after the exhausted window resets', { timeoutMs: 30_000 }, async ($, on) => {
+  it('should send continue a minute after the exhausted window resets', async ($, on) => {
     // Hooks registered here sit beneath the mod and stand in for Claude Code.
-    const clock = mock.clock(on, { now: NOW })
+    // The countdown ticks once a simulated second, so start two minutes before the reset to keep the test quick.
+    const clock = mock.clock(on, { now: Date.parse(RESET) - 2 * 60_000 })
     const sent: string[] = []
     on('session.start', ($, e) => ({ cwd: e.cwd }))
     on('command.register', () => ({ value: undefined }))
@@ -26,12 +26,12 @@ describe('auto-resume', () => {
 
     await $.session.start({ surface: 'desktop', isInteractive: false, cwd: '/work' })
     await $.classic.StopFailure({ error: 'rate_limit' })
-    expect((await $.command.run({ command: 'auto-resume' })).text).toBe('Resuming in 2h 1m.')
-    expect(status.at(-1)).toBe('⏸ auto-resume in 2:01:00')
+    expect((await $.command.run({ command: 'auto-resume' })).text).toBe('Resuming in 3m.')
+    expect(status.at(-1)).toBe('⏸ auto-resume in 3:00')
 
     await clock.advance(1000)
-    expect(status.at(-1)).toBe('⏸ auto-resume in 2:00:59')
-    await clock.advance(TWO_HOURS - 1000)
+    expect(status.at(-1)).toBe('⏸ auto-resume in 2:59')
+    await clock.advance(2 * 60_000 - 1000)
     expect(status.at(-1)).toBe('⏸ auto-resume in 1:00')
     expect(sent).toEqual([])
     await clock.advance(60_000)
@@ -296,5 +296,20 @@ describe('resetFromMessage', () => {
 describe('backoff', () => {
   it('should double from five minutes up to an hour', () => {
     expect([0, 1, 2, 3, 4, 5].map(backoff)).toEqual([5, 10, 20, 40, 60, 60].map(m => m * 60_000))
+  })
+})
+
+describe('countdown', () => {
+  it('should show hours only when there are any', () => {
+    expect(countdown(TWO_HOURS + 60_000)).toBe('2:01:00')
+    expect(countdown(TWO_HOURS + 59_000)).toBe('2:00:59')
+    expect(countdown(60_000)).toBe('1:00')
+  })
+})
+
+describe('span', () => {
+  it('should round up to minutes, with hours from an hour on', () => {
+    expect(span(TWO_HOURS + 60_000)).toBe('2h 1m')
+    expect(span(2 * 60_000 + 1000)).toBe('3m')
   })
 })
