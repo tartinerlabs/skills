@@ -176,7 +176,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
                   <Kbd.Content>/</Kbd.Content>
                 </Kbd>
               ) : null}
-              <SearchField.ClearButton />
+              <SearchField.ClearButton className="size-6" />
             </SearchField.Group>
           </SearchField>
           <AgentPicker value={agent} onChange={setAgent} />
@@ -266,7 +266,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2
               id="directory-heading"
-              className="m-0 text-[36px] leading-none font-bold tracking-[-0.045em]"
+              className="m-0 text-[2.25rem] leading-none font-bold tracking-[-0.045em]"
             >
               {goal === null ? "All skills" : goalLabels[goal]}{" "}
               <span className="text-muted">{pad(shown.length)}</span>
@@ -316,7 +316,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
                   Clear filters
                 </Button>
                 <a className="link-mark type-cta" href={suggestUrl}>
-                  Suggest a skill →
+                  Suggest a skill <span aria-hidden="true">→</span>
                 </a>
               </div>
             </div>
@@ -346,17 +346,17 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
                     <div className="flex min-w-0 flex-col gap-[3px]">
                       <Link
                         href={`/skills/${item.name}`}
-                        className="text-[17px] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
+                        className="text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
                       >
                         {item.title}
                       </Link>
-                      <p className="m-0 line-clamp-2 text-[13px] text-muted">
+                      <p className="m-0 line-clamp-2 text-[0.8125rem] text-muted">
                         {item.description}
                       </p>
                       <code className="type-nav text-muted">
                         {item.command}
                       </code>
-                      <span className="text-[13px] text-muted md:hidden">
+                      <span className="text-[0.8125rem] text-muted md:hidden">
                         For {audienceText(item.audience).toLowerCase()}
                       </span>
                     </div>
@@ -384,14 +384,14 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
 
           {shown.length > 0 ? (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-dashed border-border px-[22px] py-5">
-              <p className="m-0 text-[15px]">
+              <p className="m-0 text-[0.9375rem]">
                 Missing a skill you need?{" "}
                 <span className="text-muted">
                   Tell us, or suggest one from another author.
                 </span>
               </p>
               <a className="link-mark type-cta" href={suggestUrl}>
-                Suggest a skill →
+                Suggest a skill <span aria-hidden="true">→</span>
               </a>
             </div>
           ) : null}

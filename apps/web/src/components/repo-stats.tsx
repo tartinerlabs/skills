@@ -17,7 +17,7 @@ export function RepoStats() {
 
   return (
     <div className="type-nav flex items-center gap-4 text-muted">
-      <a href={repoUrl} className="hover:text-foreground">
+      <a href={repoUrl} className="inline-block py-1 hover:text-foreground">
         /github
         {stars === null ? null : (
           <>
@@ -32,7 +32,7 @@ export function RepoStats() {
       {release === null ? null : (
         <a
           href={`${repoUrl}/releases/tag/${release}`}
-          className="hover:text-foreground"
+          className="inline-block py-1 hover:text-foreground"
         >
           <span aria-hidden="true">/release </span>
           <span className="sr-only">Latest release </span>

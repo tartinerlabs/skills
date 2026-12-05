@@ -28,8 +28,9 @@ export async function generateMetadata({
     return {};
   }
   return {
-    title: `${skill.title} · ${skill.command} · Tartiner Labs skills`,
+    title: `${skill.title} · ${skill.command}`,
     description: skill.about,
+    alternates: { canonical: `/skills/${skill.name}` },
   };
 }
 
@@ -64,14 +65,17 @@ export default async function SkillPage({
   const releaseUrl = `https://github.com/${skill.source}/releases/tag/v${skill.version}`;
 
   return (
-    <main className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-16 px-[clamp(20px,4vw,56px)] pt-10 pb-24">
+    <main
+      id="main"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-16 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
+    >
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-12">
         <div className="flex flex-col gap-6">
           <Link
             href="/"
             className="type-path self-start text-muted hover:text-foreground"
           >
-            ← All skills
+            <span aria-hidden="true">← </span>All skills
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">{skill.command}</code>
@@ -80,7 +84,7 @@ export default async function SkillPage({
               <span className="smear">{lastWord}.</span>
             </h1>
           </div>
-          <p className="m-0 max-w-[560px] text-[21px] leading-normal text-muted">
+          <p className="m-0 max-w-[560px] text-[1.3125rem] leading-normal text-muted">
             {skill.about}
           </p>
           <ul
@@ -128,7 +132,7 @@ export default async function SkillPage({
                       {rule.title}
                     </span>
                     {rule.summary === null ? null : (
-                      <span className="text-[15px] leading-normal text-muted">
+                      <span className="text-[0.9375rem] leading-normal text-muted">
                         {rule.summary}
                       </span>
                     )}
@@ -148,11 +152,11 @@ export default async function SkillPage({
               <h2 id="sample-heading" className="type-path m-0 text-muted">
                 /what-you-see
               </h2>
-              <p className="m-0 text-[15px] text-muted">
+              <p className="m-0 text-[0.9375rem] text-muted">
                 The summary it ends with. The brackets fill in from your
                 project.
               </p>
-              <pre className="m-0 rotate-[1.5deg] rounded-[28px] bg-surface p-7 font-mono text-[13px] leading-[1.8] whitespace-pre-wrap shadow-[0_30px_60px_-34px_oklch(0.3_0.04_245/0.45)]">
+              <pre className="m-0 rotate-[1.5deg] rounded-[28px] bg-surface p-7 font-mono text-[0.8125rem] leading-[1.8] whitespace-pre-wrap shadow-[0_30px_60px_-34px_oklch(0.3_0.04_245/0.45)]">
                 {skill.sampleOutput}
               </pre>
             </section>
@@ -168,7 +172,7 @@ export default async function SkillPage({
             <div className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3">
               <span className="type-index text-muted">v{skill.version}</span>
               <a className="link-mark type-cta self-start" href={releaseUrl}>
-                What changed in this release →
+                What changed in this release <span aria-hidden="true">→</span>
               </a>
             </div>
           </section>
@@ -188,7 +192,7 @@ export default async function SkillPage({
               </span>
             </h2>
             <Link href="/" className="link-mark type-cta">
-              See all {skills.length} skills →
+              See all {skills.length} skills <span aria-hidden="true">→</span>
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">

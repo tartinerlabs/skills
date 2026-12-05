@@ -164,7 +164,7 @@
 @utility type-display {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: clamp(56px, 7vw, 96px);
+  font-size: clamp(3.5rem, 7vw, 6rem);
   line-height: 0.92;
   letter-spacing: -0.055em;
 }
@@ -172,7 +172,7 @@
 @utility type-display-sm {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: clamp(40px, 5vw, 64px);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 0.95;
   letter-spacing: -0.05em;
 }
@@ -180,7 +180,7 @@
 @utility type-heading {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1;
   letter-spacing: -0.045em;
 }
@@ -188,7 +188,7 @@
 @utility type-number {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 56px;
+  font-size: 3.5rem;
   line-height: 0.9;
   letter-spacing: -0.05em;
   color: transparent;
@@ -197,24 +197,24 @@
 
 /* Text styles from the Tartiner tokens */
 @utility type-brand {
-  font: 600 16px / 1.25 var(--font-sans);
+  font: 600 1rem / 1.25 var(--font-sans);
 }
 
 @utility type-cta {
-  font: 500 15px / 1.5 var(--font-sans);
+  font: 500 0.9375rem / 1.5 var(--font-sans);
 }
 
 @utility type-path {
-  font: 400 13px / 1.4 var(--font-mono);
+  font: 400 0.8125rem / 1.4 var(--font-mono);
 }
 
 @utility type-nav {
-  font: 400 12px / 1.4 var(--font-mono);
+  font: 400 0.75rem / 1.4 var(--font-mono);
   letter-spacing: 0.06em;
 }
 
 @utility type-index {
-  font: 400 14px / 1.4 var(--font-mono);
+  font: 400 0.875rem / 1.4 var(--font-mono);
 }
 
 @layer components {
@@ -302,5 +302,42 @@
   [data-theme="dark"] .theme-pill [data-theme-option="dark"] {
     background: var(--ink);
     color: var(--ink-foreground);
+  }
+}
+
+@layer base {
+  /* Plain links get the same focus ring as the HeroUI controls */
+  a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}
+
+/* More contrast asked for: field edges and dividers take the muted text colour */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --field-border: var(--muted);
+    --border: var(--muted);
+    --separator: var(--muted);
+  }
+}
+
+/* Forced colours drop box-shadow rings and fill colours, so focus becomes an
+   outline and a picked pill takes the system's selected colours */
+@media (forced-colors: active) {
+  :focus-visible,
+  [data-focus-visible="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .toggle-button.choice[data-selected="true"],
+  .theme-pill label:has(input:checked) {
+    forced-color-adjust: none;
+    background: SelectedItem;
+    color: SelectedItemText;
   }
 }

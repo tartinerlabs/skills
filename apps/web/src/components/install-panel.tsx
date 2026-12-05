@@ -80,7 +80,7 @@ export function InstallPanel({
       <div className="flex items-baseline justify-between gap-3">
         <h2
           id="install-heading"
-          className="m-0 text-[28px] font-bold tracking-[-0.04em]"
+          className="m-0 text-[1.75rem] font-bold tracking-[-0.04em]"
         >
           Install
         </h2>
@@ -100,9 +100,9 @@ export function InstallPanel({
             <span aria-hidden="true" className="type-index text-muted">
               {index + 1}.
             </span>
-            <p className="m-0 text-[15px] leading-normal">{step.text}</p>
+            <p className="m-0 text-[0.9375rem] leading-normal">{step.text}</p>
             {step.code === undefined ? null : (
-              <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[13px] leading-[1.8] break-all whitespace-pre-wrap">
+              <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] break-all whitespace-pre-wrap">
                 {step.code}
               </code>
             )}
