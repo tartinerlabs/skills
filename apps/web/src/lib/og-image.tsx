@@ -16,6 +16,8 @@ const muted = "#4c5760"; // --muted
 const accent = "#2867e4"; // --accent
 const accentInk = "#f9fcff"; // --accent-foreground
 
+// The geist package stays for these font files only; pages load Geist
+// through next/font/google.
 const fontDir = join(process.cwd(), "node_modules", "geist", "dist", "fonts");
 
 const fonts = Promise.all(
