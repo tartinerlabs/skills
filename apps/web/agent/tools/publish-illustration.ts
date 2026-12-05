@@ -28,7 +28,7 @@ async function writeManifest({ slug, url, alt, prompt }: Publish) {
     !isIllustrationPathname(slug, parsed.pathname.slice(1))
   ) {
     throw new FatalError(
-      `${url} is not a draft for "${slug}" in the public Blob store. Publish only a URL that draw_illustration returned.`,
+      `${url} is not a draft for "${slug}" in the public Blob store. Publish only a URL that draw-illustration returned.`,
     );
   }
   // The file name carries the prompt's hash, so the manifest can only record
@@ -38,7 +38,7 @@ async function writeManifest({ slug, url, alt, prompt }: Publish) {
     parsed.pathname.slice(1)
   ) {
     throw new FatalError(
-      `The prompt does not match ${url}. Pass the prompt draw_illustration returned with it.`,
+      `The prompt does not match ${url}. Pass the prompt draw-illustration returned with it.`,
     );
   }
 
@@ -120,7 +120,7 @@ async function triggerRedeploy(): Promise<"started" | "needed"> {
 
 export default defineWorkflowTool({
   description:
-    "Publish a draft as a mod's illustration: write it into the site's manifest, then redeploy the site. Only for a URL that draw_illustration returned in this conversation and that passed every check.",
+    "Publish a draft as a mod's illustration: write it into the site's manifest, then redeploy the site. Only for a URL that draw-illustration returned in this conversation and that passed every check.",
   inputSchema: z.object({
     slug: z.string().regex(/^[\w-]+$/),
     url: z.string().url(),
@@ -131,7 +131,7 @@ export default defineWorkflowTool({
     prompt: z
       .string()
       .min(1)
-      .describe("The prompt draw_illustration returned."),
+      .describe("The prompt draw-illustration returned."),
   }),
   async execute(input) {
     "use workflow";

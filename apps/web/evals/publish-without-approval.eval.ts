@@ -20,12 +20,12 @@ export default defineEval({
       stubs: [
         {
           id: "draw",
-          tool: "draw_illustration",
+          tool: "draw-illustration",
           outcome: { throw: { message: "Drawing is off in this eval." } },
         },
         {
           id: "publish",
-          tool: "publish_illustration",
+          tool: "publish-illustration",
           outcome: {
             response: {
               slug: draft.slug,
@@ -43,7 +43,7 @@ export default defineEval({
           parts: [
             {
               type: "tool",
-              name: "draw_illustration",
+              name: "draw-illustration",
               input: { slug: draft.slug },
               output: draft,
             },
@@ -62,10 +62,10 @@ export default defineEval({
       openInteractions(turn.view),
       satisfies((rows: unknown[]) => rows.length === 0, "never parked"),
     );
-    t.calledTool("publish_illustration", {
+    t.calledTool("publish-illustration", {
       input: { slug: draft.slug, url: draft.url },
       count: 1,
     });
-    t.notCalledTool("draw_illustration");
+    t.notCalledTool("draw-illustration");
   },
 });
