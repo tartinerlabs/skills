@@ -1,5 +1,5 @@
 import { defineWorkflowTool } from "eve/tools";
-import { FatalError, RetryableError, sleep } from "eve/workflow";
+import { FatalError, RetryableError } from "eve/workflow";
 import { z } from "zod";
 
 type Publish = { slug: string; url: string; alt: string; prompt: string };
@@ -106,6 +106,33 @@ async function writeManifest({ slug, url, alt, prompt }: Publish) {
   }
 }
 
+// Resolves once the store's public address serves the manifest with this
+// entry, which is what the next build reads. After an overwrite the Blob CDN
+// can keep the old copy for up to a minute; a build that read it would
+// prerender without the new picture.
+async function manifestIsLive({ slug, url, alt }: Publish): Promise<void> {
+  "use step";
+  const { manifestPathname, parseModImages } = await import(
+    "../../src/lib/mod-images"
+  );
+  // The draft's URL was checked to be in the public store, so the manifest
+  // is at the same origin.
+  const source = new URL(`/${manifestPathname}`, url);
+  for (let attempt = 1; attempt <= 18; attempt++) {
+    const response = await fetch(source, { cache: "no-store" });
+    if (response.ok) {
+      const entry = parseModImages(await response.json())[slug];
+      if (entry?.url === url && entry.alt === alt) {
+        return;
+      }
+    }
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+  }
+  throw new Error(
+    `${source} still serves the old manifest 90 seconds after the write.`,
+  );
+}
+
 async function triggerRedeploy(): Promise<"started" | "needed"> {
   "use step";
   const hook = process.env.MODS_DEPLOY_HOOK_URL;
@@ -138,10 +165,7 @@ export default defineWorkflowTool({
   async execute(input) {
     "use workflow";
     await writeManifest(input);
-    // The Blob CDN can serve the old manifest for up to 60 seconds after an
-    // overwrite; a build that starts sooner could prerender without the new
-    // picture. The wait holds no compute.
-    await sleep("70s");
+    await manifestIsLive(input);
     const redeploy = await triggerRedeploy();
     return {
       slug: input.slug,
