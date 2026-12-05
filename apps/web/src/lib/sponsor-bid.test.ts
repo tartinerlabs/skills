@@ -83,3 +83,19 @@ test("a bid with errors sends back the values it was given", () => {
     bid: "150",
   });
 });
+
+test("the values sent back are no longer than the fields allow", () => {
+  const result = bidIssue(
+    {
+      url: `https://${"a".repeat(500)}.com`,
+      line: "a".repeat(500),
+      bid: "1".repeat(50),
+    },
+    100,
+    now,
+  );
+  assert.ok("errors" in result);
+  assert.equal(result.values.url.length, 200);
+  assert.equal(result.values.line.length, 80);
+  assert.equal(result.values.bid.length, 12);
+});

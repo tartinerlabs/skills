@@ -63,7 +63,12 @@ export function bidIssue(
   if (product === null || Object.keys(errors).length > 0) {
     return {
       errors,
-      values: { url, line, bid: field(fields.bid) },
+      // Sent back to the browser, so no longer than the fields allow.
+      values: {
+        url: url.slice(0, urlLimit),
+        line: line.slice(0, lineLimit),
+        bid: field(fields.bid).slice(0, 12),
+      },
     };
   }
 

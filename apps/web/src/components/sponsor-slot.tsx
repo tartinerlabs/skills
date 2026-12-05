@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import posthog from "posthog-js";
 import { useId } from "react";
@@ -14,12 +15,15 @@ function trackClick(sponsor: Sponsor) {
 }
 
 // The logo, or the first letter of the name when there is none. The name is
-// always written beside it, so both stay out of the accessibility tree.
+// always written beside it, so both stay out of the accessibility tree. The
+// logo is a small image from the sponsor's own server: `unoptimized` serves it
+// as it is, so no remote pattern is needed and it is never proxied through
+// this site.
 function SponsorMark({ name, logo }: { name: string; logo?: string }) {
   if (logo !== undefined) {
     return (
-      // biome-ignore lint/performance/noImgElement: a 20px remote logo, kept out of next/image's remote config
-      <img
+      <Image
+        unoptimized
         src={logo}
         alt=""
         width={20}
