@@ -12,8 +12,9 @@ import {
 } from "@heroui/react";
 import { type Audience, audiences, type Goal, goals } from "@repo/catalog";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { AgentPicker, agentNote, useAgent } from "@/components/agent-picker";
+import { SponsorRow, SponsorSlot } from "@/components/sponsor-slot";
 import { channels } from "@/lib/channels";
 import {
   audienceCounts,
@@ -29,12 +30,17 @@ import {
   sortLabels,
   sorts,
 } from "@/lib/directory";
+import type { Sponsor } from "@/lib/sponsor";
 import { useMetrics } from "@/lib/use-metrics";
 
 const suggestUrl =
   "https://github.com/tartinerlabs/skills/issues/new?template=feature_request.md&title=Skill+idea%3A+";
 
 const allGoals = "all";
+
+// Below md the sponsor is one row in the list, after this many skills (or
+// after the last one when fewer are shown).
+const sponsorRowAfter = 3;
 
 function pad(n: number): string {
   return String(n).padStart(2, "0");
@@ -101,7 +107,12 @@ function FilterOption({ id, label, count }: FilterOptionProps) {
   );
 }
 
-export function Directory({ items: skills }: { items: DirectoryItem[] }) {
+type DirectoryProps = {
+  items: DirectoryItem[];
+  sponsor?: Sponsor | null;
+};
+
+export function Directory({ items: skills, sponsor = null }: DirectoryProps) {
   const metrics = useMetrics();
   // Counts arrive after the page loads; until then, or when they can't load,
   // every skill has none and "Most installed" isn't offered.
@@ -137,6 +148,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
   // The column is kept while counts load, so the rows don't reflow when they
   // arrive.
   const showInstalls = metrics === undefined || shown.some(hasCount);
+  const sponsorIndex = Math.min(sponsorRowAfter, shown.length) - 1;
   const columns = showInstalls
     ? "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_80px_24px]"
     : "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_24px]";
@@ -252,6 +264,7 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
               ))}
             </ToggleButtonGroup>
           </div>
+          {sponsor === null ? null : <SponsorSlot sponsor={sponsor} />}
         </aside>
 
         <section
@@ -333,47 +346,57 @@ export function Directory({ items: skills }: { items: DirectoryItem[] }) {
               </div>
               <ol aria-label="Skills" className="m-0 list-none p-0">
                 {shown.map((item, index) => (
-                  <li
-                    key={item.name}
-                    className={`relative grid grid-cols-[28px_minmax(0,1fr)_24px] items-center gap-4 border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus ${columns}`}
-                  >
-                    <span aria-hidden="true" className="type-index text-accent">
-                      {pad(index + 1)}
-                    </span>
-                    <div className="flex min-w-0 flex-col gap-[3px]">
-                      <Link
-                        href={`/skills/${item.name}`}
-                        className="text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
+                  <Fragment key={item.name}>
+                    <li
+                      className={`relative grid grid-cols-[28px_minmax(0,1fr)_24px] items-center gap-4 border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus md:[&:has(+[data-sponsor]:last-child)]:border-b-0 ${columns}`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="type-index text-accent"
                       >
-                        {item.title}
-                      </Link>
-                      <p className="m-0 line-clamp-2 text-[0.8125rem] text-muted">
-                        {item.description}
-                      </p>
-                      <code className="type-nav text-muted">
-                        {item.command}
-                      </code>
-                      <span className="text-[0.8125rem] text-muted md:hidden">
-                        For {audienceText(item.audience).toLowerCase()}
+                        {pad(index + 1)}
                       </span>
-                    </div>
-                    <span className="hidden text-sm text-muted md:block">
-                      {audienceText(item.audience)}
-                    </span>
-                    {showInstalls ? (
-                      <span className="type-index hidden text-right md:block">
-                        {item.installs !== null && hasCount(item) ? (
-                          <>
-                            {item.installs.toLocaleString("en")}
-                            <span className="sr-only"> installs</span>
-                          </>
-                        ) : null}
+                      <div className="flex min-w-0 flex-col gap-[3px]">
+                        <Link
+                          href={`/skills/${item.name}`}
+                          className="text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
+                        >
+                          {item.title}
+                        </Link>
+                        <p className="m-0 line-clamp-2 text-[0.8125rem] text-muted">
+                          {item.description}
+                        </p>
+                        <code className="type-nav text-muted">
+                          {item.command}
+                        </code>
+                        <span className="text-[0.8125rem] text-muted md:hidden">
+                          For {audienceText(item.audience).toLowerCase()}
+                        </span>
+                      </div>
+                      <span className="hidden text-sm text-muted md:block">
+                        {audienceText(item.audience)}
                       </span>
+                      {showInstalls ? (
+                        <span className="type-index hidden text-right md:block">
+                          {item.installs !== null && hasCount(item) ? (
+                            <>
+                              {item.installs.toLocaleString("en")}
+                              <span className="sr-only"> installs</span>
+                            </>
+                          ) : null}
+                        </span>
+                      ) : null}
+                      <span
+                        aria-hidden="true"
+                        className="text-right text-muted"
+                      >
+                        →
+                      </span>
+                    </li>
+                    {sponsor !== null && index === sponsorIndex ? (
+                      <SponsorRow sponsor={sponsor} />
                     ) : null}
-                    <span aria-hidden="true" className="text-right text-muted">
-                      →
-                    </span>
-                  </li>
+                  </Fragment>
                 ))}
               </ol>
             </div>

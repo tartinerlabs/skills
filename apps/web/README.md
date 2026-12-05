@@ -34,6 +34,40 @@ Where the other numbers come from:
 - **HeroUI Pro** is a licensed package: its post-install step downloads the components, using your `heroui-pro login` locally and the `HEROUI_AUTH_TOKEN` environment variable (a CI/CD token from the HeroUI dashboard) in GitHub Actions and on Vercel. Without either, the install succeeds but the build cannot find the chart components.
 - **Stars and the latest release** come from the GitHub API. The requests carry a short-lived installation token from the `github/skills` Vercel Connect connector, which lifts the 60-an-hour limit for unauthenticated requests that build machines and functions share. Like the install counts, this needs the Vercel OIDC token; without it the stars and release stay hidden.
 
+## Sponsor
+
+The directory can show one sponsor at a time: under the filters on wide screens, and as a row after the third skill on narrow ones, with a link to `/sponsor`. It comes from a Vercel Flags JSON flag with the key `sponsor`, read at build time by `src/lib/sponsor.ts` from the flag definitions Vercel bundles into the build. Its default is `null`, no sponsor. The value has this shape:
+
+```json
+{
+  "name": "Example",
+  "url": "https://example.com",
+  "line": "One plain line about what they make.",
+  "logo": "https://example.com/logo.svg"
+}
+```
+
+- `name`: 1 to 40 characters.
+- `url`: an absolute `https:` address. The link opens in a new tab with `rel="sponsored noopener noreferrer"`, and a click sends a `sponsor_clicked` event (`sponsor`, the name) to PostHog.
+- `line`: 1 to 80 characters.
+- `logo`: optional, an absolute `https:` address. Without it the slot shows the first letter of the name.
+
+Text is trimmed and other fields are ignored. When the flag is missing, is `null`, or has the wrong shape, or the build cannot read the flags (a local build without a token), the slot is hidden on the directory pages and the build carries on.
+
+The value is fixed when the site builds, so a change shows after a redeploy. With the Vercel CLI, from `apps/web` once it is linked:
+
+```bash
+vercel flags update sponsor --add-variant '<json>=Sponsor'   # the first sponsor
+vercel flags inspect sponsor                                  # lists the variant ids
+vercel flags update sponsor --variant <id> --value '<json>'   # a later sponsor
+vercel flags set sponsor -e production --variant <id>         # or the None variant to hide the slot
+vercel redeploy <production-deployment-url>
+```
+
+The flag already exists. Production and preview serve `None` (`null`); development always serves the `Example` variant, a sample sponsor, so the slot shows when you work locally.
+
+`/sponsor` sells that slot a month at a time in two ways, both through a prefilled public GitHub issue: a bid, where the highest approved bid by the 25th wins the month after, or a booking at a fixed price, which takes the month once confirmed and closes bidding for it, unless a bid has already reached that price. The minimum bid and the booking price are `sponsorMinimumBid` and `sponsorBookingPrice` in `src/lib/sponsor.ts`.
+
 ## Mod illustrations
 
 A mod page can show an illustration. An eve agent in `agent/` draws one only when you ask for a mod: it builds the prompt from the shared style in `src/lib/mod-images.ts` and the subject in the `<!-- illustration: … -->` comment under the mod's heading in `mods/README.md`, draws it with AI SDK `generateImage` through AI Gateway, and uploads the draft to `mods/<slug>-<hash>.webp` in the public Blob store. It then checks the draft itself (no text, no logos, only the three colours, nothing cropped) and redraws with a correction when one fails, up to three drafts per mod. The first draft that passes is published without waiting for you: the agent rewrites `mods/manifest.json` in the store and, a minute later, calls the deploy hook. A draft that never passes is not published. Ask for changes afterwards and it draws, checks and publishes again. The agent reads `mods/README.md` from `main` on GitHub, so a changed subject counts once it is merged. The hash changes with the prompt, so every image URL can be cached forever. At build, `next.config.ts` reads the manifest once and hands each mod's image to the pages; a missing manifest or entry means no image, never a failed build. Turborepo never caches the site's build (`cache: false` in `turbo.json`): the manifest lives outside the repo, so Turbo could replay a build with old images, and eve writes the agent's Vercel service config during the build, which a cache hit would skip.

@@ -10,6 +10,7 @@ import { getMods } from "@/lib/mods";
 import { getPlugins } from "@/lib/plugins";
 import { siteName, siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
+import { getSponsor } from "@/lib/sponsor";
 
 // The skills are read from the repository at build time, so the whole page
 // has to come from the prerender.
@@ -23,7 +24,8 @@ function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-export default function Home() {
+export default async function Home() {
+  const sponsor = await getSponsor();
   const skills = getSkills();
   const items = skills.map(toDirectoryItem);
   const plugins = getPlugins(skills);
@@ -44,7 +46,7 @@ export default function Home() {
           collection,
         }))}
       />
-      <Directory items={items} />
+      <Directory items={items} sponsor={sponsor} />
       <div className="pt-11">
         <nav aria-labelledby="plugins-heading" className="flex flex-col gap-5">
           <div className="flex flex-wrap items-end justify-between gap-3">

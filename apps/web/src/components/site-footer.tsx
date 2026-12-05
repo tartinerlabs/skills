@@ -21,6 +21,9 @@ export function SiteFooter() {
         <Link href="/privacy" className="hover:text-foreground">
           Privacy
         </Link>
+        <Link href="/sponsor" className="hover:text-foreground">
+          Sponsor
+        </Link>
         <a
           href="https://github.com/tartinerlabs"
           className="hover:text-foreground"
