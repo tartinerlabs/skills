@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/", label: "Skills", matches: ["/", "/skills"] },
   { href: "/plugins", label: "Plugins", matches: ["/plugins"] },
+  { href: "/mods", label: "Mods", matches: ["/mods"] },
 ];
 
 function isCurrent(pathname: string, matches: string[]) {

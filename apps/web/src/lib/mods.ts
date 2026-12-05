@@ -1,0 +1,194 @@
+import "server-only";
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Reads the Claude Code mods straight from the repository at build time: the
+// marketplace says which mods ship and in what order, each mod's plugin.json
+// gives its name, description and settings, and mods/README.md says where it
+// shows and what you see. Call it from prerendered routes only; these files
+// are not part of the deployed server.
+
+export type ModSetting = {
+  key: string;
+  title: string;
+  description: string;
+  // The values to choose from, when the setting has a fixed list.
+  options: string[];
+  // As text, "" when the setting starts empty.
+  default: string;
+};
+
+export type Mod = {
+  name: string;
+  title: string;
+  // One line, from the marketplace: the index and the home page cards.
+  summary: string;
+  // The fuller description from plugin.json: the mod page lead.
+  about: string;
+  // Where in Claude Code it shows, from the README's table, e.g. "Toast".
+  shows: string[];
+  // The first paragraph of the mod's README section, in Markdown.
+  details: string;
+  // The first sample of what it draws or says, from the README section.
+  example: string | null;
+  settings: ModSetting[];
+  version: string;
+  license: string;
+  // The mod's notes in the README on GitHub.
+  notesUrl: string;
+};
+
+// `next build` and the tests both run from apps/web.
+const repoRoot = join(process.cwd(), "..", "..");
+
+const readmeUrl =
+  "https://github.com/tartinerlabs/skills/blob/main/mods/README.md";
+
+function readJson(path: string): Record<string, unknown> {
+  return JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
+}
+
+function text(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function required(value: string, field: string, mod: string): string {
+  if (value === "") {
+    throw new Error(`${mod}: no \`${field}\``);
+  }
+  return value;
+}
+
+// The README's table: one row per mod, `| icon | [name](#anchor) | where |
+// line |`. The link is the anchor of the mod's section on GitHub.
+function readTable(
+  readme: string,
+): Map<string, { anchor: string; shows: string[] }> {
+  const rows = new Map<string, { anchor: string; shows: string[] }>();
+  for (const line of readme.split("\n")) {
+    const row = /^\|[^|]*\|\s*\[([\w-]+)\]\((#[^)]*)\)\s*\|([^|]+)\|/.exec(
+      line,
+    );
+    if (
+      row?.[1] !== undefined &&
+      row[2] !== undefined &&
+      row[3] !== undefined
+    ) {
+      rows.set(row[1], {
+        anchor: row[2],
+        shows: row[3].split(",").map((part) => part.trim()),
+      });
+    }
+  }
+  return rows;
+}
+
+// The mod's README section runs from its `### <icon> <name>` heading to the
+// next heading. Its first paragraph says what it does, and its first `text`
+// block shows what you see.
+function readSection(
+  readme: string,
+  name: string,
+): { details: string; example: string | null } {
+  const lines = readme.split("\n");
+  const start = lines.findIndex(
+    (line) => line.startsWith("### ") && line.split(" ").at(-1) === name,
+  );
+  if (start < 0) {
+    throw new Error(`${name}: no section in mods/README.md`);
+  }
+  const end = lines.findIndex(
+    (line, index) => index > start && /^#{1,3} /.test(line),
+  );
+  const body = lines.slice(start + 1, end < 0 ? undefined : end).join("\n");
+  const details = body
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .find((paragraph) => /^[A-Za-z]/.test(paragraph));
+  const example = /^```text\n([\s\S]*?)^```/m.exec(body)?.[1]?.trimEnd();
+  return {
+    details: required(details ?? "", "README paragraph", name),
+    example: example || null,
+  };
+}
+
+function readSettings(config: unknown): ModSetting[] {
+  if (config === null || typeof config !== "object") {
+    return [];
+  }
+  return Object.entries(config as Record<string, unknown>).map(
+    ([key, value]) => {
+      const fields = (value ?? {}) as Record<string, unknown>;
+      return {
+        key,
+        title: text(fields.title) || key,
+        description: text(fields.description),
+        options: Array.isArray(fields.options)
+          ? fields.options.map(String)
+          : [],
+        default: fields.default === undefined ? "" : String(fields.default),
+      };
+    },
+  );
+}
+
+export function getMods(root: string = repoRoot): Mod[] {
+  const marketplace = readJson(
+    join(root, ".claude-plugin", "marketplace.json"),
+  );
+  const manifest = readJson(join(root, ".release-please-manifest.json"));
+  const version = required(text(manifest.mods), "mods version", "manifest");
+  const license = required(
+    text(readJson(join(root, "mods", "package.json")).license),
+    "license",
+    "mods/package.json",
+  );
+  const readme = readFileSync(join(root, "mods", "README.md"), "utf8");
+  const table = readTable(readme);
+  const entries = Array.isArray(marketplace.plugins) ? marketplace.plugins : [];
+
+  return entries
+    .map((entry) => (entry ?? {}) as Record<string, unknown>)
+    .filter((entry) => text(entry.source).startsWith("./mods/"))
+    .map((entry) => {
+      const name = required(text(entry.name), "name", "marketplace entry");
+      const plugin = readJson(
+        join(root, "mods", name, ".claude-plugin", "plugin.json"),
+      );
+      const { details, example } = readSection(readme, name);
+      const row = table.get(name);
+      if (row === undefined) {
+        throw new Error(`${name}: no row in the mods/README.md table`);
+      }
+      return {
+        name,
+        title: text(plugin.displayName) || name,
+        summary: required(text(entry.description), "description", name),
+        about: required(text(plugin.description), "description", name),
+        shows: row.shows,
+        details,
+        example,
+        settings: readSettings(plugin.userConfig),
+        version,
+        license,
+        notesUrl: `${readmeUrl}${row.anchor}`,
+      };
+    });
+}
+
+// The /mods lead, on the page and in /mods.md.
+export const modsLead =
+  "Skills teach Claude how to do a job. Mods change Claude Code itself: a line above the prompt, a toast when something finishes, a guard on a risky command. Install only the ones you want.";
+
+// Where mods run, said once for the page and its Markdown.
+export const modsScope =
+  "Mods run in Claude Code only, in the terminal and the desktop app. They don't work in the Claude app, Codex, Cursor, OpenCode or Antigravity.";
+
+// The commands that install one mod in Claude Code.
+export function modInstallCommands(name: string): string[] {
+  return [
+    "claude plugin marketplace add tartinerlabs/skills",
+    `claude plugin install ${name}@tartinerlabs`,
+  ];
+}
