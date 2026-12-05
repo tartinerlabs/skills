@@ -2,6 +2,7 @@ import { getToken } from "@vercel/connect";
 import { getVercelOidcToken } from "@vercel/oidc";
 import { cacheLife, cacheTag } from "next/cache";
 import { json } from "@/lib/api";
+import { github } from "@/lib/github";
 import {
   type CopyCounts,
   hasMore,
@@ -102,25 +103,6 @@ async function getCopyCounts(): Promise<CopyCounts> {
     console.warn("PostHog copy counts:", error);
     return {};
   }
-}
-
-async function github(path: string, token: string): Promise<unknown> {
-  const response = await fetch(
-    `https://api.github.com/repos/${source}${path}`,
-    {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        Authorization: `Bearer ${token}`,
-      },
-      signal: AbortSignal.timeout(timeout),
-    },
-  );
-  if (!response.ok) {
-    console.warn(`GitHub ${path || "/"}: HTTP ${response.status}`);
-    return null;
-  }
-  return response.json();
 }
 
 // The requests carry a short-lived installation token for the `github/skills`
