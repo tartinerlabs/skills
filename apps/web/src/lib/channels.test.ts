@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { collections } from "@repo/validate-skills/catalog";
 import { channelIds, channels, installSummary } from "./channels.ts";
+
+const repoRoot = join(process.cwd(), "..", "..");
+
+function readRepoFile(...path: string[]): string {
+  return readFileSync(join(repoRoot, ...path), "utf8");
+}
 
 const targets = collections.flatMap((collection) =>
   collection.skills.map((skill) => ({ collection: collection.name, skill })),
@@ -71,4 +79,55 @@ test("says what one install brings in", () => {
     installSummary("skills-sh", commit),
     "Installs commit on its own",
   );
+});
+
+test("marks only the channels tried on a real client as verified", () => {
+  const verified = channelIds.filter((id) => channels[id].verified);
+  assert.deepEqual(verified, ["claude-code", "opencode", "skills-sh"]);
+});
+
+test("installs from the marketplace the manifests name", () => {
+  for (const file of [
+    [".claude-plugin", "marketplace.json"],
+    [".agents", "plugins", "marketplace.json"],
+  ]) {
+    const { name } = JSON.parse(readRepoFile(...file));
+    for (const id of ["claude-code", "codex"] as const) {
+      const steps = channels[id].steps({
+        collection: "workflow",
+        skill: "commit",
+      });
+      assert.ok(
+        steps.some((step) => step.code?.endsWith(` workflow@${name}`)),
+        `${id} does not install from ${name}`,
+      );
+    }
+  }
+});
+
+test("keeps the README's install commands in step with the site", () => {
+  const readme = readRepoFile("README.md");
+  for (const collection of collections) {
+    const [first, second] = collection.skills;
+    for (const id of channelIds) {
+      if (channels[id].scope !== "collection") continue;
+      const codes = (skill: string) =>
+        channels[id]
+          .steps({ collection: collection.name, skill })
+          .map((step) => step.code);
+      const other = second ? codes(second) : [];
+      // Codes that name the skill (e.g. `/workflow:commit`) are per skill and
+      // stay out of the README; the rest must appear there verbatim.
+      for (const [index, code] of codes(first).entries()) {
+        if (!code || (second && other[index] !== code)) continue;
+        assert.ok(readme.includes(code), `README is missing: ${code}`);
+      }
+    }
+  }
+  for (const step of channels["skills-sh"].steps({
+    collection: "workflow",
+    skill: "commit",
+  })) {
+    if (step.code) assert.ok(readme.includes(step.code));
+  }
 });

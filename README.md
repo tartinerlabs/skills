@@ -139,6 +139,8 @@ No terminal needed. In the Claude desktop app:
 3. Find `workflow`, `quality`, `security`, `tooling`, and/or `design` and select **Install**
 4. Start a new chat and ask for what you need — Claude uses a skill when it fits
 
+> Not yet tried on a real client; written from the [Claude plugins docs](https://claude.com/docs/cowork/guide/plugins).
+
 ### [Claude Code Plugin](https://code.claude.com/docs/en/discover-plugins)
 
 Add the marketplace, then install the collections you need:
@@ -171,12 +173,16 @@ codex plugin add design@tartinerlabs
 
 Codex reads the marketplace from `.agents/plugins/marketplace.json`, then each collection's root [Agent Plugins](https://agent-plugins.org) `plugin.json` with the `.codex-plugin/plugin.json` manifest layered on top. In a checkout of this repository, Codex also offers the collections from the repo marketplace in its plugin directory.
 
+> The commands above are not yet tried on a real client; they follow the [Codex plugin docs](https://developers.openai.com/codex/plugins/build).
+
 ### [Cursor Plugin](https://cursor.com/docs/plugins)
 
 Cursor reads the repo marketplace at `.cursor-plugin/marketplace.json` and each collection's `plugins/<collection>/.cursor-plugin/plugin.json`. To install:
 
 1. Open **Customize**, choose **From GitHub Repository**, and paste `https://github.com/tartinerlabs/skills`
 2. Find `workflow`, `quality`, `security`, `tooling`, and/or `design`, select **Install**, and choose project or user scope
+
+> These steps are not yet tried on a real client; they follow the [Cursor plugin docs](https://cursor.com/docs/plugins). You can also open this repository in Cursor and install the collections from the repo marketplace.
 
 For a local plugin-directory install, symlink each collection plugin — not the repository root. Cursor loads `plugin.json` from the symlink target, and the plugins live under `plugins/<collection>/`:
 
@@ -218,6 +224,8 @@ agy plugin install ./skills/plugins/security
 agy plugin install ./skills/plugins/tooling
 agy plugin install ./skills/plugins/design
 ```
+
+> Not yet tried on a real client; written from the [Antigravity plugin docs](https://antigravity.google/docs/plugins).
 
 ### [Skills](https://skills.sh)
 

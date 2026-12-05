@@ -2,9 +2,11 @@ import { collections } from "@repo/validate-skills/catalog";
 
 // How to install the skills in each agent, in the order the site lists them.
 // The README's Installation section carries the same steps; change both
-// together. `verified` is true only for steps this repo has already tested on
-// the real client; the rest are written from the source's current docs and
-// still need a try before they ship.
+// together (channels.test.ts checks the commands match). `verified` is true
+// only for steps this repo has already tested on the real client; the rest are
+// written from the source's current docs and still need a try before they
+// ship. For OpenCode only the install was tested; loading with `@<skill>`
+// comes from its docs.
 
 export const channelIds = [
   "claude-app",
@@ -178,9 +180,13 @@ export function installSummary(id: ChannelId, target: InstallTarget): string {
   if (channels[id].scope === "skill") {
     return `Installs ${target.skill} on its own`;
   }
-  const size =
-    collections.find((collection) => collection.name === target.collection)
-      ?.skills.length ?? 0;
+  const found = collections.find(
+    (collection) => collection.name === target.collection,
+  );
+  if (!found) {
+    throw new Error(`Unknown collection: ${target.collection}`);
+  }
+  const size = found.skills.length;
   const name = capitalise(target.collection);
   if (size === 1) {
     return `Installs the ${name} collection — its one skill`;
