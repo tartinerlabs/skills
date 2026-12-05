@@ -1,3 +1,4 @@
+import { getVercelOidcToken } from "@vercel/oidc";
 import { cacheLife } from "next/cache";
 import {
   hasMore,
@@ -9,29 +10,41 @@ import {
 } from "@/lib/metrics";
 
 // The pages are prerendered from the skill files at build time, so the counts
-// load in the browser from here rather than re-rendering those pages. Both
-// sources are cached for an hour, so this route is too. A missing token or a
-// failed request gives no counts or no repository stats; a failure is cached
-// for minutes only, so one bad request doesn't hide the numbers for an hour.
+// load in the browser from here rather than re-rendering those pages. Install
+// counts move slowly, so they refresh daily; GitHub refreshes hourly so a new
+// release shows soon after it ships. A missing token or a failed request gives
+// no counts or no repository stats. A failure is retried after 15 minutes:
+// soon enough that one bad request doesn't hide the numbers for long, and
+// slow enough not to keep spending a rate limit that has run out.
 
 const source = "tartinerlabs/skills";
 const timeout = 5000;
+const failure = { stale: 300, revalidate: 900, expire: 3600 };
 
-// The request carries no credentials; when skills.sh refuses it, this returns
-// no counts and the site hides them.
+// skills.sh requires the Vercel OIDC token, which only a Vercel deployment (or
+// a local `vercel env pull`) has; anywhere else this returns no counts.
 async function getInstallCounts(): Promise<InstallCounts> {
   "use cache";
 
+  if (
+    process.env.VERCEL === undefined &&
+    process.env.VERCEL_OIDC_TOKEN === undefined
+  ) {
+    cacheLife("hours");
+    return {};
+  }
   try {
+    const token = await getVercelOidcToken();
     const counts: InstallCounts = {};
     // The repository lists a few dozen skills; the cap only guards the loop.
     for (let page = 0; page < 10; page++) {
       const url = `https://skills.sh/api/v1/skills?source=${source}&per_page=500&page=${page}`;
       const response = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}` },
         signal: AbortSignal.timeout(timeout),
       });
       if (!response.ok) {
-        cacheLife("minutes");
+        cacheLife(failure);
         return {};
       }
       const body: unknown = await response.json();
@@ -42,10 +55,10 @@ async function getInstallCounts(): Promise<InstallCounts> {
         break;
       }
     }
-    cacheLife("hours");
+    cacheLife("days");
     return counts;
   } catch {
-    cacheLife("minutes");
+    cacheLife(failure);
     return {};
   }
 }
@@ -86,13 +99,13 @@ async function getRepoStats(): Promise<RepoStats | null> {
         : null;
     const release = toRelease(releases);
     if (stars === null || release === null) {
-      cacheLife("minutes");
+      cacheLife(failure);
     } else {
       cacheLife("hours");
     }
     return stars === null && release === null ? null : { stars, release };
   } catch {
-    cacheLife("minutes");
+    cacheLife(failure);
     return null;
   }
 }

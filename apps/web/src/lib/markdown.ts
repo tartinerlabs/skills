@@ -1,4 +1,5 @@
 import { channelIds, channels } from "./channels";
+import { findLanding, type Landing } from "./landing";
 import { type Plugin, pluginsLead } from "./plugins";
 import { skillQuestions } from "./questions";
 import type { Skill } from "./skills";
@@ -26,7 +27,7 @@ const whenToUse = [
   "Use them to make code changes safer: scan for secrets and vulnerabilities, check dependencies before installing them, and pin GitHub Actions.",
   "Use them to keep a codebase tidy: refactoring, naming and file layout, tests, translations and project setup.",
   "Use them to prepare an App Store launch: featuring nominations and regional pricing.",
-  "Do not use them as a hosted service or an API: a skill is a Markdown file that runs inside the user's own agent, and nothing is sent to Tartiner Labs.",
+  "Do not expect the skills themselves to run as a hosted service: a skill is a Markdown file that runs inside the user's own agent, and nothing is sent to Tartiner Labs.",
 ];
 
 function howToUse(siteUrl: URL): string[] {
@@ -36,6 +37,7 @@ function howToUse(siteUrl: URL): string[] {
     // The example addresses stay bare, not in (url) form, so each Markdown
     // link in the lists below appears exactly once.
     `Any page answers in Markdown when the request has the header \`Accept: text/markdown\`; skill and plugin pages also have a Markdown version at their address plus \`.md\`, such as ${href("/skills/commit.md", siteUrl)} and ${href("/plugins/workflow.md", siteUrl)}.`,
+    `To read the list as data, call the read-only JSON API at ${href("/api/skills", siteUrl)}; ${href("/openapi.json", siteUrl)} describes it.`,
   ];
 }
 
@@ -50,6 +52,12 @@ function href(path: string, siteUrl: URL): string {
 export function skillMarkdown(skill: Skill, siteUrl: URL): string {
   const target = { collection: skill.collection, skill: skill.name };
   const sourceUrl = `https://github.com/${skill.source}/tree/main/plugins/${skill.collection}/skills/${skill.name}`;
+  const guides = [
+    findLanding("goal", skill.goal),
+    ...skill.audience.map((audience) => findLanding("audience", audience)),
+  ]
+    .filter((guide): guide is Landing => guide !== undefined)
+    .map((guide) => `[${guide.label}](${href(guide.path, siteUrl)})`);
   const lines = [
     `# ${skill.title} (${skill.command})`,
     "",
@@ -63,6 +71,7 @@ export function skillMarkdown(skill: Skill, siteUrl: URL): string {
     "- Price: free",
     `- Page: ${href(`/skills/${skill.name}`, siteUrl)}`,
     `- Source: ${sourceUrl}`,
+    ...(guides.length > 0 ? [`- Guides: ${guides.join(", ")}`] : []),
     "",
     "## How to install",
   ];
@@ -209,6 +218,12 @@ export function llmsTxt(
     }
   }
   lines.push(
+    "",
+    "## API",
+    "",
+    `- [OpenAPI description](${href("/openapi.json", siteUrl)}): the read-only JSON API, every endpoint a GET with no key`,
+    `- [All skills as JSON](${href("/api/skills", siteUrl)}): name, collection, description and links for each skill`,
+    `- [API catalog](${href("/.well-known/api-catalog", siteUrl)}): RFC 9727 linkset pointing to the OpenAPI description`,
     "",
     "## About",
     "",

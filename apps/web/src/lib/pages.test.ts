@@ -42,7 +42,16 @@ test("pages answer in Markdown when the request accepts it", async () => {
   ]);
 
   const headers = await nextConfig.headers?.();
+  // The public API and its descriptions allow any origin; pages don't.
+  const cors = [
+    { key: "Access-Control-Allow-Origin", value: "*" },
+    { key: "Access-Control-Allow-Methods", value: "GET, HEAD, OPTIONS" },
+    { key: "Access-Control-Allow-Headers", value: "Content-Type" },
+  ];
   assert.deepEqual(headers, [
     { source: "/:path*", headers: [{ key: "Vary", value: "Accept" }] },
+    { source: "/api/:path*", headers: cors },
+    { source: "/openapi.json", headers: cors },
+    { source: "/.well-known/api-catalog", headers: cors },
   ]);
 });
