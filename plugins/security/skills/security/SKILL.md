@@ -53,7 +53,7 @@ Follow [rules/insecure-dependencies.md](rules/insecure-dependencies.md). Detect 
 
 Scan the working tree with the project's scanner, and check [rules/hardcoded-secrets.md](rules/hardcoded-secrets.md) for what regexes miss — an `.env` absent from `.gitignore`, a connection string in a config file, a committed private key.
 
-Scan git history as part of every audit, following [rules/secret-scanning.md](rules/secret-scanning.md): a secret in history is already public to anyone with clone access. History scans can be slow — warn before starting, and if the user skips one, report it as skipped.
+Scan git history as part of every audit, following [rules/secret-scanning.md](rules/secret-scanning.md): a secret in history is already public to anyone with clone access. History scans can be slow, and this may run as a subagent that cannot stop to ask: run the scan unless the arguments or the request say to skip it, and report a skipped scan as skipped.
 
 ### Step 3: Pre-Commit Hardening
 

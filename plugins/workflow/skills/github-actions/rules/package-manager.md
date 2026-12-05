@@ -8,7 +8,7 @@ tags: package-manager, lockfile, install, scripts, npm, pnpm, yarn, bun, nub
 
 ### Detection
 
-Detect the package manager from the lockfile, in this order: `nub.lock`, `pnpm-lock.yaml`, `bun.lock`/`bun.lockb`, `yarn.lock`, `package-lock.json`. With no lockfile, ask.
+Detect the package manager from the lockfile, in this order: `nub.lock`, `pnpm-lock.yaml`, `bun.lock`/`bun.lockb`, `yarn.lock`, `package-lock.json`. With no lockfile and no `packageManager` field, do not guess: write no install step, and say in the report that the package manager could not be detected, so the caller can pass it as an argument.
 
 A `devEngines.packageManager` or `packageManager` field in `package.json` outranks any lockfile. Yarn still needs `packageManager`, the only field it reads; for pnpm, `references/pnpm.md` covers which field to write. Nub runs in compat-mode over another manager's lockfile, so `nub.lock` alongside `pnpm-lock.yaml` means nub — check the field before concluding from lockfiles alone.
 
