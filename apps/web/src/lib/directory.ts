@@ -50,6 +50,7 @@ export const featured = [
   "security",
   "apple-featuring",
   "visual-design",
+  "logo-design",
   "create-pr",
   "github-issues",
   "i18n",
