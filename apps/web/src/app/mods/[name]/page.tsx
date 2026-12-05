@@ -162,7 +162,11 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             </li>
             {mod.places.map((place) => (
               <li key={place} className="flex">
-                <Chip variant="primary" className="px-3.5 py-2">
+                <Chip
+                  variant="soft"
+                  color={place === "Terminal" ? "accent" : "success"}
+                  className="px-3.5 py-2"
+                >
                   {place}
                 </Chip>
               </li>

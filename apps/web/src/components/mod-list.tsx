@@ -89,7 +89,12 @@ export function ModList({ mods }: { mods: ModCard[] }) {
               </span>
               <span className="type-nav flex flex-wrap gap-1.5 pt-0.5 text-xs text-muted">
                 {mod.places.map((place) => (
-                  <Chip key={place} variant="primary" size="sm">
+                  <Chip
+                    key={place}
+                    variant="soft"
+                    color={place === "Terminal" ? "accent" : "success"}
+                    size="sm"
+                  >
                     {place}
                   </Chip>
                 ))}
