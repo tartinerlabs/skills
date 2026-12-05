@@ -54,10 +54,15 @@ test("sums up each rule in one sentence, from its Rule line or intro", () => {
     biome?.summary,
     "Linting + formatting replacement for ESLint and Prettier.",
   );
+  const format = commit?.rules.find((rule) => rule.name === "message-format");
+  assert.equal(
+    format?.summary,
+    "Write the subject in the family convention detection identified.",
+  );
   for (const skill of skills) {
     for (const rule of skill.rules) {
       assert.ok(rule.summary, `${skill.name}/${rule.name} has no summary`);
-      assert.doesNotMatch(rule.summary, /\*\*|`/);
+      assert.doesNotMatch(rule.summary, /\*\*|`|\.md\b|rules\//);
     }
   }
 });
@@ -69,9 +74,30 @@ test("reads the licence, a plain description and any sample output", () => {
   assert.equal(commit.license, "MIT");
   assert.match(commit.about, /^Creates clean commits/);
   assert.equal(commit.sampleOutput, null);
-  assert.ok(skills.every((skill) => !skill.about.startsWith("Use when")));
   const setup = skills.find((skill) => skill.name === "setup");
   assert.match(setup?.sampleOutput ?? "", /^## Setup Complete/);
+  // The skills whose pages show sample output; add to it, never drop one.
+  for (const name of ["deps", "setup"]) {
+    const skill = skills.find((s) => s.name === name);
+    assert.ok(skill?.sampleOutput, `${name} has no sample output`);
+  }
+});
+
+test("leads each page with what the skill does, not routing text", () => {
+  const skills = getSkills();
+  for (const skill of skills) {
+    assert.doesNotMatch(
+      skill.about,
+      /\b(Use when|Not for|Pair with)\b|\(use /,
+      skill.name,
+    );
+    assert.doesNotMatch(skill.about, /^Covers\b/, skill.name);
+  }
+  const pricing = skills.find((skill) => skill.name === "regional-pricing");
+  assert.ok(pricing);
+  assert.ok(pricing.about.startsWith(pricing.shortDescription));
+  const ux = skills.find((skill) => skill.name === "ux-psychology");
+  assert.match(ux?.about ?? "", /^Applies UX psychology/);
 });
 
 // buildFixture copies the shipped skills and the release manifest into a

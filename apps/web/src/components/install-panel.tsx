@@ -48,13 +48,18 @@ export function InstallPanel({
   }, [copied]);
 
   function copy() {
+    // Insecure origins and some webviews have no clipboard API at all.
+    if (navigator.clipboard === undefined) {
+      setCopied({ agent, ok: false });
+      return;
+    }
     navigator.clipboard.writeText(text).then(
       () => setCopied({ agent, ok: true }),
       () => setCopied({ agent, ok: false }),
     );
   }
 
-  let label = lines === 1 ? "Copy" : lines === 2 ? "Copy both" : "Copy all";
+  let label = channel.copyLabel;
   if (result !== null) {
     label = result.ok ? "Copied ✓" : "Couldn’t copy";
   }

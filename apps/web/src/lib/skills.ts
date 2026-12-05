@@ -32,8 +32,9 @@ export type Skill = {
   command: string;
   title: string;
   description: string;
-  // What the skill does, for its page: the description without its opening
-  // "Use when…" sentence, which is there for routing.
+  // What the skill does, for its page: the description without the sentences
+  // that route between skills, led by the short description when the rest
+  // doesn't say what the skill does.
   about: string;
   shortDescription: string;
   license: string;
@@ -93,10 +94,14 @@ function markdownFiles(dir: string): string[] {
 }
 
 // Markdown to the plain text a page shows: link text, no emphasis or code
-// marks.
+// marks, and a file a skill points to by its name ("rules/change-scope.md"
+// reads "change scope").
 function plainText(markdown: string): string {
   return markdown
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/`(?:[\w.-]+\/)*([\w-]+)\.md`/g, (_, name: string) =>
+      name.replaceAll("-", " "),
+    )
     .replace(/\*\*|`/g, "")
     .trim();
 }
@@ -127,11 +132,20 @@ function readRule(dir: string, file: string): SkillRule {
   };
 }
 
-function readAbout(description: string, fallback: string): string {
-  const rest = description.startsWith("Use when")
-    ? description.slice(firstSentence(description).length)
-    : description;
-  return plainText(rest) || fallback;
+// The description's sentences, minus the ones that route between skills
+// ("Use when…", "Not for…", "Pair with…"), which are there for agents. When
+// what's left doesn't open with what the skill does, the short description
+// leads, followed by any "Covers…" scope line.
+function readAbout(description: string, shortDescription: string): string {
+  const sentences = description
+    .split(/(?<=[.!?])\s+(?=[A-Z(“"])/)
+    .filter((sentence) => !/^(Use when|Not for|Pair with)\b/.test(sentence));
+  const [first] = sentences;
+  if (first !== undefined && /^(?!Covers\b)[A-Z][a-z]+s\b/.test(first)) {
+    return plainText(sentences.join(" "));
+  }
+  const scope = sentences.filter((sentence) => sentence.startsWith("Covers "));
+  return plainText([shortDescription, ...scope].join(" "));
 }
 
 // The first code block under an "Output" heading, when nothing else comes

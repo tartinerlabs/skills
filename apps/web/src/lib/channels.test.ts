@@ -103,6 +103,21 @@ test("copies the install codes, not the ones that use the skill", () => {
   }
 });
 
+test("labels the copy button with what it copies", () => {
+  const commit = { collection: "workflow", skill: "commit" };
+  for (const id of channelIds) {
+    const lines = installText(id, commit).split("\n").length;
+    const label = channels[id].copyLabel;
+    assert.match(label, /^Copy /, id);
+    assert.equal(/\bboth\b/.test(label), lines === 2, id);
+    assert.equal(
+      /\bcommands?\b/.test(label),
+      id !== "claude-app" && id !== "cursor",
+      id,
+    );
+  }
+});
+
 test("marks only the channels tried on a real client as verified", () => {
   const verified = channelIds.filter((id) => channels[id].verified);
   assert.deepEqual(verified, ["claude-code", "opencode", "skills-sh"]);

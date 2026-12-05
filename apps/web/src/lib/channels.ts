@@ -43,6 +43,8 @@ export type Channel = {
   scope: ChannelScope;
   verified: boolean;
   source: string;
+  // The copy button's label: says what it puts on the clipboard.
+  copyLabel: string;
   steps: (target: InstallTarget) => InstallStep[];
 };
 
@@ -55,6 +57,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: false,
     source: "https://claude.com/docs/cowork/guide/plugins",
+    copyLabel: "Copy marketplace address",
     steps: ({ collection }) => [
       { text: "In the Claude desktop app, open Customize, then Plugins." },
       { text: "Select Add marketplace and enter this:", code: repo },
@@ -69,6 +72,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: true,
     source: "https://code.claude.com/docs/en/discover-plugins",
+    copyLabel: "Copy both commands",
     steps: ({ collection, skill }) => [
       {
         text: "Add the Tartiner Labs marketplace:",
@@ -90,6 +94,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: false,
     source: "https://developers.openai.com/codex/plugins/build",
+    copyLabel: "Copy both commands",
     steps: ({ collection }) => [
       {
         text: "Add the Tartiner Labs marketplace:",
@@ -107,6 +112,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: false,
     source: "https://cursor.com/docs/plugins",
+    copyLabel: "Copy repository link",
     steps: ({ collection }) => [
       {
         text: "In Cursor, open Customize and choose From GitHub Repository, then paste this:",
@@ -122,6 +128,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: true,
     source: "https://opencode.ai/v2/docs/plugins/",
+    copyLabel: "Copy command",
     steps: ({ collection, skill }) => [
       {
         text: `Install the ${collection} collection (needs OpenCode v2):`,
@@ -139,6 +146,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "collection",
     verified: false,
     source: "https://antigravity.google/docs/plugins",
+    copyLabel: "Copy both commands",
     steps: ({ collection }) => [
       {
         text: "Download the repository:",
@@ -156,6 +164,7 @@ export const channels: Record<ChannelId, Channel> = {
     scope: "skill",
     verified: true,
     source: "https://skills.sh/docs/cli",
+    copyLabel: "Copy command",
     steps: ({ skill }) => [
       {
         text: "Install the skill for Claude Code. Swap claude-code for the agents you use, for example -a cursor -a codex:",

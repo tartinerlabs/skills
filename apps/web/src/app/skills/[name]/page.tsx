@@ -1,4 +1,5 @@
 import { collections } from "@repo/validate-skills/catalog";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InstallPanel } from "@/components/install-panel";
@@ -12,6 +13,23 @@ export function generateStaticParams() {
   return collections.flatMap((collection) =>
     collection.skills.map((name) => ({ name })),
   );
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/skills/[name]">): Promise<Metadata> {
+  const { name } = await params;
+  if (!collections.some((collection) => collection.skills.includes(name))) {
+    return {};
+  }
+  const skill = getSkills().find((s) => s.name === name);
+  if (skill === undefined) {
+    return {};
+  }
+  return {
+    title: `${skill.title} · ${skill.command} · Tartiner Labs skills`,
+    description: skill.about,
+  };
 }
 
 function pad(n: number): string {
