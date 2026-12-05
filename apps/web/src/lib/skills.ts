@@ -1,5 +1,6 @@
 import "server-only";
 
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -37,6 +38,9 @@ export type Skill = {
   version: string;
   source: string;
   author: string;
+  // When the skill's SKILL.md first landed (ISO date), or null when git
+  // history isn't there to say.
+  added: string | null;
 };
 
 const source = "tartinerlabs/skills";
@@ -123,6 +127,22 @@ function readVersion(root: string): string {
   return required(text(manifest, "."), "version", ".release-please-manifest");
 }
 
+// The commit date that first added the file, following renames. A shallow
+// clone's boundary commit reads as adding every file, which only makes skills
+// tie; no git at all gives null.
+function firstAdded(root: string, file: string): string | null {
+  try {
+    const dates = execFileSync(
+      "git",
+      ["log", "--diff-filter=A", "--follow", "--format=%cI", "--", file],
+      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    ).trim();
+    return dates === "" ? null : (dates.split("\n").at(-1) ?? null);
+  } catch {
+    return null;
+  }
+}
+
 export function getSkills(root: string = repoRoot): Skill[] {
   const version = readVersion(root);
 
@@ -158,6 +178,7 @@ export function getSkills(root: string = repoRoot): Skill[] {
         version,
         source,
         author,
+        added: firstAdded(root, join(dir, "SKILL.md")),
       };
     }),
   );

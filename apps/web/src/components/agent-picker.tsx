@@ -1,0 +1,100 @@
+"use client";
+
+import { ToggleButton, ToggleButtonGroup } from "@heroui/react";
+import { useSyncExternalStore } from "react";
+import { type ChannelId, channelIds, channels } from "@/lib/channels";
+
+// The agent a visitor installs for, shared by every page and remembered across
+// visits. The Claude app comes first: it needs no terminal.
+const AGENT_STORAGE_KEY = "skills-agent";
+const AGENT_CHANGE_EVENT = "skills-agent-change";
+const defaultAgent: ChannelId = "claude-app";
+
+// Keeps the choice for this page when storage is unavailable.
+let pageAgent: ChannelId | null = null;
+
+function isChannelId(value: unknown): value is ChannelId {
+  return channelIds.some((id) => id === value);
+}
+
+function readAgent(): ChannelId {
+  try {
+    const saved = localStorage.getItem(AGENT_STORAGE_KEY);
+    if (isChannelId(saved)) {
+      return saved;
+    }
+  } catch {
+    // Storage is unavailable: fall back to the choice made on this page.
+  }
+  return pageAgent ?? defaultAgent;
+}
+
+// "storage" carries changes from other tabs; the custom event, this one.
+function subscribe(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(AGENT_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(AGENT_CHANGE_EVENT, onChange);
+  };
+}
+
+function getServerSnapshot(): ChannelId {
+  return defaultAgent;
+}
+
+export function useAgent(): [ChannelId, (agent: ChannelId) => void] {
+  const agent = useSyncExternalStore(subscribe, readAgent, getServerSnapshot);
+
+  function setAgent(next: ChannelId) {
+    pageAgent = next;
+    try {
+      localStorage.setItem(AGENT_STORAGE_KEY, next);
+    } catch {
+      // Storage is unavailable: the choice lasts for this page only.
+    }
+    window.dispatchEvent(new Event(AGENT_CHANGE_EVENT));
+  }
+
+  return [agent, setAgent];
+}
+
+// What installing through an agent means, said plainly.
+export function agentNote(agent: ChannelId): string {
+  const scope =
+    channels[agent].scope === "skill"
+      ? "installs one skill at a time"
+      : "installs a collection at a time";
+  return agent === "claude-app" ? `no terminal needed, ${scope}` : scope;
+}
+
+type AgentPickerProps = {
+  value: ChannelId;
+  onChange: (agent: ChannelId) => void;
+};
+
+// One choice from the list: arrow keys move between agents.
+export function AgentPicker({ value, onChange }: AgentPickerProps) {
+  return (
+    <ToggleButtonGroup
+      aria-label="The app you install skills in"
+      selectionMode="single"
+      disallowEmptySelection
+      isDetached
+      selectedKeys={[value]}
+      onSelectionChange={(keys) => {
+        const [next] = keys;
+        if (isChannelId(next)) {
+          onChange(next);
+        }
+      }}
+      className="flex-wrap justify-start rounded-[26px] bg-surface p-[5px] shadow-field"
+    >
+      {channelIds.map((id) => (
+        <ToggleButton key={id} id={id} className="choice h-[42px] md:h-[42px]">
+          {channels[id].label}
+        </ToggleButton>
+      ))}
+    </ToggleButtonGroup>
+  );
+}

@@ -106,3 +106,11 @@ test("throws on a missing title", (t) => {
     /security: SKILL.md has no `metadata.title`/,
   );
 });
+
+test("dates each skill from git history, and gives null without it", (t) => {
+  for (const skill of getSkills()) {
+    assert.match(skill.added ?? "", /^\d{4}-\d{2}-\d{2}T/, skill.name);
+  }
+  const root = buildFixture(t);
+  assert.ok(getSkills(root).every((skill) => skill.added === null));
+});

@@ -1,0 +1,230 @@
+import {
+  type Audience,
+  audiences,
+  type Goal,
+  goals,
+} from "@repo/validate-skills/catalog";
+import type { Skill } from "./skills";
+
+// What the home page lists, filters and sorts. Plain data, so the page builds
+// it on the server and the interactive list runs on the client.
+
+export type DirectoryItem = {
+  name: string;
+  title: string;
+  description: string;
+  command: string;
+  goal: Goal;
+  audience: Audience[];
+  // Lower-cased text that search matches against.
+  search: string;
+  added: string | null;
+  // Install counts arrive with the metrics work; until then every skill has
+  // none, and "Most installed" falls back to the featured order.
+  installs: number | null;
+};
+
+export const goalLabels: Record<Goal, string> = {
+  "review-a-design": "Review a design",
+  "launch-an-app": "Launch an app",
+  "ship-code-safely": "Ship code safely",
+  "keep-code-tidy": "Keep code tidy",
+};
+
+export const audienceLabels: Record<Audience, string> = {
+  developers: "Developers",
+  designers: "Designers",
+  founders: "Founders & indie makers",
+  "product-managers": "Product managers",
+  "team-leads": "Team leads",
+};
+
+// The Featured order, picked by hand so designers, founders, product managers
+// and team leads find something for them near the top, not only developers.
+export const featured = [
+  "ux-psychology",
+  "commit",
+  "accessibility",
+  "security",
+  "apple-featuring",
+  "visual-design",
+  "create-pr",
+  "github-issues",
+  "i18n",
+  "testing",
+  "regional-pricing",
+  "deps",
+  "refactor",
+  "setup",
+  "update-project",
+  "github-actions",
+  "create-branch",
+  "clean-branches",
+  "project-structure",
+  "naming-format",
+];
+
+export const sorts = ["featured", "installs", "newest", "a-z"] as const;
+
+export type Sort = (typeof sorts)[number];
+
+export const sortLabels: Record<Sort, string> = {
+  featured: "Featured",
+  installs: "Most installed",
+  newest: "Newest",
+  "a-z": "A–Z",
+};
+
+// Counts below this are too small to help anyone choose, so rows hide them.
+export const minInstallsShown = 50;
+
+export type Filters = {
+  query: string;
+  goal: Goal | null;
+  audience: Audience[];
+};
+
+export function toDirectoryItem(skill: Skill): DirectoryItem {
+  const search = [
+    skill.name,
+    skill.title,
+    skill.shortDescription,
+    skill.description,
+    skill.command,
+    goalLabels[skill.goal],
+    ...skill.audience.map((audience) => audienceLabels[audience]),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return {
+    name: skill.name,
+    title: skill.title,
+    description: skill.shortDescription,
+    command: skill.command,
+    goal: skill.goal,
+    audience: skill.audience,
+    search,
+    added: skill.added,
+    installs: null,
+  };
+}
+
+// Small words people type in a request ("review my checkout") that would
+// otherwise rule out every skill.
+const stopWords = new Set([
+  "a",
+  "an",
+  "and",
+  "can",
+  "do",
+  "for",
+  "help",
+  "how",
+  "i",
+  "in",
+  "is",
+  "it",
+  "me",
+  "my",
+  "of",
+  "on",
+  "our",
+  "please",
+  "the",
+  "this",
+  "to",
+  "we",
+  "with",
+  "your",
+]);
+
+function matchesQuery(item: DirectoryItem, query: string): boolean {
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((term) => term !== "" && !stopWords.has(term))
+    .every((term) => item.search.includes(term));
+}
+
+function matchesGoal(item: DirectoryItem, goal: Goal | null): boolean {
+  return goal === null || item.goal === goal;
+}
+
+// Picking several audiences shows skills for any of them.
+function matchesAudience(item: DirectoryItem, audience: Audience[]): boolean {
+  return (
+    audience.length === 0 || item.audience.some((a) => audience.includes(a))
+  );
+}
+
+export function filterItems(
+  items: DirectoryItem[],
+  filters: Filters,
+): DirectoryItem[] {
+  return items.filter(
+    (item) =>
+      matchesQuery(item, filters.query) &&
+      matchesGoal(item, filters.goal) &&
+      matchesAudience(item, filters.audience),
+  );
+}
+
+// Each option's count is how many skills picking it would show, given the
+// search and the other filter.
+export function goalCounts(
+  items: DirectoryItem[],
+  filters: Filters,
+): Record<Goal, number> {
+  const matching = filterItems(items, { ...filters, goal: null });
+  return Object.fromEntries(
+    goals.map((goal) => [
+      goal,
+      matching.filter((item) => item.goal === goal).length,
+    ]),
+  ) as Record<Goal, number>;
+}
+
+export function audienceCounts(
+  items: DirectoryItem[],
+  filters: Filters,
+): Record<Audience, number> {
+  const matching = filterItems(items, { ...filters, audience: [] });
+  return Object.fromEntries(
+    audiences.map((audience) => [
+      audience,
+      matching.filter((item) => item.audience.includes(audience)).length,
+    ]),
+  ) as Record<Audience, number>;
+}
+
+function featuredRank(name: string): number {
+  const rank = featured.indexOf(name);
+  return rank < 0 ? featured.length : rank;
+}
+
+function time(date: string | null): number {
+  return date === null ? 0 : Date.parse(date);
+}
+
+// Ties, including skills with no installs or date yet, keep the featured order.
+export function sortItems(items: DirectoryItem[], sort: Sort): DirectoryItem[] {
+  const byFeatured = (a: DirectoryItem, b: DirectoryItem) =>
+    featuredRank(a.name) - featuredRank(b.name);
+  const compare: Record<Sort, typeof byFeatured> = {
+    featured: byFeatured,
+    installs: (a, b) =>
+      (b.installs ?? 0) - (a.installs ?? 0) || byFeatured(a, b),
+    newest: (a, b) => time(b.added) - time(a.added) || byFeatured(a, b),
+    "a-z": (a, b) => a.title.localeCompare(b.title, "en"),
+  };
+  return [...items].sort(compare[sort]);
+}
+
+// "Designers, founders & indie makers": one phrase for a row.
+export function audienceText(audience: Audience[]): string {
+  return audience
+    .map((a, index) =>
+      index === 0 ? audienceLabels[a] : audienceLabels[a].toLowerCase(),
+    )
+    .join(", ");
+}

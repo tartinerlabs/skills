@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test --conditions=react-server src/lib/skills.test.ts src/lib/channels.test.ts"
+    "test": "node --test --conditions=react-server src/lib/skills.test.ts src/lib/channels.test.ts src/lib/directory.test.ts"
   },
   "dependencies": {
     "@heroui/react": "3.2.8",
