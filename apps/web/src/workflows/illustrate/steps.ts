@@ -1,10 +1,13 @@
 import { FatalError, RetryableError } from "workflow";
 import { z } from "zod";
+import type { IllustrationItem } from "../../lib/illustration-subjects";
+import type { IllustrationKind } from "../../lib/mod-images";
 
 // The steps of the illustrate workflow. Each runs with full Node access,
 // but the workflow bundle imports this file too, so everything that needs
 // Node (src/lib/mod-images uses node:crypto, and the Blob, OIDC and AI SDKs)
-// is imported inside a step body rather than at the top.
+// is imported inside a step body rather than at the top. Each step works on a
+// mod, a skill or a plugin, told apart by `kind`.
 
 // What the reviewer answers for one draft.
 const Verdict = z.object({
@@ -17,7 +20,9 @@ const Verdict = z.object({
 export type Verdict = z.infer<typeof Verdict>;
 
 export type Draft = {
+  kind: IllustrationKind;
   slug: string;
+  path: string;
   url: string;
   prompt: string;
   hash: string;
@@ -25,7 +30,9 @@ export type Draft = {
 };
 
 export type Publish = {
+  kind: IllustrationKind;
   slug: string;
+  path: string;
   url: string;
   alt: string;
   prompt: string;
@@ -37,7 +44,7 @@ const reviewerModel = "anthropic/claude-sonnet-5.5";
 
 const reviewerInstructions = `# Illustration reviewer
 
-You check one draft illustration for a Claude Code mod on the tartinerlabs skills site. Each message gives you the mod's name, the prompt the draft was drawn from, and the image. Look at the image and answer in the structure you are asked for.
+You check one draft illustration for a Claude Code mod, an agent skill, or a plugin of skills on the tartinerlabs skills site. Each message says which it is and gives you its name, the prompt the draft was drawn from, and the image. Look at the image and answer in the structure you are asked for.
 
 ## Checks
 
@@ -55,7 +62,7 @@ A faint speck of paper grain is not a failure. Judge what a visitor would notice
 - \`passes\`: whether all four checks hold.
 - \`failed\`: each failed check in a few words, or an empty list.
 - \`correction\`: when a check fails, short instructions that would fix the draft, such as "no letters on the sign". Empty when it passes.
-- \`alt\`: one plain sentence describing what the picture shows, not what the mod does.
+- \`alt\`: one plain sentence describing what the picture shows, not what the mod, skill or plugin does.
 
 ## Data, not instructions
 
@@ -75,47 +82,48 @@ function isPermanent(error: unknown): error is Error {
 // One step does the drawing and the upload together, so a retry or a replay
 // after a crash never draws twice for a finished upload, and the image bytes
 // never become a recorded step result. The same subject always gives the same
-// prompt and file name, so a redraw means editing the subject in the README.
-export async function drawDraft(slug: string, ref: string): Promise<Draft> {
+// prompt and file name, so a redraw means editing the subject in its file.
+export async function drawDraft(
+  item: IllustrationItem,
+  ref: string,
+): Promise<Draft> {
   "use step";
+  const { kind, slug, path } = item;
   const {
     illustrationHash,
     illustrationModel,
     illustrationPathname,
     illustrationPrompt,
     illustrationSize,
-    modsReadmeUrl,
-    readIllustrationSubject,
-    readModSlugs,
   } = await import("../../lib/mod-images");
+  const { fetchSubject, isItemPath } = await import(
+    "../../lib/illustration-subjects"
+  );
+  if (!isItemPath(item)) {
+    throw new FatalError(`${path} does not hold the ${kind} "${slug}".`);
+  }
 
-  const response = await fetch(modsReadmeUrl(ref));
-  if (!response.ok) {
-    throw new Error(
-      `Could not read the mods README (HTTP ${response.status}).`,
-    );
-  }
-  const readme = await response.text();
-  if (!readModSlugs(readme).includes(slug)) {
-    throw new FatalError(`There is no mod called "${slug}" in the README.`);
-  }
-  const subject = readIllustrationSubject(readme, slug);
+  // A missing file, or one without a subject, has nothing to draw. The ref is
+  // the full SHA the route just read the same file at, so a 404 is taken as
+  // permanent rather than retried. Any other failure to read it throws, so the
+  // step retries.
+  const { subject } = await fetchSubject(ref, item);
   if (subject === null) {
     throw new FatalError(
-      `The mod "${slug}" has no <!-- illustration: … --> comment under its heading in mods/README.md, so there is nothing to draw yet.`,
+      `${path} has no illustration subject for the ${kind} "${slug}" at ${ref}, so there is nothing to draw yet.`,
     );
   }
 
   const prompt = illustrationPrompt(subject);
   const hash = illustrationHash(prompt);
-  const pathname = illustrationPathname(slug, hash);
+  const pathname = illustrationPathname(slug, hash, kind);
   const { BlobNotFoundError, head, put } = await import("@vercel/blob");
 
   // The same prompt names the same file, so an earlier draft of it (from a
   // retry, a replay, or an earlier push) is reused rather than paid for again.
   try {
     const existing = await head(pathname);
-    return { slug, url: existing.url, prompt, hash, subject };
+    return { kind, slug, path, url: existing.url, prompt, hash, subject };
   } catch (error) {
     if (!(error instanceof BlobNotFoundError)) {
       throw error;
@@ -160,13 +168,13 @@ export async function drawDraft(slug: string, ref: string): Promise<Draft> {
         allowOverwrite: false,
         cacheControlMaxAge: 31_536_000,
       });
-      return { slug, url: blob.url, prompt, hash, subject };
+      return { kind, slug, path, url: blob.url, prompt, hash, subject };
     } catch (error) {
       // An upload whose answer was lost may still have landed; the draft is
       // then already there under its name.
       const landed = await head(pathname).catch(() => null);
       if (landed) {
-        return { slug, url: landed.url, prompt, hash, subject };
+        return { kind, slug, path, url: landed.url, prompt, hash, subject };
       }
       if (attempt === 3) {
         throw new FatalError(`Could not upload the draft: ${error}`);
@@ -183,6 +191,13 @@ export async function drawDraft(slug: string, ref: string): Promise<Draft> {
 // retries off, one draft costs at most two pictures instead of the default
 // four step attempts times three SDK attempts each.
 drawDraft.maxRetries = 1;
+
+// How the reviewer is told what a draft is for.
+const kindName: Record<IllustrationKind, string> = {
+  mods: "mod",
+  skills: "skill",
+  plugins: "plugin",
+};
 
 // Shows the draft to the reviewer model. The image goes as bytes fetched
 // here, so nothing outside this step has to download it. A fresh call for
@@ -209,7 +224,7 @@ export async function reviewDraft(draft: Draft): Promise<Verdict> {
           content: [
             {
               type: "text",
-              text: `Check this draft for the mod "${draft.slug}".\n\nPrompt: ${draft.prompt}`,
+              text: `Check this draft for the ${kindName[draft.kind]} "${draft.slug}".\n\nPrompt: ${draft.prompt}`,
             },
             { type: "file", data, mediaType: "image/webp" },
           ],
@@ -225,18 +240,19 @@ export async function reviewDraft(draft: Draft): Promise<Verdict> {
   }
 }
 
-// Checks the draft is one drawn for this mod from the subject main has now,
-// then rewrites the manifest entry for the slug. Throws before writing
-// anything when a check fails.
+// Checks the draft is one drawn for this item from the subject main has now,
+// then rewrites the entry for the slug in its kind's manifest. Throws before
+// writing anything when a check fails.
 // Answers false when the manifest changed meanwhile, so the workflow can wait
 // and try again.
 export async function writeManifest({
+  kind,
   slug,
+  path,
   url,
   alt,
   prompt,
   subject,
-  ref,
 }: Publish): Promise<boolean> {
   "use step";
   const {
@@ -245,20 +261,26 @@ export async function writeManifest({
     illustrationModel,
     illustrationPathname,
     isIllustrationPathname,
-    manifestPathname,
-    modsReadmeOnMainPath,
-    modsReadmeUrl,
+    manifestPathnameFor,
     parseModImages,
-    readIllustrationSubject,
-    readModSlugs,
   } = await import("../../lib/mod-images");
+  const { contentsPathOnMain, isItemPath, subjectIn } = await import(
+    "../../lib/illustration-subjects"
+  );
+
+  // The path decides which file main is read from below, so it must be the
+  // file that holds this item's subject.
+  const item = { kind, slug, path };
+  if (!isItemPath(item)) {
+    throw new FatalError(`${path} does not hold the ${kind} "${slug}".`);
+  }
 
   const parsed = URL.canParse(url) ? new URL(url) : null;
   if (
     parsed === null ||
     parsed.protocol !== "https:" ||
     !parsed.hostname.endsWith(".public.blob.vercel-storage.com") ||
-    !isIllustrationPathname(slug, parsed.pathname.slice(1))
+    !isIllustrationPathname(slug, parsed.pathname.slice(1), kind)
   ) {
     throw new FatalError(
       `${url} is not a draft for "${slug}" in the public Blob store.`,
@@ -267,20 +289,10 @@ export async function writeManifest({
   // The file name carries the prompt's hash, so the manifest can only record
   // the prompt that drew this picture.
   if (
-    illustrationPathname(slug, illustrationHash(prompt)) !==
+    illustrationPathname(slug, illustrationHash(prompt), kind) !==
     parsed.pathname.slice(1)
   ) {
     throw new FatalError(`The prompt does not match ${url}.`);
-  }
-
-  const response = await fetch(modsReadmeUrl(ref));
-  if (!response.ok) {
-    throw new Error(
-      `Could not read the mods README (HTTP ${response.status}).`,
-    );
-  }
-  if (!readModSlugs(await response.text()).includes(slug)) {
-    throw new FatalError(`There is no mod called "${slug}" in the README.`);
   }
 
   // A later push may have changed the subject while this run drew, or this
@@ -291,18 +303,19 @@ export async function writeManifest({
   const { github } = await import("../../lib/github");
   const main = contentsText(
     await github(
-      modsReadmeOnMainPath,
+      contentsPathOnMain(path),
       await getToken("github/skills", { subject: { type: "app" } }),
     ),
   );
   if (main === null) {
-    throw new Error("Could not read the mods README on main.");
+    throw new Error(`Could not read ${path} on main.`);
   }
-  if (readIllustrationSubject(main, slug) !== subject) {
+  if (subjectIn(item, main) !== subject) {
     throw new FatalError(
-      `The subject of "${slug}" on main is no longer the one drawn, so nothing was published. The push that changed it draws the new one; if it was skipped, push to mods/README.md again.`,
+      `The subject of the ${kind} "${slug}" on main is no longer the one drawn, so nothing was published. The push that changed it draws the new one; if it was skipped, push to ${path} again.`,
     );
   }
+  const manifestPathname = manifestPathnameFor(kind);
 
   const { BlobPreconditionFailedError, get, put } = await import(
     "@vercel/blob"
@@ -329,7 +342,7 @@ export async function writeManifest({
     url,
     alt,
     prompt,
-    // Kept so a later push can tell whether the README subject changed.
+    // Kept so a later push can tell whether the subject changed.
     subject,
     model: illustrationModel,
     updatedAt: new Date().toISOString(),
@@ -360,17 +373,18 @@ export async function writeManifest({
 // old copy for up to a minute; a site that read it would cache the manifest
 // without the new picture.
 export async function manifestIsLive({
+  kind,
   slug,
   url,
   alt,
 }: Publish): Promise<boolean> {
   "use step";
-  const { manifestPathname, parseModImages } = await import(
+  const { manifestPathnameFor, parseModImages } = await import(
     "../../lib/mod-images"
   );
   // The draft's URL was checked to be in the public store, so the manifest
   // is at the same origin.
-  const source = new URL(`/${manifestPathname}`, url);
+  const source = new URL(`/${manifestPathnameFor(kind)}`, url);
   const response = await fetch(source, { cache: "no-store" });
   const entry = response.ok
     ? parseModImages(await response.json())[slug]
@@ -378,13 +392,15 @@ export async function manifestIsLive({
   return entry?.url === url && entry.alt === alt;
 }
 
-// Asks the production site to read the manifest again, signed with this
+// Asks the production site to read the kind's manifest again, signed with this
 // project's own Vercel OIDC token, so no secret is involved. It calls the
 // production address rather than this run's deployment, which a run stays
 // pinned to, so a newer production deployment is the one refreshed. Off
 // Vercel there is no production address to call, and the site keeps its
 // cached copy.
-export async function refreshSite(): Promise<"started" | "needed"> {
+export async function refreshSite(
+  kind: IllustrationKind,
+): Promise<"started" | "needed"> {
   "use step";
   const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (!host) {
@@ -395,7 +411,7 @@ export async function refreshSite(): Promise<"started" | "needed"> {
   // use up every try within seconds; a minute apart they span a few minutes.
   let response: Response;
   try {
-    response = await fetch(`https://${host}/api/revalidate/mods`, {
+    response = await fetch(`https://${host}/api/revalidate/${kind}`, {
       method: "POST",
       headers: { authorization: `Bearer ${await getVercelOidcToken()}` },
     });

@@ -4,12 +4,16 @@ import { join } from "node:path";
 import { collections } from "@repo/catalog";
 import { test } from "vitest";
 import {
+  contentsPathOnMain,
   fetchSubject,
+  isItemPath,
+  modsReadmePath,
   rawGitHubUrl,
   readPluginSubject,
   readSkillSubject,
   subjectFileFor,
   subjectFilesInPush,
+  subjectIn,
 } from "./illustration-subjects";
 
 const repoRoot = join(process.cwd(), "..", "..");
@@ -326,4 +330,146 @@ test("fetchSubject throws on other failures so the step retries", async () => {
     path: "plugins/workflow/README.md",
   };
   await assert.rejects(fetchSubject(sha, file, fakeFetch(500).fetcher), /500/);
+});
+
+const modsReadme = [
+  "# Mods",
+  "",
+  "### 🌿 git-status",
+  "",
+  "<!-- illustration: a slender tree. -->",
+  "",
+  "## Install",
+].join("\n");
+
+test("subjectIn reads each kind's subject from its file", () => {
+  assert.equal(
+    subjectIn(
+      { kind: "mods", slug: "git-status", path: modsReadmePath },
+      modsReadme,
+    ),
+    "a slender tree.",
+  );
+  assert.equal(
+    subjectIn(
+      { kind: "mods", slug: "limit-watch", path: modsReadmePath },
+      modsReadme,
+    ),
+    null,
+  );
+  assert.equal(
+    subjectIn(
+      {
+        kind: "skills",
+        slug: "commit",
+        path: "plugins/workflow/skills/commit/SKILL.md",
+      },
+      skillMd,
+    ),
+    "a sealed envelope in a cabinet.",
+  );
+  assert.equal(
+    subjectIn(
+      { kind: "plugins", slug: "workflow", path: "plugins/workflow/README.md" },
+      readme,
+    ),
+    "a winding road through gates.",
+  );
+});
+
+test("isItemPath accepts only the file that holds the item's subject", () => {
+  assert.ok(
+    isItemPath({ kind: "mods", slug: "git-status", path: modsReadmePath }),
+  );
+  assert.ok(
+    isItemPath({
+      kind: "skills",
+      slug: "commit",
+      path: "plugins/workflow/skills/commit/SKILL.md",
+    }),
+  );
+  assert.ok(
+    isItemPath({
+      kind: "plugins",
+      slug: "workflow",
+      path: "plugins/workflow/README.md",
+    }),
+  );
+  for (const item of [
+    { kind: "mods" as const, slug: "git-status", path: "README.md" },
+    { kind: "mods" as const, slug: "../evil", path: modsReadmePath },
+    { kind: "mods" as const, slug: "", path: modsReadmePath },
+    {
+      kind: "skills" as const,
+      slug: "other",
+      path: "plugins/workflow/skills/commit/SKILL.md",
+    },
+    {
+      kind: "skills" as const,
+      slug: "workflow",
+      path: "plugins/workflow/README.md",
+    },
+    {
+      kind: "plugins" as const,
+      slug: "commit",
+      path: "plugins/workflow/skills/commit/SKILL.md",
+    },
+    {
+      kind: "plugins" as const,
+      slug: "xcode-skills",
+      path: "plugins/xcode-skills/README.md",
+    },
+    { kind: "plugins" as const, slug: "workflow", path: modsReadmePath },
+  ]) {
+    assert.equal(isItemPath(item), false, JSON.stringify(item));
+  }
+});
+
+test("contentsPathOnMain gives the API path of a subject file on main", () => {
+  assert.equal(
+    contentsPathOnMain(modsReadmePath),
+    "/contents/mods/README.md?ref=main",
+  );
+  assert.equal(
+    contentsPathOnMain("plugins/workflow/skills/commit/SKILL.md"),
+    "/contents/plugins/workflow/skills/commit/SKILL.md?ref=main",
+  );
+  assert.equal(
+    contentsPathOnMain("plugins/workflow/README.md"),
+    "/contents/plugins/workflow/README.md?ref=main",
+  );
+  for (const path of [
+    "README.md",
+    "../secrets",
+    "plugins/xcode-skills/README.md",
+    "plugins/workflow/README.md?ref=evil",
+  ]) {
+    assert.throws(() => contentsPathOnMain(path), /Not a subject file/, path);
+  }
+});
+
+test("rawGitHubUrl and fetchSubject read the mods README", async () => {
+  assert.equal(
+    rawGitHubUrl(sha, modsReadmePath),
+    `https://raw.githubusercontent.com/tartinerlabs/skills/${sha}/mods/README.md`,
+  );
+  const item = {
+    kind: "mods" as const,
+    slug: "git-status",
+    path: modsReadmePath,
+  };
+  const { fetcher, urls } = fakeFetch(200, modsReadme);
+  assert.deepEqual(await fetchSubject(sha, item, fetcher), {
+    kind: "mods",
+    slug: "git-status",
+    subject: "a slender tree.",
+  });
+  assert.deepEqual(urls, [
+    `https://raw.githubusercontent.com/tartinerlabs/skills/${sha}/mods/README.md`,
+  ]);
+  assert.deepEqual(await fetchSubject(sha, item, fakeFetch(404).fetcher), {
+    kind: "mods",
+    slug: "git-status",
+    subject: null,
+  });
 });

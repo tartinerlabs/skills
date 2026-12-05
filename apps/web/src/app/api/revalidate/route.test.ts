@@ -78,18 +78,79 @@ function readme(...slugs: string[]): string {
     .join("\n");
 }
 
-// Answers the README at the pushed commit with `atPush`, and on main, through
-// the GitHub contents API, with `onMain`.
-function readmes(atPush: string, onMain = atPush) {
+// Answers each repo file at the pushed commit from `atPush`, and on main,
+// through the GitHub contents API, from `onMain`. A file not listed is 404.
+function serve(
+  atPush: Record<string, string>,
+  onMain: Record<string, string> = atPush,
+) {
   fetch.mockImplementation(async (input: string | URL) => {
-    if (String(input).startsWith("https://api.github.com/")) {
-      return Response.json({
-        encoding: "base64",
-        content: Buffer.from(onMain).toString("base64"),
-      });
+    const url = String(input);
+    const api =
+      /^https:\/\/api\.github\.com\/repos\/tartinerlabs\/skills\/contents\/(.+)\?ref=main$/.exec(
+        url,
+      );
+    if (api) {
+      const text = onMain[api[1]];
+      return text === undefined
+        ? new Response(null, { status: 404 })
+        : Response.json({
+            encoding: "base64",
+            content: Buffer.from(text).toString("base64"),
+          });
     }
-    return new Response(atPush, { status: 200 });
+    const raw = url.startsWith(
+      `https://raw.githubusercontent.com/tartinerlabs/skills/${sha}/`,
+    )
+      ? atPush[
+          url.slice(
+            `https://raw.githubusercontent.com/tartinerlabs/skills/${sha}/`
+              .length,
+          )
+        ]
+      : undefined;
+    return raw === undefined
+      ? new Response(null, { status: 404 })
+      : new Response(raw, { status: 200 });
   });
+}
+
+// Answers the mods README at the pushed commit with `atPush`, and on main
+// with `onMain`.
+function readmes(atPush: string, onMain = atPush) {
+  serve({ "mods/README.md": atPush }, { "mods/README.md": onMain });
+}
+
+const skillPath = "plugins/workflow/skills/commit/SKILL.md";
+const pluginPath = "plugins/workflow/README.md";
+
+function skillMd(subject: string): string {
+  return `---\nname: commit\nmetadata:\n  illustration: ${subject}\n---\n\n# Commit\n`;
+}
+
+function pluginReadme(subject: string): string {
+  return `# Workflow\n\n<!-- illustration: ${subject} -->\n\n## Skills\n`;
+}
+
+// Serves each kind's manifest from `manifests`, keyed by kind.
+function manifests(byKind: Record<string, unknown>) {
+  get.mockImplementation(async (pathname: string) => {
+    const kind = pathname.split("/")[0];
+    return kind in byKind ? manifest(byKind[kind]) : null;
+  });
+}
+
+function published(kind: string, slug: string, subject: string) {
+  return {
+    [slug]: {
+      url: `https://example.public.blob.vercel-storage.com/${kind}/${slug}-0123456789ab.webp`,
+      alt: `A ${slug}`,
+      prompt: "p",
+      model: "m",
+      updatedAt: "2026-12-01T00:00:00.000Z",
+      subject,
+    },
+  };
 }
 
 function manifest(value: unknown) {
@@ -149,7 +210,7 @@ test("a push that changes the mods README starts a draw per stale mod", async ()
   const response = await POST(forwarded("push", touchesReadme()));
   assert.equal(response.status, 202);
   assert.deepEqual(await response.json(), {
-    started: [{ slug: "alpha", runId: "wrun_alpha" }],
+    started: [{ kind: "mods", slug: "alpha", runId: "wrun_alpha" }],
     skipped: [],
   });
   assert.equal(revalidateTag.mock.calls.length, 0);
@@ -162,7 +223,7 @@ test("a push that changes the mods README starts a draw per stale mod", async ()
   assert.deepEqual(start.mock.calls, [
     [
       illustrate,
-      [{ kind: "mods", slug: "alpha", ref: sha }],
+      [{ kind: "mods", slug: "alpha", path: "mods/README.md", ref: sha }],
       {
         hook: { token: "illustrate:mods:alpha" },
         region: "sin1",
@@ -178,7 +239,7 @@ test("a push over the draw cap starts nothing", async () => {
   assert.equal(response.status, 202);
   const body = await response.json();
   assert.deepEqual(body.started, []);
-  assert.deepEqual(body.skipped, ["a", "b", "c", "d"]);
+  assert.deepEqual(body.skipped, ["mods:a", "mods:b", "mods:c", "mods:d"]);
   assert.match(body.reason, /more than the 3/);
   assert.equal(start.mock.calls.length, 0);
 });
@@ -198,7 +259,7 @@ test("mods already being drawn are skipped and do not count against the cap", as
     body.started.map(({ slug }: { slug: string }) => slug),
     ["b", "c", "d"],
   );
-  assert.deepEqual(body.skipped, ["a"]);
+  assert.deepEqual(body.skipped, ["mods:a"]);
 });
 
 test("a subject that main no longer has is not drawn", async () => {
@@ -209,7 +270,9 @@ test("a subject that main no longer has is not drawn", async () => {
   const response = await POST(forwarded("push", touchesReadme()));
   assert.equal(response.status, 202);
   const body = await response.json();
-  assert.deepEqual(body.started, [{ slug: "beta", runId: "wrun_beta" }]);
+  assert.deepEqual(body.started, [
+    { kind: "mods", slug: "beta", runId: "wrun_beta" },
+  ]);
   assert.deepEqual(getToken.mock.calls[0], [
     "github/skills",
     { subject: { type: "app" } },
@@ -233,8 +296,10 @@ test("a mod a run claims between the lookup and the start is skipped", async () 
   const response = await POST(forwarded("push", touchesReadme()));
   assert.equal(response.status, 202);
   const body = await response.json();
-  assert.deepEqual(body.started, [{ slug: "beta", runId: "wrun_beta" }]);
-  assert.deepEqual(body.skipped, ["alpha"]);
+  assert.deepEqual(body.started, [
+    { kind: "mods", slug: "beta", runId: "wrun_beta" },
+  ]);
+  assert.deepEqual(body.skipped, ["mods:alpha"]);
   assert.match(body.reason, /alpha/);
 });
 
@@ -243,7 +308,7 @@ test("a start that fails otherwise answers 502 so Connect retries", async () => 
   const response = await POST(forwarded("push", touchesReadme()));
   assert.equal(response.status, 502);
   const body = await response.json();
-  assert.deepEqual(body.failed, ["alpha", "beta"]);
+  assert.deepEqual(body.failed, ["mods:alpha", "mods:beta"]);
 });
 
 test("a README that cannot be read answers 502 and starts nothing", async () => {
@@ -261,16 +326,236 @@ test("a manifest that cannot be read answers 502 and starts nothing", async () =
   assert.equal(start.mock.calls.length, 0);
 });
 
-test("a push to another branch draws nothing", async () => {
+test("a push that changes a skill's subject starts its draw", async () => {
+  serve({ [skillPath]: skillMd("a commit") });
   const response = await POST(
-    forwarded("push", push("refs/heads/feature", ["mods/README.md"])),
+    forwarded("push", push("refs/heads/main", [skillPath])),
+  );
+  assert.equal(response.status, 202);
+  assert.deepEqual(await response.json(), {
+    started: [{ kind: "skills", slug: "commit", runId: "wrun_commit" }],
+    skipped: [],
+  });
+  assert.equal(get.mock.calls[0]?.[0], "skills/manifest.json");
+  assert.deepEqual(fetch.mock.calls.map(([input]) => String(input)).sort(), [
+    `https://api.github.com/repos/tartinerlabs/skills/contents/${skillPath}?ref=main`,
+    `https://raw.githubusercontent.com/tartinerlabs/skills/${sha}/${skillPath}`,
+  ]);
+  assert.deepEqual(start.mock.calls, [
+    [
+      illustrate,
+      [{ kind: "skills", slug: "commit", path: skillPath, ref: sha }],
+      {
+        hook: { token: "illustrate:skills:commit" },
+        region: "sin1",
+        attributes: { kind: "skills", slug: "commit", ref: sha },
+      },
+    ],
+  ]);
+});
+
+test("a push that changes a plugin's subject starts its draw", async () => {
+  serve({ [pluginPath]: pluginReadme("a workflow") });
+  const response = await POST(
+    forwarded("push", push("refs/heads/main", [pluginPath])),
+  );
+  assert.equal(response.status, 202);
+  assert.deepEqual(await response.json(), {
+    started: [{ kind: "plugins", slug: "workflow", runId: "wrun_workflow" }],
+    skipped: [],
+  });
+  assert.equal(get.mock.calls[0]?.[0], "plugins/manifest.json");
+  assert.deepEqual(start.mock.calls[0]?.[1], [
+    { kind: "plugins", slug: "workflow", path: pluginPath, ref: sha },
+  ]);
+});
+
+test("a skill or plugin already drawn from its subject is not drawn again", async () => {
+  // Neither is read on main, so a file main no longer has does not matter.
+  serve(
+    {
+      [skillPath]: skillMd("a commit"),
+      [pluginPath]: pluginReadme("a workflow"),
+    },
+    {},
+  );
+  manifests({
+    skills: published("skills", "commit", "a commit"),
+    plugins: published("plugins", "workflow", "a workflow"),
+  });
+  const response = await POST(
+    forwarded("push", push("refs/heads/main", [skillPath, pluginPath])),
+  );
+  assert.equal(response.status, 202);
+  assert.deepEqual(await response.json(), { started: [], skipped: [] });
+  assert.equal(start.mock.calls.length, 0);
+  assert.ok(
+    fetch.mock.calls.every(
+      ([input]) => !String(input).startsWith("https://api.github.com/"),
+    ),
+  );
+});
+
+test("a mod heading that is not a lowercase slug is not started", async () => {
+  readmes(readme("alpha", "My_mod"));
+  const response = await POST(forwarded("push", touchesReadme()));
+  assert.equal(response.status, 202);
+  assert.deepEqual((await response.json()).started, [
+    { kind: "mods", slug: "alpha", runId: "wrun_alpha" },
+  ]);
+});
+
+test("a skill or plugin without a subject is not drawn", async () => {
+  serve({
+    [skillPath]: "---\nname: commit\n---\n",
+    [pluginPath]: "# Workflow\n",
+  });
+  const response = await POST(
+    forwarded("push", push("refs/heads/main", [skillPath, pluginPath])),
+  );
+  assert.equal(response.status, 202);
+  assert.deepEqual((await response.json()).started, []);
+});
+
+test("the draw cap is shared across mods, skills and plugins", async () => {
+  serve({
+    "mods/README.md": readme("alpha", "beta"),
+    [skillPath]: skillMd("a commit"),
+    [pluginPath]: pluginReadme("a workflow"),
+  });
+  const response = await POST(
+    forwarded(
+      "push",
+      push("refs/heads/main", ["mods/README.md", skillPath, pluginPath]),
+    ),
+  );
+  assert.equal(response.status, 202);
+  const body = await response.json();
+  assert.deepEqual(body.started, []);
+  assert.deepEqual(body.skipped, [
+    "mods:alpha",
+    "mods:beta",
+    "skills:commit",
+    "plugins:workflow",
+  ]);
+  assert.match(body.reason, /4 items .* more than the 3/);
+  assert.equal(start.mock.calls.length, 0);
+});
+
+test("a held skill does not count against the shared cap", async () => {
+  serve({
+    "mods/README.md": readme("alpha", "beta"),
+    [skillPath]: skillMd("a commit"),
+    [pluginPath]: pluginReadme("a workflow"),
+  });
+  getHookByToken.mockImplementation(async (token: string) => {
+    if (token === "illustrate:skills:commit") {
+      return { runId: "wrun_earlier" };
+    }
+    throw new Error("Hook not found");
+  });
+  const response = await POST(
+    forwarded(
+      "push",
+      push("refs/heads/main", ["mods/README.md", skillPath, pluginPath]),
+    ),
+  );
+  assert.equal(response.status, 202);
+  const body = await response.json();
+  assert.deepEqual(body.started, [
+    { kind: "mods", slug: "alpha", runId: "wrun_alpha" },
+    { kind: "mods", slug: "beta", runId: "wrun_beta" },
+    { kind: "plugins", slug: "workflow", runId: "wrun_workflow" },
+  ]);
+  assert.deepEqual(body.skipped, ["skills:commit"]);
+  assert.match(body.reason, /skills:commit/);
+});
+
+test("a skill whose subject on main differs is not drawn", async () => {
+  serve(
+    {
+      [skillPath]: skillMd("a commit"),
+      [pluginPath]: pluginReadme("a workflow"),
+    },
+    {
+      [skillPath]: skillMd("a newer commit"),
+      [pluginPath]: pluginReadme("a workflow"),
+    },
+  );
+  const response = await POST(
+    forwarded("push", push("refs/heads/main", [skillPath, pluginPath])),
+  );
+  assert.equal(response.status, 202);
+  assert.deepEqual((await response.json()).started, [
+    { kind: "plugins", slug: "workflow", runId: "wrun_workflow" },
+  ]);
+});
+
+test("a skill that cannot be read at the pushed commit answers 502", async () => {
+  serve({
+    "mods/README.md": readme("alpha"),
+    [skillPath]: skillMd("a commit"),
+  });
+  const served = fetch.getMockImplementation();
+  fetch.mockImplementation(async (input: string | URL) =>
+    String(input).startsWith("https://raw.githubusercontent.com/") &&
+    String(input).endsWith("SKILL.md")
+      ? new Response(null, { status: 500 })
+      : served?.(input),
+  );
+  const response = await POST(
+    forwarded("push", push("refs/heads/main", ["mods/README.md", skillPath])),
+  );
+  assert.equal(response.status, 502);
+  assert.match((await response.json()).error, /500/);
+  assert.equal(start.mock.calls.length, 0);
+});
+
+test("a plugin main does not answer for answers 502", async () => {
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  serve({ [pluginPath]: pluginReadme("a workflow") }, {});
+  const response = await POST(
+    forwarded("push", push("refs/heads/main", [pluginPath])),
+  );
+  assert.equal(response.status, 502);
+  assert.equal(start.mock.calls.length, 0);
+});
+
+test("a skills manifest that cannot be read answers 502", async () => {
+  serve({ [skillPath]: skillMd("a commit") });
+  get.mockRejectedValue(new Error("BlobServiceNotAvailable"));
+  const response = await POST(
+    forwarded("push", push("refs/heads/main", [skillPath])),
+  );
+  assert.equal(response.status, 502);
+  assert.equal(start.mock.calls.length, 0);
+});
+
+test("a push to main touching only Xcode Skills draws nothing", async () => {
+  const response = await POST(
+    forwarded(
+      "push",
+      push("refs/heads/main", ["plugins/xcode-skills/skills/foo/SKILL.md"]),
+    ),
   );
   assert.equal(response.status, 204);
   assert.equal(fetch.mock.calls.length, 0);
   assert.equal(start.mock.calls.length, 0);
 });
 
-test("a push to main that leaves the mods README alone draws nothing", async () => {
+test("a push to another branch draws nothing", async () => {
+  const response = await POST(
+    forwarded(
+      "push",
+      push("refs/heads/feature", ["mods/README.md", skillPath]),
+    ),
+  );
+  assert.equal(response.status, 204);
+  assert.equal(fetch.mock.calls.length, 0);
+  assert.equal(start.mock.calls.length, 0);
+});
+
+test("a push to main that leaves every subject file alone draws nothing", async () => {
   const response = await POST(
     forwarded("push", push("refs/heads/main", ["README.md"])),
   );
