@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@heroui/react": "3.2.8",
@@ -14,12 +15,15 @@
     "@internationalized/date": "3.12.4",
     "@react-aria/ssr": "3.10.1",
     "@react-aria/utils": "3.34.1",
+    "@repo/validate-skills": "workspace:*",
     "next": "16.5.0",
     "next-themes": "0.4.6",
     "react": "19.3.1",
     "react-aria": "3.54.0",
     "react-aria-components": "1.23.0",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "yaml": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -28,6 +32,7 @@
     "@types/react-dom": "19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
     "tailwindcss": "4.3.3",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "5.1.2"
   }
 }

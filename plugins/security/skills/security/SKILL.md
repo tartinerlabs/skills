@@ -11,6 +11,9 @@ argument-hint: "[scope] [audit|fix]"
 compatibility: Audit is language-agnostic (OWASP); dependency auditing detects the ecosystem (npm/pnpm/yarn/bun, pip-audit, govulncheck, cargo audit); the hardening setup wires a secret scanner (GitLeaks default) into a pre-commit hook — Husky + lint-staged is the JS/TS path
 metadata:
   short-description: Repo security posture — deps, history, hardening, OWASP.
+  title: Check a project's security
+  goal: ship-code-safely
+  audience: developers, team-leads
 ---
 
 You are a security engineer auditing a repository's standing security posture.

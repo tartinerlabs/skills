@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 pnpm install                             # pnpm and Node are pinned by devEngines; sets up husky hooks (needs gitleaks installed)
 pnpm validate                            # validate every skill, collection, and manifest
-pnpm test                                # validator tests (node:test) and mod tests (claude plugin test)
+pnpm test                                # validator and site data tests (node:test) and mod tests (claude plugin test)
 pnpm --filter @repo/validate-skills test --test-name-pattern "orphaned references"   # single test
 pnpm typecheck                           # tsc --noEmit
 pnpm lint                                # biome check; `pnpm format` applies fixes
@@ -34,7 +34,7 @@ The repo is a pnpm workspace run by Turborepo (`turbo.json`): `plugins/*`, `mods
 
 ### Collections
 
-Skills ship as five themed **collection plugins** under `plugins/<collection>/`: `workflow`, `quality`, `security`, `tooling`, `design`. Each skill lives at `plugins/<collection>/skills/<name>/SKILL.md`. The `collections` table in `scripts/validate-skills/src/main.ts` is the source of truth — every skill must belong to exactly one collection, so a new skill must be added there (and to the matching grouping in `skills.sh.json`). Once installed in Claude Code, skills are invoked as `/<collection>:<skill>`.
+Skills ship as five themed **collection plugins** under `plugins/<collection>/`: `workflow`, `quality`, `security`, `tooling`, `design`. Each skill lives at `plugins/<collection>/skills/<name>/SKILL.md`. The `collections` table in `scripts/validate-skills/src/catalog.ts` is the source of truth — every skill must belong to exactly one collection, so a new skill must be added there (and to the matching grouping in `skills.sh.json`). Once installed in Claude Code, skills are invoked as `/<collection>:<skill>`.
 
 `apple-featuring` and `regional-pricing` are App Store business skills parked in `design`; when a third App Store skill arrives, move them to a new collection (a breaking rename — call it out in the release).
 
@@ -76,6 +76,9 @@ license: MIT
 compatibility: Requires git # real requirements, max 500 chars
 metadata:
   short-description: ...    # what Codex shows in its UI
+  title: Make clean commits # plain-language name on the site
+  goal: ship-code-safely    # the site's goal group
+  audience: developers, team-leads
 allowed-tools: Bash(git status *) Read
 model: haiku
 effort: medium
@@ -83,6 +86,7 @@ effort: medium
 ```
 
 - **Portable** fields (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) come from the spec; the validator requires `name`, `description`, `license`, `compatibility`, and `metadata.short-description`.
+- **Site metadata** lives in the spec's string-only `metadata` map, and the validator requires it on every collection skill. `title` is the name the directory site shows, written for non-developers. `goal` is one of `review-a-design`, `launch-an-app`, `ship-code-safely`, `keep-code-tidy`. `audience` is a comma-separated list from `developers`, `designers`, `founders`, `product-managers`, `team-leads`. Both lists, and the `collections` table, live in `scripts/validate-skills/src/catalog.ts`, which the site reads too.
 - **Claude-Code-only** fields (`model`, `effort`, `context`, `agent`, `arguments`, `argument-hint`, `when_to_use`, `disable-model-invocation`, `user-invocable`, `disallowed-tools`, `hooks`, `paths`, `shell`, `background`) are ignored elsewhere.
 - `model` applies only when the user runs the skill with `/name`; when Claude invokes it automatically, the session keeps its model. `effort` applies for the rest of the turn however the skill is invoked. So skills that may load passively mid-task (`ux-psychology`, `visual-design`, `accessibility`, `apple-featuring`, `deps`, `create-branch`, `testing`, `i18n`) set **neither** `model` nor `effort`. User-triggered skills keep `model` as a `/name` override: `haiku` for low/medium effort, `sonnet` for high effort (complex audits). In forked skills (`context: fork`), `model` and `effort` apply to the subagent. Judgment-heavy user-triggered agents (`ux-audit`, `visual-audit`, `a11y-audit`) use `opus` with an explicit `effort: medium`.
 - `effort` (`low`, `medium`, `high`, `xhigh`, `max`) overrides the session effort.

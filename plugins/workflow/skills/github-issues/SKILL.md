@@ -8,6 +8,9 @@ effort: medium
 compatibility: Requires a GitHub (gh) or GitLab (glab) remote; GitHub is best-supported (issue types, sub-issues, templates); a GitHub MCP server is optional and unlocks typed issue-field support
 metadata:
   short-description: Create and manage issues.
+  title: Write clear issues
+  goal: ship-code-safely
+  audience: developers, product-managers, team-leads
 ---
 
 You create, update, query, and comment on issues, on whichever forge hosts the repository.

@@ -6,6 +6,9 @@ allowed-tools: Read Glob Grep
 compatibility: Any UI project; detects the platform — web/SaaS and React Native/Expo first-class, Apple platforms (SwiftUI/UIKit/AppKit) well supported, native Android (Compose) best-effort
 metadata:
   short-description: UX psychology for screens and flows.
+  title: Spot UX problems
+  goal: review-a-design
+  audience: designers, product-managers, founders
 ---
 
 You apply how people perceive, decide, and remember to the UI being built or reviewed. Every rule cites the research it rests on and says when it does not apply — these are strong predictions about people, not laws, so a rule that does not fit the product is set aside, not forced.

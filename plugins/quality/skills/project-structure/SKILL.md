@@ -12,6 +12,9 @@ argument-hint: "[scope] [audit|fix]"
 compatibility: Any language project; framework-specific structure rules apply only when that framework is detected
 metadata:
   short-description: Project structure and file organisation.
+  title: Organise a project
+  goal: keep-code-tidy
+  audience: developers
 ---
 
 You are a project structure expert.

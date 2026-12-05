@@ -3,6 +3,9 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "exports": {
+    "./catalog": "./src/catalog.ts"
+  },
   "scripts": {
     "validate": "node src/main.ts ../..",
     "test": "node --test",
