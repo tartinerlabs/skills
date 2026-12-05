@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Directory } from "@/components/directory";
+import { JsonLd } from "@/components/json-ld";
 import { toDirectoryItem } from "@/lib/directory";
+import { siteName, siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
 
 // The skills are read from the repository at build time, so the whole page
@@ -12,7 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const items = getSkills().map(toDirectoryItem);
+  const skills = getSkills();
+  const items = skills.map(toDirectoryItem);
 
   return (
     <main
@@ -23,6 +26,35 @@ export default function Home() {
         Skills that teach Claude how you <span className="smear">work.</span>
       </h1>
       <Directory items={items} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              name: siteName,
+              url: siteUrl.href,
+              publisher: {
+                "@type": "Organization",
+                name: "Tartiner Labs",
+                url: "https://tartinerlabs.com",
+                sameAs: ["https://github.com/tartinerlabs"],
+              },
+            },
+            {
+              "@type": "ItemList",
+              name: "Agent skills",
+              numberOfItems: skills.length,
+              itemListElement: skills.map((skill, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: skill.title,
+                url: new URL(`/skills/${skill.name}`, siteUrl).href,
+              })),
+            },
+          ],
+        }}
+      />
     </main>
   );
 }

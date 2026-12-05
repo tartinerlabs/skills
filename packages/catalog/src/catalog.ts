@@ -88,3 +88,10 @@ export const audiences = [
 ] as const;
 
 export type Audience = (typeof audiences)[number];
+
+// Who wrote a skill, for the site's badge: `official` is written and maintained
+// by Tartiner Labs, `community` comes from an outside author. Every shipped
+// skill is official today.
+export const origins = ["official", "community"] as const;
+
+export type Origin = (typeof origins)[number];

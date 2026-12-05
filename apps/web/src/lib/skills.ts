@@ -8,6 +8,7 @@ import {
   collections,
   type Goal,
   goals,
+  type Origin,
 } from "@repo/catalog";
 import { parse as parseYaml } from "yaml";
 
@@ -35,6 +36,9 @@ export type Skill = {
   // that route between skills, led by the short description when the rest
   // doesn't say what the skill does.
   about: string;
+  // When to reach for the skill: the description's "Use when…" sentence, said
+  // to a person ("Use it when…"). Null when the description has none.
+  whenToUse: string | null;
   shortDescription: string;
   license: string;
   goal: Goal;
@@ -48,12 +52,15 @@ export type Skill = {
   version: string;
   source: string;
   author: string;
+  origin: Origin;
   // The day the skill first shipped (YYYY-MM-DD), from the catalog.
   added: string;
 };
 
 const source = "tartinerlabs/skills";
 const author = "Tartiner Labs";
+// Every skill in the collections table is Tartiner Labs' own.
+const origin: Origin = "official";
 
 // `next build` and the tests both run from apps/web.
 const repoRoot = join(process.cwd(), "..", "..");
@@ -146,6 +153,17 @@ function readAbout(description: string, shortDescription: string): string {
   return plainText([shortDescription, ...scope].join(" "));
 }
 
+// The description's "Use when…" sentence, which is written for agents, turned
+// to face the reader.
+function readWhenToUse(description: string): string | null {
+  const sentence = description
+    .split(/(?<=[.!?])\s+(?=[A-Z(“"])/)
+    .find((part) => part.startsWith("Use when "));
+  return sentence === undefined
+    ? null
+    : plainText(sentence.replace(/^Use when /, "Use it when "));
+}
+
 // The first code block under an "Output" heading, when nothing else comes
 // first. Headings inside the block belong to the sample.
 function readSampleOutput(body: string): string | null {
@@ -223,6 +241,7 @@ export function getSkills(root: string = repoRoot): Skill[] {
         title: required(text(metadata, "title"), "metadata.title", name),
         description,
         about: readAbout(description, shortDescription),
+        whenToUse: readWhenToUse(description),
         shortDescription,
         license: required(text(fields, "license"), "license", name),
         goal: toGoal(text(metadata, "goal"), name),
@@ -237,6 +256,7 @@ export function getSkills(root: string = repoRoot): Skill[] {
         version,
         source,
         author,
+        origin,
         added,
       };
     }),
