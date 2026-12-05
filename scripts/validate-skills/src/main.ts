@@ -14,46 +14,9 @@ import {
 } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { parse as parseYaml } from "yaml";
+import { audiences, type Collection, collections, goals } from "./catalog.ts";
 
-// Skill collections: each entry is a `plugins/<name>/` plugin whose
-// `skills/<skill>/` directories hold the real skill files. A plugin must be
-// self-contained — Codex drops symlinks when it copies a plugin into its cache,
-// and the Agent Plugins spec has clients reject paths that resolve outside the
-// plugin root. Membership is validated in validateCollections.
-export type Collection = {
-  name: string;
-  skills: string[];
-};
-
-export const collections: Collection[] = [
-  {
-    name: "workflow",
-    skills: [
-      "clean-branches",
-      "commit",
-      "create-branch",
-      "create-pr",
-      "github-actions",
-      "github-issues",
-    ],
-  },
-  {
-    name: "quality",
-    skills: ["refactor", "naming-format", "project-structure", "i18n"],
-  },
-  { name: "security", skills: ["security", "deps"] },
-  { name: "tooling", skills: ["setup", "testing", "update-project"] },
-  {
-    name: "design",
-    skills: [
-      "ux-psychology",
-      "visual-design",
-      "apple-featuring",
-      "accessibility",
-      "regional-pricing",
-    ],
-  },
-];
+export { type Collection, collections };
 
 // Each collection carries a root `plugin.json` per the Agent Plugins spec
 // (agent-plugins.org). 1.0.0 is pinned deliberately: it is the only version
@@ -431,6 +394,7 @@ function scalarField(fields: unknown, key: string): string {
 // `metadata.short-description` — the only field beyond name/description that
 // Codex's skill loader parses. The Claude-only fields (`model`, `effort`,
 // `context`, `agent`) are deliberately unchecked; other clients ignore them.
+// The site's own `metadata` fields are checked in validateSiteMetadata.
 function validateFrontmatter(
   skill: SkillRef,
   source: string,
@@ -484,6 +448,45 @@ function validateFrontmatter(
 
   if (scalarField(fields.metadata, "short-description") === "") {
     report("frontmatter missing `metadata.short-description`");
+  }
+
+  validateSiteMetadata(fields.metadata, report);
+}
+
+const allowedGoals = new Set<string>(goals);
+const allowedAudiences = new Set<string>(audiences);
+
+// The directory site lists each skill under a plain-language title, one goal,
+// and the audiences it is for. They live in the spec's string-only `metadata`
+// map, so `audience` is a comma-separated list.
+function validateSiteMetadata(
+  metadata: unknown,
+  report: (message: string) => void,
+): void {
+  if (scalarField(metadata, "title") === "") {
+    report("frontmatter missing `metadata.title`");
+  }
+
+  const goal = scalarField(metadata, "goal");
+  if (goal === "") {
+    report("frontmatter missing `metadata.goal`");
+  } else if (!allowedGoals.has(goal)) {
+    report(
+      `frontmatter \`metadata.goal: ${goal}\` is not one of ${goals.join(", ")}`,
+    );
+  }
+
+  const audience = scalarField(metadata, "audience");
+  if (audience === "") {
+    report("frontmatter missing `metadata.audience`");
+    return;
+  }
+  for (const value of audience.split(",").map((part) => part.trim())) {
+    if (!allowedAudiences.has(value)) {
+      report(
+        `frontmatter \`metadata.audience\` has \`${value}\`, not one of ${audiences.join(", ")}`,
+      );
+    }
   }
 }
 

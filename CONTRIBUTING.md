@@ -46,10 +46,10 @@ See `CLAUDE.md` for the frontmatter fields and what each one does; the quickest 
 ## Writing a New Skill
 
 1. Pick the collection it belongs to and create `plugins/<collection>/skills/<skill-name>/` — the directory name must match the `name` field. Commit real files, never a symlink: Codex drops symlinks on install
-2. Add `SKILL.md` with the required frontmatter
+2. Add `SKILL.md` with the required frontmatter, including the site's `metadata.title`, `metadata.goal` and `metadata.audience` (see `CLAUDE.md`)
 3. Write the body as a lightweight guide rather than a rigid procedure. State a preference and its reason, then license the exception; `plugins/tooling/skills/setup/` is the reference for this style
 4. If the skill has multiple checks, add a `rules/` subdirectory with individual rule files and reference each from a table in `SKILL.md`. Every rule file must be referenced — unreferenced files fail validation as orphans
-5. Add the skill to that collection in the `collections` table in `scripts/validate-skills/src/main.ts`
+5. Add the skill to that collection in the `collections` table in `scripts/validate-skills/src/catalog.ts`
 6. Open a pull request
 
 ## Plugin Metadata

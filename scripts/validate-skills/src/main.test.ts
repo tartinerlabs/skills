@@ -50,6 +50,9 @@ const validSkill = [
   "compatibility: Requires git",
   "metadata:",
   "  short-description: A demo skill.",
+  "  title: Try a demo",
+  "  goal: keep-code-tidy",
+  "  audience: developers, designers",
   "---",
   "",
   "You are a demo skill. Read `rules/foo.md` before proceeding.",
@@ -157,6 +160,21 @@ for (const testCase of [
     line: "  short-description: A demo skill.",
     wantErr: "frontmatter missing `metadata.short-description`",
   },
+  {
+    name: "title",
+    line: "  title: Try a demo",
+    wantErr: "frontmatter missing `metadata.title`",
+  },
+  {
+    name: "goal",
+    line: "  goal: keep-code-tidy",
+    wantErr: "frontmatter missing `metadata.goal`",
+  },
+  {
+    name: "audience",
+    line: "  audience: developers, designers",
+    wantErr: "frontmatter missing `metadata.audience`",
+  },
 ]) {
   test(`flags skill missing portable frontmatter: ${testCase.name}`, (t) => {
     const root = buildFixture(t);
@@ -164,6 +182,28 @@ for (const testCase of [
     assertSomeError(validateFixture(root), testCase.wantErr);
   });
 }
+
+test("flags site goal outside the allowed set", (t) => {
+  const root = buildFixture(t);
+  writeDemoSkill(root, "  goal: keep-code-tidy", "  goal: tidy\n");
+  assertSomeError(
+    validateFixture(root),
+    "frontmatter `metadata.goal: tidy` is not one of",
+  );
+});
+
+test("flags site audience outside the allowed set", (t) => {
+  const root = buildFixture(t);
+  writeDemoSkill(
+    root,
+    "  audience: developers, designers",
+    "  audience: developers, engineers\n",
+  );
+  assertSomeError(
+    validateFixture(root),
+    "frontmatter `metadata.audience` has `engineers`",
+  );
+});
 
 test("flags skill name not matching directory", (t) => {
   const root = buildFixture(t);
@@ -565,6 +605,9 @@ function secondSkill(name: string, body: string): string {
     "compatibility: Requires nothing",
     "metadata:",
     "  short-description: Another demo skill.",
+    "  title: Try another demo",
+    "  goal: ship-code-safely",
+    "  audience: developers",
     "---",
     "",
     body,
