@@ -7,37 +7,63 @@
 // self-contained — Codex drops symlinks when it copies a plugin into its cache,
 // and the Agent Plugins spec has clients reject paths that resolve outside the
 // plugin root. Membership is validated in validateCollections.
+//
+// `added` is the day the skill first shipped (YYYY-MM-DD); the site sorts its
+// "Newest" view by it. Write today's date when adding a skill.
+export type CatalogSkill = {
+  name: string;
+  added: string;
+};
+
 export type Collection = {
   name: string;
-  skills: string[];
+  skills: CatalogSkill[];
 };
 
 export const collections: Collection[] = [
   {
     name: "workflow",
     skills: [
-      "clean-branches",
-      "commit",
-      "create-branch",
-      "create-pr",
-      "github-actions",
-      "github-issues",
+      { name: "clean-branches", added: "2026-09-30" },
+      { name: "commit", added: "2026-02-14" },
+      { name: "create-branch", added: "2026-02-14" },
+      { name: "create-pr", added: "2026-02-14" },
+      { name: "github-actions", added: "2026-02-15" },
+      { name: "github-issues", added: "2026-02-19" },
     ],
   },
   {
     name: "quality",
-    skills: ["refactor", "naming-format", "project-structure", "i18n"],
+    skills: [
+      { name: "refactor", added: "2026-02-15" },
+      { name: "naming-format", added: "2026-02-15" },
+      { name: "project-structure", added: "2026-02-14" },
+      { name: "i18n", added: "2026-10-19" },
+    ],
   },
-  { name: "security", skills: ["security", "deps"] },
-  { name: "tooling", skills: ["setup", "testing", "update-project"] },
+  {
+    name: "security",
+    skills: [
+      { name: "security", added: "2026-02-14" },
+      { name: "deps", added: "2026-04-04" },
+    ],
+  },
+  {
+    name: "tooling",
+    skills: [
+      { name: "setup", added: "2026-02-15" },
+      { name: "testing", added: "2026-02-15" },
+      { name: "update-project", added: "2026-02-14" },
+    ],
+  },
   {
     name: "design",
     skills: [
-      "ux-psychology",
-      "visual-design",
-      "apple-featuring",
-      "accessibility",
-      "regional-pricing",
+      { name: "ux-psychology", added: "2026-10-18" },
+      { name: "visual-design", added: "2026-10-31" },
+      { name: "apple-featuring", added: "2026-10-18" },
+      { name: "accessibility", added: "2026-10-18" },
+      { name: "regional-pricing", added: "2026-12-02" },
     ],
   },
 ];

@@ -1,4 +1,4 @@
-import type { Audience, Goal } from "@repo/validate-skills/catalog";
+import type { Audience, Goal } from "@repo/catalog";
 import { channelIds, channels } from "./channels";
 import type { Skill } from "./skills";
 

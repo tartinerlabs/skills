@@ -41,7 +41,7 @@ The site deploys as its own Vercel project, rooted at `apps/web`, with a preview
 These happen in the Vercel dashboard, once, by someone with access to the team:
 
 1. **Create the project.** Add New → Project, import `tartinerlabs/skills` from GitHub, and set **Root Directory** to `apps/web`. The Next.js preset is detected; leave the build, install and output settings on their defaults.
-2. **Keep files outside the root directory.** Under Settings → Build and Deployment → Root Directory, leave **Include files outside the root directory in the Build Step** on. The build reads the skill files under `plugins/`, the catalog in `scripts/validate-skills/` and `.release-please-manifest.json`.
+2. **Keep files outside the root directory.** Under Settings → Build and Deployment → Root Directory, leave **Include files outside the root directory in the Build Step** on. The build reads the skill files under `plugins/`, the catalog in `packages/catalog/` and `.release-please-manifest.json`.
 3. **Turn off Vercel's own monorepo skipping.** In the same Root Directory section, set **Skip deployment** (skipping unaffected projects) to disabled. It decides by workspace dependencies, and the site does not depend on the plugin packages whose skill files it reads, so it would skip skill-only commits.
 4. **Add the environment variables** from the table above, for Production and Preview. Leave `SITE_URL` unset until a custom domain is live. `NEXT_PUBLIC_` variables need a redeploy to take effect.
 5. **Check OIDC.** Under Settings → Security, make sure **Secure Backend Access with OIDC Federation** is on (the default), so deployments get the token the skills.sh install counts need.

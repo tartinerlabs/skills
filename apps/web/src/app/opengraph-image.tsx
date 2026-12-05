@@ -1,4 +1,4 @@
-import { collections } from "@repo/validate-skills/catalog";
+import { collections } from "@repo/catalog";
 import { ogImage, ogSize } from "@/lib/og-image";
 
 export const alt =
