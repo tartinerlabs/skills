@@ -1,5 +1,5 @@
 import { defineWorkflowTool } from "eve/tools";
-import { FatalError, RetryableError } from "eve/workflow";
+import { FatalError, RetryableError, sleep } from "eve/workflow";
 import { z } from "zod";
 
 type Publish = { slug: string; url: string; alt: string; prompt: string };
@@ -106,31 +106,25 @@ async function writeManifest({ slug, url, alt, prompt }: Publish) {
   }
 }
 
-// Resolves once the store's public address serves the manifest with this
-// entry, which is what the next build reads. After an overwrite the Blob CDN
-// can keep the old copy for up to a minute; a build that read it would
-// prerender without the new picture.
-async function manifestIsLive({ slug, url, alt }: Publish): Promise<void> {
+// Whether the store's public address serves the manifest with this entry,
+// which is what the next build reads. After an overwrite the Blob CDN can
+// keep the old copy for up to a minute; a build that read it would prerender
+// without the new picture.
+async function manifestIsLive({ slug, url, alt }: Publish): Promise<boolean> {
   "use step";
   const { manifestPathname, parseModImages } = await import(
     "../../src/lib/mod-images"
   );
   // The draft's URL was checked to be in the public store, so the manifest
   // is at the same origin.
-  const source = new URL(`/${manifestPathname}`, url);
-  for (let attempt = 1; attempt <= 18; attempt++) {
-    const response = await fetch(source, { cache: "no-store" });
-    if (response.ok) {
-      const entry = parseModImages(await response.json())[slug];
-      if (entry?.url === url && entry.alt === alt) {
-        return;
-      }
-    }
-    await new Promise((resolve) => setTimeout(resolve, 5000));
+  const response = await fetch(new URL(`/${manifestPathname}`, url), {
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    return false;
   }
-  throw new Error(
-    `${source} still serves the old manifest 90 seconds after the write.`,
-  );
+  const entry = parseModImages(await response.json())[slug];
+  return entry?.url === url && entry.alt === alt;
 }
 
 async function triggerRedeploy(): Promise<"started" | "needed"> {
@@ -165,7 +159,16 @@ export default defineWorkflowTool({
   async execute(input) {
     "use workflow";
     await writeManifest(input);
-    await manifestIsLive(input);
+    // Each check is a step and each pause a durable sleep, so the workflow
+    // holds no compute while the CDN catches up.
+    for (let check = 1; !(await manifestIsLive(input)); check++) {
+      if (check === 18) {
+        throw new FatalError(
+          "The store still serves the old manifest 90 seconds after the write, so no redeploy started.",
+        );
+      }
+      await sleep("5s");
+    }
     const redeploy = await triggerRedeploy();
     return {
       slug: input.slug,
