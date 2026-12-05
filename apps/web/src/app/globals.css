@@ -41,7 +41,8 @@
   --field-background: oklch(0.985 0.008 240);
   --field-foreground: var(--foreground);
   --field-placeholder: var(--muted);
-  --field-border: oklch(0.85 0.012 240);
+  /* 3:1 against the field and the canvas, so the search box has a visible edge */
+  --field-border: oklch(0.62 0.02 245);
 
   --border: oklch(0.85 0.012 240);
   --separator: oklch(0.92 0.008 240);
@@ -106,7 +107,7 @@
   --field-background: oklch(0.21 0.014 250);
   --field-foreground: var(--foreground);
   --field-placeholder: var(--muted);
-  --field-border: oklch(0.32 0.014 250);
+  --field-border: oklch(0.52 0.014 250);
 
   --border: oklch(0.32 0.014 250);
   --separator: oklch(0.25 0.014 250);

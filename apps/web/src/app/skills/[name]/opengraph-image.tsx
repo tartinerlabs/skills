@@ -5,14 +5,35 @@ import { getSkills } from "@/lib/skills";
 // One card per skill, drawn at build time with the skill pages: the skill
 // files are not part of the deployed server.
 
-export const alt = "The skill’s name and what it does, on a Tartiner Labs card";
-export const size = ogSize;
-export const contentType = "image/png";
-
 export function generateStaticParams() {
   return collections.flatMap((collection) =>
     collection.skills.map((name) => ({ name })),
   );
+}
+
+// One image per skill, with alt text that names the skill and says what it
+// does, the same words the card shows.
+export function generateImageMetadata({
+  params,
+}: {
+  params: { name: string };
+}) {
+  const skill = collections.some((collection) =>
+    collection.skills.includes(params.name),
+  )
+    ? getSkills().find((s) => s.name === params.name)
+    : undefined;
+  if (skill === undefined) {
+    return [];
+  }
+  return [
+    {
+      id: "card",
+      alt: `${skill.title} (${skill.command}): ${skill.about}`,
+      size: ogSize,
+      contentType: "image/png",
+    },
+  ];
 }
 
 export default async function Image({
