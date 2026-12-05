@@ -90,9 +90,9 @@ export function LandingPage({ landing }: { landing: Landing }) {
         <div className="flex flex-col gap-6">
           <Link
             href="/"
-            className="type-path self-start text-muted hover:text-foreground"
+            className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <ArrowLeft aria-hidden="true" className="icon" /> All skills
+            <ArrowLeft size={16} aria-hidden="true" /> All skills
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">{landing.path}</code>

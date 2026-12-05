@@ -60,8 +60,11 @@ export default async function Home() {
                 <span className="text-muted">One install per plugin.</span>
               </h2>
             </div>
-            <Link href="/plugins" className="link-mark type-cta">
-              All plugins <ArrowRight aria-hidden="true" className="icon" />
+            <Link
+              href="/plugins"
+              className="link-mark type-cta inline-flex items-center gap-1"
+            >
+              All plugins <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 p-0">
@@ -99,9 +102,11 @@ export default async function Home() {
                 <span className="text-muted">Mods.</span>
               </h2>
             </div>
-            <Link href="/mods" className="link-mark type-cta">
-              All {mods.length} mods{" "}
-              <ArrowRight aria-hidden="true" className="icon" />
+            <Link
+              href="/mods"
+              className="link-mark type-cta inline-flex items-center gap-1"
+            >
+              All {mods.length} mods <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 p-0">

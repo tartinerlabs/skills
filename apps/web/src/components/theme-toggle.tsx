@@ -53,7 +53,7 @@ export function ThemeToggle() {
               onChange={() => choose(option)}
               className="sr-only"
             />
-            <Icon aria-hidden="true" className="icon" />/{option}
+            <Icon size={16} aria-hidden="true" />/{option}
           </label>
         );
       })}

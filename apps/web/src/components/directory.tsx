@@ -270,9 +270,9 @@ function DirectoryView({
         >
           <span>Filters{activeFilters > 0 ? ` (${activeFilters})` : ""}</span>
           {filtersOpen ? (
-            <Minus aria-hidden="true" className="icon" />
+            <Minus size={16} aria-hidden="true" />
           ) : (
-            <Plus aria-hidden="true" className="icon" />
+            <Plus size={16} aria-hidden="true" />
           )}
         </Button>
         <aside
@@ -394,9 +394,11 @@ function DirectoryView({
                 <Button variant="primary" onPress={clearFilters}>
                   Clear filters
                 </Button>
-                <a className="link-mark type-cta" href={suggestUrl}>
-                  Suggest a skill{" "}
-                  <ArrowRight aria-hidden="true" className="icon" />
+                <a
+                  className="link-mark type-cta inline-flex items-center gap-1"
+                  href={suggestUrl}
+                >
+                  Suggest a skill <ArrowRight size={16} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -458,9 +460,9 @@ function DirectoryView({
                       ) : null}
                       <span
                         aria-hidden="true"
-                        className="text-right text-muted"
+                        className="text-right text-muted flex justify-end"
                       >
-                        <ArrowRight className="icon" />
+                        <ArrowRight size={16} />
                       </span>
                     </li>
                     {sponsor !== null && index === sponsorIndex ? (
@@ -480,9 +482,11 @@ function DirectoryView({
                   Tell us, or suggest one from another author.
                 </span>
               </p>
-              <a className="link-mark type-cta" href={suggestUrl}>
-                Suggest a skill{" "}
-                <ArrowRight aria-hidden="true" className="icon" />
+              <a
+                className="link-mark type-cta inline-flex items-center gap-1"
+                href={suggestUrl}
+              >
+                Suggest a skill <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
           ) : null}

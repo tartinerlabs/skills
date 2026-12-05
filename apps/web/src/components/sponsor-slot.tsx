@@ -68,8 +68,8 @@ function SlotBody({
   const nameRow = (
     <>
       <SponsorMark name={name} logo={sponsor?.logo} />
-      <span>
-        {name} <ArrowUpRight aria-hidden="true" className="icon" />
+      <span className="inline-flex items-center gap-1">
+        {name} <ArrowUpRight size={16} aria-hidden="true" />
         {sponsor !== null && (
           <span className="sr-only"> (sponsor, opens in a new tab)</span>
         )}
@@ -101,9 +101,9 @@ function SlotBody({
       </p>
       <Link
         href="/sponsor"
-        className="type-nav self-start text-muted hover:text-foreground"
+        className="type-nav self-start text-muted hover:text-foreground inline-flex items-center gap-1"
       >
-        /sponsor <ArrowRight aria-hidden="true" className="icon" />
+        /sponsor <ArrowRight size={16} aria-hidden="true" />
       </Link>
     </section>
   );
@@ -142,8 +142,8 @@ export function SponsorRow({ sponsor }: { sponsor: Sponsor }) {
         className="flex items-center gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
       >
         <SponsorMark name={sponsor.name} logo={sponsor.logo} />
-        <span>
-          {sponsor.name} <ArrowUpRight aria-hidden="true" className="icon" />
+        <span className="inline-flex items-center gap-1">
+          {sponsor.name} <ArrowUpRight size={16} aria-hidden="true" />
           <span className="sr-only"> (sponsor, opens in a new tab)</span>
         </span>
       </a>

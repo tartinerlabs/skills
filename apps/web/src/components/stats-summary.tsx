@@ -97,8 +97,11 @@ export function StatsSummary({ skills }: { skills: StatsSkill[] }) {
     <section aria-label="Stats" className={`flex flex-col gap-3 ${height}`}>
       <div className="flex items-center justify-between gap-3">
         <code className="type-path text-muted">/stats · who installs what</code>
-        <Link href="/stats" className="link-mark type-cta">
-          All stats <ArrowRight aria-hidden="true" className="icon" />
+        <Link
+          href="/stats"
+          className="link-mark type-cta inline-flex items-center gap-1"
+        >
+          All stats <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
       <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">

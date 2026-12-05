@@ -17,9 +17,9 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="type-path self-start text-muted hover:text-foreground"
+        className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
       >
-        <ArrowLeft aria-hidden="true" className="icon" /> All skills
+        <ArrowLeft size={16} aria-hidden="true" /> All skills
       </Link>
     </main>
   );

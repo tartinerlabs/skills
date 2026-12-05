@@ -97,8 +97,11 @@ export function ModList({ mods }: { mods: ModCard[] }) {
                 <span className="text-xl font-semibold tracking-[-0.02em]">
                   {mod.title}
                 </span>
-                <span aria-hidden="true" className="text-muted">
-                  <ArrowRight className="icon" />
+                <span
+                  aria-hidden="true"
+                  className="text-muted inline-flex items-center gap-1"
+                >
+                  <ArrowRight size={16} />
                 </span>
               </span>
               <span className="text-[0.9375rem] leading-normal text-muted">

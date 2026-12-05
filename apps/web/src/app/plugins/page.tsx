@@ -135,8 +135,11 @@ export default function PluginsPage() {
                   ))}
                 </span>
               </span>
-              <span aria-hidden="true" className="text-muted">
-                <ArrowRight className="icon" />
+              <span
+                aria-hidden="true"
+                className="text-muted inline-flex items-center gap-1"
+              >
+                <ArrowRight size={16} />
               </span>
             </Link>
           </li>

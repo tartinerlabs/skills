@@ -89,9 +89,9 @@ export function InstallPanel({
     label = result.ok ? "Copied" : "Couldn’t copy";
   }
   const copyIcon = result?.ok ? (
-    <Check aria-hidden="true" className="icon" />
+    <Check size={16} aria-hidden="true" />
   ) : (
-    <Copy aria-hidden="true" className="icon" />
+    <Copy size={16} aria-hidden="true" />
   );
 
   return (
@@ -120,9 +120,12 @@ export function InstallPanel({
             {channel.label} installs one skill at a time and has no plugins.
             Each skill has its own command on its page.
           </p>
-          <a href="#skills" className="link-mark type-cta self-start">
+          <a
+            href="#skills"
+            className="link-mark type-cta self-start inline-flex items-center gap-1"
+          >
             See the {collectionSize} skills{" "}
-            <ArrowDown aria-hidden="true" className="icon" />
+            <ArrowDown size={16} aria-hidden="true" />
           </a>
         </>
       ) : (

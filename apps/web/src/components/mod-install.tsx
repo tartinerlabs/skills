@@ -48,9 +48,9 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
     label = copied ? "Copied" : "Couldn’t copy";
   }
   const copyIcon = copied ? (
-    <Check aria-hidden="true" className="icon" />
+    <Check size={16} aria-hidden="true" />
   ) : (
-    <Copy aria-hidden="true" className="icon" />
+    <Copy size={16} aria-hidden="true" />
   );
 
   return (

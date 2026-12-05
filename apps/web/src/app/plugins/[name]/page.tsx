@@ -141,9 +141,9 @@ export default async function PluginPage({
         <div className="flex flex-col gap-6">
           <Link
             href="/plugins"
-            className="type-path self-start text-muted hover:text-foreground"
+            className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <ArrowLeft aria-hidden="true" className="icon" /> All plugins
+            <ArrowLeft size={16} aria-hidden="true" /> All plugins
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">/{plugin.name}</code>
@@ -203,8 +203,11 @@ export default async function PluginPage({
                 <span className="col-start-2 row-start-2 text-base leading-normal text-muted md:col-start-auto md:row-start-auto">
                   {skill.shortDescription}
                 </span>
-                <span aria-hidden="true" className="text-muted">
-                  <ArrowRight className="icon" />
+                <span
+                  aria-hidden="true"
+                  className="text-muted inline-flex items-center gap-1"
+                >
+                  <ArrowRight size={16} />
                 </span>
               </Link>
             </li>
@@ -217,9 +220,12 @@ export default async function PluginPage({
           <h2 id="others-heading" className="type-heading m-0">
             Other plugins.
           </h2>
-          <Link href="/plugins" className="link-mark type-cta">
+          <Link
+            href="/plugins"
+            className="link-mark type-cta inline-flex items-center gap-1"
+          >
             See all {plugins.length} plugins{" "}
-            <ArrowRight aria-hidden="true" className="icon" />
+            <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">

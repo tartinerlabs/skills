@@ -18,21 +18,22 @@ export function RepoStats() {
 
   return (
     <div className="type-nav flex items-center gap-4 text-muted">
-      <a href={repoUrl} className="inline-block py-1 hover:text-foreground">
+      <a
+        href={repoUrl}
+        className="inline-flex items-center gap-1 py-1 hover:text-foreground"
+      >
         /github
         {stars === null ? null : (
           <>
-            <span aria-hidden="true">
-              {" "}
-              <Star fill="currentColor" className="icon" />{" "}
-              {compact.format(stars)}
+            <span aria-hidden="true" className="inline-flex items-center gap-1">
+              <Star size={16} fill="currentColor" /> {compact.format(stars)}
             </span>
             <span className="sr-only">
               , {stars.toLocaleString("en")} stars
             </span>
           </>
         )}{" "}
-        <ArrowUpRight aria-hidden="true" className="icon" />
+        <ArrowUpRight size={16} aria-hidden="true" />
       </a>
       {release === null ? null : (
         <a

@@ -59,9 +59,9 @@ export default async function Page() {
       <div className="flex flex-col gap-6">
         <Link
           href="/"
-          className="type-path self-start text-muted hover:text-foreground"
+          className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
         >
-          <ArrowLeft aria-hidden="true" className="icon" /> All skills
+          <ArrowLeft size={16} aria-hidden="true" /> All skills
         </Link>
         <h1 className="type-display-sm m-0">
           Sponsor the <span className="smear">directory.</span>{" "}
@@ -136,9 +136,11 @@ export default async function Page() {
           minimumBid={sponsorMinimumBid}
           bookingPrice={sponsorBookingPrice}
         />
-        <a href={bidsUrl} className="link-mark type-cta self-start">
-          See the bids and bookings{" "}
-          <ArrowRight aria-hidden="true" className="icon" />
+        <a
+          href={bidsUrl}
+          className="link-mark type-cta self-start inline-flex items-center gap-1"
+        >
+          See the bids and bookings <ArrowRight size={16} aria-hidden="true" />
         </a>
       </section>
     </main>

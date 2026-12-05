@@ -141,9 +141,9 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
         <div className="flex flex-col gap-6">
           <Link
             href="/mods"
-            className="type-path self-start text-muted hover:text-foreground"
+            className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <ArrowLeft aria-hidden="true" className="icon" /> All mods
+            <ArrowLeft size={16} aria-hidden="true" /> All mods
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">/mods/{mod.name}</code>
@@ -193,9 +193,12 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
           <p className="m-0 text-[1.0625rem] leading-relaxed text-muted">
             {inline(mod.details)}
           </p>
-          <a href={mod.notesUrl} className="link-mark type-cta self-start">
+          <a
+            href={mod.notesUrl}
+            className="link-mark type-cta self-start inline-flex items-center gap-1"
+          >
             Read the full notes on GitHub{" "}
-            <ArrowUpRight aria-hidden="true" className="icon" />
+            <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </section>
 
@@ -299,9 +302,12 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
           <h2 id="others-heading" className="type-heading m-0">
             Other mods.
           </h2>
-          <Link href="/mods" className="link-mark type-cta">
+          <Link
+            href="/mods"
+            className="link-mark type-cta inline-flex items-center gap-1"
+          >
             See all {mods.length} mods{" "}
-            <ArrowRight aria-hidden="true" className="icon" />
+            <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">
