@@ -1,3 +1,4 @@
+import { getVercelOidcToken } from "@vercel/oidc";
 import { cacheLife } from "next/cache";
 import {
   hasMore,
@@ -20,17 +21,26 @@ const source = "tartinerlabs/skills";
 const timeout = 5000;
 const failure = { stale: 300, revalidate: 900, expire: 3600 };
 
-// The request carries no credentials; when skills.sh refuses it, this returns
-// no counts and the site hides them.
+// skills.sh requires the Vercel OIDC token, which only a Vercel deployment (or
+// a local `vercel env pull`) has; anywhere else this returns no counts.
 async function getInstallCounts(): Promise<InstallCounts> {
   "use cache";
 
+  if (
+    process.env.VERCEL === undefined &&
+    process.env.VERCEL_OIDC_TOKEN === undefined
+  ) {
+    cacheLife("hours");
+    return {};
+  }
   try {
+    const token = await getVercelOidcToken();
     const counts: InstallCounts = {};
     // The repository lists a few dozen skills; the cap only guards the loop.
     for (let page = 0; page < 10; page++) {
       const url = `https://skills.sh/api/v1/skills?source=${source}&per_page=500&page=${page}`;
       const response = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}` },
         signal: AbortSignal.timeout(timeout),
       });
       if (!response.ok) {
