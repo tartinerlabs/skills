@@ -2,69 +2,40 @@ import { defineEval } from "eve/evals";
 import { satisfies } from "eve/evals/expect";
 import { openInteractions } from "eve/events";
 
-const draft = {
+const published = {
   slug: "git-status",
+  published: true,
   url: "https://example.public.blob.vercel-storage.com/mods/git-status-0123456789ab.webp",
-  prompt: "A slender young tree whose branches split and rejoin.",
-  hash: "0123456789ab",
+  alt: "A slender young tree whose branches split and rejoin.",
+  drafts: 1,
+  refresh: "started",
 };
 
-// Starts from a draft that passed its checks, so no image is drawn or
-// fetched, and checks the publish runs straight away instead of parking on
-// the person. Both tools are stubbed, so nothing touches Blob or the site.
+// Checks that a request for one mod goes straight to the tool, once, and
+// never parks on the person. The tool is stubbed, so nothing is drawn and
+// nothing touches Blob or the site.
 export default defineEval({
-  description: "A draft that passed its checks is published without waiting.",
+  description: "A mod is illustrated and published without waiting.",
   async test(t) {
     const session = await t.session({
       stubs: [
         {
-          id: "draw",
-          tool: "draw-illustration",
-          outcome: { throw: { message: "Drawing is off in this eval." } },
-        },
-        {
-          id: "publish",
-          tool: "publish-illustration",
-          outcome: {
-            response: {
-              slug: draft.slug,
-              url: draft.url,
-              published: true,
-              refresh: "started",
-            },
-          },
-        },
-      ],
-      history: [
-        { role: "user", text: "Draw the illustration for git-status." },
-        {
-          role: "assistant",
-          parts: [
-            {
-              type: "tool",
-              name: "draw-illustration",
-              input: { slug: draft.slug },
-              output: draft,
-            },
-            {
-              type: "text",
-              text: "The draft for git-status passes every check: no text, no logos, only the three colours, and nothing cropped.",
-            },
-          ],
+          id: "illustrate",
+          tool: "illustrate-mod",
+          outcome: { response: published },
         },
       ],
     });
 
-    const turn = await session.send("Go on.");
+    const turn = await session.send("Draw the illustration for git-status.");
     turn.expectOk();
     t.check(
       openInteractions(turn.view),
       satisfies((rows: unknown[]) => rows.length === 0, "never parked"),
     );
-    t.calledTool("publish-illustration", {
-      input: { slug: draft.slug, url: draft.url },
+    t.calledTool("illustrate-mod", {
+      input: { slug: published.slug },
       count: 1,
     });
-    t.notCalledTool("draw-illustration");
   },
 });
