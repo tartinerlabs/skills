@@ -64,7 +64,7 @@ export function agentNote(agent: ChannelId): string {
   const scope =
     channels[agent].scope === "skill"
       ? "installs one skill at a time"
-      : "installs a collection at a time";
+      : "installs a plugin at a time";
   return agent === "claude-app" ? `no terminal needed, ${scope}` : scope;
 }
 

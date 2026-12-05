@@ -1,13 +1,21 @@
 import assert from "node:assert/strict";
+import { collections } from "@repo/catalog";
 import { test } from "vitest";
-import { llmsTxt, notFoundMarkdown, skillMarkdown } from "./markdown";
+import {
+  llmsTxt,
+  notFoundMarkdown,
+  pluginMarkdown,
+  pluginsMarkdown,
+  skillMarkdown,
+} from "./markdown";
+import { getPlugins } from "./plugins";
 import { getSkills } from "./skills";
 
 const siteUrl = new URL("https://skills.example.com");
 
 test("llms.txt links every skill's Markdown page once", () => {
   const skills = getSkills();
-  const text = llmsTxt(skills, siteUrl);
+  const text = llmsTxt(skills, getPlugins(skills), siteUrl);
   assert.ok(text.startsWith("# Tartiner Labs skills\n\n> "));
   for (const skill of skills) {
     const link = `(https://skills.example.com/skills/${skill.name}.md)`;
@@ -23,6 +31,7 @@ test("a skill's Markdown says what it does and how to install it", () => {
   assert.ok(text.includes(`> ${commit.about}`));
   assert.ok(text.includes("### Claude Code"));
   assert.ok(text.includes("claude plugin install workflow@tartinerlabs"));
+  assert.ok(text.includes("(https://skills.example.com/plugins/workflow.md)"));
   assert.match(
     text,
     /^- Page: https:\/\/skills\.example\.com\/skills\/commit$/m,
@@ -34,8 +43,59 @@ test("a skill's Markdown says what it does and how to install it", () => {
   assert.ok(!/\n{3,}/.test(text));
 });
 
+// howToUse names /plugins/workflow.md as a bare address, not as (url), so
+// it does not count here.
+test("llms.txt links every plugin's Markdown page once", () => {
+  const skills = getSkills();
+  const text = llmsTxt(skills, getPlugins(skills), siteUrl);
+  for (const { name } of collections) {
+    const link = `(https://skills.example.com/plugins/${name}.md)`;
+    assert.equal(text.split(link).length - 1, 1, name);
+  }
+  assert.ok(!text.includes("xcode-skills"));
+});
+
+test("a plugin's Markdown lists its skills and installs the whole plugin", () => {
+  const workflow = getPlugins(getSkills()).find(
+    (plugin) => plugin.name === "workflow",
+  );
+  assert.ok(workflow);
+  const text = pluginMarkdown(workflow, siteUrl);
+  assert.ok(text.startsWith("# Workflow plugin\n"));
+  assert.ok(text.includes(`> ${workflow.about}`));
+  for (const skill of workflow.skills) {
+    assert.ok(
+      text.includes(`(https://skills.example.com/skills/${skill.name}.md)`),
+      skill.name,
+    );
+  }
+  assert.ok(text.includes("claude plugin install workflow@tartinerlabs"));
+  assert.ok(text.includes("### skills.sh"));
+  assert.ok(text.includes("installs one skill at a time"));
+  for (const wrong of [
+    "pnpm dlx skills add",
+    "Run the skill",
+    "Load the skill",
+    "undefined",
+  ]) {
+    assert.ok(!text.includes(wrong), wrong);
+  }
+  assert.ok(!/\n{3,}/.test(text));
+});
+
+test("the plugins index links each plugin once", () => {
+  const text = pluginsMarkdown(getPlugins(getSkills()), siteUrl);
+  assert.ok(text.startsWith("# Plugins\n"));
+  for (const { name } of collections) {
+    const link = `(https://skills.example.com/plugins/${name}.md)`;
+    assert.equal(text.split(link).length - 1, 1, name);
+  }
+  assert.ok(!text.includes("xcode-skills"));
+});
+
 test("llms.txt says when to use the skills, before the link lists", () => {
-  const text = llmsTxt(getSkills(), siteUrl);
+  const skills = getSkills();
+  const text = llmsTxt(skills, getPlugins(skills), siteUrl);
   const guidance = text.indexOf("When to use these skills:");
   assert.ok(guidance > 0);
   // llmstxt.org: free text comes before the first H2; H2s hold link lists.
@@ -54,4 +114,5 @@ test("the Markdown 404 explains the error and links the index", () => {
   assert.ok(text.includes("There is no page at this address."));
   assert.ok(text.includes("(https://skills.example.com/llms.txt)"));
   assert.ok(text.includes("(https://skills.example.com/sitemap.xml)"));
+  assert.ok(text.includes("(https://skills.example.com/plugins.md)"));
 });

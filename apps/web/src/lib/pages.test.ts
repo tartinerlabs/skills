@@ -36,6 +36,8 @@ test("pages answer in Markdown when the request accepts it", async () => {
   assert.deepEqual(negotiated, [
     ["/", "/llms.txt"],
     ["/skills/:name([a-z0-9-]+)", "/skills/:name/markdown"],
+    ["/plugins", "/plugins.md"],
+    ["/plugins/:name([a-z0-9-]+)", "/plugins/:name/markdown"],
     ["/:path*", "/not-found.md"],
   ]);
 

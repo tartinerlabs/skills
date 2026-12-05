@@ -138,6 +138,12 @@ export default async function SkillPage({
                 {
                   "@type": "ListItem",
                   position: 2,
+                  name: `${capitalise(skill.collection)} plugin`,
+                  item: new URL(`/plugins/${skill.collection}`, siteUrl).href,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
                   name: skill.title,
                   item: pageUrl,
                 },
@@ -174,6 +180,14 @@ export default async function SkillPage({
             <InstallCount skill={skill.name} />
             <li className="rounded-full bg-surface px-3.5 py-2">
               {skill.license} licence
+            </li>
+            <li>
+              <Link
+                href={`/plugins/${skill.collection}`}
+                className="flex rounded-full bg-surface px-3.5 py-2 transition-colors hover:bg-surface-secondary"
+              >
+                {capitalise(skill.collection)} plugin
+              </Link>
             </li>
           </ul>
         </div>

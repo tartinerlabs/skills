@@ -4,8 +4,8 @@ import { landings } from "@/lib/landing";
 import { infoPages } from "@/lib/pages";
 import { siteUrl } from "@/lib/site";
 
-// The directory, the guide pages, one page per shipped skill, and the pages
-// about the site.
+// The directory, the guide pages, one page per shipped skill, the plugins
+// page and one page per plugin, and the pages about the site.
 export default function sitemap(): MetadataRoute.Sitemap {
   const skills = collections.flatMap((collection) => collection.skills);
   return [
@@ -15,6 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...skills.map(({ name }) => ({
       url: new URL(`/skills/${name}`, siteUrl).href,
+    })),
+    { url: new URL("/plugins", siteUrl).href },
+    ...collections.map(({ name }) => ({
+      url: new URL(`/plugins/${name}`, siteUrl).href,
     })),
     ...Object.values(infoPages).map((page) => ({
       url: new URL(page.path, siteUrl).href,

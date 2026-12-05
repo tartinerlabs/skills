@@ -1,6 +1,6 @@
 # @repo/web
 
-The skills directory site: a Next.js app that lists the skills in the validator's `collections` table, with a page for each.
+The skills directory site: a Next.js app that lists the skills in the validator's `collections` table and the plugins that install them, with a page for each.
 
 ```bash
 pnpm --filter @repo/web dev     # http://localhost:3000
@@ -8,9 +8,9 @@ pnpm --filter @repo/web build
 pnpm --filter @repo/web test
 ```
 
-The pages are prerendered from the skill files at build time. Besides the directory and the skill pages there is a guide page per audience (`/for/designers`) and per goal (`/goals/launch-an-app`): the skills on each come from the `audience` and `goal` in their `SKILL.md`, and the words written for each page are in `src/lib/landing.ts`. Install counts, GitHub stars and the latest release load in the browser from `/api/metrics`, which caches them for an hour (a failed request for a few minutes).
+The pages are prerendered from the skill files at build time. Besides the directory and the skill pages there is a guide page per audience (`/for/designers`) and per goal (`/goals/launch-an-app`): the skills on each come from the `audience` and `goal` in their `SKILL.md`, and the words written for each page are in `src/lib/landing.ts`. Each collection is also a plugin, with an index at `/plugins` and a page per plugin (`/plugins/workflow`) that lists its skills and installs them all in one go. xcode-skills is left out. The plain-language words for each plugin are in `src/lib/plugins.ts`; the skills and counts come from the catalog. Install counts, GitHub stars and the latest release load in the browser from `/api/metrics`, which caches them for an hour (a failed request for a few minutes).
 
-For AI assistants and other programs that read pages as text, each skill page has a Markdown version at its address plus `.md` (`/skills/commit.md`), and `/llms.txt` lists them all. Both are prerendered too, from `src/lib/markdown.ts`. A request with `Accept: text/markdown` gets Markdown at the page's own address (rewrites in `next.config.ts`): the home page answers with `/llms.txt`, a skill page with its Markdown version, and a missing page with a Markdown 404. `/llms.txt` also says when to use the skills. The About, Contact and Privacy pages come from `src/lib/pages.ts`; the privacy text describes what the code does, so change them together. The pages also carry schema.org JSON-LD: the list of skills on the home page, and the skill, its common questions and its breadcrumb on each skill page. The questions and their answers come from `src/lib/questions.ts`, for the page and its Markdown version alike.
+For AI assistants and other programs that read pages as text, each skill and plugin page has a Markdown version at its address plus `.md` (`/skills/commit.md`, `/plugins/workflow.md`), `/plugins` has `/plugins.md`, and `/llms.txt` lists every skill and plugin. Both are prerendered too, from `src/lib/markdown.ts`. A request with `Accept: text/markdown` gets Markdown at the page's own address (rewrites in `next.config.ts`): the home page answers with `/llms.txt`, a skill or plugin page (`/skills/<name>`, `/plugins/<name>`) with its Markdown version, `/plugins` with `/plugins.md`, and a missing page with a Markdown 404. `/llms.txt` also says when to use the skills. The About, Contact and Privacy pages come from `src/lib/pages.ts`; the privacy text describes what the code does, so change them together. The pages also carry schema.org JSON-LD: the lists of skills and plugins on the home page, the list of plugins on `/plugins`, the plugin, its skills and its breadcrumb on each plugin page, and the skill, its common questions and its breadcrumb (through its plugin) on each skill page. The questions and their answers come from `src/lib/questions.ts`, for the page and its Markdown version alike.
 
 ## Environment variables
 
@@ -18,7 +18,7 @@ Every external service is optional. Without its variables the site still builds 
 
 | Variable | Used for | Without it |
 | --- | --- | --- |
-| `NEXT_PUBLIC_POSTHOG_KEY` | PostHog project key. Turns on cookieless analytics: page views, and an `install_command_copied` event (`skill`, `channel`) when someone copies an install command. | No analytics. |
+| `NEXT_PUBLIC_POSTHOG_KEY` | PostHog project key. Turns on cookieless analytics: page views, and an `install_command_copied` event (`skill` or `plugin`, plus `channel`) when someone copies an install command. | No analytics. |
 | `NEXT_PUBLIC_POSTHOG_HOST` | PostHog API host, e.g. `https://eu.i.posthog.com`. | `https://us.i.posthog.com`. |
 | `SITE_URL` | The site's address for canonical links, the sitemap and social images, e.g. `skills.example.com`. Set it once a custom domain is live. | The project's production `*.vercel.app` address on Vercel, `http://localhost:3000` elsewhere. |
 | `GITHUB_TOKEN` | A GitHub token with read access to public repositories, for the star count and latest release. | Requests go without a token, limited to 60 an hour per IP address. Build machines and functions share IPs, so the limit can run out and hide the stars and release. |

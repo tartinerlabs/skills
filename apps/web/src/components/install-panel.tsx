@@ -13,7 +13,10 @@ import {
 
 type InstallPanelProps = {
   collection: string;
-  skill: string;
+  // Leave out skill on a plugin page: the panel then installs the whole
+  // plugin, and skills.sh, which installs one skill at a time, points to the
+  // plugin's skill list.
+  skill?: string;
   collectionSize: number;
 };
 
@@ -32,10 +35,15 @@ export function InstallPanel({
 }: InstallPanelProps) {
   const [agent, setAgent] = useAgent();
   const [copied, setCopied] = useState<CopyResult | null>(null);
-  const target = { collection, skill };
+  const target = { collection, skill: skill ?? "" };
   const channel = channels[agent];
-  const steps = channel.steps(target);
-  const text = installText(agent, target);
+  const perSkill = skill === undefined && channel.scope === "skill";
+  const steps = perSkill
+    ? []
+    : channel
+        .steps(target)
+        .filter((step) => skill !== undefined || !step.afterInstall);
+  const text = perSkill ? "" : installText(agent, target);
   const lines = text === "" ? 0 : text.split("\n").length;
   // A result shows only for the agent it was copied for.
   const result = copied?.agent === agent ? copied : null;
@@ -59,7 +67,12 @@ export function InstallPanel({
         setCopied({ agent, ok: true });
         // Only when analytics is set up (see instrumentation-client.ts).
         if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
-          posthog.capture("install_command_copied", { skill, channel: agent });
+          posthog.capture(
+            "install_command_copied",
+            skill === undefined
+              ? { plugin: collection, channel: agent }
+              : { skill, channel: agent },
+          );
         }
       },
       () => setCopied({ agent, ok: false }),
@@ -91,38 +104,54 @@ export function InstallPanel({
 
       <AgentPicker value={agent} onChange={setAgent} />
 
-      <ol className="m-0 flex list-none flex-col gap-3.5 p-0">
-        {steps.map((step, index) => (
-          <li
-            key={step.text}
-            className="grid grid-cols-[24px_minmax(0,1fr)] gap-x-2 gap-y-2"
-          >
-            <span aria-hidden="true" className="type-index text-muted">
-              {index + 1}.
-            </span>
-            <p className="m-0 text-[0.9375rem] leading-normal">{step.text}</p>
-            {step.code === undefined ? null : (
-              <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] break-all whitespace-pre-wrap">
-                {step.code}
-              </code>
-            )}
-          </li>
-        ))}
-      </ol>
+      {perSkill ? (
+        <>
+          <p className="m-0 text-[0.9375rem] leading-normal">
+            {channel.label} installs one skill at a time and has no plugins.
+            Each skill has its own command on its page.
+          </p>
+          <a href="#skills" className="link-mark type-cta self-start">
+            See the {collectionSize} skills <span aria-hidden="true">↓</span>
+          </a>
+        </>
+      ) : (
+        <>
+          <ol className="m-0 flex list-none flex-col gap-3.5 p-0">
+            {steps.map((step, index) => (
+              <li
+                key={step.text}
+                className="grid grid-cols-[24px_minmax(0,1fr)] gap-x-2 gap-y-2"
+              >
+                <span aria-hidden="true" className="type-index text-muted">
+                  {index + 1}.
+                </span>
+                <p className="m-0 text-[0.9375rem] leading-normal">
+                  {step.text}
+                </p>
+                {step.code === undefined ? null : (
+                  <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] break-all whitespace-pre-wrap">
+                    {step.code}
+                  </code>
+                )}
+              </li>
+            ))}
+          </ol>
 
-      <p className="m-0 text-sm leading-normal text-muted">
-        {installSummary(agent, target)}.
-        {channel.verified ? null : (
-          <>
-            {" "}
-            Not yet tested in {channel.label}; these steps follow{" "}
-            <a className="underline" href={channel.source}>
-              its docs
-            </a>
-            .
-          </>
-        )}
-      </p>
+          <p className="m-0 text-sm leading-normal text-muted">
+            {installSummary(agent, target)}.
+            {channel.verified ? null : (
+              <>
+                {" "}
+                Not yet tested in {channel.label}; these steps follow{" "}
+                <a className="underline" href={channel.source}>
+                  its docs
+                </a>
+                .
+              </>
+            )}
+          </p>
+        </>
+      )}
 
       {lines === 0 ? null : (
         <Button
