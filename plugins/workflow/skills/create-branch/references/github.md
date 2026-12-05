@@ -16,4 +16,4 @@ Without an issue, create the branch with plain git as `SKILL.md` describes.
 
 ## Stacks
 
-When the new branch is based on a branch that has an open unmerged PR, the resulting PRs link into a stack automatically.
+When the new branch is based on a branch that has an open unmerged PR, its PR depends on that one but is not linked into a stack automatically. If the `gh stack` extension is installed, `create-pr` links the layers with it; without it they stay plain dependent PRs.
