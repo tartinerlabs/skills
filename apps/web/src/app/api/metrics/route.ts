@@ -28,17 +28,12 @@ const source = "tartinerlabs/skills";
 const timeout = 5000;
 
 // skills.sh requires the Vercel OIDC token, which only a Vercel deployment (or
-// a local `vercel env pull`) has; anywhere else this returns no counts.
+// a local `vercel env pull`) has; anywhere else `getVercelOidcToken()` throws
+// and this returns no counts.
 async function getInstallCounts(): Promise<InstallCounts> {
   "use cache";
   cacheLife("max");
 
-  if (
-    process.env.VERCEL === undefined &&
-    process.env.VERCEL_OIDC_TOKEN === undefined
-  ) {
-    return {};
-  }
   try {
     const token = await getVercelOidcToken();
     const counts: InstallCounts = {};
