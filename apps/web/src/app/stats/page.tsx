@@ -26,7 +26,7 @@ export default function StatsPage() {
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-12 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-16 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <div className="flex flex-col gap-6">
         <Link

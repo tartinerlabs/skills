@@ -186,17 +186,17 @@ export default async function SkillPage({
             aria-label="About this skill"
             className="type-path m-0 flex list-none flex-wrap gap-2 p-0"
           >
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               v{skill.version}
             </li>
             <InstallCount skill={skill.name} />
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               {skill.license} licence
             </li>
             <li>
               <Link
                 href={`/plugins/${skill.collection}`}
-                className="flex rounded-full bg-surface px-3.5 py-2 transition-colors hover:bg-surface-secondary"
+                className="flex rounded-full bg-surface px-4 py-2 transition-colors hover:bg-surface-secondary"
               >
                 {capitalise(skill.collection)} plugin
               </Link>
@@ -212,7 +212,7 @@ export default async function SkillPage({
                       className="type-path flex min-h-11 items-center rounded-full bg-surface px-4 shadow-field transition-colors hover:bg-surface-secondary"
                     >
                       {guide.label}
-                      <ArrowRight className="ms-1.5" />
+                      <ArrowRight className="ms-2" />
                     </Link>
                   </li>
                 ))}
@@ -242,7 +242,7 @@ export default async function SkillPage({
               {skill.rules.map((rule, index) => (
                 <li
                   key={rule.name}
-                  className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border pb-[18px]"
+                  className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border pb-5"
                 >
                   <span aria-hidden="true" className="type-number">
                     {pad(index + 1)}
@@ -276,7 +276,7 @@ export default async function SkillPage({
                 The summary it ends with. The brackets fill in from your
                 project.
               </p>
-              <pre className="m-0 rotate-[1.5deg] rounded-[28px] bg-surface p-7 font-mono text-[0.8125rem] leading-[1.8] whitespace-pre-wrap shadow-[0_30px_60px_-34px_oklch(0.3_0.04_245/0.45)]">
+              <pre className="m-0 rotate-[1.5deg] rounded-3xl bg-surface p-6 font-mono text-[0.8125rem] leading-[1.8] whitespace-pre-wrap shadow-[0_30px_60px_-34px_oklch(0.3_0.04_245/0.45)]">
                 {skill.sampleOutput}
               </pre>
             </section>
@@ -289,7 +289,7 @@ export default async function SkillPage({
             <h2 id="changelog-heading" className="type-path m-0 text-muted">
               /changelog
             </h2>
-            <div className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3">
+            <div className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border pb-5">
               <span className="type-index text-muted">v{skill.version}</span>
               <a
                 className="link-mark type-cta inline-flex items-center gap-1 justify-self-start"
@@ -314,7 +314,7 @@ export default async function SkillPage({
           {questions.map(({ question, answer }) => (
             <div
               key={question}
-              className="flex flex-col gap-1.5 border-b border-border pb-[18px]"
+              className="flex flex-col gap-1 border-b border-border pb-5"
             >
               <dt className="text-2xl font-semibold tracking-[-0.03em]">
                 {question}
@@ -351,7 +351,7 @@ export default async function SkillPage({
               <li key={other.name}>
                 <Link
                   href={`/skills/${other.name}`}
-                  className="flex h-full flex-col gap-1.5 rounded-[18px] bg-surface p-[18px] shadow-field transition-colors hover:bg-surface-secondary"
+                  className="flex h-full flex-col gap-1 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
                 >
                   <span className="type-nav text-muted">{other.command}</span>
                   <span className="text-lg font-semibold tracking-[-0.02em]">

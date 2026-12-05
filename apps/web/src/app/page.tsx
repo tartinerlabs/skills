@@ -35,7 +35,7 @@ export default async function Home() {
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-5 px-[clamp(20px,4vw,56px)] pt-10 pb-18"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-5 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <h1 className="type-display-sm m-0">
         Skills that teach Claude how you <span className="smear">work.</span>
@@ -72,7 +72,7 @@ export default async function Home() {
               <li key={plugin.name}>
                 <Link
                   href={`/plugins/${plugin.name}`}
-                  className="flex h-full flex-col gap-2 rounded-[22px] bg-surface p-5 shadow-field transition-colors hover:bg-surface-secondary"
+                  className="flex h-full flex-col gap-2 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
                 >
                   <span className="type-nav flex justify-between text-muted">
                     <span>/{plugin.name}</span>
@@ -114,7 +114,7 @@ export default async function Home() {
               <li key={mod.name}>
                 <Link
                   href={`/mods/${mod.name}`}
-                  className="flex h-full flex-col gap-2 rounded-[22px] bg-surface p-5 shadow-field transition-colors hover:bg-surface-secondary"
+                  className="flex h-full flex-col gap-2 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
                 >
                   <span className="text-lg font-semibold tracking-[-0.02em]">
                     {mod.title}

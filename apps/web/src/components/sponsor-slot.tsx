@@ -77,7 +77,7 @@ function SlotBody({
     </>
   );
   const nameClass =
-    "flex items-center gap-2.5 self-start font-semibold tracking-[-0.01em]";
+    "flex items-center gap-2 self-start font-semibold tracking-[-0.01em]";
 
   return (
     <section aria-labelledby={labelId} className={className}>
@@ -129,7 +129,7 @@ export function SponsorRow({ sponsor }: { sponsor: Sponsor }) {
   return (
     <li
       data-sponsor=""
-      className="relative flex min-h-11 flex-col gap-[3px] border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus lg:hidden"
+      className="relative flex min-h-11 flex-col gap-1 border-b border-separator px-6 py-4 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus lg:hidden"
     >
       <span className="type-path flex justify-between text-muted">
         <span>/supported by</span>
@@ -139,7 +139,7 @@ export function SponsorRow({ sponsor }: { sponsor: Sponsor }) {
         href={sponsor.url}
         {...sponsoredLink}
         onClick={() => trackClick(sponsor)}
-        className="flex items-center gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
+        className="flex items-center gap-2 text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
       >
         <SponsorMark name={sponsor.name} logo={sponsor.logo} />
         <span className="inline-flex items-center gap-1">

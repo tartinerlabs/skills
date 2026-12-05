@@ -10,7 +10,7 @@ export function InfoPage({ page }: { page: InfoPageContent }) {
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-10 px-[clamp(20px,4vw,56px)] pt-10 pb-18"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-10 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <div className="flex flex-col gap-6">
         <Link
@@ -26,7 +26,7 @@ export function InfoPage({ page }: { page: InfoPageContent }) {
       {page.sections.map((section) => (
         <section
           key={section.heading}
-          className="flex max-w-[720px] flex-col gap-3 border-b border-border pb-[18px]"
+          className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-5"
         >
           <h2 className="m-0 text-2xl font-semibold tracking-[-0.03em]">
             {section.heading}

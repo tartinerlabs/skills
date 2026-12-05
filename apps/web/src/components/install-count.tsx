@@ -11,7 +11,7 @@ export function InstallCount({ skill }: { skill: string }) {
     return null;
   }
   return (
-    <li className="rounded-full bg-surface px-3.5 py-2">
+    <li className="rounded-full bg-surface px-4 py-2">
       {installs.toLocaleString("en")} installs
     </li>
   );

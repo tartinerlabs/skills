@@ -54,7 +54,7 @@ export default async function Page() {
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-10 px-[clamp(20px,4vw,56px)] pt-10 pb-18"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-10 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <div className="flex flex-col gap-6">
         <Link
@@ -71,7 +71,7 @@ export default async function Page() {
 
       <section
         aria-labelledby="preview-heading"
-        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-[18px]"
+        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-5"
       >
         <h2 id="preview-heading" className="type-path m-0 text-muted">
           /{sponsor === null ? "preview" : "this month"}
@@ -80,14 +80,14 @@ export default async function Page() {
           One sponsor sits under the filters on the directory, and in the list
           of skills on small screens. No rotation, no banners.
         </p>
-        <div className="max-w-[260px] rounded-[22px] bg-surface p-5 shadow-field">
+        <div className="max-w-[260px] rounded-3xl bg-surface p-5 shadow-surface">
           <SponsorSlotPreview sponsor={sponsor} />
         </div>
       </section>
 
       <section
         aria-labelledby="how-heading"
-        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-[18px]"
+        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-5"
       >
         <h2 id="how-heading" className="type-path m-0 text-muted">
           /how it works
@@ -114,7 +114,7 @@ export default async function Page() {
 
       <section
         aria-labelledby="audience-heading"
-        className="flex max-w-[720px] flex-col gap-3 border-b border-border pb-[18px]"
+        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-5"
       >
         <h2 id="audience-heading" className="type-path m-0 text-muted">
           /audience

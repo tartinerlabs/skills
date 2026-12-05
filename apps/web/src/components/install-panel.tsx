@@ -94,7 +94,7 @@ export function InstallPanel({
     <section
       id="install"
       aria-labelledby="install-heading"
-      className="install-panel flex flex-col gap-[18px] rounded-[28px] p-7"
+      className="install-panel flex flex-col gap-5 rounded-3xl p-6"
     >
       <div className="flex items-baseline justify-between gap-3">
         <h2
@@ -125,7 +125,7 @@ export function InstallPanel({
         </>
       ) : (
         <>
-          <ol className="m-0 flex list-none flex-col gap-3.5 p-0">
+          <ol className="m-0 flex list-none flex-col gap-4 p-0">
             {steps.map((step, index) => (
               <li
                 key={step.text}

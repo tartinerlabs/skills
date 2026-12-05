@@ -15,7 +15,7 @@ import { useMetrics } from "@/lib/use-metrics";
 
 // The strip's height with its cards in one row: taller on phones, where the
 // labels wrap.
-const height = "min-h-[10rem] md:min-h-[8.8125rem]";
+const height = "min-h-[10.5625rem] md:min-h-[9.3125rem]";
 
 // The chart library loads only once there is a trend to draw.
 const CopiesTrend = dynamic(
@@ -24,7 +24,8 @@ const CopiesTrend = dynamic(
 );
 
 // A number with its label and, from md up, a small chart beside it. Phones
-// get the numbers alone, so the skills list still starts near the top.
+// get the numbers alone, so the skills list still starts near the top, unless
+// there is one card: it spans the row, so its chart fits.
 function Card({
   value,
   label,
@@ -35,14 +36,16 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <li className="flex items-center gap-5 rounded-[22px] bg-surface p-4 shadow-field">
-      <p className="m-0 flex flex-col gap-1.5">
+    <li className="group flex flex-1 items-center gap-5 rounded-3xl bg-surface p-5 shadow-surface">
+      <p className="m-0 flex flex-col gap-1">
         <span className="text-[1.75rem] leading-none font-bold tracking-[-0.05em]">
           {value}
         </span>
         <span className="type-path text-muted">{label}</span>
       </p>
-      <div className="hidden min-w-0 flex-1 md:block">{children}</div>
+      <div className="hidden min-w-0 flex-1 group-only:block md:block">
+        {children}
+      </div>
     </li>
   );
 }
@@ -51,13 +54,13 @@ function Card({
 function TopThree({ rows }: { rows: Ranked[] }) {
   const most = rows[0]?.count ?? 0;
   return (
-    <ol className="m-0 flex list-none flex-col gap-1.5 p-0">
+    <ol className="m-0 flex list-none flex-col gap-2 p-0">
       {rows.slice(0, 3).map((row) => (
         <li
           key={row.name}
-          className="grid grid-cols-2 items-center gap-2 text-[0.8125rem]"
+          className="grid grid-cols-[minmax(0,1fr)_4rem] items-center gap-2 text-[0.8125rem] md:grid-cols-2"
         >
-          <span className="truncate">{row.label}</span>
+          <span className="md:truncate">{row.label}</span>
           <span aria-hidden="true" className="block h-2">
             <span
               className="block h-2 rounded-r bg-foreground"
@@ -104,7 +107,7 @@ export function StatsSummary({ skills }: { skills: StatsSkill[] }) {
           All stats <ArrowRight />
         </Link>
       </div>
-      <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
+      <ul className="m-0 flex flex-1 list-none gap-3 p-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
         {total === 0 ? null : (
           <Card value={total.toLocaleString("en")} label="installs">
             <TopThree rows={rankSkills(skills, metrics.installs)} />

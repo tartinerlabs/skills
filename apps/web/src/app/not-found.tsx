@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-5 px-[clamp(20px,4vw,56px)] pt-10 pb-18"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-5 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <h1 className="type-display-sm m-0">
         There’s no page <span className="smear">here.</span>

@@ -39,7 +39,7 @@ export default async function ModsPage() {
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-12 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-16 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <JsonLd
         data={{
@@ -94,7 +94,7 @@ export default async function ModsPage() {
             {modsLead}
           </p>
         </div>
-        <div className="flex flex-col gap-2.5 rounded-[22px] border border-border bg-surface px-6 py-5">
+        <div className="flex flex-col gap-3 rounded-3xl bg-surface p-6 shadow-surface">
           <h2 className="m-0 text-[1.0625rem] font-semibold">
             Claude Code only
           </h2>
@@ -117,7 +117,7 @@ export default async function ModsPage() {
 
       <section
         aria-labelledby="install-heading"
-        className="flex flex-col gap-3 rounded-[22px] border border-border bg-surface p-7"
+        className="flex flex-col gap-3 rounded-3xl bg-surface p-6 shadow-surface"
       >
         <h2
           id="install-heading"

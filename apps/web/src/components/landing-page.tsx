@@ -107,7 +107,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
 
         <section
           aria-labelledby="install-heading"
-          className="install-panel flex flex-col gap-[18px] rounded-[28px] p-7"
+          className="install-panel flex flex-col gap-5 rounded-3xl p-6"
         >
           <div className="flex items-baseline justify-between gap-3">
             <h2
@@ -138,12 +138,12 @@ export function LandingPage({ landing }: { landing: Landing }) {
         <h2 id="skills-heading" className="type-heading m-0">
           What they do. <span className="text-muted">One skill per task.</span>
         </h2>
-        <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-3.5 p-0">
+        <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-3 p-0">
           {skills.map((skill, index) => (
             <li key={skill.name}>
               <Link
                 href={`/skills/${skill.name}`}
-                className="flex h-full flex-col gap-3 rounded-[22px] bg-surface p-6 shadow-field transition-colors hover:bg-surface-secondary"
+                className="flex h-full flex-col gap-3 rounded-3xl bg-surface p-6 shadow-surface transition-colors hover:bg-surface-secondary"
               >
                 <span aria-hidden="true" className="type-number">
                   {pad(index + 1)}
@@ -175,7 +175,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
           {questions.map(({ question, answer }) => (
             <div
               key={question}
-              className="flex flex-col gap-1.5 border-b border-border pb-[18px]"
+              className="flex flex-col gap-1 border-b border-border pb-5"
             >
               <dt className="text-2xl font-semibold tracking-[-0.03em]">
                 {question}

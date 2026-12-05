@@ -84,7 +84,9 @@ type AgentPickerProps = {
   onChange: (agent: ChannelId) => void;
 };
 
-// One choice from the list: arrow keys move between agents.
+// One choice from the list: arrow keys move between agents. Below lg the
+// agents don't fit on one row, so they wrap as separate chips; from lg they sit
+// in one segmented bar.
 export function AgentPicker({ value, onChange }: AgentPickerProps) {
   return (
     <ToggleButtonGroup
@@ -99,13 +101,13 @@ export function AgentPicker({ value, onChange }: AgentPickerProps) {
           onChange(next);
         }
       }}
-      className="flex-wrap justify-start rounded-[26px] bg-surface p-[5px] shadow-field"
+      className="flex-wrap justify-start gap-2 lg:gap-0 lg:rounded-full lg:bg-surface lg:p-1 lg:shadow-field"
     >
       {channelIds.map((id) => (
         <ToggleButton
           key={id}
           id={id}
-          className="choice h-[42px] gap-2 md:h-[42px]"
+          className="choice gap-2 border border-border data-[selected=true]:border-transparent lg:border-transparent"
         >
           {marks[id] === undefined ? null : (
             <svg

@@ -48,7 +48,7 @@ function inline(markdown: string): ReactNode[] {
     const key = `${index}-${part}`;
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code key={key} className="font-mono text-[0.9em]">
+        <code key={key} className="font-mono text-[0.9em] wrap-anywhere">
           {part.slice(1, -1)}
         </code>
       );
@@ -158,10 +158,10 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             aria-label="About this mod"
             className="type-path m-0 flex list-none flex-wrap gap-2 p-0"
           >
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               v{mod.version}
             </li>
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               Claude Code only
             </li>
             {mod.places.map((place) => (
@@ -169,13 +169,13 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
                 <Chip
                   variant="soft"
                   color={place === "Terminal" ? "accent" : "success"}
-                  className="px-3.5 py-2"
+                  className="px-4 py-2 leading-[1.125rem]"
                 >
                   {place}
                 </Chip>
               </li>
             ))}
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               {mod.license} licence
             </li>
           </ul>
@@ -202,7 +202,7 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
 
         <div className="flex flex-col gap-10">
           {image === undefined ? null : (
-            <figure className="m-0 overflow-hidden rounded-[22px] bg-surface">
+            <figure className="m-0 overflow-hidden rounded-3xl bg-surface">
               <Image
                 src={image.url}
                 alt={image.alt}
@@ -222,7 +222,7 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
               <h2 id="see-heading" className="type-path m-0 text-muted">
                 /what-you-see
               </h2>
-              <pre className="install-panel m-0 overflow-x-auto rounded-[22px] p-6 font-mono text-[0.8125rem] leading-[1.8]">
+              <pre className="install-panel m-0 overflow-x-auto rounded-3xl p-6 font-mono text-[0.8125rem] leading-[1.8]">
                 {mod.example}
               </pre>
             </section>
@@ -237,7 +237,7 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             </h2>
             <ul className="type-path m-0 flex list-none flex-wrap gap-2 p-0">
               {mod.shows.map((place) => (
-                <li key={place} className="rounded-full bg-surface px-3.5 py-2">
+                <li key={place} className="rounded-full bg-surface px-4 py-2">
                   {place}
                 </li>
               ))}
@@ -270,14 +270,14 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
                             : `Default: ${setting.default}`}
                         </span>
                       ) : (
-                        <ul className="type-nav m-0 flex list-none flex-wrap gap-1.5 p-0 text-xs">
+                        <ul className="type-nav m-0 flex list-none flex-wrap gap-2 p-0 text-xs">
                           {setting.options.map((option) => (
                             <li
                               key={option}
                               className={
                                 option === setting.default
-                                  ? "rounded-full bg-ink px-2.5 py-1 text-ink-foreground"
-                                  : "rounded-full bg-surface px-2.5 py-1"
+                                  ? "rounded-full bg-ink px-3 py-1 text-ink-foreground"
+                                  : "rounded-full bg-surface px-3 py-1"
                               }
                             >
                               {option}
@@ -312,7 +312,7 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             <li key={other.name}>
               <Link
                 href={`/mods/${other.name}`}
-                className="flex h-full flex-col gap-1.5 rounded-[18px] bg-surface p-[18px] shadow-field transition-colors hover:bg-surface-secondary"
+                className="flex h-full flex-col gap-1 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
               >
                 <span className="type-nav text-muted">{other.name}</span>
                 <span className="text-lg font-semibold tracking-[-0.02em]">

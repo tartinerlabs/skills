@@ -158,13 +158,11 @@ export default async function PluginPage({
             aria-label="About this plugin"
             className="type-path m-0 flex list-none flex-wrap gap-2 p-0"
           >
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               v{plugin.version}
             </li>
-            <li className="rounded-full bg-surface px-3.5 py-2">
-              {size} skills
-            </li>
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">{size} skills</li>
+            <li className="rounded-full bg-surface px-4 py-2">
               {plugin.license} licence
             </li>
           </ul>
@@ -189,7 +187,7 @@ export default async function PluginPage({
             <li key={skill.name}>
               <Link
                 href={`/skills/${skill.name}`}
-                className="grid grid-cols-[28px_minmax(0,1fr)_24px] items-baseline gap-x-5 gap-y-1 border-t border-border px-[22px] py-5 transition-colors hover:bg-surface-secondary md:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_24px]"
+                className="grid grid-cols-[28px_minmax(0,1fr)_24px] items-baseline gap-x-5 gap-y-1 border-t border-border px-6 py-5 transition-colors hover:bg-surface-secondary md:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_24px]"
               >
                 <span aria-hidden="true" className="type-index text-muted">
                   {pad(index + 1)}
@@ -232,7 +230,7 @@ export default async function PluginPage({
             <li key={other.name}>
               <Link
                 href={`/plugins/${other.name}`}
-                className="flex h-full flex-col gap-1.5 rounded-[18px] bg-surface p-[18px] shadow-field transition-colors hover:bg-surface-secondary"
+                className="flex h-full flex-col gap-1 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
               >
                 <span className="type-nav text-muted">
                   /{other.name} · {other.skills.length} skills

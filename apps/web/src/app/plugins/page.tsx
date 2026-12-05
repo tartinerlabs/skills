@@ -107,13 +107,13 @@ export default function PluginsPage() {
           <li key={plugin.name}>
             <Link
               href={`/plugins/${plugin.name}`}
-              className="grid grid-cols-[minmax(0,1fr)_24px] items-start gap-6 border-t border-border px-[22px] py-7 transition-colors hover:bg-surface-secondary md:grid-cols-[88px_minmax(0,1fr)_24px]"
+              className="grid grid-cols-[minmax(0,1fr)_24px] items-start gap-6 border-t border-border px-6 py-7 transition-colors hover:bg-surface-secondary md:grid-cols-[88px_minmax(0,1fr)_24px]"
             >
               <span aria-hidden="true" className="type-number hidden md:block">
                 {pad(index + 1)}
               </span>
               <span className="flex flex-col gap-3">
-                <span className="flex flex-wrap items-baseline gap-3.5">
+                <span className="flex flex-wrap items-baseline gap-3">
                   <span className="text-[2rem] font-bold tracking-[-0.04em]">
                     {plugin.title}
                   </span>
@@ -128,7 +128,7 @@ export default function PluginsPage() {
                   {plugin.skills.map((skill) => (
                     <span
                       key={skill.name}
-                      className="rounded-full bg-surface px-3.5 py-2"
+                      className="rounded-full bg-surface px-4 py-2"
                     >
                       {skill.title}
                     </span>

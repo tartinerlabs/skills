@@ -24,7 +24,7 @@ function pad(n: number): string {
 
 function Tile({ value, label }: { value: string; label: string }) {
   return (
-    <li className="flex flex-col gap-2 rounded-[22px] bg-surface p-5 shadow-field">
+    <li className="flex flex-col gap-2 rounded-3xl bg-surface p-5 shadow-surface">
       <span className="text-[2rem] leading-none font-bold tracking-[-0.05em]">
         {value}
       </span>
@@ -133,7 +133,7 @@ export function Stats({
       </ul>
 
       {weekly.length < 2 ? null : (
-        <section className="flex flex-col gap-5 rounded-[22px] bg-surface p-6 shadow-field">
+        <section className="flex flex-col gap-5 rounded-3xl bg-surface p-6 shadow-surface">
           <h2 id={trendId} className="type-heading m-0">
             Copies per week.{" "}
             <span className="text-muted">
@@ -190,7 +190,7 @@ export function Stats({
       </section>
 
       <div className="grid gap-3 md:grid-cols-2">
-        <section className="flex flex-col gap-5 rounded-[22px] bg-surface p-6 shadow-field">
+        <section className="flex flex-col gap-5 rounded-3xl bg-surface p-6 shadow-surface">
           <h2 className="m-0 text-2xl font-bold tracking-[-0.04em]">
             Installs by plugin.
           </h2>
@@ -200,7 +200,7 @@ export function Stats({
             <RankedBars rows={byPlugin} unit="Installs" />
           )}
         </section>
-        <section className="flex flex-col gap-5 rounded-[22px] bg-surface p-6 shadow-field">
+        <section className="flex flex-col gap-5 rounded-3xl bg-surface p-6 shadow-surface">
           <h2 className="m-0 text-2xl font-bold tracking-[-0.04em]">
             Copied for. <span className="text-muted">By agent.</span>
           </h2>

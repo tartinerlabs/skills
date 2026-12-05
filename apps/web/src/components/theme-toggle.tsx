@@ -42,7 +42,7 @@ export function ThemeToggle() {
           <label
             key={option}
             data-theme-option={option}
-            className="type-nav flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-focus has-focus-visible:outline-offset-2"
+            className="type-nav flex min-h-8 cursor-pointer items-center gap-2 rounded-full px-3 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-focus has-focus-visible:outline-offset-2"
           >
             <input
               type="radio"
