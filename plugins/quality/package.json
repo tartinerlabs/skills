@@ -2,7 +2,7 @@
   "name": "tartinerlabs-quality",
   "version": "2.20.1",
   "private": true,
-  "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, and AI integration",
+  "description": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, AI integration, and SDK environment checks",
   "license": "MIT",
   "type": "module",
   "exports": {
