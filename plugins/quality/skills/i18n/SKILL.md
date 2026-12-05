@@ -3,8 +3,6 @@ name: i18n
 description: Use when internationalising or localising an app, preparing it for translation, extracting hardcoded strings, adding plurals, or fixing locale bugs — dates, times, time zones, DST, numbers, currency, units, first day of the week, RTL layout, or text that breaks with long translations, CJK, or emoji. Covers web/JS/TS, Apple platforms (String Catalogs, FormatStyle), and Android. Not for writing translations.
 license: MIT
 allowed-tools: Read Glob Grep Edit Write
-model: sonnet
-effort: high
 compatibility: Any UI project; detects the platform — web and JS/TS first-class, Apple platforms (Swift/SwiftUI) well supported, native Android best-effort
 metadata:
   short-description: Prepare apps for translation and locale-correct formatting.

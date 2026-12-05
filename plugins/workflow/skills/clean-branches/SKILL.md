@@ -2,7 +2,7 @@
 name: clean-branches
 description: Use when cleaning up local branches, deleting merged branches, pruning stale or gone branches, or tidying `git branch` output. Removes branches whose work has already landed, including squash-merged PRs.
 license: MIT
-allowed-tools: Read Bash(git:*) Bash(gh:*) Bash(glab:*)
+allowed-tools: Read Bash(git fetch --prune *) Bash(git branch -vv *) Bash(git branch --merged *) Bash(git branch -d *) Bash(git branch --dry-run --delete-merged *) Bash(git branch --delete-merged *) Bash(git --version) Bash(git worktree list *) Bash(git symbolic-ref *) Bash(git rev-parse *) Bash(git remote get-url *) Bash(gh pr list *) Bash(glab mr list *)
 model: haiku
 effort: low
 compatibility: Requires git; `--delete-merged` needs git 2.56+. Squash-merge detection uses a GitHub (gh) or GitLab (glab) remote

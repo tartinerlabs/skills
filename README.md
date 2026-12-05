@@ -120,11 +120,11 @@ The guidance can be read by any compatible agent, but some workflows expect Xcod
 
 ## Agents
 
-Agents invoke skills autonomously with an isolated worktree. The `deps` agent ships with the `security` Claude Code plugin. In a checkout of this repository, invoke with `claude agent run <name>`.
+Agents invoke skills autonomously with an isolated worktree. The `deps-hardening` agent ships with the `security` Claude Code plugin. In a checkout of this repository, invoke with `claude agent run <name>`.
 
 | Agent | Description |
 |-------|-------------|
-| [deps](plugins/security/agents/deps.md) | Autonomous supply-chain hardening — runs the deps skill in an isolated worktree and outputs a structured summary |
+| [deps-hardening](plugins/security/agents/deps-hardening.md) | Autonomous supply-chain hardening — runs the deps skill in an isolated worktree and outputs a summary naming the worktree path and branch |
 
 ## Installation
 
@@ -188,7 +188,7 @@ opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/tooling'
 opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/design'
 ```
 
-OpenCode needs the ref before `::path:` — the form without one fails to install. To pin a release, swap `main` for a tag from v2.0.0 onward, the first release to include these plugins. The plugins register skills only; the `deps`, `ux-audit`, `visual-audit`, and `a11y-audit` agents are Claude Code-only.
+OpenCode needs the ref before `::path:` — the form without one fails to install. To pin a release, swap `main` for a tag from v2.0.0 onward, the first release to include these plugins. The plugins register skills only; the `deps-hardening`, `ux-audit`, `visual-audit`, and `a11y-audit` agents are Claude Code-only.
 
 ### [Skills](https://skills.sh)
 
