@@ -90,6 +90,12 @@
       "description": "Which session is using each booted Apple simulator, Claude Design project and the Xcode app, above the prompt, messaging the other session when two want the same one."
     },
     {
+      "name": "skill-finder",
+      "source": "./mods/skill-finder",
+      "category": "mods",
+      "description": "Finds skills from the maintainers of the packages a project uses on skills.sh, in JavaScript, Python, Go, Rust and Swift, tells Claude which to suggest, and asks you before any skill is installed."
+    },
+    {
       "name": "token-weather",
       "source": "./mods/token-weather",
       "category": "mods",

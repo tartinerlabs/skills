@@ -230,6 +230,11 @@
         },
         {
           "type": "json",
+          "path": "skill-finder/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
           "path": "token-weather/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
