@@ -17,6 +17,7 @@
     "@react-aria/ssr": "3.10.1",
     "@react-aria/utils": "3.34.1",
     "@repo/catalog": "workspace:*",
+    "@vercel/analytics": "2.0.1",
     "@vercel/blob": "2.9.0",
     "@vercel/connect": "2.9.8",
     "@vercel/flags-core": "1.12.0",
