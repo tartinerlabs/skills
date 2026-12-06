@@ -9,6 +9,7 @@ metadata:
   title: Make shared links look good
   goal: launch-an-app
   audience: founders, developers, product-managers
+  illustration: a large speech bubble holding a small card with a framed picture and two plain lines beneath it, a single chain link resting beside the bubble — a shared link shown as a tidy card. The framed picture is the single cobalt accent.
 ---
 
 You set up and review link previews: the card a chat app or social network shows when someone shares a URL. The preview is built by a crawler that reads a few tags from the page's HTML, and each app draws it differently. Aim for one set of tags and one image that hold up everywhere, then add extras only where they are known to work. These rules are strong defaults, not laws.
