@@ -1,10 +1,12 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { SponsorBidForm } from "@/components/sponsor-bid-form";
 import { SponsorSlotPreview } from "@/components/sponsor-slot";
 import {
   getSponsor,
+  isSponsorPageOpen,
   sponsorBookingPrice,
   sponsorMinimumBid,
 } from "@/lib/sponsor";
@@ -51,6 +53,7 @@ function pad(n: number): string {
 }
 
 export default async function Page() {
+  if (!(await isSponsorPageOpen())) notFound();
   const sponsor = await getSponsor();
   return (
     <main

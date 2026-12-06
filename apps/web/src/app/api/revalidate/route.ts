@@ -79,29 +79,40 @@ export async function POST(request: Request) {
     return new Response(null, { status: 401 });
   }
 
+  // Connect does not document which provider headers it forwards, so each
+  // early answer is logged with its reason: the runtime logs are the only
+  // record of a delivery.
+  const skip = (reason: string) => {
+    console.info(`Nothing to draw: ${reason}.`);
+    return new Response(null, { status: 204 });
+  };
   const event = request.headers.get("x-github-event");
   if (event === null || event === "release") {
     revalidateTag("github", "max");
-    return new Response(null, { status: 204 });
+    return skip(`${event ?? "no event header"}, GitHub stats cleared`);
   }
   if (event !== "push") {
-    return new Response(null, { status: 204 });
+    return skip(`a ${event} event`);
   }
 
   let payload: unknown;
   try {
     payload = JSON.parse(body);
   } catch {
-    return new Response(null, { status: 204 });
+    return skip("the push body is not JSON");
   }
   const sha = mainPushSha(payload);
   if (sha === null) {
-    return new Response(null, { status: 204 });
+    const keys =
+      payload !== null && typeof payload === "object"
+        ? Object.keys(payload).join(", ")
+        : typeof payload;
+    return skip(`not a push to main (body: ${keys})`);
   }
   const touchesMods = pushTouchesModsReadme(payload) !== null;
   const files = subjectFilesInPush(payload);
   if (!touchesMods && files.length === 0) {
-    return new Response(null, { status: 204 });
+    return skip(`push ${sha} changes no subject file`);
   }
 
   // Each subject is read at the pushed commit, which the run draws from, and

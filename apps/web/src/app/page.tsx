@@ -11,7 +11,7 @@ import { getMods } from "@/lib/mods";
 import { getPlugins } from "@/lib/plugins";
 import { siteName, siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
-import { getSponsor } from "@/lib/sponsor";
+import { getSponsor, isSponsorPageOpen } from "@/lib/sponsor";
 
 // The skills are read from the repository at build time, so the whole page
 // has to come from the prerender.
@@ -26,7 +26,10 @@ function pad(n: number): string {
 }
 
 export default async function Home() {
-  const sponsor = await getSponsor();
+  const [sponsor, sponsorPageOpen] = await Promise.all([
+    getSponsor(),
+    isSponsorPageOpen(),
+  ]);
   const skills = getSkills();
   const items = skills.map(toDirectoryItem);
   const plugins = getPlugins(skills);
@@ -48,7 +51,11 @@ export default async function Home() {
         }))}
         plugins={plugins.map(({ name, title }) => ({ name, title }))}
       />
-      <Directory items={items} sponsor={sponsor} />
+      <Directory
+        items={items}
+        sponsor={sponsor}
+        sponsorPageOpen={sponsorPageOpen}
+      />
       <div className="pt-11">
         <nav aria-labelledby="plugins-heading" className="flex flex-col gap-5">
           <div className="flex flex-wrap items-end justify-between gap-3">

@@ -21,6 +21,7 @@ export const sponsorMinimumBid = 100;
 export const sponsorBookingPrice = 300;
 
 const flagKey = "sponsor";
+const pageFlagKey = "sponsor-page";
 
 function text(value: unknown, max: number): string | null {
   if (typeof value !== "string") return null;
@@ -53,24 +54,38 @@ export function parseSponsor(value: unknown): Sponsor | null {
   return logo === null ? null : { name, url, line, logo };
 }
 
-export async function getSponsor(): Promise<Sponsor | null> {
-  "use cache";
-  // The pages stay prerendered. "max" regenerates them about every 30 days,
-  // but buildStep below reads the definitions bundled into that deployment,
-  // so the sponsor still changes only with a redeploy.
-  cacheLife("max");
-
+// Reads one flag from the definitions bundled into the deployment, or null
+// when it cannot be read.
+async function readFlag(key: string): Promise<unknown> {
   try {
     // buildStep reads the bundled definitions (with a one-time fetch only if
     // they are missing) and never opens a stream, at build and at runtime.
     const client = createClient({ buildStep: true, disableMetrics: true });
     try {
-      const result = await client.evaluate<unknown>(flagKey, null);
-      return parseSponsor(result.value);
+      const result = await client.evaluate<unknown>(key, null);
+      return result.value;
     } finally {
       await client.shutdown();
     }
   } catch {
     return null;
   }
+}
+
+export async function getSponsor(): Promise<Sponsor | null> {
+  "use cache";
+  // The pages stay prerendered. "max" regenerates them about every 30 days,
+  // but readFlag reads the definitions bundled into that deployment, so the
+  // sponsor still changes only with a redeploy.
+  cacheLife("max");
+  return parseSponsor(await readFlag(flagKey));
+}
+
+// Whether /sponsor is open, from the boolean flag "sponsor-page", read the
+// same way. While it is off, or cannot be read, the page is not found and
+// the footer, the sitemap and the sponsor slot leave it out.
+export async function isSponsorPageOpen(): Promise<boolean> {
+  "use cache";
+  cacheLife("max");
+  return (await readFlag(pageFlagKey)) === true;
 }
