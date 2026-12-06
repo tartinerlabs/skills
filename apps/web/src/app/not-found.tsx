@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-5 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col items-center justify-center gap-5 px-[clamp(20px,4vw,56px)] pt-10 pb-24 text-center"
     >
       <h1 className="type-display-sm m-0">
         There’s no page <span className="smear">here.</span>
@@ -17,7 +17,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
+        className="type-path text-muted hover:text-foreground inline-flex items-center gap-1"
       >
         <ArrowLeft /> All skills
       </Link>
