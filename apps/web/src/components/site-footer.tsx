@@ -37,6 +37,12 @@ export async function SiteFooter() {
         <a href="/llms.txt" className="hover:text-foreground">
           llms.txt
         </a>
+        <a
+          href="https://tartinerlabs.com"
+          className="hover:text-foreground sm:ml-auto"
+        >
+          By Tartiner Labs
+        </a>
       </nav>
     </footer>
   );
