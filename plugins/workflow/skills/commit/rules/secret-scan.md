@@ -11,9 +11,9 @@ tags: secrets, gitleaks, trufflehog, staged, pre-commit
 Run the scanner over staged changes after staging, piping the staged diff into its stdin mode:
 
 - **GitLeaks**: `git diff --cached | gitleaks stdin --redact --verbose`
-- **TruffleHog**: `git diff --cached | trufflehog stdin --results=verified,unknown --fail`
+- **TruffleHog**: `git diff --cached | trufflehog stdin --results=verified,unknown | grep -E '^(Found|Detector Type)'`
 
-For TruffleHog, include `unknown` so credentials it cannot verify online still block the commit, matching GitLeaks.
+For TruffleHog, include `unknown` so credentials it cannot verify online still block the commit, matching GitLeaks. It has no redaction flag and prints the secret on a `Raw result` line, so the `grep` keeps only the lines that name the finding: any output is a leak, and no output is a clean scan.
 
 Piping keeps `git` a plain command, so worktree-isolated sessions accept it; `gitleaks git` and `trufflehog git` pass `git` as an operand and are refused there.
 
