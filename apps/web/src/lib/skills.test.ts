@@ -44,6 +44,13 @@ test("reads site metadata, rules and the release version", () => {
   assert.equal(security.origin, "official");
 });
 
+test("every skill has an illustration subject with one cobalt accent", () => {
+  for (const skill of getSkills()) {
+    assert.ok(skill.illustration, skill.name);
+    assert.match(skill.illustration, /single cobalt accent\.$/, skill.name);
+  }
+});
+
 test("sums up each rule in one sentence, from its Rule line or intro", () => {
   const skills = getSkills();
   const commit = skills.find((skill) => skill.name === "commit");

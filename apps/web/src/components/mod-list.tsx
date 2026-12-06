@@ -1,6 +1,7 @@
 "use client";
 
 import { Chip, ToggleButton, ToggleButtonGroup } from "@heroui/react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
@@ -45,7 +46,7 @@ export function ModList({ mods }: { mods: ModCard[] }) {
               const [next] = keys;
               setWorksIn(typeof next === "string" ? next : everywhere);
             }}
-            className="flex-wrap"
+            className="flex-wrap justify-start"
           >
             {[everywhere, ...values].map((value) => {
               const count =
@@ -56,7 +57,7 @@ export function ModList({ mods }: { mods: ModCard[] }) {
                 <ToggleButton
                   key={value}
                   id={value}
-                  className="choice h-10 gap-2 rounded-full px-4 md:h-10 data-[selected=true]:font-semibold"
+                  className="choice gap-2 data-[selected=true]:font-semibold"
                 >
                   <span>{value === everywhere ? "All mods" : value}</span>
                   <span aria-hidden="true" className="type-nav opacity-70">
@@ -77,7 +78,7 @@ export function ModList({ mods }: { mods: ModCard[] }) {
           <li key={mod.name}>
             <Link
               href={`/mods/${mod.name}`}
-              className="flex h-full flex-col gap-2.5 rounded-[22px] bg-surface p-[22px] shadow-field transition-colors hover:bg-surface-secondary"
+              className="flex h-full flex-col gap-3 rounded-3xl bg-surface p-6 shadow-surface transition-colors hover:bg-surface-secondary"
             >
               {mod.image === null ? null : (
                 // Flush with the card's top edge and corners. The title
@@ -89,21 +90,24 @@ export function ModList({ mods }: { mods: ModCard[] }) {
                   width={1536}
                   height={1024}
                   sizes="(min-width: 1200px) 400px, (min-width: 760px) 50vw, 100vw"
-                  className="-mx-[22px] -mt-[22px] mb-1 aspect-[3/2] h-auto w-[calc(100%+44px)] max-w-none rounded-t-[22px] object-cover"
+                  className="-mx-6 -mt-6 mb-1 aspect-[3/2] h-auto w-[calc(100%+48px)] max-w-none rounded-t-3xl object-cover"
                 />
               )}
               <span className="flex items-baseline justify-between gap-3">
                 <span className="text-xl font-semibold tracking-[-0.02em]">
                   {mod.title}
                 </span>
-                <span aria-hidden="true" className="text-muted">
-                  →
+                <span
+                  aria-hidden="true"
+                  className="text-muted inline-flex items-center gap-1"
+                >
+                  <ArrowRight />
                 </span>
               </span>
               <span className="text-[0.9375rem] leading-normal text-muted">
                 {mod.summary}
               </span>
-              <span className="type-nav flex flex-wrap gap-1.5 pt-0.5 text-xs text-muted">
+              <span className="type-nav flex flex-wrap gap-2 text-xs text-muted">
                 {mod.places.map((place) => (
                   <Chip
                     key={place}
@@ -117,7 +121,7 @@ export function ModList({ mods }: { mods: ModCard[] }) {
                 {mod.shows.map((place) => (
                   <span
                     key={place}
-                    className="rounded-full bg-surface-secondary px-2.5 py-1"
+                    className="rounded-full bg-surface-secondary px-3 py-1"
                   >
                     {place}
                   </span>

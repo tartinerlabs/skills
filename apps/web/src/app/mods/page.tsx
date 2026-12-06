@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { ModList } from "@/components/mod-list";
-import { readModImageViews } from "@/lib/mod-images";
-import { getMods, modInstallCommands, modsLead, modsScope } from "@/lib/mods";
+import {
+  getImages,
+  getMods,
+  modInstallCommands,
+  modsLead,
+  modsScope,
+} from "@/lib/mods";
 import { siteUrl } from "@/lib/site";
 
 // The mods are read from the repository at build time, so the whole page has
@@ -23,18 +28,18 @@ function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-export default function ModsPage() {
+export default async function ModsPage() {
   const mods = getMods();
   const pageUrl = new URL("/mods", siteUrl).href;
   const [version] = mods.map((mod) => mod.version);
   const commands = modInstallCommands("<mod>");
-  // Set at build by next.config.ts, so the page stays fully prerendered.
-  const images = readModImageViews(process.env.MOD_IMAGES);
+  // A cached read, so the page stays fully prerendered.
+  const images = await getImages("mods");
 
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-12 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-16 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <JsonLd
         data={{
@@ -89,7 +94,7 @@ export default function ModsPage() {
             {modsLead}
           </p>
         </div>
-        <div className="flex flex-col gap-2.5 rounded-[22px] border border-border bg-surface px-6 py-5">
+        <div className="flex flex-col gap-3 rounded-3xl bg-surface p-6 shadow-surface">
           <h2 className="m-0 text-[1.0625rem] font-semibold">
             Claude Code only
           </h2>
@@ -112,7 +117,7 @@ export default function ModsPage() {
 
       <section
         aria-labelledby="install-heading"
-        className="flex flex-col gap-3 rounded-[22px] border border-border bg-surface p-7"
+        className="flex flex-col gap-3 rounded-3xl bg-surface p-6 shadow-surface"
       >
         <h2
           id="install-heading"

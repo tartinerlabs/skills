@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Stats } from "@/components/stats";
@@ -25,14 +26,14 @@ export default function StatsPage() {
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-12 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-16 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <div className="flex flex-col gap-6">
         <Link
           href="/"
-          className="type-path self-start text-muted hover:text-foreground"
+          className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
         >
-          <span aria-hidden="true">← </span>All skills
+          <ArrowLeft /> All skills
         </Link>
         <h1 className="type-display-sm m-0">
           The skills, in <span className="smear">numbers.</span>

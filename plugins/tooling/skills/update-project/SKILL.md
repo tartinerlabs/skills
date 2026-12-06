@@ -11,6 +11,7 @@ metadata:
   title: Keep docs up to date
   goal: keep-code-tidy
   audience: developers, team-leads
+  illustration: an open book whose pages are being rewritten by a fountain pen, beside a small machine of turning gears — docs kept in step with the code. The pen's nib is the single cobalt accent.
 ---
 
 You keep project documentation synchronized with recent code changes and git commits.

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import { ArrowDown, Check, Copy } from "lucide-react";
 import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 import { AgentPicker, useAgent } from "@/components/agent-picker";
@@ -85,14 +86,15 @@ export function InstallPanel({
 
   let label = channel.copyLabel;
   if (result !== null) {
-    label = result.ok ? "Copied ✓" : "Couldn’t copy";
+    label = result.ok ? "Copied" : "Couldn’t copy";
   }
+  const copyIcon = result?.ok ? <Check /> : <Copy />;
 
   return (
     <section
       id="install"
       aria-labelledby="install-heading"
-      className="install-panel flex flex-col gap-[18px] rounded-[28px] p-7"
+      className="install-panel flex flex-col gap-5 rounded-3xl p-6"
     >
       <div className="flex items-baseline justify-between gap-3">
         <h2
@@ -114,13 +116,16 @@ export function InstallPanel({
             {channel.label} installs one skill at a time and has no plugins.
             Each skill has its own command on its page.
           </p>
-          <a href="#skills" className="link-mark type-cta self-start">
-            See the {collectionSize} skills <span aria-hidden="true">↓</span>
+          <a
+            href="#skills"
+            className="link-mark type-cta self-start inline-flex items-center gap-1"
+          >
+            See the {collectionSize} skills <ArrowDown />
           </a>
         </>
       ) : (
         <>
-          <ol className="m-0 flex list-none flex-col gap-3.5 p-0">
+          <ol className="m-0 flex list-none flex-col gap-4 p-0">
             {steps.map((step, index) => (
               <li
                 key={step.text}
@@ -133,7 +138,7 @@ export function InstallPanel({
                   {step.text}
                 </p>
                 {step.code === undefined ? null : (
-                  <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] break-all whitespace-pre-wrap">
+                  <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] wrap-anywhere whitespace-pre-wrap">
                     {step.code}
                   </code>
                 )}
@@ -167,6 +172,7 @@ export function InstallPanel({
           onPress={copy}
           className="h-[52px] text-base font-semibold md:h-[52px]"
         >
+          {copyIcon}
           {label}
         </Button>
       )}

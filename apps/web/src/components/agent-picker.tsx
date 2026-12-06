@@ -2,6 +2,7 @@
 
 import { ToggleButton, ToggleButtonGroup } from "@heroui/react";
 import { useSyncExternalStore } from "react";
+import { siClaude, siClaudecode, siCursor, siOpencode } from "simple-icons";
 import { type ChannelId, channelIds, channels } from "@/lib/channels";
 
 // The agent a visitor installs for, shared by every page and remembered across
@@ -68,12 +69,24 @@ export function agentNote(agent: ChannelId): string {
   return agent === "claude-app" ? `no terminal needed, ${scope}` : scope;
 }
 
+// Brand marks from Simple Icons, which has none for Codex or Antigravity yet
+// (simple-icons#14748, simple-icons#14534); those agents and skills.sh stay
+// text only.
+const marks: Partial<Record<ChannelId, string>> = {
+  "claude-app": siClaude.path,
+  "claude-code": siClaudecode.path,
+  cursor: siCursor.path,
+  opencode: siOpencode.path,
+};
+
 type AgentPickerProps = {
   value: ChannelId;
   onChange: (agent: ChannelId) => void;
 };
 
-// One choice from the list: arrow keys move between agents.
+// One choice from the list: arrow keys move between agents. Below lg the
+// agents don't fit on one row, so they wrap as separate chips; from lg they sit
+// in one segmented bar.
 export function AgentPicker({ value, onChange }: AgentPickerProps) {
   return (
     <ToggleButtonGroup
@@ -88,10 +101,25 @@ export function AgentPicker({ value, onChange }: AgentPickerProps) {
           onChange(next);
         }
       }}
-      className="flex-wrap justify-start rounded-[26px] bg-surface p-[5px] shadow-field"
+      className="flex-wrap justify-start gap-2 lg:gap-0 lg:rounded-full lg:bg-surface lg:p-1 lg:shadow-field"
     >
       {channelIds.map((id) => (
-        <ToggleButton key={id} id={id} className="choice h-[42px] md:h-[42px]">
+        <ToggleButton
+          key={id}
+          id={id}
+          className="choice gap-2 border border-border data-[selected=true]:border-transparent lg:border-transparent"
+        >
+          {marks[id] === undefined ? null : (
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d={marks[id]} />
+            </svg>
+          )}
           {channels[id].label}
         </ToggleButton>
       ))}

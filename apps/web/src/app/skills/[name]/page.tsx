@@ -1,5 +1,7 @@
 import { collections } from "@repo/catalog";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Answer } from "@/components/answer";
@@ -7,6 +9,7 @@ import { InstallCount } from "@/components/install-count";
 import { InstallPanel } from "@/components/install-panel";
 import { JsonLd } from "@/components/json-ld";
 import { findLanding, type Landing } from "@/lib/landing";
+import { getImages } from "@/lib/mods";
 import { skillQuestions } from "@/lib/questions";
 import { siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
@@ -79,6 +82,8 @@ export default async function SkillPage({
     notFound();
   }
 
+  // A cached read, so the page stays fully prerendered.
+  const image = (await getImages("skills"))[skill.name];
   const related = skills.filter(
     (s) => s.collection === skill.collection && s.name !== skill.name,
   );
@@ -167,9 +172,9 @@ export default async function SkillPage({
         <div className="flex flex-col gap-6">
           <Link
             href="/"
-            className="type-path self-start text-muted hover:text-foreground"
+            className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <span aria-hidden="true">← </span>All skills
+            <ArrowLeft /> All skills
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">{skill.command}</code>
@@ -185,17 +190,17 @@ export default async function SkillPage({
             aria-label="About this skill"
             className="type-path m-0 flex list-none flex-wrap gap-2 p-0"
           >
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               v{skill.version}
             </li>
             <InstallCount skill={skill.name} />
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               {skill.license} licence
             </li>
             <li>
               <Link
                 href={`/plugins/${skill.collection}`}
-                className="flex rounded-full bg-surface px-3.5 py-2 transition-colors hover:bg-surface-secondary"
+                className="flex rounded-full bg-surface px-4 py-2 transition-colors hover:bg-surface-secondary"
               >
                 {capitalise(skill.collection)} plugin
               </Link>
@@ -211,7 +216,7 @@ export default async function SkillPage({
                       className="type-path flex min-h-11 items-center rounded-full bg-surface px-4 shadow-field transition-colors hover:bg-surface-secondary"
                     >
                       {guide.label}
-                      <span aria-hidden="true">&nbsp;→</span>
+                      <ArrowRight className="ms-2" />
                     </Link>
                   </li>
                 ))}
@@ -241,7 +246,7 @@ export default async function SkillPage({
               {skill.rules.map((rule, index) => (
                 <li
                   key={rule.name}
-                  className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border pb-[18px]"
+                  className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border pb-5"
                 >
                   <span aria-hidden="true" className="type-number">
                     {pad(index + 1)}
@@ -263,6 +268,19 @@ export default async function SkillPage({
         ) : null}
 
         <div className="flex flex-col gap-12">
+          {image === undefined ? null : (
+            <figure className="m-0 overflow-hidden rounded-3xl bg-surface">
+              <Image
+                src={image.url}
+                alt={image.alt}
+                width={1536}
+                height={1024}
+                sizes="(min-width: 1024px) 580px, 100vw"
+                className="aspect-[3/2] h-auto w-full object-cover"
+              />
+            </figure>
+          )}
+
           {skill.sampleOutput === null ? null : (
             <section
               aria-labelledby="sample-heading"
@@ -275,7 +293,7 @@ export default async function SkillPage({
                 The summary it ends with. The brackets fill in from your
                 project.
               </p>
-              <pre className="m-0 rotate-[1.5deg] rounded-[28px] bg-surface p-7 font-mono text-[0.8125rem] leading-[1.8] whitespace-pre-wrap shadow-[0_30px_60px_-34px_oklch(0.3_0.04_245/0.45)]">
+              <pre className="m-0 rotate-[1.5deg] rounded-3xl bg-surface p-6 font-mono text-[0.8125rem] leading-[1.8] whitespace-pre-wrap shadow-[0_30px_60px_-34px_oklch(0.3_0.04_245/0.45)]">
                 {skill.sampleOutput}
               </pre>
             </section>
@@ -288,10 +306,13 @@ export default async function SkillPage({
             <h2 id="changelog-heading" className="type-path m-0 text-muted">
               /changelog
             </h2>
-            <div className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3">
+            <div className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-4 border-b border-border pb-5">
               <span className="type-index text-muted">v{skill.version}</span>
-              <a className="link-mark type-cta self-start" href={releaseUrl}>
-                What changed in this release <span aria-hidden="true">→</span>
+              <a
+                className="link-mark type-cta inline-flex items-center gap-1 justify-self-start"
+                href={releaseUrl}
+              >
+                What changed in this release <ArrowRight />
               </a>
             </div>
           </section>
@@ -310,7 +331,7 @@ export default async function SkillPage({
           {questions.map(({ question, answer }) => (
             <div
               key={question}
-              className="flex flex-col gap-1.5 border-b border-border pb-[18px]"
+              className="flex flex-col gap-1 border-b border-border pb-5"
             >
               <dt className="text-2xl font-semibold tracking-[-0.03em]">
                 {question}
@@ -335,8 +356,11 @@ export default async function SkillPage({
                 The rest of {capitalise(skill.collection)}.
               </span>
             </h2>
-            <Link href="/" className="link-mark type-cta">
-              See all {skills.length} skills <span aria-hidden="true">→</span>
+            <Link
+              href="/"
+              className="link-mark type-cta inline-flex items-center gap-1"
+            >
+              See all {skills.length} skills <ArrowRight />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">
@@ -344,7 +368,7 @@ export default async function SkillPage({
               <li key={other.name}>
                 <Link
                   href={`/skills/${other.name}`}
-                  className="flex h-full flex-col gap-1.5 rounded-[18px] bg-surface p-[18px] shadow-field transition-colors hover:bg-surface-secondary"
+                  className="flex h-full flex-col gap-1 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
                 >
                   <span className="type-nav text-muted">{other.command}</span>
                   <span className="text-lg font-semibold tracking-[-0.02em]">

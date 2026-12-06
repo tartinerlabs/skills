@@ -1,7 +1,11 @@
 "use server";
 
-import { redirect } from "next/navigation";
-import { sponsorBookingPrice, sponsorMinimumBid } from "@/lib/sponsor";
+import { notFound, redirect } from "next/navigation";
+import {
+  isSponsorPageOpen,
+  sponsorBookingPrice,
+  sponsorMinimumBid,
+} from "@/lib/sponsor";
 import { type BidState, bidIssue } from "@/lib/sponsor-bid";
 
 // The bid form's action, for both of its buttons ("intent" is bid or book):
@@ -11,6 +15,7 @@ export async function placeBid(
   _previous: BidState,
   formData: FormData,
 ): Promise<BidState> {
+  if (!(await isSponsorPageOpen())) notFound();
   const result = bidIssue(
     {
       intent: formData.get("intent"),

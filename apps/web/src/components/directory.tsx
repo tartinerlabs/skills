@@ -11,6 +11,7 @@ import {
   ToggleButtonGroup,
 } from "@heroui/react";
 import { audiences, type Goal, goals } from "@repo/catalog";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useQueryStates } from "nuqs";
 import { debounce } from "nuqs/server";
@@ -101,7 +102,7 @@ function FilterOption({ id, label, count }: FilterOptionProps) {
     <ToggleButton
       id={id}
       fullWidth
-      className="choice h-10 justify-between rounded-xl px-3.5 text-left md:h-10 data-[selected=true]:font-semibold"
+      className="choice justify-between rounded-xl px-4 text-left data-[selected=true]:font-semibold"
     >
       <span>{label}</span>
       <span aria-hidden="true" className="type-nav opacity-70">
@@ -117,6 +118,7 @@ function FilterOption({ id, label, count }: FilterOptionProps) {
 type DirectoryProps = {
   items: DirectoryItem[];
   sponsor?: Sponsor | null;
+  sponsorPageOpen?: boolean;
 };
 
 type DirectoryViewProps = Required<DirectoryProps> & {
@@ -135,24 +137,37 @@ const defaultState: DirectoryState = {
 // Only the browser reads the URL, so the page stays one static file. The
 // prerender shows the unfiltered list, and the URL's filters apply once the
 // page loads.
-export function Directory({ items, sponsor = null }: DirectoryProps) {
+export function Directory({
+  items,
+  sponsor = null,
+  sponsorPageOpen = false,
+}: DirectoryProps) {
   return (
     <Suspense
       fallback={
         <DirectoryView
           items={items}
           sponsor={sponsor}
+          sponsorPageOpen={sponsorPageOpen}
           state={defaultState}
           update={() => {}}
         />
       }
     >
-      <DirectoryFromUrl items={items} sponsor={sponsor} />
+      <DirectoryFromUrl
+        items={items}
+        sponsor={sponsor}
+        sponsorPageOpen={sponsorPageOpen}
+      />
     </Suspense>
   );
 }
 
-function DirectoryFromUrl({ items, sponsor }: Required<DirectoryProps>) {
+function DirectoryFromUrl({
+  items,
+  sponsor,
+  sponsorPageOpen,
+}: Required<DirectoryProps>) {
   const [state, setState] = useQueryStates(directoryParsers, {
     urlKeys: directoryUrlKeys,
   });
@@ -167,6 +182,7 @@ function DirectoryFromUrl({ items, sponsor }: Required<DirectoryProps>) {
     <DirectoryView
       items={items}
       sponsor={sponsor}
+      sponsorPageOpen={sponsorPageOpen}
       state={state}
       update={update}
     />
@@ -176,6 +192,7 @@ function DirectoryFromUrl({ items, sponsor }: Required<DirectoryProps>) {
 function DirectoryView({
   items: skills,
   sponsor,
+  sponsorPageOpen,
   state,
   update,
 }: DirectoryViewProps) {
@@ -227,12 +244,12 @@ function DirectoryView({
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <SearchField
             aria-label="Search skills"
             value={query}
             onChange={(value) => update({ query: value }, true)}
-            className="max-w-[620px] flex-[1_1_380px]"
+            className="flex-[1_1_380px] lg:max-w-[620px]"
           >
             <SearchField.Group className="h-[52px] rounded-full px-3">
               <SearchField.SearchIcon />
@@ -243,11 +260,13 @@ function DirectoryView({
                 className="text-base"
               />
               {query === "" ? (
-                <Kbd aria-hidden="true" className="me-2">
+                <Kbd aria-hidden="true" className="me-1">
                   <Kbd.Content>/</Kbd.Content>
                 </Kbd>
               ) : null}
-              <SearchField.ClearButton className="size-6" />
+              {query === "" ? null : (
+                <SearchField.ClearButton className="size-6" />
+              )}
             </SearchField.Group>
           </SearchField>
           <AgentPicker value={agent} onChange={setAgent} />
@@ -258,22 +277,22 @@ function DirectoryView({
         </p>
       </div>
 
-      <div className="flex flex-wrap items-start gap-5 border-t border-foreground pt-7 md:gap-8">
+      <div className="flex flex-wrap items-start gap-x-8 gap-y-5 border-t border-foreground pt-8">
         <Button
           variant="outline"
           fullWidth
           aria-expanded={filtersOpen}
           aria-controls={filtersId}
           onPress={() => setFiltersOpen((open) => !open)}
-          className="justify-between md:hidden"
+          className="justify-between lg:hidden"
         >
           <span>Filters{activeFilters > 0 ? ` (${activeFilters})` : ""}</span>
-          <span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
+          {filtersOpen ? <Minus /> : <Plus />}
         </Button>
         <aside
           id={filtersId}
           aria-label="Filters"
-          className={`${filtersOpen ? "flex" : "hidden"} flex-[1_1_220px] flex-col gap-7 md:flex md:max-w-[260px]`}
+          className={`${filtersOpen ? "flex" : "hidden"} flex-[1_1_220px] flex-col gap-7 lg:flex lg:max-w-[260px]`}
         >
           <div className="flex flex-col gap-2">
             <span id={goalLabelId} className="type-path text-muted">
@@ -328,7 +347,9 @@ function DirectoryView({
               ))}
             </ToggleButtonGroup>
           </div>
-          {sponsor === null ? null : <SponsorSlot sponsor={sponsor} />}
+          {sponsor === null ? null : (
+            <SponsorSlot sponsor={sponsor} sponsorPageOpen={sponsorPageOpen} />
+          )}
         </aside>
 
         <section
@@ -377,7 +398,7 @@ function DirectoryView({
           </p>
 
           {shown.length === 0 ? (
-            <div className="flex flex-col items-start gap-4 rounded-[22px] bg-surface p-8">
+            <div className="flex flex-col items-start gap-4 rounded-3xl bg-surface p-8 shadow-surface">
               <p className="m-0 text-2xl font-bold tracking-[-0.03em]">
                 No skills match.
               </p>
@@ -389,16 +410,19 @@ function DirectoryView({
                 <Button variant="primary" onPress={clearFilters}>
                   Clear filters
                 </Button>
-                <a className="link-mark type-cta" href={suggestUrl}>
-                  Suggest a skill <span aria-hidden="true">→</span>
+                <a
+                  className="link-mark type-cta inline-flex items-center gap-1"
+                  href={suggestUrl}
+                >
+                  Suggest a skill <ArrowRight />
                 </a>
               </div>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-[22px] bg-surface">
+            <div className="overflow-hidden rounded-3xl bg-surface shadow-surface">
               <div
                 aria-hidden="true"
-                className={`type-path hidden gap-4 border-b border-separator px-[22px] py-3.5 text-muted md:grid ${columns}`}
+                className={`type-path hidden gap-4 border-b border-separator px-6 py-4 text-muted md:grid ${columns}`}
               >
                 <span />
                 <span>skill</span>
@@ -412,7 +436,7 @@ function DirectoryView({
                 {shown.map((item, index) => (
                   <Fragment key={item.name}>
                     <li
-                      className={`relative grid grid-cols-[28px_minmax(0,1fr)_24px] items-center gap-4 border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus md:[&:has(+[data-sponsor]:last-child)]:border-b-0 ${columns}`}
+                      className={`relative grid grid-cols-[28px_minmax(0,1fr)_24px] items-center gap-4 border-b border-separator px-6 py-4 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus lg:[&:has(+[data-sponsor]:last-child)]:border-b-0 ${columns}`}
                     >
                       <span
                         aria-hidden="true"
@@ -420,7 +444,7 @@ function DirectoryView({
                       >
                         {pad(index + 1)}
                       </span>
-                      <div className="flex min-w-0 flex-col gap-[3px]">
+                      <div className="flex min-w-0 flex-col gap-1">
                         <Link
                           href={`/skills/${item.name}`}
                           className="text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
@@ -452,9 +476,9 @@ function DirectoryView({
                       ) : null}
                       <span
                         aria-hidden="true"
-                        className="text-right text-muted"
+                        className="text-right text-muted flex justify-end"
                       >
-                        →
+                        <ArrowRight />
                       </span>
                     </li>
                     {sponsor !== null && index === sponsorIndex ? (
@@ -467,15 +491,18 @@ function DirectoryView({
           )}
 
           {shown.length > 0 ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-dashed border-border px-[22px] py-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-dashed border-border p-6">
               <p className="m-0 text-[0.9375rem]">
                 Missing a skill you need?{" "}
                 <span className="text-muted">
                   Tell us, or suggest one from another author.
                 </span>
               </p>
-              <a className="link-mark type-cta" href={suggestUrl}>
-                Suggest a skill <span aria-hidden="true">→</span>
+              <a
+                className="link-mark type-cta inline-flex items-center gap-1"
+                href={suggestUrl}
+              >
+                Suggest a skill <ArrowRight />
               </a>
             </div>
           ) : null}

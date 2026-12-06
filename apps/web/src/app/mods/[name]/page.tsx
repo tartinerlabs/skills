@@ -1,4 +1,5 @@
 import { Chip } from "@heroui/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,8 +7,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { ModInstall } from "@/components/mod-install";
-import { readModImageViews } from "@/lib/mod-images";
-import { getMods, modInstallCommands } from "@/lib/mods";
+import { getImages, getMods, modInstallCommands } from "@/lib/mods";
 import { siteUrl } from "@/lib/site";
 
 // Every mod page comes from the prerender: the mod files are read at build
@@ -48,7 +48,7 @@ function inline(markdown: string): ReactNode[] {
     const key = `${index}-${part}`;
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code key={key} className="font-mono text-[0.9em]">
+        <code key={key} className="font-mono text-[0.9em] wrap-anywhere">
           {part.slice(1, -1)}
         </code>
       );
@@ -75,8 +75,8 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
     notFound();
   }
 
-  // Set at build by next.config.ts, so the page stays fully prerendered.
-  const image = readModImageViews(process.env.MOD_IMAGES)[mod.name];
+  // A cached read, so the page stays fully prerendered.
+  const image = (await getImages("mods"))[mod.name];
   const others = mods.filter((m) => m.name !== mod.name);
   const pageUrl = new URL(`/mods/${mod.name}`, siteUrl).href;
   const words = mod.title.split(" ");
@@ -140,9 +140,9 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
         <div className="flex flex-col gap-6">
           <Link
             href="/mods"
-            className="type-path self-start text-muted hover:text-foreground"
+            className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <span aria-hidden="true">← </span>All mods
+            <ArrowLeft /> All mods
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">/mods/{mod.name}</code>
@@ -158,10 +158,10 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             aria-label="About this mod"
             className="type-path m-0 flex list-none flex-wrap gap-2 p-0"
           >
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               v{mod.version}
             </li>
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               Claude Code only
             </li>
             {mod.places.map((place) => (
@@ -169,13 +169,13 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
                 <Chip
                   variant="soft"
                   color={place === "Terminal" ? "accent" : "success"}
-                  className="px-3.5 py-2"
+                  className="px-4 py-2 leading-[1.125rem]"
                 >
                   {place}
                 </Chip>
               </li>
             ))}
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               {mod.license} licence
             </li>
           </ul>
@@ -192,14 +192,17 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
           <p className="m-0 text-[1.0625rem] leading-relaxed text-muted">
             {inline(mod.details)}
           </p>
-          <a href={mod.notesUrl} className="link-mark type-cta self-start">
-            Read the full notes on GitHub <span aria-hidden="true">↗</span>
+          <a
+            href={mod.notesUrl}
+            className="link-mark type-cta self-start inline-flex items-center gap-1"
+          >
+            Read the full notes on GitHub <ArrowUpRight />
           </a>
         </section>
 
         <div className="flex flex-col gap-10">
           {image === undefined ? null : (
-            <figure className="m-0 overflow-hidden rounded-[22px] bg-surface">
+            <figure className="m-0 overflow-hidden rounded-3xl bg-surface">
               <Image
                 src={image.url}
                 alt={image.alt}
@@ -219,7 +222,7 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
               <h2 id="see-heading" className="type-path m-0 text-muted">
                 /what-you-see
               </h2>
-              <pre className="install-panel m-0 overflow-x-auto rounded-[22px] p-6 font-mono text-[0.8125rem] leading-[1.8]">
+              <pre className="install-panel m-0 overflow-x-auto rounded-3xl p-6 font-mono text-[0.8125rem] leading-[1.8]">
                 {mod.example}
               </pre>
             </section>
@@ -234,7 +237,7 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             </h2>
             <ul className="type-path m-0 flex list-none flex-wrap gap-2 p-0">
               {mod.shows.map((place) => (
-                <li key={place} className="rounded-full bg-surface px-3.5 py-2">
+                <li key={place} className="rounded-full bg-surface px-4 py-2">
                   {place}
                 </li>
               ))}
@@ -267,14 +270,14 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
                             : `Default: ${setting.default}`}
                         </span>
                       ) : (
-                        <ul className="type-nav m-0 flex list-none flex-wrap gap-1.5 p-0 text-xs">
+                        <ul className="type-nav m-0 flex list-none flex-wrap gap-2 p-0 text-xs">
                           {setting.options.map((option) => (
                             <li
                               key={option}
                               className={
                                 option === setting.default
-                                  ? "rounded-full bg-ink px-2.5 py-1 text-ink-foreground"
-                                  : "rounded-full bg-surface px-2.5 py-1"
+                                  ? "rounded-full bg-ink px-3 py-1 text-ink-foreground"
+                                  : "rounded-full bg-surface px-3 py-1"
                               }
                             >
                               {option}
@@ -297,8 +300,11 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
           <h2 id="others-heading" className="type-heading m-0">
             Other mods.
           </h2>
-          <Link href="/mods" className="link-mark type-cta">
-            See all {mods.length} mods <span aria-hidden="true">→</span>
+          <Link
+            href="/mods"
+            className="link-mark type-cta inline-flex items-center gap-1"
+          >
+            See all {mods.length} mods <ArrowRight />
           </Link>
         </div>
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">
@@ -306,7 +312,7 @@ export default async function ModPage({ params }: PageProps<"/mods/[name]">) {
             <li key={other.name}>
               <Link
                 href={`/mods/${other.name}`}
-                className="flex h-full flex-col gap-1.5 rounded-[18px] bg-surface p-[18px] shadow-field transition-colors hover:bg-surface-secondary"
+                className="flex h-full flex-col gap-1 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
               >
                 <span className="type-nav text-muted">{other.name}</span>
                 <span className="text-lg font-semibold tracking-[-0.02em]">

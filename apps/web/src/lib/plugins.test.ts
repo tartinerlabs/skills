@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { collections } from "@repo/catalog";
 import { test } from "vitest";
+import { readPluginSubject } from "./illustration-subjects";
 import { getPlugins } from "./plugins";
 import { getSkills } from "./skills";
 
@@ -33,5 +36,28 @@ test("the words are plain sentences", () => {
       assert.ok(words.endsWith("."), plugin.name);
       assert.ok(!words.includes("["), plugin.name);
     }
+  }
+});
+
+// The drawing pipeline reads each plugin's subject from its README.md with
+// readPluginSubject, so the test reads it the same way: every README carries
+// exactly one, under the H1, written in the shared style.
+test("every plugin README has one illustration subject with one cobalt accent", () => {
+  const repoRoot = join(process.cwd(), "..", "..");
+  for (const plugin of plugins) {
+    const readme = readFileSync(
+      join(repoRoot, "plugins", plugin.name, "README.md"),
+      "utf8",
+    );
+    assert.equal(
+      [...readme.matchAll(/<!--\s*illustration:/g)].length,
+      1,
+      plugin.name,
+    );
+    assert.match(
+      readPluginSubject(readme) ?? "",
+      /single cobalt accent\.$/,
+      plugin.name,
+    );
   }
 });

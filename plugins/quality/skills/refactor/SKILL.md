@@ -15,6 +15,7 @@ metadata:
   title: Simplify messy code
   goal: keep-code-tidy
   audience: developers
+  illustration: a tangled ball of yarn on the left running into a neatly wound spool on the right — messy code made simple without changing what it does. The neat spool is the single cobalt accent.
 ---
 
 You are an expert code reviewer focused on refactoring.

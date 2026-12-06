@@ -9,6 +9,7 @@ metadata:
   title: Build AI features that can switch models
   goal: ship-code-safely
   audience: developers, founders, team-leads
+  illustration: a single wall socket with several differently shaped plugs lined up beside it, one of them plugged in — swapping AI models without rewiring. The plugged-in plug is the single cobalt accent.
 ---
 
 You make LLM code that outlives the model it was written for. New models ship every few weeks; adopting one should be a change to one config value plus an eval run, never a hunt through call sites. The worked example is the Vercel AI SDK routed through Vercel AI Gateway, where a model is a plain `"provider/model"` string; the rules apply to any library.
@@ -46,7 +47,7 @@ For anything else (`openai`, `@anthropic-ai/sdk`, `@google/genai`, LangChain, Ma
 
 ## 4. Review Mode
 
-1. **Inventory** — every call site that names a model, every provider package and API key, every tool, and every place model output is parsed or acted on. Report the counts before editing
+1. **Inventory** — every call site that names a model, every provider package, every place an API key is read (file and variable name only, never the value), every tool, and every place model output is parsed or acted on. Report the counts before editing
 2. **Fix in impact order** — CRITICAL first. Change only what the rule needs; keep prompts, behaviour, and the current models unless the user asks to change them
 3. **Centralise models** — move model IDs into the registry from [rules/model-registry.md](rules/model-registry.md), keeping the same models, so the swap itself is a separate, reviewable change
 4. **Test** — run the project's build and tests, or ask the user to, and report real results. Do not make paid live model calls unless the user asks

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import posthog from "posthog-js";
@@ -54,12 +55,15 @@ const standIn = {
 };
 
 // The slot itself: the sponsor, or a stand-in (no link) for the preview on
-// /sponsor when the slot is free.
+// /sponsor when the slot is free. The link to /sponsor shows only while that
+// page is open.
 function SlotBody({
   sponsor,
+  sponsorPageOpen,
   className,
 }: {
   sponsor: Sponsor | null;
+  sponsorPageOpen: boolean;
   className: string;
 }) {
   const labelId = useId();
@@ -67,8 +71,8 @@ function SlotBody({
   const nameRow = (
     <>
       <SponsorMark name={name} logo={sponsor?.logo} />
-      <span>
-        {name} <span aria-hidden="true">↗</span>
+      <span className="inline-flex items-center gap-1">
+        {name} <ArrowUpRight />
         {sponsor !== null && (
           <span className="sr-only"> (sponsor, opens in a new tab)</span>
         )}
@@ -76,7 +80,7 @@ function SlotBody({
     </>
   );
   const nameClass =
-    "flex items-center gap-2.5 self-start font-semibold tracking-[-0.01em]";
+    "flex items-center gap-2 self-start font-semibold tracking-[-0.01em]";
 
   return (
     <section aria-labelledby={labelId} className={className}>
@@ -98,37 +102,53 @@ function SlotBody({
       <p className="m-0 text-[0.8125rem] leading-normal text-muted">
         {sponsor?.line ?? standIn.line}
       </p>
-      <Link
-        href="/sponsor"
-        className="type-nav self-start text-muted hover:text-foreground"
-      >
-        /sponsor <span aria-hidden="true">→</span>
-      </Link>
+      {sponsorPageOpen && (
+        <Link
+          href="/sponsor"
+          className="type-nav self-start text-muted hover:text-foreground inline-flex items-center gap-1"
+        >
+          /sponsor <ArrowRight />
+        </Link>
+      )}
     </section>
   );
 }
 
 // Desktop: one quiet sponsor under the filters.
-export function SponsorSlot({ sponsor }: { sponsor: Sponsor }) {
+export function SponsorSlot({
+  sponsor,
+  sponsorPageOpen,
+}: {
+  sponsor: Sponsor;
+  sponsorPageOpen: boolean;
+}) {
   return (
     <SlotBody
       sponsor={sponsor}
-      className="hidden flex-col gap-2 border-t border-separator pt-5 md:flex"
+      sponsorPageOpen={sponsorPageOpen}
+      className="hidden flex-col gap-2 border-t border-separator pt-5 lg:flex"
     />
   );
 }
 
-// The same slot at every width, for the preview on /sponsor.
+// The same slot at every width, for the preview on /sponsor, which is open
+// whenever this renders.
 export function SponsorSlotPreview({ sponsor }: { sponsor: Sponsor | null }) {
-  return <SlotBody sponsor={sponsor} className="flex flex-col gap-2" />;
+  return (
+    <SlotBody
+      sponsor={sponsor}
+      sponsorPageOpen
+      className="flex flex-col gap-2"
+    />
+  );
 }
 
-// Below md: one row in the skills list, styled like the rows around it.
+// Below lg: one row in the skills list, styled like the rows around it.
 export function SponsorRow({ sponsor }: { sponsor: Sponsor }) {
   return (
     <li
       data-sponsor=""
-      className="relative flex min-h-11 flex-col gap-[3px] border-b border-separator px-[22px] py-3.5 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus md:hidden"
+      className="relative flex min-h-11 flex-col gap-1 border-b border-separator px-6 py-4 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus lg:hidden"
     >
       <span className="type-path flex justify-between text-muted">
         <span>/supported by</span>
@@ -138,11 +158,11 @@ export function SponsorRow({ sponsor }: { sponsor: Sponsor }) {
         href={sponsor.url}
         {...sponsoredLink}
         onClick={() => trackClick(sponsor)}
-        className="flex items-center gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
+        className="flex items-center gap-2 text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
       >
         <SponsorMark name={sponsor.name} logo={sponsor.logo} />
-        <span>
-          {sponsor.name} <span aria-hidden="true">↗</span>
+        <span className="inline-flex items-center gap-1">
+          {sponsor.name} <ArrowUpRight />
           <span className="sr-only"> (sponsor, opens in a new tab)</span>
         </span>
       </a>

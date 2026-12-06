@@ -1,10 +1,6 @@
-import { withEve } from "eve/next";
 import type { NextConfig } from "next";
-import {
-  type ModImageView,
-  manifestPathname,
-  parseModImages,
-} from "./src/lib/mod-images";
+import { withWorkflow } from "workflow/next";
+import { illustrationKinds, modImagesHost } from "./src/lib/mod-images";
 
 const acceptsMarkdown = [
   { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" },
@@ -16,60 +12,13 @@ const cors = [
   { key: "Access-Control-Allow-Headers", value: "Content-Type" },
 ];
 
-// The public Blob store the agent publishes to, from the `BLOB_STORE_ID` that
-// connecting the store sets (`store_…`). A public store answers at its ID,
-// lowercased and without the prefix. Images are allowed from it alone, so the
-// site's image optimizer serves no one else's store.
-const modImagesStore = /^(?:store_)?([a-z0-9]+)$/i.exec(
-  process.env.BLOB_STORE_ID ?? "",
-)?.[1];
-const modImagesHost = modImagesStore
-  ? `${modImagesStore.toLowerCase()}.public.blob.vercel-storage.com`
-  : null;
-
-// The published mod illustrations, read once per build from the manifest in
-// the public Blob store and handed to the pages as MOD_IMAGES, so rendering
-// never fetches. The read is a plain request for a public file, so a build
-// needs no Blob credentials. Without a store or a manifest the mods simply
-// show no image: a missing or broken one must never fail a build or
-// `next dev`.
-async function readModImages(): Promise<Record<string, ModImageView>> {
-  if (!modImagesHost) {
-    return {};
-  }
-  const source = `https://${modImagesHost}/${manifestPathname}`;
-  try {
-    const response = await fetch(source, { signal: AbortSignal.timeout(5000) });
-    // Nothing is published yet.
-    if (response.status === 404) {
-      return {};
-    }
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const images = parseModImages(await response.json());
-    // Only images that `images.remotePatterns` below allows: any other URL
-    // would make next/image throw in development and 400 in production.
-    return Object.fromEntries(
-      Object.entries(images)
-        .filter(([, { url }]) => {
-          const { hostname, pathname, search } = new URL(url);
-          return (
-            hostname === modImagesHost &&
-            pathname.startsWith("/mods/") &&
-            search === ""
-          );
-        })
-        .map(([slug, { url, alt }]) => [slug, { url, alt }]),
-    );
-  } catch (error) {
-    console.warn(`Mod images: no manifest read from ${source} (${error}).`);
-    return {};
-  }
-}
+// The public Blob store the illustration workflow publishes to. Images are
+// allowed from it alone, so the site's image optimizer serves no one else's
+// store.
+const modImagesStoreHost = modImagesHost(process.env.BLOB_STORE_ID);
 
 // Exported on its own so tests can read the rewrites and headers without
-// starting eve.
+// the workflow build.
 export const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -147,19 +96,29 @@ export const nextConfig: NextConfig = {
       ),
     ];
   },
-  // Only the mod illustrations the eve agent publishes under mods/ in the
-  // project's own store; none without a store.
+  // The mods pages read these repository files (src/lib/mods.ts). A publish
+  // revalidates the pages, so they render again on the server and need the
+  // files there; a path built from `process.cwd()` is not traced on its own.
+  outputFileTracingIncludes: {
+    "/mods{,/**}": [
+      "../../.claude-plugin/marketplace.json",
+      "../../.release-please-manifest.json",
+      "../../mods/package.json",
+      "../../mods/README.md",
+      "../../mods/*/.claude-plugin/plugin.json",
+    ],
+  },
+  // Only the illustrations published under mods/, skills/ and plugins/ in
+  // the project's own store; none without a store.
   images: {
-    remotePatterns: modImagesHost
-      ? [
-          {
-            protocol: "https",
-            hostname: modImagesHost,
-            port: "",
-            pathname: "/mods/**",
-            search: "",
-          },
-        ]
+    remotePatterns: modImagesStoreHost
+      ? illustrationKinds.map((kind) => ({
+          protocol: "https" as const,
+          hostname: modImagesStoreHost,
+          port: "",
+          pathname: `/${kind}/**`,
+          search: "",
+        }))
       : [],
   },
   turbopack: {
@@ -172,11 +131,6 @@ export const nextConfig: NextConfig = {
   },
 };
 
-// withEve awaits the config function and proxies the agent's endpoints in
-// apps/web/agent.
-export default withEve(
-  async (): Promise<NextConfig> => ({
-    ...nextConfig,
-    env: { MOD_IMAGES: JSON.stringify(await readModImages()) },
-  }),
-);
+// withWorkflow compiles the "use workflow" and "use step" directives and
+// generates the workflow routes under src/app/.well-known/workflow.
+export default withWorkflow(nextConfig);

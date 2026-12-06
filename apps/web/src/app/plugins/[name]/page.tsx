@@ -1,9 +1,12 @@
 import { collections } from "@repo/catalog";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InstallPanel } from "@/components/install-panel";
 import { JsonLd } from "@/components/json-ld";
+import { getImages } from "@/lib/mods";
 import { getPlugins } from "@/lib/plugins";
 import { siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
@@ -74,6 +77,8 @@ export default async function PluginPage({
     notFound();
   }
 
+  // A cached read, so the page stays fully prerendered.
+  const image = (await getImages("plugins"))[plugin.name];
   const others = plugins.filter((p) => p.name !== plugin.name);
   const size = plugin.skills.length;
   const pageUrl = new URL(`/plugins/${plugin.name}`, siteUrl).href;
@@ -140,9 +145,9 @@ export default async function PluginPage({
         <div className="flex flex-col gap-6">
           <Link
             href="/plugins"
-            className="type-path self-start text-muted hover:text-foreground"
+            className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
           >
-            <span aria-hidden="true">← </span>All plugins
+            <ArrowLeft /> All plugins
           </Link>
           <div className="flex flex-col gap-3">
             <code className="type-path text-muted">/{plugin.name}</code>
@@ -157,16 +162,27 @@ export default async function PluginPage({
             aria-label="About this plugin"
             className="type-path m-0 flex list-none flex-wrap gap-2 p-0"
           >
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">
               v{plugin.version}
             </li>
-            <li className="rounded-full bg-surface px-3.5 py-2">
-              {size} skills
-            </li>
-            <li className="rounded-full bg-surface px-3.5 py-2">
+            <li className="rounded-full bg-surface px-4 py-2">{size} skills</li>
+            <li className="rounded-full bg-surface px-4 py-2">
               {plugin.license} licence
             </li>
           </ul>
+          {image === undefined ? null : (
+            <figure className="m-0 max-w-[560px] overflow-hidden rounded-3xl bg-surface">
+              <Image
+                src={image.url}
+                alt={image.alt}
+                width={1536}
+                height={1024}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                loading="eager"
+                className="aspect-[3/2] h-auto w-full object-cover"
+              />
+            </figure>
+          )}
         </div>
 
         <InstallPanel collection={plugin.name} collectionSize={size} />
@@ -188,7 +204,7 @@ export default async function PluginPage({
             <li key={skill.name}>
               <Link
                 href={`/skills/${skill.name}`}
-                className="grid grid-cols-[28px_minmax(0,1fr)_24px] items-baseline gap-x-5 gap-y-1 border-t border-border px-[22px] py-5 transition-colors hover:bg-surface-secondary md:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_24px]"
+                className="grid grid-cols-[28px_minmax(0,1fr)_24px] items-baseline gap-x-5 gap-y-1 border-t border-border px-6 py-5 transition-colors hover:bg-surface-secondary md:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_24px]"
               >
                 <span aria-hidden="true" className="type-index text-muted">
                   {pad(index + 1)}
@@ -202,8 +218,11 @@ export default async function PluginPage({
                 <span className="col-start-2 row-start-2 text-base leading-normal text-muted md:col-start-auto md:row-start-auto">
                   {skill.shortDescription}
                 </span>
-                <span aria-hidden="true" className="text-muted">
-                  →
+                <span
+                  aria-hidden="true"
+                  className="text-muted inline-flex items-center gap-1"
+                >
+                  <ArrowRight />
                 </span>
               </Link>
             </li>
@@ -216,8 +235,11 @@ export default async function PluginPage({
           <h2 id="others-heading" className="type-heading m-0">
             Other plugins.
           </h2>
-          <Link href="/plugins" className="link-mark type-cta">
-            See all {plugins.length} plugins <span aria-hidden="true">→</span>
+          <Link
+            href="/plugins"
+            className="link-mark type-cta inline-flex items-center gap-1"
+          >
+            See all {plugins.length} plugins <ArrowRight />
           </Link>
         </div>
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3 p-0">
@@ -225,7 +247,7 @@ export default async function PluginPage({
             <li key={other.name}>
               <Link
                 href={`/plugins/${other.name}`}
-                className="flex h-full flex-col gap-1.5 rounded-[18px] bg-surface p-[18px] shadow-field transition-colors hover:bg-surface-secondary"
+                className="flex h-full flex-col gap-1 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
               >
                 <span className="type-nav text-muted">
                   /{other.name} · {other.skills.length} skills

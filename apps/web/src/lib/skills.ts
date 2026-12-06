@@ -43,6 +43,9 @@ export type Skill = {
   license: string;
   goal: Goal;
   audience: Audience[];
+  // What the skill's illustration shows, from `metadata.illustration`: the
+  // subject the drawing agent adds to the shared style. Null when unset.
+  illustration: string | null;
   ruleCount: number;
   referenceCount: number;
   rules: SkillRule[];
@@ -249,6 +252,7 @@ export function getSkills(root: string = repoRoot): Skill[] {
           required(text(metadata, "audience"), "metadata.audience", name),
           name,
         ),
+        illustration: text(metadata, "illustration") || null,
         ruleCount: rules.length,
         referenceCount: markdownFiles(join(dir, "references")).length,
         rules,

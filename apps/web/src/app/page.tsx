@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Directory } from "@/components/directory";
@@ -10,7 +11,7 @@ import { getMods } from "@/lib/mods";
 import { getPlugins } from "@/lib/plugins";
 import { siteName, siteUrl } from "@/lib/site";
 import { getSkills } from "@/lib/skills";
-import { getSponsor } from "@/lib/sponsor";
+import { getSponsor, isSponsorPageOpen } from "@/lib/sponsor";
 
 // The skills are read from the repository at build time, so the whole page
 // has to come from the prerender.
@@ -25,7 +26,10 @@ function pad(n: number): string {
 }
 
 export default async function Home() {
-  const sponsor = await getSponsor();
+  const [sponsor, sponsorPageOpen] = await Promise.all([
+    getSponsor(),
+    isSponsorPageOpen(),
+  ]);
   const skills = getSkills();
   const items = skills.map(toDirectoryItem);
   const plugins = getPlugins(skills);
@@ -34,7 +38,7 @@ export default async function Home() {
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-5 px-[clamp(20px,4vw,56px)] pt-10 pb-18"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-5 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <h1 className="type-display-sm m-0">
         Skills that teach Claude how you <span className="smear">work.</span>
@@ -45,8 +49,13 @@ export default async function Home() {
           title,
           collection,
         }))}
+        plugins={plugins.map(({ name, title }) => ({ name, title }))}
       />
-      <Directory items={items} sponsor={sponsor} />
+      <Directory
+        items={items}
+        sponsor={sponsor}
+        sponsorPageOpen={sponsorPageOpen}
+      />
       <div className="pt-11">
         <nav aria-labelledby="plugins-heading" className="flex flex-col gap-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -59,8 +68,11 @@ export default async function Home() {
                 <span className="text-muted">One install per plugin.</span>
               </h2>
             </div>
-            <Link href="/plugins" className="link-mark type-cta">
-              All plugins <span aria-hidden="true">→</span>
+            <Link
+              href="/plugins"
+              className="link-mark type-cta inline-flex items-center gap-1"
+            >
+              All plugins <ArrowRight />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 p-0">
@@ -68,7 +80,7 @@ export default async function Home() {
               <li key={plugin.name}>
                 <Link
                   href={`/plugins/${plugin.name}`}
-                  className="flex h-full flex-col gap-2 rounded-[22px] bg-surface p-5 shadow-field transition-colors hover:bg-surface-secondary"
+                  className="flex h-full flex-col gap-2 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
                 >
                   <span className="type-nav flex justify-between text-muted">
                     <span>/{plugin.name}</span>
@@ -98,8 +110,11 @@ export default async function Home() {
                 <span className="text-muted">Mods.</span>
               </h2>
             </div>
-            <Link href="/mods" className="link-mark type-cta">
-              All {mods.length} mods <span aria-hidden="true">→</span>
+            <Link
+              href="/mods"
+              className="link-mark type-cta inline-flex items-center gap-1"
+            >
+              All {mods.length} mods <ArrowRight />
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 p-0">
@@ -107,7 +122,7 @@ export default async function Home() {
               <li key={mod.name}>
                 <Link
                   href={`/mods/${mod.name}`}
-                  className="flex h-full flex-col gap-2 rounded-[22px] bg-surface p-5 shadow-field transition-colors hover:bg-surface-secondary"
+                  className="flex h-full flex-col gap-2 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
                 >
                   <span className="text-lg font-semibold tracking-[-0.02em]">
                     {mod.title}

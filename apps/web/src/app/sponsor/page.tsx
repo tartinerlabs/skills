@@ -1,9 +1,12 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { SponsorBidForm } from "@/components/sponsor-bid-form";
 import { SponsorSlotPreview } from "@/components/sponsor-slot";
 import {
   getSponsor,
+  isSponsorPageOpen,
   sponsorBookingPrice,
   sponsorMinimumBid,
 } from "@/lib/sponsor";
@@ -16,6 +19,7 @@ export const metadata: Metadata = {
   description:
     "One quiet sponsor slot on the skills directory, one month at a time. Bid in public on GitHub, or book the month outright at a fixed price.",
   alternates: { canonical: "/sponsor" },
+  robots: { index: false, follow: true }, // Temporary: delete this line to let search engines index the page again.
 };
 
 const bidsUrl =
@@ -49,18 +53,19 @@ function pad(n: number): string {
 }
 
 export default async function Page() {
+  if (!(await isSponsorPageOpen())) notFound();
   const sponsor = await getSponsor();
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-10 px-[clamp(20px,4vw,56px)] pt-10 pb-18"
+      className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-10 px-[clamp(20px,4vw,56px)] pt-10 pb-24"
     >
       <div className="flex flex-col gap-6">
         <Link
           href="/"
-          className="type-path self-start text-muted hover:text-foreground"
+          className="type-path self-start text-muted hover:text-foreground inline-flex items-center gap-1"
         >
-          <span aria-hidden="true">← </span>All skills
+          <ArrowLeft /> All skills
         </Link>
         <h1 className="type-display-sm m-0">
           Sponsor the <span className="smear">directory.</span>{" "}
@@ -70,7 +75,7 @@ export default async function Page() {
 
       <section
         aria-labelledby="preview-heading"
-        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-[18px]"
+        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-5"
       >
         <h2 id="preview-heading" className="type-path m-0 text-muted">
           /{sponsor === null ? "preview" : "this month"}
@@ -79,14 +84,14 @@ export default async function Page() {
           One sponsor sits under the filters on the directory, and in the list
           of skills on small screens. No rotation, no banners.
         </p>
-        <div className="max-w-[260px] rounded-[22px] bg-surface p-5 shadow-field">
+        <div className="max-w-[260px] rounded-3xl bg-surface p-5 shadow-surface">
           <SponsorSlotPreview sponsor={sponsor} />
         </div>
       </section>
 
       <section
         aria-labelledby="how-heading"
-        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-[18px]"
+        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-5"
       >
         <h2 id="how-heading" className="type-path m-0 text-muted">
           /how it works
@@ -113,7 +118,7 @@ export default async function Page() {
 
       <section
         aria-labelledby="audience-heading"
-        className="flex max-w-[720px] flex-col gap-3 border-b border-border pb-[18px]"
+        className="flex max-w-[720px] flex-col gap-4 border-b border-border pb-5"
       >
         <h2 id="audience-heading" className="type-path m-0 text-muted">
           /audience
@@ -135,8 +140,11 @@ export default async function Page() {
           minimumBid={sponsorMinimumBid}
           bookingPrice={sponsorBookingPrice}
         />
-        <a href={bidsUrl} className="link-mark type-cta self-start">
-          See the bids and bookings <span aria-hidden="true">→</span>
+        <a
+          href={bidsUrl}
+          className="link-mark type-cta self-start inline-flex items-center gap-1"
+        >
+          See the bids and bookings <ArrowRight />
         </a>
       </section>
     </main>

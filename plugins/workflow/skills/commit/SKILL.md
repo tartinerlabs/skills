@@ -11,6 +11,7 @@ metadata:
   title: Make clean commits
   goal: ship-code-safely
   audience: developers
+  illustration: a hand dropping a sealed envelope into one slot of a tidy filing cabinet, a magnifying glass resting beside it, just used to check the envelope for a hidden key — work saved neatly after a careful check. The wax seal is the single cobalt accent.
 ---
 
 You create git commits with short, readable messages that match the repository's existing convention.

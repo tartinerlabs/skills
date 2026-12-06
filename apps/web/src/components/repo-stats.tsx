@@ -1,8 +1,9 @@
 "use client";
 
+import { ArrowUpRight, Star } from "lucide-react";
 import { useMetrics } from "@/lib/use-metrics";
 
-const repoUrl = "https://github.com/tartinerlabs/skills";
+export const repoUrl = "https://github.com/tartinerlabs/skills";
 
 const compact = new Intl.NumberFormat("en", {
   notation: "compact",
@@ -17,17 +18,22 @@ export function RepoStats() {
 
   return (
     <div className="type-nav flex items-center gap-4 text-muted">
-      <a href={repoUrl} className="inline-block py-1 hover:text-foreground">
+      <a
+        href={repoUrl}
+        className="inline-flex items-center gap-1 py-1 hover:text-foreground"
+      >
         /github
         {stars === null ? null : (
           <>
-            <span aria-hidden="true"> ★ {compact.format(stars)}</span>
+            <span aria-hidden="true" className="inline-flex items-center gap-1">
+              <Star fill="currentColor" /> {compact.format(stars)}
+            </span>
             <span className="sr-only">
               , {stars.toLocaleString("en")} stars
             </span>
           </>
         )}{" "}
-        <span aria-hidden="true">↗</span>
+        <ArrowUpRight />
       </a>
       {release === null ? null : (
         <a

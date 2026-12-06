@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import { Check, Copy } from "lucide-react";
 import Link from "next/link";
 import posthog from "posthog-js";
 import { useEffect, useState } from "react";
@@ -44,14 +45,15 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
 
   let label = "Copy both commands";
   if (copied !== null) {
-    label = copied ? "Copied ✓" : "Couldn’t copy";
+    label = copied ? "Copied" : "Couldn’t copy";
   }
+  const copyIcon = copied ? <Check /> : <Copy />;
 
   return (
     <section
       id="install"
       aria-labelledby="install-heading"
-      className="install-panel flex flex-col gap-[18px] rounded-[28px] p-7"
+      className="install-panel flex flex-col gap-5 rounded-3xl p-6"
     >
       <div className="flex items-baseline justify-between gap-3">
         <h2
@@ -63,7 +65,7 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
         <span className="type-path text-muted">/mods · {mod}</span>
       </div>
 
-      <ol className="m-0 flex list-none flex-col gap-3.5 p-0">
+      <ol className="m-0 flex list-none flex-col gap-4 p-0">
         {[
           "In Claude Code, add the Tartiner Labs marketplace:",
           "Install the mod:",
@@ -76,7 +78,7 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
               {index + 1}.
             </span>
             <p className="m-0 text-[0.9375rem] leading-normal">{text}</p>
-            <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] break-all whitespace-pre-wrap">
+            <code className="col-start-2 rounded-2xl bg-default px-4 py-3 font-mono text-[0.8125rem] leading-[1.8] wrap-anywhere whitespace-pre-wrap">
               {commands[index]}
             </code>
           </li>
@@ -94,6 +96,7 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
         onPress={copy}
         className="h-[52px] text-base font-semibold md:h-[52px]"
       >
+        {copyIcon}
         {label}
       </Button>
       <p role="status" className="sr-only">

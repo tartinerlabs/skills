@@ -9,6 +9,7 @@ metadata:
   title: Get an app ready for other languages
   goal: launch-an-app
   audience: developers, founders, product-managers
+  illustration: one speech bubble splitting into several smaller speech bubbles that fan out around a simple globe, each filled with different abstract marks — one app ready for many languages. The globe is the single cobalt accent.
 ---
 
 You make an app ready for any language and region, so adding a language later is translation work, not a refactor. Use the platform's own localisation and formatting APIs as the source of truth — never a custom framework around them.

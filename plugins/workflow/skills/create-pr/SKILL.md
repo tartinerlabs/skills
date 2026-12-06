@@ -11,6 +11,7 @@ metadata:
   title: Open a pull request
   goal: ship-code-safely
   audience: developers, team-leads
+  illustration: a folded paper boat being set down on a calm stream that flows toward a small pier, where a figure waits holding a lantern — finished work sent out for review. The boat's sail is the single cobalt accent.
 ---
 
 You push branches and create pull/merge requests.
