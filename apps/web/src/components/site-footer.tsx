@@ -28,6 +28,9 @@ export async function SiteFooter() {
             Sponsor
           </Link>
         )}
+        <a href="https://tartinerlabs.com" className="hover:text-foreground">
+          Tartiner Labs
+        </a>
         <a
           href="https://github.com/tartinerlabs"
           className="hover:text-foreground"
