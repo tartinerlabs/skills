@@ -14,6 +14,53 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.21.0](https://github.com/tartinerlabs/skills/compare/v2.20.1...v2.21.0) (2026-12-06)
+
+
+### Features
+
+* add a root dev script ([0e2ae0b](https://github.com/tartinerlabs/skills/commit/0e2ae0b977caf1dae5a7da6fd9cecc8dba3fef38))
+* add a sponsor slot to the directory ([c3c2186](https://github.com/tartinerlabs/skills/commit/c3c21860de32d29b4692a3c1e60f493186fab4e7))
+* add a stats page to the site ([141aad1](https://github.com/tartinerlabs/skills/commit/141aad18e88c55f23257b511bca182e0743e4756))
+* add accent choice rule to visual-design ([b299514](https://github.com/tartinerlabs/skills/commit/b2995141774165b7c8182a3673a241aaa8a8c378))
+* add ai-integration skill ([85a78cd](https://github.com/tartinerlabs/skills/commit/85a78cd78880a88f443294d2a7ef253fec8054fd))
+* add icons and agent logos to the site ([4dbb0fb](https://github.com/tartinerlabs/skills/commit/4dbb0fb4022f5bc89f701113e704638e434a7d65))
+* add illustration subjects to skills ([7f03a81](https://github.com/tartinerlabs/skills/commit/7f03a8151f64710c3ab3ad077e0c994265d4a5f9))
+* add install steps for every channel ([0c37b50](https://github.com/tartinerlabs/skills/commit/0c37b50c84fc98b20c55c70ff9e8f03f8bcee867)), closes [#209](https://github.com/tartinerlabs/skills/issues/209)
+* add logo-design skill ([e628b62](https://github.com/tartinerlabs/skills/commit/e628b6249632e3279589a24e8b82c0bb57e2eb18))
+* add origin field for skill badges ([129254e](https://github.com/tartinerlabs/skills/commit/129254e5631db7150fb5527ff1eae01f9c45a668))
+* add sdk-config skill ([59d1171](https://github.com/tartinerlabs/skills/commit/59d11712034f656fad9f9ea3cb4e9ea9f2a5aff6))
+* add site metadata to every skill ([b6929a3](https://github.com/tartinerlabs/skills/commit/b6929a32a878dc5321e14e570275b250eec9f5e2)), closes [#206](https://github.com/tartinerlabs/skills/issues/206)
+* add skill-finder mod ([5136caf](https://github.com/tartinerlabs/skills/commit/5136caf9f0d5f55dce41f3fdc7aa489af4358acb))
+* add the site theme with HeroUI ([36f51c7](https://github.com/tartinerlabs/skills/commit/36f51c71619019659a703d48e82865e14c557e92)), closes [#205](https://github.com/tartinerlabs/skills/issues/205)
+* add the site theme with HeroUI ([39e8d86](https://github.com/tartinerlabs/skills/commit/39e8d86f9a70fc4a2308e500db55d8079a955094)), closes [#205](https://github.com/tartinerlabs/skills/issues/205)
+* add the site to the workspace ([9de9bec](https://github.com/tartinerlabs/skills/commit/9de9bec6090e3dc60c4333e885fa42c0b18e9ed9)), closes [#204](https://github.com/tartinerlabs/skills/issues/204)
+* deploy the site to vercel ([f7aeea0](https://github.com/tartinerlabs/skills/commit/f7aeea057778278ca83c0b46b51b33956d0e23ef)), closes [#212](https://github.com/tartinerlabs/skills/issues/212)
+* draw mod illustrations from push events ([7d284f1](https://github.com/tartinerlabs/skills/commit/7d284f11ea5e08db41df95708aaac420a4ad0121))
+* fork naming-format and project-structure ([4c92f61](https://github.com/tartinerlabs/skills/commit/4c92f6167e6b9847984c2e492ac1cc2f60c8ddf4))
+* keep directory filters in the URL ([f3c603c](https://github.com/tartinerlabs/skills/commit/f3c603c2523fc4741360831ba2313d87918c45de))
+* load skill data for the site ([5d1d9d8](https://github.com/tartinerlabs/skills/commit/5d1d9d8b73d6070ad2eb2901967974b327ada98e)), closes [#206](https://github.com/tartinerlabs/skills/issues/206)
+* refine commit skill illustration ([6860db8](https://github.com/tartinerlabs/skills/commit/6860db8200ef5bc2c0137cbbb82ce6aec28c6426))
+* require site metadata in the validator ([df0f46e](https://github.com/tartinerlabs/skills/commit/df0f46e12d2e4c7e3650cb7c4d51558b84cd7eb3))
+* show install counts and track copies ([513a4ab](https://github.com/tartinerlabs/skills/commit/513a4aba3fc814446d051c86e20164e55154bd70)), closes [#210](https://github.com/tartinerlabs/skills/issues/210)
+* support more ecosystems in skill-finder ([923db35](https://github.com/tartinerlabs/skills/commit/923db35874cb935714334814127891de825cec23))
+* use Vercel Connect for GitHub ([ce9aab6](https://github.com/tartinerlabs/skills/commit/ce9aab693035c8776a4a96cd7231182a3fbd842a))
+
+
+### Bug Fixes
+
+* address review findings on install steps ([c0df6fc](https://github.com/tartinerlabs/skills/commit/c0df6fc72dea0aa60ad09fc39ac6fbbb9c3cb373))
+* address review findings on skill data ([4b6a9cc](https://github.com/tartinerlabs/skills/commit/4b6a9cca3d0d88187457590d764302bcf2dd9f1e))
+* address review findings on the site theme ([6364f53](https://github.com/tartinerlabs/skills/commit/6364f53c2143fcc0b5dbfa1b7e29986873f59adb))
+* address review findings on the site theme ([6f9a9ef](https://github.com/tartinerlabs/skills/commit/6f9a9efd1c8d62ae95515b9fa60b6db481ab4dc6))
+* count logo-design in the skill total ([a3d0e20](https://github.com/tartinerlabs/skills/commit/a3d0e20c0be87ca8f839ce017fae0e9d30db5e69))
+* link stacks only when asked ([79a2152](https://github.com/tartinerlabs/skills/commit/79a2152eecafc2b0f946445c9dd9dc4278b128a1))
+* load Geist through next/font/google ([91172d4](https://github.com/tartinerlabs/skills/commit/91172d48b7ccc1744cd139a50c9ca29573c12170)), closes [#205](https://github.com/tartinerlabs/skills/issues/205)
+* load Geist through next/font/google ([0a89c3b](https://github.com/tartinerlabs/skills/commit/0a89c3b15580d6d384078b5f8504fa74a57d7757)), closes [#205](https://github.com/tartinerlabs/skills/issues/205)
+* send the OIDC token to skills.sh ([a2c7887](https://github.com/tartinerlabs/skills/commit/a2c7887d8c29a74b776dc89d0a8fecc40822e232))
+* stacked PRs need gh stack to link ([82346b8](https://github.com/tartinerlabs/skills/commit/82346b81c430802e57346e08a0970e5080e5c00b))
+* tighten skills flagged by Snyk audit ([aeb1cf5](https://github.com/tartinerlabs/skills/commit/aeb1cf522211252cb6a45cac213f5966ebc5ca94))
+
 ## [2.20.1](https://github.com/tartinerlabs/skills/compare/v2.20.0...v2.20.1) (2026-12-05)
 
 
