@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.26.0](https://github.com/tartinerlabs/skills/compare/mods-v0.25.0...mods-v0.26.0) (2026-12-06)
+
+
+### Features
+
+* add skill-finder mod ([5136caf](https://github.com/tartinerlabs/skills/commit/5136caf9f0d5f55dce41f3fdc7aa489af4358acb))
+* read Cargo and uv workspace members ([e3243b7](https://github.com/tartinerlabs/skills/commit/e3243b739adf7b1f639721bb859c100c9fa5d827))
+* support more ecosystems in skill-finder ([923db35](https://github.com/tartinerlabs/skills/commit/923db35874cb935714334814127891de825cec23))
+
+
+### Bug Fixes
+
+* encode every slash in registry lookups ([e3246ec](https://github.com/tartinerlabs/skills/commit/e3246ec5c039e2d907a29305ba7c28105d4c0904))
+
 ## [0.25.0](https://github.com/tartinerlabs/skills/compare/mods-v0.24.0...mods-v0.25.0) (2026-12-03)
 
 
