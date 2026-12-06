@@ -28,9 +28,6 @@ export async function SiteFooter() {
             Sponsor
           </Link>
         )}
-        <a href="https://tartinerlabs.com" className="hover:text-foreground">
-          Tartiner Labs
-        </a>
         <a
           href="https://github.com/tartinerlabs"
           className="hover:text-foreground"
@@ -39,6 +36,12 @@ export async function SiteFooter() {
         </a>
         <a href="/llms.txt" className="hover:text-foreground">
           llms.txt
+        </a>
+        <a
+          href="https://tartinerlabs.com"
+          className="hover:text-foreground sm:ml-auto"
+        >
+          By Tartiner Labs
         </a>
       </nav>
     </footer>
