@@ -55,12 +55,15 @@ const standIn = {
 };
 
 // The slot itself: the sponsor, or a stand-in (no link) for the preview on
-// /sponsor when the slot is free.
+// /sponsor when the slot is free. The link to /sponsor shows only while that
+// page is open.
 function SlotBody({
   sponsor,
+  sponsorPageOpen,
   className,
 }: {
   sponsor: Sponsor | null;
+  sponsorPageOpen: boolean;
   className: string;
 }) {
   const labelId = useId();
@@ -99,29 +102,45 @@ function SlotBody({
       <p className="m-0 text-[0.8125rem] leading-normal text-muted">
         {sponsor?.line ?? standIn.line}
       </p>
-      <Link
-        href="/sponsor"
-        className="type-nav self-start text-muted hover:text-foreground inline-flex items-center gap-1"
-      >
-        /sponsor <ArrowRight />
-      </Link>
+      {sponsorPageOpen && (
+        <Link
+          href="/sponsor"
+          className="type-nav self-start text-muted hover:text-foreground inline-flex items-center gap-1"
+        >
+          /sponsor <ArrowRight />
+        </Link>
+      )}
     </section>
   );
 }
 
 // Desktop: one quiet sponsor under the filters.
-export function SponsorSlot({ sponsor }: { sponsor: Sponsor }) {
+export function SponsorSlot({
+  sponsor,
+  sponsorPageOpen,
+}: {
+  sponsor: Sponsor;
+  sponsorPageOpen: boolean;
+}) {
   return (
     <SlotBody
       sponsor={sponsor}
+      sponsorPageOpen={sponsorPageOpen}
       className="hidden flex-col gap-2 border-t border-separator pt-5 lg:flex"
     />
   );
 }
 
-// The same slot at every width, for the preview on /sponsor.
+// The same slot at every width, for the preview on /sponsor, which is open
+// whenever this renders.
 export function SponsorSlotPreview({ sponsor }: { sponsor: Sponsor | null }) {
-  return <SlotBody sponsor={sponsor} className="flex flex-col gap-2" />;
+  return (
+    <SlotBody
+      sponsor={sponsor}
+      sponsorPageOpen
+      className="flex flex-col gap-2"
+    />
+  );
 }
 
 // Below lg: one row in the skills list, styled like the rows around it.

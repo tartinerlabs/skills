@@ -118,6 +118,7 @@ function FilterOption({ id, label, count }: FilterOptionProps) {
 type DirectoryProps = {
   items: DirectoryItem[];
   sponsor?: Sponsor | null;
+  sponsorPageOpen?: boolean;
 };
 
 type DirectoryViewProps = Required<DirectoryProps> & {
@@ -136,24 +137,37 @@ const defaultState: DirectoryState = {
 // Only the browser reads the URL, so the page stays one static file. The
 // prerender shows the unfiltered list, and the URL's filters apply once the
 // page loads.
-export function Directory({ items, sponsor = null }: DirectoryProps) {
+export function Directory({
+  items,
+  sponsor = null,
+  sponsorPageOpen = false,
+}: DirectoryProps) {
   return (
     <Suspense
       fallback={
         <DirectoryView
           items={items}
           sponsor={sponsor}
+          sponsorPageOpen={sponsorPageOpen}
           state={defaultState}
           update={() => {}}
         />
       }
     >
-      <DirectoryFromUrl items={items} sponsor={sponsor} />
+      <DirectoryFromUrl
+        items={items}
+        sponsor={sponsor}
+        sponsorPageOpen={sponsorPageOpen}
+      />
     </Suspense>
   );
 }
 
-function DirectoryFromUrl({ items, sponsor }: Required<DirectoryProps>) {
+function DirectoryFromUrl({
+  items,
+  sponsor,
+  sponsorPageOpen,
+}: Required<DirectoryProps>) {
   const [state, setState] = useQueryStates(directoryParsers, {
     urlKeys: directoryUrlKeys,
   });
@@ -168,6 +182,7 @@ function DirectoryFromUrl({ items, sponsor }: Required<DirectoryProps>) {
     <DirectoryView
       items={items}
       sponsor={sponsor}
+      sponsorPageOpen={sponsorPageOpen}
       state={state}
       update={update}
     />
@@ -177,6 +192,7 @@ function DirectoryFromUrl({ items, sponsor }: Required<DirectoryProps>) {
 function DirectoryView({
   items: skills,
   sponsor,
+  sponsorPageOpen,
   state,
   update,
 }: DirectoryViewProps) {
@@ -331,7 +347,9 @@ function DirectoryView({
               ))}
             </ToggleButtonGroup>
           </div>
-          {sponsor === null ? null : <SponsorSlot sponsor={sponsor} />}
+          {sponsor === null ? null : (
+            <SponsorSlot sponsor={sponsor} sponsorPageOpen={sponsorPageOpen} />
+          )}
         </aside>
 
         <section

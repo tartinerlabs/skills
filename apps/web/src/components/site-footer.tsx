@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { isSponsorPageOpen } from "@/lib/sponsor";
 
 // Links to the stats and to the pages that say who runs the site, on every
 // page.
-export function SiteFooter() {
+export async function SiteFooter() {
+  const sponsorPageOpen = await isSponsorPageOpen();
   return (
     <footer className="mx-auto w-full max-w-[1320px] px-[clamp(20px,4vw,56px)] pb-8">
       <nav
@@ -21,9 +23,11 @@ export function SiteFooter() {
         <Link href="/privacy" className="hover:text-foreground">
           Privacy
         </Link>
-        <Link href="/sponsor" className="hover:text-foreground">
-          Sponsor
-        </Link>
+        {sponsorPageOpen && (
+          <Link href="/sponsor" className="hover:text-foreground">
+            Sponsor
+          </Link>
+        )}
         <a
           href="https://github.com/tartinerlabs"
           className="hover:text-foreground"

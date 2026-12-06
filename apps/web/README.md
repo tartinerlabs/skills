@@ -68,6 +68,8 @@ The flag already exists. Production and preview serve `None` (`null`); developme
 
 `/sponsor` sells that slot a month at a time in two ways, both through a prefilled public GitHub issue: a bid, where the highest approved bid by the 25th wins the month after, or a booking at a fixed price, which takes the month once confirmed and closes bidding for it, unless a bid has already reached that price. The minimum bid and the booking price are `sponsorMinimumBid` and `sponsorBookingPrice` in `src/lib/sponsor.ts`.
 
+A second flag, the boolean `sponsor-page`, opens `/sponsor`. It is read at build time the same way. While it is off, or the build cannot read the flags, `/sponsor` is not found, the bid form's action refuses, and the footer and the sitemap leave the page out, and the sponsor slot drops its `/sponsor` link. Production and preview serve Off; development always serves On. To open the page, run `vercel flags targeting enable sponsor-page -e production --default-variant true` and redeploy.
+
 ## Illustrations
 
 Mod, skill and plugin pages can show an illustration. Pictures are drawn by one [Workflow SDK](https://workflow-sdk.dev) workflow in `src/workflows/illustrate`, the same for all three kinds, and only when a push to `main` changes a subject. There is no chat and no button: to draw or redraw a picture, edit its subject and push.
