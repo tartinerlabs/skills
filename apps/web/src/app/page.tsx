@@ -17,8 +17,26 @@ import { getSponsor, isSponsorPageOpen } from "@/lib/sponsor";
 // has to come from the prerender.
 export const ensureStatic = "navigation";
 
+// A page's openGraph replaces the layout's, so the site name and type are
+// repeated. The clip is the opengraph-image card with its last word changing;
+// apps that play og:video show it, and the rest keep the still image.
+const previewVideo = new URL("/og.mp4", siteUrl).href;
+
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  openGraph: {
+    siteName,
+    type: "website",
+    videos: [
+      {
+        url: previewVideo,
+        secureUrl: previewVideo,
+        type: "video/mp4",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
 };
 
 function pad(n: number): string {
