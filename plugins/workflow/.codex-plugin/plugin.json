@@ -22,8 +22,9 @@
   "interface": {
     "displayName": "Workflow",
     "shortDescription": "Git and GitHub workflow skills",
+    "longDescription": "Git and GitHub workflow skills — commits, branches, pull requests, issues, and CI actions.\n\nIncludes 6 skills: clean-branches, commit, create-branch, create-pr, github-actions, github-issues.",
     "developerName": "Tartiner Labs",
-    "category": "Coding",
+    "category": "Developer Tools",
     "websiteURL": "https://github.com/tartinerlabs/skills",
     "capabilities": [
       "Run git and gh commands",
