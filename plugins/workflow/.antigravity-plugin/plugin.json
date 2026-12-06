@@ -19,5 +19,6 @@
     "github-actions",
     "ci"
   ],
-  "skills": "../skills/"
+  "skills": "./skills/",
+  "logo": "assets/icon.svg"
 }

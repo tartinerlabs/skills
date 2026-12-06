@@ -19,10 +19,16 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Tooling",
-    "shortDescription": "Project setup, testing, and docs skills.",
+    "shortDescription": "Setup, testing and docs skills",
     "developerName": "Tartiner Labs",
     "category": "Coding",
     "websiteURL": "https://github.com/tartinerlabs/skills",
+    "capabilities": [
+      "Run package manager commands",
+      "Edit configuration files",
+      "Write tests"
+    ],
+    "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg"
   }
 }

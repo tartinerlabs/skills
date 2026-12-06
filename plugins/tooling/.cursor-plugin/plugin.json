@@ -26,5 +26,6 @@
     "formatting",
     "docs"
   ],
+  "logo": "assets/icon.svg",
   "skills": "./skills/"
 }

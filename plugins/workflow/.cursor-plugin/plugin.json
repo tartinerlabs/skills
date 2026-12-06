@@ -28,5 +28,6 @@
     "pull-request",
     "ci"
   ],
+  "logo": "assets/icon.svg",
   "skills": "./skills/"
 }

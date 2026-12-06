@@ -21,10 +21,17 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Workflow",
-    "shortDescription": "Git and GitHub workflow skills.",
+    "shortDescription": "Git and GitHub workflow skills",
     "developerName": "Tartiner Labs",
     "category": "Coding",
     "websiteURL": "https://github.com/tartinerlabs/skills",
+    "capabilities": [
+      "Run git and gh commands",
+      "Create commits, branches and pull requests",
+      "Manage issues",
+      "Write CI workflows"
+    ],
+    "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg"
   }
 }

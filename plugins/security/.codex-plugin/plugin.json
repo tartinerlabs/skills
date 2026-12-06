@@ -18,10 +18,16 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Security",
-    "shortDescription": "Security and supply-chain skills.",
+    "shortDescription": "Security and dependency skills",
     "developerName": "Tartiner Labs",
     "category": "Coding",
     "websiteURL": "https://github.com/tartinerlabs/skills",
+    "capabilities": [
+      "Audit code for vulnerabilities",
+      "Run secret and dependency scanners",
+      "Edit files"
+    ],
+    "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg"
   }
 }

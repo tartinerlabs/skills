@@ -19,10 +19,15 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Quality",
-    "shortDescription": "Code quality and refactoring skills.",
+    "shortDescription": "Code quality skills",
     "developerName": "Tartiner Labs",
     "category": "Coding",
     "websiteURL": "https://github.com/tartinerlabs/skills",
+    "capabilities": [
+      "Review and refactor code",
+      "Edit files"
+    ],
+    "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg"
   }
 }

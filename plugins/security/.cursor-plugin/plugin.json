@@ -24,5 +24,6 @@
     "secrets",
     "supply-chain"
   ],
+  "logo": "assets/icon.svg",
   "skills": "./skills/"
 }

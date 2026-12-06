@@ -17,5 +17,6 @@
     "design",
     "logo"
   ],
-  "skills": "../skills/"
+  "skills": "./skills/",
+  "logo": "assets/icon.svg"
 }

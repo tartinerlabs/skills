@@ -17,5 +17,6 @@
     "ai",
     "code-quality"
   ],
-  "skills": "../skills/"
+  "skills": "./skills/",
+  "logo": "assets/icon.svg"
 }

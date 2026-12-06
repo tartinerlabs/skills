@@ -19,10 +19,15 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Design",
-    "shortDescription": "UX and visual design for web and mobile apps.",
+    "shortDescription": "UX and visual design skills",
     "developerName": "Tartiner Labs",
     "category": "Design",
     "websiteURL": "https://github.com/tartinerlabs/skills",
+    "capabilities": [
+      "Review UI code and screenshots",
+      "Edit files"
+    ],
+    "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg"
   }
 }

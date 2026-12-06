@@ -26,5 +26,6 @@
     "i18n",
     "ai"
   ],
+  "logo": "assets/icon.svg",
   "skills": "./skills/"
 }

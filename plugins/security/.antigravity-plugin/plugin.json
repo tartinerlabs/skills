@@ -16,5 +16,6 @@
     "deps",
     "supply-chain"
   ],
-  "skills": "../skills/"
+  "skills": "./skills/",
+  "logo": "assets/icon.svg"
 }
