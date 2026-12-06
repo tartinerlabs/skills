@@ -9,6 +9,7 @@ import {
   illustrationTags,
   isIllustrationPathname,
   isStale,
+  mainPushSha,
   manifestPathname,
   manifestPathnameFor,
   maxDrawsPerPush,
@@ -383,4 +384,24 @@ test("pushTouchesModsReadme gives null for anything that is not a push", () => {
     }),
     { sha: "0123456789abcdef0123456789abcdef01234567" },
   );
+});
+
+test("mainPushSha gives the commit a push left main at", () => {
+  const after = "0123456789abcdef0123456789abcdef01234567";
+  const push = { ref: "refs/heads/main", after, deleted: false, commits: [] };
+  assert.equal(mainPushSha(push), after);
+  assert.equal(mainPushSha({ ref: "refs/heads/main", after }), after);
+  for (const payload of [
+    null,
+    "push",
+    [],
+    { ...push, ref: "refs/heads/feature" },
+    { ...push, ref: "refs/tags/v1.0.0" },
+    { ...push, deleted: true },
+    { ...push, after: "0123456" },
+    { ...push, after: after.toUpperCase() },
+    { ...push, after: undefined },
+  ]) {
+    assert.equal(mainPushSha(payload), null, JSON.stringify(payload));
+  }
 });

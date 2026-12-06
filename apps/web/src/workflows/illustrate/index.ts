@@ -1,4 +1,5 @@
 import { createHook, FatalError, sleep } from "workflow";
+import type { IllustrationKind } from "../../lib/mod-images";
 import {
   drawDraft,
   manifestIsLive,
@@ -8,8 +9,8 @@ import {
 } from "./steps";
 
 // This file runs in the workflow sandbox, which has no Node core modules, so
-// it imports only "workflow" and the steps. Anything needing Node, such as
-// src/lib/mod-images, is loaded inside the steps.
+// it imports only "workflow", the steps, and types. Anything needing Node,
+// such as src/lib/mod-images, is loaded inside the steps.
 
 export type IllustrateResult =
   | {
@@ -29,34 +30,37 @@ export function illustrateToken(kind: string, slug: string): string {
   return `illustrate:${kind}:${slug}`;
 }
 
-// Draws, reviews and publishes one item's illustration from its subject at
-// `ref`, the commit of the push that started the run. /api/revalidate starts
-// one run per item with the hook token `illustrate:<kind>:<slug>`, so a second
-// push while this run holds the token is refused rather than drawing twice.
-// The steps handle mods only so far; skills and plugins join `kind` when the
-// steps learn their files and manifests.
+// Draws, reviews and publishes one mod's, skill's or plugin's illustration
+// from its subject in `path` at `ref`, the commit of the push that started the
+// run. /api/revalidate starts one run per item with the hook token
+// `illustrate:<kind>:<slug>`, so a second push while this run holds the token
+// is refused rather than drawing twice.
 export async function illustrate({
   kind,
   slug,
+  path,
   ref,
 }: {
-  kind: "mods";
+  kind: IllustrationKind;
   slug: string;
+  path: string;
   ref: string;
 }): Promise<IllustrateResult> {
   "use workflow";
-  // One draft per run. The prompt comes from the README subject alone, and
+  // One draft per run. The prompt comes from the subject alone, and
   // drawDraft reuses the upload named by the prompt's hash rather than paying
   // again, so drawing a second time would hand back the same picture. A draft
   // that fails review is redrawn by editing the subject and pushing.
-  const draft = await drawDraft(slug, ref);
+  const draft = await drawDraft({ kind, slug, path }, ref);
   const verdict = await reviewDraft(draft);
   if (!verdict.passes) {
     return { slug, published: false, drafts: 1, failed: verdict.failed };
   }
 
   const publish = {
+    kind,
     slug,
+    path,
     url: draft.url,
     alt: verdict.alt,
     prompt: draft.prompt,
@@ -97,15 +101,16 @@ export async function illustrate({
   // needed instead.
   let refresh: "started" | "needed";
   try {
-    refresh = await refreshSite();
+    refresh = await refreshSite(kind);
   } catch (error) {
     console.warn(`The first refresh for "${slug}" failed:`, error);
     refresh = "needed";
   }
 
-  // The push that started this run also started a production deployment.
+  // The push that started this run may also have started a production
+  // deployment (apps/web/vercel.ts skips the build for some pushes).
   // Its "use cache" entries are keyed by its own build, so it prerenders the
-  // mods pages from whatever manifest it read while building, and our
+  // kind's pages from whatever manifest it read while building, and our
   // refresh above went to the deployment that was live then. If the new one
   // read the old manifest and is promoted after that refresh, it would show
   // the old picture until something revalidates it. Ten minutes covers the
@@ -113,7 +118,7 @@ export async function illustrate({
   // does not undo the publish, so it is only logged.
   await sleep("10m");
   try {
-    await refreshSite();
+    await refreshSite(kind);
   } catch (error) {
     console.warn(`The second refresh for "${slug}" failed:`, error);
   }

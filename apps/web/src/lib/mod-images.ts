@@ -12,8 +12,8 @@ export const illustrationSize = "1536x1024";
 
 // The look every illustration shares. Each adds its own subject: a mod in an
 // `<!-- illustration: … -->` comment under its heading in mods/README.md, a
-// skill in its SKILL.md's `metadata.illustration`, and a plugin in the site's
-// words for it (`pluginCopy` in src/lib/plugins.ts).
+// skill in its SKILL.md's `metadata.illustration`, and a plugin in an
+// `<!-- illustration: … -->` comment under the H1 of its README.
 export const illustrationStyle =
   "Minimal flat editorial illustration, wide 3:2 landscape composition with generous empty space. " +
   "Pale cool blue-grey background (#EEF2F7). Shapes drawn in deep navy ink (#1B2333) with exactly one " +
@@ -43,12 +43,6 @@ export function modsReadmeUrl(ref = "main"): string {
   }
   return `https://raw.githubusercontent.com/tartinerlabs/skills/${ref}/mods/README.md`;
 }
-
-// The mods' README on main through the GitHub REST API (src/lib/github.ts),
-// for checking a subject is still the current one. raw.githubusercontent.com
-// can serve a branch from a cache minutes old, so a check against it right
-// after a push would see the subject from before the push.
-export const modsReadmeOnMainPath = "/contents/mods/README.md?ref=main";
 
 // The text of a file from a GitHub contents API answer, or null when the
 // answer is not one.
@@ -231,14 +225,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-// A GitHub push payload that may have changed the mods README on main, as the
-// commit to read it at. A commit that adds or modifies the README counts; one
-// that only removes it cannot need a picture. The payload lists up to 2048
-// commits and may leave out a commit's file lists, so a push it cannot rule
-// out counts too: staleModSlugs then decides what, if anything, to draw.
-export function pushTouchesModsReadme(
-  payload: unknown,
-): { sha: string } | null {
+// The commit a GitHub push payload left main at, or null for a push to any
+// other branch, a deleted branch, or a payload that is not a push.
+export function mainPushSha(payload: unknown): string | null {
   if (
     !isRecord(payload) ||
     payload.ref !== "refs/heads/main" ||
@@ -248,7 +237,21 @@ export function pushTouchesModsReadme(
   ) {
     return null;
   }
-  const sha = payload.after;
+  return payload.after;
+}
+
+// A GitHub push payload that may have changed the mods README on main, as the
+// commit to read it at. A commit that adds or modifies the README counts; one
+// that only removes it cannot need a picture. The payload lists up to 2048
+// commits and may leave out a commit's file lists, so a push it cannot rule
+// out counts too: staleModSlugs then decides what, if anything, to draw.
+export function pushTouchesModsReadme(
+  payload: unknown,
+): { sha: string } | null {
+  const sha = mainPushSha(payload);
+  if (sha === null || !isRecord(payload)) {
+    return null;
+  }
   const commits = payload.commits;
   if (!Array.isArray(commits)) {
     return { sha };
