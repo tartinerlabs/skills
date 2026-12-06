@@ -2,7 +2,7 @@
 name: security
 description: Use when auditing security, checking for vulnerabilities, scanning for secrets, or reviewing dependencies. Dependency CVEs, git-history secret scanning, pre-commit hardening, and a full-repo OWASP audit.
 license: MIT
-allowed-tools: Read Glob Grep Edit Write Bash(gitleaks *) Bash(trufflehog *) Bash(nub *) Bash(pnpm *) Bash(npm *) Bash(yarn *) Bash(bun *) Bash(pip-audit *) Bash(govulncheck *) Bash(go *) Bash(cargo audit *)
+allowed-tools: Read Glob Grep Edit Write Bash(gitleaks *) Bash(trufflehog *) Bash(pnpm audit) Bash(pnpm audit --json) Bash(pnpm audit --prod) Bash(pnpm outdated *) Bash(npm audit) Bash(npm audit --json) Bash(npm audit --omit=dev) Bash(npm outdated *) Bash(yarn audit *) Bash(yarn npm audit *) Bash(yarn outdated *) Bash(bun audit *) Bash(bun outdated *) Bash(pip-audit *) Bash(govulncheck *) Bash(go list *) Bash(cargo audit *)
 model: sonnet
 effort: high
 context: fork
@@ -55,7 +55,9 @@ Follow [rules/insecure-dependencies.md](rules/insecure-dependencies.md). Detect 
 
 ### Step 2: Secret Scanning
 
-Scan the working tree with the project's scanner, and check [rules/hardcoded-secrets.md](rules/hardcoded-secrets.md) for what regexes miss — an `.env` absent from `.gitignore`, a connection string in a config file, a committed private key.
+Scan the working tree with the project's scanner in its redacting mode, per [rules/secret-scanning.md](rules/secret-scanning.md), and check [rules/hardcoded-secrets.md](rules/hardcoded-secrets.md) for what regexes miss — an `.env` absent from `.gitignore`, a connection string in a config file, a committed private key.
+
+Report a secret by `path:line` and its kind, never by its value: a value that reaches the report has leaked a second time.
 
 Scan git history as part of every audit, following [rules/secret-scanning.md](rules/secret-scanning.md): a secret in history is already public to anyone with clone access. History scans can be slow, and this may run as a subagent that cannot stop to ask: run the scan unless the arguments or the request say to skip it, and report a skipped scan as skipped.
 
