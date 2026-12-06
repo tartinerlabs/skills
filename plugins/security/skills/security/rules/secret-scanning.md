@@ -6,6 +6,18 @@ tags: secrets, gitleaks, trufflehog, history, pre-commit, husky
 
 **Rule**: Scan both the working tree and git history with the project's secret scanner, and check that the same scanner runs in the pre-commit hook. GitLeaks is the default; TruffleHog is used when the project already uses it.
 
+### Scanning the Working Tree
+
+```bash
+gitleaks dir --redact --verbose
+```
+
+`--redact` keeps the secret's value out of the output; the file, line and rule are enough to report. TruffleHog has no redaction flag and prints the value on a `Raw result` line, so keep only the lines that locate the finding:
+
+```bash
+trufflehog filesystem . --results=verified,unknown | grep -E '^(Found|Detector Type|File|Line)'
+```
+
 ### Scanning History
 
 History scanning is read-only, so it is allowed while auditing:

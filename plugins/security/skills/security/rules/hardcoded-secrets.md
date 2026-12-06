@@ -27,4 +27,6 @@ const API_KEY = process.env.API_KEY;
 const DB_URL = process.env.DATABASE_URL;
 ```
 
+When a search turns one up, report its file, line and kind — never quote the value.
+
 Ensure `.env` is listed in `.gitignore`. Use `.env.example` with placeholder values for documentation.
