@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   description:
     "One quiet sponsor slot on the skills directory, one month at a time. Bid in public on GitHub, or book the month outright at a fixed price.",
   alternates: { canonical: "/sponsor" },
+  robots: { index: false, follow: true }, // Temporary: delete this line to let search engines index the page again.
 };
 
 const bidsUrl =
