@@ -51,6 +51,7 @@ export const featured = [
   "apple-featuring",
   "visual-design",
   "logo-design",
+  "link-previews",
   "create-pr",
   "github-issues",
   "i18n",
