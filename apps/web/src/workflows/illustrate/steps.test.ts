@@ -241,6 +241,28 @@ test("writeManifest answers false when the manifest changed meanwhile", async ()
   assert.equal(await writeManifest(publishFor(mods.item)), false);
 });
 
+test("writeManifest only creates a manifest that does not exist yet", async () => {
+  blob.get.mockResolvedValue(null);
+  assert.equal(await writeManifest(publishFor(mods.item)), true);
+  const options = blob.put.mock.calls[0]?.[2];
+  assert.equal(options.allowOverwrite, false);
+  assert.equal(options.ifMatch, undefined);
+});
+
+test("writeManifest answers false when another run created the manifest first", async () => {
+  blob.get.mockResolvedValue(null);
+  blob.put.mockRejectedValue(new Error("This blob already exists"));
+  blob.head.mockResolvedValue({ url: `${store}/mods/manifest.json` });
+  assert.equal(await writeManifest(publishFor(mods.item)), false);
+});
+
+test("writeManifest fails on a create that went wrong for another reason", async () => {
+  blob.get.mockResolvedValue(null);
+  blob.put.mockRejectedValue(new Error("store unavailable"));
+  blob.head.mockRejectedValue(new blob.BlobNotFoundError());
+  await assert.rejects(writeManifest(publishFor(mods.item)), /unavailable/);
+});
+
 test("writeManifest refuses a draft from elsewhere, another prompt, kind or file", async () => {
   const publish = publishFor(mods.item);
   await assert.rejects(

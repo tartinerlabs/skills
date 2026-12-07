@@ -366,7 +366,7 @@ export async function writeManifest({
   }
   const manifestPathname = manifestPathnameFor(kind);
 
-  const { BlobPreconditionFailedError, get, put } = await import(
+  const { BlobPreconditionFailedError, get, head, put } = await import(
     "@vercel/blob"
   );
 
@@ -396,20 +396,30 @@ export async function writeManifest({
     model: illustrationModel,
     updatedAt: new Date().toISOString(),
   };
+  // With no manifest yet there is no etag to match, so the write only
+  // creates: when several runs publish the first entries of a kind at once,
+  // the one that loses tries again instead of overwriting the other's entry.
+  const creating = etag === undefined;
   try {
     await put(manifestPathname, JSON.stringify(manifest, null, 2), {
       access: "public",
       contentType: "application/json",
       addRandomSuffix: false,
-      allowOverwrite: true,
       // Cached as long as the images: a read that hits the CDN cache is not
       // a Blob operation, and an overwrite still replaces the cached copy
       // within a minute, whatever the max age.
       cacheControlMaxAge: 31_536_000,
-      ...(etag ? { ifMatch: etag } : {}),
+      ...(creating
+        ? { allowOverwrite: false }
+        : { allowOverwrite: true, ifMatch: etag }),
     });
   } catch (error) {
-    if (error instanceof BlobPreconditionFailedError) {
+    // The SDK has no error of its own for a create that found the file
+    // already there, so the store is asked: if the manifest exists now,
+    // another run created it first.
+    const createdMeanwhile =
+      creating && (await head(manifestPathname).catch(() => null)) !== null;
+    if (error instanceof BlobPreconditionFailedError || createdMeanwhile) {
       await note(
         "info",
         `${kind}:${slug}: the manifest changed meanwhile, trying again`,
