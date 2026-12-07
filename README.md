@@ -62,7 +62,7 @@ Thirty-one skills in six collections, each its own plugin. In Claude Code, run t
 
 The design skills cover web, Apple platforms, Android, and React Native/Expo. In Claude Code, the `security` plugin adds the [`deps-hardening`](plugins/security/agents/deps-hardening.md) agent and `design` adds the read-only [`ux-audit`](plugins/design/agents/ux-audit.md), [`visual-audit`](plugins/design/agents/visual-audit.md), and [`a11y-audit`](plugins/design/agents/a11y-audit.md) agents for whole-app reviews.
 
-**Also in this marketplace:** eleven Claude Code [mods](mods/README.md) (`<mod>@tartinerlabs`; [browse them](https://skills.tartinerlabs.com/mods)).
+**Also in this marketplace:** the Claude Code [mods](mods/README.md) (`<mod>@tartinerlabs`; [browse them](https://skills.tartinerlabs.com/mods)).
 
 ## 🚀 Installation
 
