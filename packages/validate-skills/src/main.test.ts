@@ -14,12 +14,15 @@ import {
   agentPluginManifest,
   agentPluginSchema,
   type Collection,
+  codexExtension,
   countLines,
   marketplaces,
   maxCompatibilityLen,
   maxRuleLines,
   maxSkillLines,
+  modsDir,
   pluginManifests,
+  skillsShFile,
   validate,
 } from "./main.ts";
 
@@ -86,20 +89,64 @@ function buildFixture(t: TestContext): string {
 
   for (const manifest of pluginManifests) {
     const name = manifest.split("/")[1];
-    const fields: Record<string, string> = { name, version };
+    const fields: Record<string, string> = {
+      name: manifest.endsWith("package.json") ? `tartinerlabs-${name}` : name,
+      version,
+    };
     if (manifest === agentPluginManifest(name)) {
-      fields.$schema = agentPluginSchema;
+      writeRootManifest(root, {}, undefined, name);
+      continue;
     }
     writeJSONFile(join(root, manifest), fields);
   }
   for (const marketplace of marketplaces) {
     writeJSONFile(join(root, marketplace), {
       name: "tartinerlabs",
-      plugins: [],
+      plugins: [marketplaceEntry(marketplace, "workflow")],
     });
   }
+  listSkills(root, ["demo"]);
 
   return root;
+}
+
+// Codex's marketplace writes a local source as an object; the others as a path.
+function marketplaceEntry(
+  marketplace: string,
+  name: string,
+  source = `./plugins/${name}`,
+): Record<string, unknown> {
+  return {
+    name,
+    source: marketplace.startsWith(".agents/")
+      ? { source: "local", path: source }
+      : source,
+  };
+}
+
+// listSkills writes the files that list the workflow collection's skills:
+// the skills.sh grouping and the plugin and root README tables.
+function listSkills(root: string, names: string[]): void {
+  writeJSONFile(join(root, skillsShFile), {
+    groupings: [{ title: "Workflow", skills: names }],
+  });
+  writeTextFile(
+    join(root, "plugins/workflow/README.md"),
+    [
+      "# workflow",
+      "",
+      "Workflow skills.",
+      "",
+      ...names.map((name) => `| [${name}](skills/${name}) | |`),
+      "",
+    ].join("\n"),
+  );
+  writeTextFile(
+    join(root, "README.md"),
+    names
+      .map((name) => `| [${name}](plugins/workflow/skills/${name}) | |`)
+      .join("\n"),
+  );
 }
 
 function assertNoErrors(errors: string[]): void {
@@ -572,6 +619,7 @@ test("allows mutable refs only in action-pinning Incorrect section", (t) => {
   const githubActionsSkill = validSkill
     .replaceAll("demo", "github-actions")
     .replaceAll("rules/foo.md", "rules/action-pinning.md");
+  listSkills(root, ["demo", "github-actions"]);
   writeTextFile(
     join(root, "plugins/workflow/skills/github-actions/SKILL.md"),
     githubActionsSkill,
@@ -649,6 +697,7 @@ function secondSkill(name: string, body: string): string {
 
 // addSecondSkill writes a second skill into the fixture's collection.
 function addSecondSkill(root: string, name: string, body: string): void {
+  listSkills(root, ["demo", name]);
   writeTextFile(
     join(root, "plugins/workflow/skills", name, "SKILL.md"),
     secondSkill(name, body),
@@ -818,4 +867,441 @@ test("allows shared fenced code across skills", (t) => {
   writeTextFile(join(root, demoDir, "SKILL.md"), `${validSkill}\n${shared}\n`);
   addSecondSkill(root, "other", shared);
   assertNoErrors(validate(root, twoSkillCollections("other")));
+});
+
+// The root plugin.json owns a collection's identity; every copy must match it.
+function setRootDescription(root: string, description: string): void {
+  writeRootManifest(root, { description });
+}
+
+// writeRootManifest writes a collection's root plugin.json (workflow unless
+// named) with a minimal Codex interface, then any fields given.
+function writeRootManifest(
+  root: string,
+  fields: Record<string, unknown>,
+  codexInterface: Record<string, unknown> = { displayName: "Workflow" },
+  name = "workflow",
+): void {
+  writeJSONFile(join(root, agentPluginManifest(name)), {
+    $schema: agentPluginSchema,
+    name,
+    version,
+    extensions: { [codexExtension]: { interface: codexInterface } },
+    ...fields,
+  });
+}
+
+test("flags a channel manifest whose description differs from the root", (t) => {
+  const root = buildFixture(t);
+  setRootDescription(root, "Workflow skills");
+  writeJSONFile(join(root, "plugins/workflow/.cursor-plugin/plugin.json"), {
+    name: "workflow",
+    version,
+    description: "Something else",
+  });
+  assertSomeError(
+    validateFixture(root),
+    "plugins/workflow/.cursor-plugin/plugin.json",
+    "`description` differs",
+  );
+});
+
+test("flags a channel manifest with the wrong name", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, "plugins/workflow/.claude-plugin/plugin.json"), {
+    name: "flow",
+    version,
+  });
+  assertSomeError(validateFixture(root), "`name` must be `workflow`");
+});
+
+test("flags a package.json version that drifts", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, "plugins/workflow/package.json"), {
+    name: "tartinerlabs-workflow",
+    version: "0.0.1",
+  });
+  assertSomeError(
+    validateFixture(root),
+    "plugins/workflow/package.json",
+    "version `0.0.1`",
+  );
+});
+
+test("flags a marketplace description that differs from the root", (t) => {
+  const root = buildFixture(t);
+  setRootDescription(root, "Workflow skills");
+  writeJSONFile(join(root, ".agents/plugins/marketplace.json"), {
+    plugins: [
+      {
+        ...marketplaceEntry(".agents/plugins/marketplace.json", "workflow"),
+        description: "Workflow",
+      },
+    ],
+  });
+  assertSomeError(
+    validateFixture(root),
+    ".agents/plugins/marketplace.json",
+    "`workflow` description differs",
+  );
+});
+
+test("flags a collection missing from a marketplace", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, ".cursor-plugin/marketplace.json"), { plugins: [] });
+  assertSomeError(
+    validateFixture(root),
+    ".cursor-plugin/marketplace.json",
+    "lists `workflow` 0 times",
+  );
+});
+
+test("flags a mod listed outside the Claude marketplace", (t) => {
+  const root = buildFixture(t);
+  const marketplace = ".cursor-plugin/marketplace.json";
+  writeJSONFile(join(root, marketplace), {
+    plugins: [
+      marketplaceEntry(marketplace, "workflow"),
+      marketplaceEntry(marketplace, "clock", `./${modsDir}/clock`),
+    ],
+  });
+  assertSomeError(validateFixture(root), "mods are Claude Code only");
+});
+
+test("flags a skills.sh grouping out of step with the collection", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, skillsShFile), {
+    groupings: [{ title: "Workflow", skills: ["demo", "gone"] }],
+  });
+  assertSomeError(
+    validateFixture(root),
+    "`workflow` grouping lists demo, gone, want demo",
+  );
+});
+
+test("flags a skills.sh grouping description that differs", (t) => {
+  const root = buildFixture(t);
+  setRootDescription(root, "Workflow skills");
+  writeJSONFile(join(root, skillsShFile), {
+    groupings: [{ title: "Workflow", description: "Other.", skills: ["demo"] }],
+  });
+  assertSomeError(validateFixture(root), "`workflow` description differs");
+});
+
+test("allows a skills.sh description that only adds a full stop", (t) => {
+  const root = buildFixture(t);
+  setRootDescription(root, "Workflow skills");
+  writeJSONFile(join(root, skillsShFile), {
+    groupings: [
+      { title: "Workflow", description: "Workflow skills.", skills: ["demo"] },
+    ],
+  });
+  assertNoErrors(validateFixture(root));
+});
+
+test("flags a plugin README whose skill table drifts", (t) => {
+  const root = buildFixture(t);
+  writeTextFile(
+    join(root, "plugins/workflow/README.md"),
+    "# workflow\n\nWorkflow skills.\n\n| [old](skills/old) | |\n",
+  );
+  assertSomeError(
+    validateFixture(root),
+    "plugins/workflow/README.md: skills table lists old, want demo",
+  );
+});
+
+test("flags a plugin README that opens with another description", (t) => {
+  const root = buildFixture(t);
+  setRootDescription(root, "Git skills");
+  assertSomeError(
+    validateFixture(root),
+    "plugins/workflow/README.md: the opening line differs",
+  );
+});
+
+test("flags a root README missing a skill", (t) => {
+  const root = buildFixture(t);
+  writeTextFile(join(root, "README.md"), "# Skills\n");
+  assertSomeError(validateFixture(root), "README.md", "missing: workflow/demo");
+});
+
+test("flags a Codex skill list out of step with the collection", (t) => {
+  const root = buildFixture(t);
+  writeRootManifest(
+    root,
+    {},
+    {
+      longDescription: "Workflow skills.\n\nIncludes 2 skills: demo, gone.",
+    },
+  );
+  assertSomeError(
+    validateFixture(root),
+    "lists 2 skills (demo, gone), want 1 (demo)",
+  );
+});
+
+// A complete mod: its manifest, marketplace entry, release-please entry and
+// README row.
+function addMod(root: string, name: string): void {
+  writeJSONFile(join(root, modsDir, name, ".claude-plugin/plugin.json"), {
+    name,
+    version: "0.1.0",
+  });
+  writeJSONFile(join(root, ".release-please-manifest.json"), {
+    ".": version,
+    mods: "0.1.0",
+  });
+  writeJSONFile(join(root, "release-please-config.json"), {
+    packages: {
+      mods: {
+        "extra-files": [
+          {
+            type: "json",
+            path: `${name}/.claude-plugin/plugin.json`,
+            jsonpath: "$.version",
+          },
+        ],
+      },
+    },
+  });
+  const marketplace = ".claude-plugin/marketplace.json";
+  writeJSONFile(join(root, marketplace), {
+    plugins: [
+      marketplaceEntry(marketplace, "workflow"),
+      marketplaceEntry(marketplace, name, `./${modsDir}/${name}`),
+    ],
+  });
+  writeTextFile(
+    join(root, modsDir, "README.md"),
+    `| | Mod |\n| --- | --- |\n| ⏱ | [${name}](#-${name}) |\n`,
+  );
+}
+
+test("passes with a fully listed mod", (t) => {
+  const root = buildFixture(t);
+  addMod(root, "clock");
+  assertNoErrors(validateFixture(root));
+});
+
+test("flags a mod missing from the Claude marketplace", (t) => {
+  const root = buildFixture(t);
+  addMod(root, "clock");
+  const marketplace = ".claude-plugin/marketplace.json";
+  writeJSONFile(join(root, marketplace), {
+    plugins: [marketplaceEntry(marketplace, "workflow")],
+  });
+  assertSomeError(validateFixture(root), "lists mods none, want clock");
+});
+
+test("flags a mod missing from release-please extra-files", (t) => {
+  const root = buildFixture(t);
+  addMod(root, "clock");
+  writeJSONFile(join(root, "release-please-config.json"), {
+    packages: { mods: { "extra-files": [] } },
+  });
+  assertSomeError(
+    validateFixture(root),
+    "`mods/clock/.claude-plugin/plugin.json` is missing from the mods package's extra-files",
+  );
+});
+
+test("flags a mod version that drifts", (t) => {
+  const root = buildFixture(t);
+  addMod(root, "clock");
+  writeJSONFile(join(root, modsDir, "clock/.claude-plugin/plugin.json"), {
+    name: "clock",
+    version: "0.0.9",
+  });
+  assertSomeError(validateFixture(root), "version `0.0.9`", "0.1.0");
+});
+
+test("flags a mod missing from the mods README table", (t) => {
+  const root = buildFixture(t);
+  addMod(root, "clock");
+  writeTextFile(join(root, modsDir, "README.md"), "# Mods\n");
+  assertSomeError(
+    validateFixture(root),
+    "mods/README.md: mods table lists none, want clock",
+  );
+});
+
+test("flags a package.json with the wrong name", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, "plugins/workflow/package.json"), {
+    name: "workflow",
+    version,
+  });
+  assertSomeError(
+    validateFixture(root),
+    "`name` must be `tartinerlabs-workflow`",
+  );
+});
+
+test("flags an author that differs from the root", (t) => {
+  const root = buildFixture(t);
+  writeRootManifest(root, {
+    author: { name: "Tartiner Labs", url: "https://example.com/a" },
+  });
+  writeJSONFile(
+    join(root, "plugins/workflow/.antigravity-plugin/plugin.json"),
+    {
+      name: "workflow",
+      version,
+      author: { name: "Someone", url: "https://example.com/b" },
+    },
+  );
+  const errors = validateFixture(root);
+  assertSomeError(errors, "`author.name` differs");
+  assertSomeError(errors, "`author.url` differs");
+});
+
+test("flags a Codex websiteURL that differs from the homepage", (t) => {
+  const root = buildFixture(t);
+  writeRootManifest(
+    root,
+    { homepage: "https://example.com/home" },
+    { websiteURL: "https://example.com" },
+  );
+  assertSomeError(
+    validateFixture(root),
+    "`websiteURL` differs from `homepage`",
+  );
+});
+
+test("flags a root manifest without a Codex interface", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, agentPluginManifest("workflow")), {
+    $schema: agentPluginSchema,
+    name: "workflow",
+    version,
+  });
+  assertSomeError(
+    validateFixture(root),
+    `extensions["${codexExtension}"].interface`,
+    "missing",
+  );
+});
+
+test("flags a marketplace entry with the wrong source", (t) => {
+  const root = buildFixture(t);
+  const marketplace = ".claude-plugin/marketplace.json";
+  writeJSONFile(join(root, marketplace), {
+    plugins: [marketplaceEntry(marketplace, "workflow", "./plugins/other")],
+  });
+  assertSomeError(validateFixture(root), "source is `./plugins/other`");
+});
+
+test("flags a marketplace plugin that is not a collection", (t) => {
+  const root = buildFixture(t);
+  const marketplace = ".cursor-plugin/marketplace.json";
+  writeJSONFile(join(root, marketplace), {
+    plugins: [
+      marketplaceEntry(marketplace, "workflow"),
+      marketplaceEntry(marketplace, "ghost"),
+    ],
+  });
+  assertSomeError(
+    validateFixture(root),
+    "`ghost` is not in the collections table",
+  );
+});
+
+test("flags a skills.sh grouping that is not a collection", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, skillsShFile), {
+    groupings: [
+      { title: "Workflow", skills: ["demo"] },
+      { title: "Extras", skills: [] },
+    ],
+  });
+  assertSomeError(
+    validateFixture(root),
+    "grouping `Extras` is not a collection",
+  );
+});
+
+test("flags a collection with two skills.sh groupings", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, skillsShFile), {
+    groupings: [
+      { title: "Workflow", skills: ["demo"] },
+      { title: "Workflow", skills: ["gone"] },
+    ],
+  });
+  assertSomeError(validateFixture(root), "has 2 groupings for `workflow`");
+});
+
+test("flags a skill listed twice in a skills.sh grouping", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, skillsShFile), {
+    groupings: [{ title: "Workflow", skills: ["demo", "demo"] }],
+  });
+  assertSomeError(
+    validateFixture(root),
+    "grouping lists demo, demo, want demo",
+  );
+});
+
+test("flags a Codex long description that opens with another description", (t) => {
+  const root = buildFixture(t);
+  writeRootManifest(
+    root,
+    { description: "Workflow skills" },
+    { longDescription: "Git helpers.\n\nIncludes 1 skill: demo." },
+  );
+  assertSomeError(validateFixture(root), "does not open with the description");
+});
+
+test("flags a Codex long description without the skill sentence", (t) => {
+  const root = buildFixture(t);
+  writeRootManifest(
+    root,
+    {},
+    {
+      longDescription: "Workflow skills.\n\nIncludes one skill.",
+    },
+  );
+  assertSomeError(validateFixture(root), "must list the skills as");
+});
+
+test("flags a mod listed twice in the Claude marketplace", (t) => {
+  const root = buildFixture(t);
+  addMod(root, "clock");
+  const marketplace = ".claude-plugin/marketplace.json";
+  writeJSONFile(join(root, marketplace), {
+    plugins: [
+      marketplaceEntry(marketplace, "workflow"),
+      marketplaceEntry(marketplace, "clock", `./${modsDir}/clock`),
+      marketplaceEntry(marketplace, "clock", `./${modsDir}/clock`),
+    ],
+  });
+  assertSomeError(validateFixture(root), "lists mods clock, clock, want clock");
+});
+
+test("flags a missing mods version in the release manifest", (t) => {
+  const root = buildFixture(t);
+  addMod(root, "clock");
+  writeJSONFile(join(root, ".release-please-manifest.json"), { ".": version });
+  assertSomeError(validateFixture(root), "missing `mods` version");
+});
+
+test("flags extra-files for a mod that no longer exists", (t) => {
+  const root = buildFixture(t);
+  addMod(root, "clock");
+  writeJSONFile(join(root, "release-please-config.json"), {
+    packages: {
+      mods: {
+        "extra-files": ["clock", "gone"].map((name) => ({
+          type: "json",
+          path: `${name}/.claude-plugin/plugin.json`,
+          jsonpath: "$.version",
+        })),
+      },
+    },
+  });
+  assertSomeError(
+    validateFixture(root),
+    "lists `gone/.claude-plugin/plugin.json`, which is not a mod",
+  );
 });

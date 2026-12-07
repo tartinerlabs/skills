@@ -13,7 +13,13 @@
         "$TURBO_ROOT$/.claude-plugin/marketplace.json",
         "$TURBO_ROOT$/.cursor-plugin/marketplace.json",
         "$TURBO_ROOT$/.agents/plugins/marketplace.json",
-        "$TURBO_ROOT$/.release-please-manifest.json"
+        "$TURBO_ROOT$/.release-please-manifest.json",
+        "$TURBO_ROOT$/release-please-config.json",
+        "$TURBO_ROOT$/packages/catalog/src/**",
+        "$TURBO_ROOT$/skills.sh.json",
+        "$TURBO_ROOT$/README.md",
+        "$TURBO_ROOT$/mods/README.md",
+        "$TURBO_ROOT$/mods/*/.claude-plugin/plugin.json"
       ]
     }
   }

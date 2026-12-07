@@ -1,5 +1,6 @@
 {
   "name": "tartinerlabs",
+  "description": "Tartiner Labs agent skills, in collection plugins, and Claude Code mods",
   "owner": {
     "name": "Tartiner Labs",
     "url": "https://github.com/tartinerlabs"

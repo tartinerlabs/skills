@@ -304,7 +304,7 @@ importers:
         version: 4.1.0
       workflow:
         specifier: 5.9.0
-        version: 5.9.0(@swc/core@1.15.3(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(dotenv@17.4.2)(jiti@2.7.0)(magic-string@1.4.5)(next@16.5.0(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(typescript@7.0.2)(ws@8.23.1)
+        version: 5.9.0(@swc/helpers@0.5.24)(dotenv@17.4.2)(jiti@2.7.0)(magic-string@1.4.5)(next@16.5.0(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(typescript@7.0.2)(ws@8.23.1)
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
@@ -348,6 +348,22 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
 
+  packages/validate-skills:
+    dependencies:
+      '@repo/catalog':
+        specifier: workspace:*
+        version: link:../catalog
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
   plugins/business: {}
 
   plugins/design: {}
@@ -359,22 +375,6 @@ importers:
   plugins/tooling: {}
 
   plugins/workflow: {}
-
-  scripts/validate-skills:
-    dependencies:
-      '@repo/catalog':
-        specifier: workspace:*
-        version: link:../../packages/catalog
-      yaml:
-        specifier: 'catalog:'
-        version: 2.9.1
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
 
 packages:
 
@@ -5170,15 +5170,14 @@ snapshots:
       '@workflow/world': 5.4.2
       ms: 2.1.3
 
-  '@workflow/nest@5.2.0(@swc/core@1.15.3(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(ws@8.23.1)':
+  '@workflow/nest@5.2.0(@swc/helpers@0.5.24)(ws@8.23.1)':
     dependencies:
+      '@swc/core': 1.15.3(@swc/helpers@0.5.24)
       '@workflow/builders': 5.1.9(@swc/helpers@0.5.24)(ws@8.23.1)
       '@workflow/swc-plugin': 5.1.0(@swc/core@1.15.3(@swc/helpers@0.5.24))
       '@workflow/utils': 5.2.0
       esbuild: 0.28.2
       pathe: 2.0.3
-    optionalDependencies:
-      '@swc/core': 1.15.3(@swc/helpers@0.5.24)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-web-identity'
       - '@opentelemetry/api'
@@ -6661,13 +6660,13 @@ snapshots:
 
   wordwrap@1.0.0: {}
 
-  workflow@5.9.0(@swc/core@1.15.3(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(dotenv@17.4.2)(jiti@2.7.0)(magic-string@1.4.5)(next@16.5.0(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(typescript@7.0.2)(ws@8.23.1):
+  workflow@5.9.0(@swc/helpers@0.5.24)(dotenv@17.4.2)(jiti@2.7.0)(magic-string@1.4.5)(next@16.5.0(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(typescript@7.0.2)(ws@8.23.1):
     dependencies:
       '@workflow/astro': 5.0.18(@swc/helpers@0.5.24)(ws@8.23.1)
       '@workflow/cli': 5.3.6(@swc/helpers@0.5.24)(typescript@7.0.2)(ws@8.23.1)
       '@workflow/core': 5.9.0(ws@8.23.1)
       '@workflow/errors': 5.2.2
-      '@workflow/nest': 5.2.0(@swc/core@1.15.3(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(ws@8.23.1)
+      '@workflow/nest': 5.2.0(@swc/helpers@0.5.24)(ws@8.23.1)
       '@workflow/next': 5.1.9(@swc/helpers@0.5.24)(next@16.5.0(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(ws@8.23.1)
       '@workflow/nitro': 5.0.18(@swc/helpers@0.5.24)(ws@8.23.1)
       '@workflow/nuxt': 5.0.18(@swc/helpers@0.5.24)(dotenv@17.4.2)(jiti@2.7.0)(magic-string@1.4.5)(rolldown@1.3.4)(ws@8.23.1)
@@ -6682,7 +6681,6 @@ snapshots:
       - '@nestjs/core'
       - '@nuxt/schema'
       - '@swc/cli'
-      - '@swc/core'
       - '@swc/helpers'
       - bufferutil
       - confbox

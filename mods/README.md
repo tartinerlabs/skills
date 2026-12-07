@@ -11,9 +11,9 @@
 
 ## 🚀 Install
 
-```
-/plugin marketplace add tartinerlabs/skills
-/plugin install <mod>@tartinerlabs
+```bash
+claude plugin marketplace add tartinerlabs/skills
+claude plugin install <mod>@tartinerlabs
 ```
 
 ## 🧰 Mods
@@ -52,7 +52,7 @@ Usage limit reset, resuming                                 ← toast
 
 <!-- illustration: a neat row of closed notebooks, the front one wearing a tied luggage tag with abstract wavy lines instead of words — each piece of work getting its own name. The tag is the single cobalt accent. -->
 
-Names each session from its first prompt using Haiku and can give it a prompt bar colour, so it is easy to find with `claude -r` after a crash. When the first prompt is short, such as `continue` or `look at this`, it titles the session again from the last four prompts on the fourth. Every eighth prompt it checks the title against the last four prompts and renames the session only when the work has moved to a different task; small shifts keep the title. Sessions already named with `-n` or `/rename` are left alone, and a rename stops any re-title. Set the `color` option to `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink` or `cyan` to colour named sessions; `default` leaves the colour alone. Terminal only: in the desktop app it does nothing, as the app names its own sessions.
+Names each session from its first prompt using Haiku so it is easy to find with `claude -r` after a crash. When the first prompt is short, such as `continue` or `look at this`, it titles the session again from the last four prompts on the fourth. Every eighth prompt it checks the title against the last four prompts and renames the session only when the work has moved to a different task; small shifts keep the title. Sessions already named with `-n` or `/rename` are left alone, and a rename stops any re-title. Terminal only: in the desktop app it does nothing, as the app names its own sessions.
 
 ```text
 > fix the flaky retry test in the upload worker

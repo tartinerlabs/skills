@@ -17,5 +17,23 @@
     "i18n",
     "ai",
     "code-quality"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Quality",
+        "shortDescription": "Code quality skills",
+        "longDescription": "Code quality skills — refactoring, naming conventions, project structure, internationalisation, AI integration, and SDK environment checks.\n\nIncludes 6 skills: ai-integration, i18n, naming-format, project-structure, refactor, sdk-config.",
+        "developerName": "Tartiner Labs",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/tartinerlabs/skills",
+        "capabilities": [
+          "Review and refactor code",
+          "Edit files"
+        ],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
 }
