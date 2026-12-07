@@ -24,14 +24,7 @@ const naming = atom(
   { turns: 0, prompts: [], title: null, isDone: false } as Naming,
 )
 
-export const register: Register = (on, options) => {
-  // `default` leaves the prompt bar colour alone.
-  const color = typeof options.color === 'string' && options.color !== 'default' ? options.color : undefined
-  // /color can't run while the turn waits on UserPromptSubmit, so it waits for turn.complete.
-  let colorPending = false
-  // A /color from the person or another plugin wins over the configured one.
-  let colorChosen = false
-
+export const register: Register = on => {
   on('classic.UserPromptSubmit', async ($, e, next) => {
     const result = await next(e)
     if (e.source !== undefined && e.source !== 'user') return result
@@ -67,24 +60,6 @@ export const register: Register = (on, options) => {
     const title = (reply.text.split('\n')[0] ?? '').replace(/^["'`]+|["'`.]+$/g, '').trim().slice(0, 60)
     if (!title || title.toUpperCase() === 'KEEP' || title.toLowerCase() === state.title?.toLowerCase()) return result
     await update($, naming, s => ({ ...s, title }))
-    // Colour only when the session is first named, not on a re-title.
-    if (state.title === null) colorPending = color !== undefined && !colorChosen
     return { ...result, sessionTitle: title }
   }).catch(($, e, next) => next(e))
-
-  on('command.run', { command: 'color' }, ($, e, next) => {
-    if (e.origin.kind !== 'plugin' || e.origin.name !== 'auto-session-name') {
-      colorChosen = true
-      colorPending = false
-    }
-    return next(e)
-  })
-
-  on('turn.complete', async ($, e, next) => {
-    const result = await next(e)
-    if (!colorPending || e.agentId !== undefined) return result
-    colorPending = false
-    $.command.run({ command: 'color', args: color }).catch(() => {})
-    return result
-  })
 }
