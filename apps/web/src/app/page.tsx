@@ -44,6 +44,9 @@ export const metadata: Metadata = {
   },
 };
 
+// How many mods the home page shows; /mods lists them all.
+const modsShown = 3;
+
 function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
@@ -77,6 +80,16 @@ export default async function Home() {
         }))}
         plugins={plugins.map(({ name, title }) => ({ name, title }))}
       />
+      <div className="pt-6">
+        <LandingLinks
+          heading="Guides."
+          aside="The skills for your role or goal."
+          items={landings.map((landing) => ({
+            ...landing,
+            count: landingSkills(landing, skills).length,
+          }))}
+        />
+      </div>
       <section
         aria-labelledby="featured-heading"
         className="flex flex-col gap-5 pt-6 pb-6"
@@ -135,22 +148,19 @@ export default async function Home() {
               All plugins <ArrowRight />
             </Link>
           </div>
-          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 p-0">
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
             {plugins.map((plugin) => (
               <li key={plugin.name}>
                 <Link
                   href={`/plugins/${plugin.name}`}
-                  className="flex h-full flex-col gap-2 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
+                  className="type-path flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 shadow-field transition-colors hover:bg-surface-secondary"
                 >
-                  <span className="type-nav flex justify-between text-muted">
-                    <span>/{plugin.name}</span>
-                    <span>{plugin.skills.length} skills</span>
+                  {plugin.title}
+                  <span aria-hidden="true" className="text-muted">
+                    {pad(plugin.skills.length)}
                   </span>
-                  <span className="text-xl font-semibold tracking-[-0.02em]">
-                    {plugin.title}
-                  </span>
-                  <span className="text-sm leading-normal text-muted">
-                    {plugin.short}
+                  <span className="sr-only">
+                    , {plugin.skills.length} skills
                   </span>
                 </Link>
               </li>
@@ -178,7 +188,7 @@ export default async function Home() {
             </Link>
           </div>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 p-0">
-            {mods.map((mod) => (
+            {mods.slice(0, modsShown).map((mod) => (
               <li key={mod.name}>
                 <Link
                   href={`/mods/${mod.name}`}
@@ -195,16 +205,6 @@ export default async function Home() {
             ))}
           </ul>
         </nav>
-      </div>
-      <div className="pt-11">
-        <LandingLinks
-          heading="Guides."
-          aside="The skills for your role or goal."
-          items={landings.map((landing) => ({
-            ...landing,
-            count: landingSkills(landing, skills).length,
-          }))}
-        />
       </div>
       <JsonLd
         data={{

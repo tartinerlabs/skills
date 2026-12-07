@@ -53,7 +53,8 @@ export function ThemeToggle() {
               onChange={() => choose(option)}
               className="sr-only"
             />
-            <Icon />/{option}
+            <Icon />
+            <span className="max-sm:hidden">/{option}</span>
           </label>
         );
       })}

@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import Link from "next/link";
 import { Answer } from "@/components/answer";
 import { JsonLd } from "@/components/json-ld";
@@ -138,24 +138,30 @@ export function LandingPage({ landing }: { landing: Landing }) {
         <h2 id="skills-heading" className="type-heading m-0">
           What they do. <span className="text-muted">One skill per task.</span>
         </h2>
-        <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-3 p-0">
+        <ol className="m-0 flex list-none flex-col border-b border-border p-0">
           {skills.map((skill, index) => (
             <li key={skill.name}>
               <Link
                 href={`/skills/${skill.name}`}
-                className="flex h-full flex-col gap-3 rounded-3xl bg-surface p-6 shadow-surface transition-colors hover:bg-surface-secondary"
+                className="grid grid-cols-[28px_minmax(0,1fr)_24px] items-baseline gap-x-5 gap-y-1 border-t border-border px-6 py-5 transition-colors hover:bg-surface-secondary md:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_24px]"
               >
-                <span aria-hidden="true" className="type-number">
+                <span aria-hidden="true" className="type-index text-muted">
                   {pad(index + 1)}
                 </span>
-                <span className="text-2xl font-semibold tracking-[-0.03em]">
-                  {skill.title}
+                <span className="flex flex-col gap-1">
+                  <span className="text-xl font-semibold tracking-[-0.02em]">
+                    {skill.title}
+                  </span>
+                  <span className="type-nav text-muted">{skill.command}</span>
                 </span>
-                <span className="text-[0.9375rem] leading-normal text-muted">
+                <span className="col-start-2 row-start-2 text-base leading-normal text-muted md:col-start-auto md:row-start-auto">
                   {skill.shortDescription}
                 </span>
-                <span className="type-path mt-auto text-muted">
-                  {skill.command}
+                <span
+                  aria-hidden="true"
+                  className="text-muted inline-flex items-center gap-1"
+                >
+                  <ArrowRight />
                 </span>
               </Link>
             </li>
@@ -171,21 +177,23 @@ export function LandingPage({ landing }: { landing: Landing }) {
           Common questions.{" "}
           <span className="text-muted">Before you install.</span>
         </h2>
-        <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-12 gap-y-5">
+        {/* Closed until asked for: most answers restate the page above. */}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-x-12 border-t border-border">
           {questions.map(({ question, answer }) => (
-            <div
-              key={question}
-              className="flex flex-col gap-1 border-b border-border pb-5"
-            >
-              <dt className="text-2xl font-semibold tracking-[-0.03em]">
+            <details key={question} className="group border-b border-border">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-xl font-semibold tracking-[-0.02em] [&::-webkit-details-marker]:hidden">
                 {question}
-              </dt>
-              <dd className="m-0 text-[0.9375rem] leading-normal text-muted">
+                <Plus
+                  aria-hidden="true"
+                  className="shrink-0 text-muted transition-transform group-open:rotate-45"
+                />
+              </summary>
+              <p className="m-0 pb-5 text-[0.9375rem] leading-normal text-muted">
                 <Answer text={answer} />
-              </dd>
-            </div>
+              </p>
+            </details>
           ))}
-        </dl>
+        </div>
       </section>
 
       <LandingLinks

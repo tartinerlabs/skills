@@ -1,5 +1,5 @@
 import { collections } from "@repo/catalog";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -327,21 +327,23 @@ export default async function SkillPage({
           Common questions.{" "}
           <span className="text-muted">Before you install.</span>
         </h2>
-        <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-12 gap-y-5">
+        {/* Closed until asked for: most answers restate the page above. */}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-x-12 border-t border-border">
           {questions.map(({ question, answer }) => (
-            <div
-              key={question}
-              className="flex flex-col gap-1 border-b border-border pb-5"
-            >
-              <dt className="text-2xl font-semibold tracking-[-0.03em]">
+            <details key={question} className="group border-b border-border">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-xl font-semibold tracking-[-0.02em] [&::-webkit-details-marker]:hidden">
                 {question}
-              </dt>
-              <dd className="m-0 text-[0.9375rem] leading-normal text-muted">
+                <Plus
+                  aria-hidden="true"
+                  className="shrink-0 text-muted transition-transform group-open:rotate-45"
+                />
+              </summary>
+              <p className="m-0 pb-5 text-[0.9375rem] leading-normal text-muted">
                 <Answer text={answer} />
-              </dd>
-            </div>
+              </p>
+            </details>
           ))}
-        </dl>
+        </div>
       </section>
 
       {related.length > 0 ? (

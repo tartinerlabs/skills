@@ -78,22 +78,28 @@ export function ModList({ mods }: { mods: ModCard[] }) {
           <li key={mod.name}>
             <Link
               href={`/mods/${mod.name}`}
-              className="flex h-full flex-col gap-3 rounded-3xl bg-surface p-6 shadow-surface transition-colors hover:bg-surface-secondary"
+              className={`flex h-full flex-col gap-3 rounded-3xl bg-surface p-6 shadow-surface transition-colors hover:bg-surface-secondary${
+                mod.image === null
+                  ? ""
+                  : " max-sm:grid max-sm:grid-cols-[96px_minmax(0,1fr)] max-sm:items-start max-sm:gap-x-4"
+              }`}
             >
               {mod.image === null ? null : (
-                // Flush with the card's top edge and corners. The title
-                // already names the link, so the picture stays decorative
-                // here; its alt text is on the mod's own page.
+                // From sm up, flush with the card's top edge and corners;
+                // below it, a thumbnail beside the text so twelve cards stay
+                // short. The title already names the link, so the picture
+                // stays decorative here; its alt text is on the mod's own
+                // page.
                 <Image
                   src={mod.image.url}
                   alt=""
                   width={1536}
                   height={1024}
-                  sizes="(min-width: 1200px) 400px, (min-width: 760px) 50vw, 100vw"
-                  className="-mx-6 -mt-6 mb-1 aspect-[3/2] h-auto w-[calc(100%+48px)] max-w-none rounded-t-3xl object-cover"
+                  sizes="(min-width: 1200px) 400px, (min-width: 760px) 50vw, (min-width: 640px) 100vw, 96px"
+                  className="aspect-[3/2] h-auto object-cover max-sm:row-span-3 max-sm:w-full max-sm:rounded-xl sm:-mx-6 sm:-mt-6 sm:mb-1 sm:w-[calc(100%+48px)] sm:max-w-none sm:rounded-t-3xl"
                 />
               )}
-              <span className="flex items-baseline justify-between gap-3">
+              <span className="flex items-baseline justify-between gap-3 max-sm:col-start-2">
                 <span className="text-xl font-semibold tracking-[-0.02em]">
                   {mod.title}
                 </span>
@@ -104,10 +110,10 @@ export function ModList({ mods }: { mods: ModCard[] }) {
                   <ArrowRight />
                 </span>
               </span>
-              <span className="text-[0.9375rem] leading-normal text-muted">
+              <span className="text-[0.9375rem] leading-normal text-muted max-sm:col-start-2">
                 {mod.summary}
               </span>
-              <span className="type-nav flex flex-wrap gap-2 text-xs text-muted">
+              <span className="type-nav flex flex-wrap gap-2 text-xs text-muted max-sm:col-start-2">
                 {mod.places.map((place) => (
                   <Chip
                     key={place}
