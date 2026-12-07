@@ -103,11 +103,17 @@ export async function POST(request: Request) {
   }
   const sha = mainPushSha(payload);
   if (sha === null) {
-    const keys =
+    // The three fields mainPushSha judges, so the log shows which one
+    // refused the push.
+    const seen =
       payload !== null && typeof payload === "object"
-        ? Object.keys(payload).join(", ")
+        ? JSON.stringify({
+            ref: (payload as Record<string, unknown>).ref,
+            after: (payload as Record<string, unknown>).after,
+            deleted: (payload as Record<string, unknown>).deleted,
+          }).slice(0, 300)
         : typeof payload;
-    return skip(`not a push to main (body: ${keys})`);
+    return skip(`not a push to main (${seen})`);
   }
   const touchesMods = pushTouchesModsReadme(payload) !== null;
   const files = subjectFilesInPush(payload);
