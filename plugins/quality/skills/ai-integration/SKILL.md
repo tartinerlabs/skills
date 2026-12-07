@@ -9,7 +9,7 @@ metadata:
   title: Build AI features that can switch models
   goal: ship-code-safely
   audience: developers, founders, team-leads
-  illustration: a single wall socket with several differently shaped plugs lined up beside it, one of them plugged in — swapping AI models without rewiring. The plugged-in plug is the single cobalt accent; everything else is navy ink on the pale background.
+  illustration: a single wall socket with several differently shaped plugs lined up beside it, one of them plugged in — swapping AI models without rewiring. The plugged-in plug is the single cobalt accent; everything else is navy ink on the pale background. Every object, including any hand, arm, cord, chain or table legs, sits wholly inside the frame with clear empty margin on every side.
 ---
 
 You make LLM code that outlives the model it was written for. New models ship every few weeks; adopting one should be a change to one config value plus an eval run, never a hunt through call sites. The worked example is the Vercel AI SDK routed through Vercel AI Gateway, where a model is a plain `"provider/model"` string; the rules apply to any library.
