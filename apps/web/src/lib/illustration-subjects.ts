@@ -69,7 +69,24 @@ function stringsIn(value: unknown): string[] {
     : [];
 }
 
+// The skill's SKILL.md for any file in that skill's folder, such as one of
+// its rules/ or references/, so a change anywhere in a skill counts as a
+// change to the skill. subjectFileFor still checks the result, so the path
+// returned is only ever a SKILL.md.
+function skillFileOf(path: string): SubjectFile | null {
+  const parts = path.split("/");
+  if (parts.length < 5 || parts[0] !== "plugins" || parts[2] !== "skills") {
+    return null;
+  }
+  const skillMd = [...parts.slice(0, 4), "SKILL.md"].join("/");
+  const file = subjectFileFor(skillMd);
+  return file && { ...file, path: skillMd };
+}
+
 // The subject files a GitHub push leaves behind, once per skill or plugin.
+// A skill counts when any file in its folder is added or modified; only
+// removing its SKILL.md drops it. Whether it is drawn is still decided by
+// its subject, so a skill whose picture is current draws nothing.
 // The commits are replayed in order so only each file's final state counts:
 // a file a later commit removes is dropped, as there is nothing to draw, and
 // a skill moved to a new path keeps only that path. The push webhook lists
@@ -103,9 +120,10 @@ export function subjectFilesInPush(payload: unknown): SubjectFile[] {
       ...stringsIn(commit.added),
       ...stringsIn(commit.modified),
     ]) {
-      const file = subjectFileFor(path);
+      const subject = subjectFileFor(path);
+      const file = subject ? { ...subject, path } : skillFileOf(path);
       if (file) {
-        files.set(`${file.kind}:${file.slug}`, { ...file, path });
+        files.set(`${file.kind}:${file.slug}`, file);
       }
     }
   }

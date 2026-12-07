@@ -139,6 +139,41 @@ test("subjectFilesInPush keeps only each file's final state", () => {
   ]);
 });
 
+test("subjectFilesInPush counts any file in a skill's folder as the skill", () => {
+  const payload = {
+    commits: [
+      {
+        added: ["plugins/workflow/skills/commit/rules/new-check.md"],
+        modified: [
+          "plugins/quality/skills/i18n/references/python.md",
+          "plugins/quality/skills/i18n/SKILL.md",
+          "plugins/xcode-skills/skills/swiftui/rules/x.md",
+          "plugins/workflow/skills/Commit/rules/x.md",
+          "plugins/workflow/skills/commit",
+          "plugins/workflow/docs/notes.md",
+        ],
+        removed: [],
+      },
+      {
+        added: [],
+        modified: [],
+        // Removing a rule leaves the skill; only its SKILL.md drops it.
+        removed: [
+          "plugins/workflow/skills/commit/rules/old-check.md",
+          "plugins/quality/skills/i18n/SKILL.md",
+        ],
+      },
+    ],
+  };
+  assert.deepEqual(subjectFilesInPush(payload), [
+    {
+      kind: "skills",
+      slug: "commit",
+      path: "plugins/workflow/skills/commit/SKILL.md",
+    },
+  ]);
+});
+
 test("subjectFilesInPush gives nothing for garbage", () => {
   for (const payload of [
     undefined,

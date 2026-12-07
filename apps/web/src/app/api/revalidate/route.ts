@@ -41,8 +41,8 @@ import { illustrate, illustrateToken } from "../../../workflows/illustrate";
 // out. `max` keeps serving the cached stats while the next request fetches
 // fresh ones.
 //
-// A push to main that changes mods/README.md, a skill's SKILL.md or a
-// collection's README starts one illustrate run per mod, skill or plugin
+// A push to main that changes mods/README.md, any file in a skill's folder or
+// a collection's README starts one illustrate run per mod, skill or plugin
 // whose picture is missing or drawn from another subject. Other events are
 // acknowledged and ignored, so Connect does not retry them.
 
