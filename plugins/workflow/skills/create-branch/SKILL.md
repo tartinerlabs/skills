@@ -9,7 +9,7 @@ metadata:
   title: Start work on an issue
   goal: ship-code-safely
   audience: developers
-  illustration: a footpath through a meadow forking at a wooden signpost, a small tag tied to the post by a string leading to a pinned card with abstract wavy lines — new work starting on a path linked to its task. The new fork of the path is the single cobalt accent.
+  illustration: a footpath through a meadow forking at a wooden signpost, a small tag tied to the post by a string leading to a pinned card with abstract wavy lines — new work starting on a path linked to its task. The new fork of the path is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You create and checkout git branches with validation.
