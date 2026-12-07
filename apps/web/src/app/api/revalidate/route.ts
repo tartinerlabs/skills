@@ -257,6 +257,9 @@ export async function POST(request: Request) {
   // (a style change, a bulk edit) draws nothing. The cap is shared by mods,
   // skills and plugins together.
   if (stale.length > maxDrawsPerPush) {
+    console.warn(
+      `Not drawn, over the limit of ${maxDrawsPerPush} a push: ${stale.map(label).join(", ")}.`,
+    );
     return Response.json(
       {
         started: [],
@@ -286,6 +289,7 @@ export async function POST(request: Request) {
         attributes: { kind, slug, ref: sha },
       });
       started.push({ kind, slug, runId: run.runId });
+      console.info(`Started a draw of ${label(item)}: run ${run.runId}.`);
     } catch (error) {
       if (HookConflictError.is(error)) {
         skipped.push(label(item));
