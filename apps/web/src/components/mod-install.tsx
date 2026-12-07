@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import Link from "next/link";
 import posthog from "posthog-js";
 import { useEffect, useState } from "react";
+import { StarAsk } from "@/components/repo-stats";
 
 type ModInstallProps = {
   mod: string;
@@ -15,6 +16,9 @@ type ModInstallProps = {
 // two commands and a button that copies them.
 export function ModInstall({ mod, commands }: ModInstallProps) {
   const [copied, setCopied] = useState<boolean | null>(null);
+  // Stays once a copy has worked: the confirmation is gone before a link
+  // under it could be followed.
+  const [starAsk, setStarAsk] = useState(false);
 
   useEffect(() => {
     if (copied === null) {
@@ -33,6 +37,7 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
     navigator.clipboard.writeText(commands.join("\n")).then(
       () => {
         setCopied(true);
+        setStarAsk(true);
         // A no-op when analytics is off (see instrumentation-client.ts).
         posthog.capture("install_command_copied", {
           mod,
@@ -99,6 +104,7 @@ export function ModInstall({ mod, commands }: ModInstallProps) {
         {copyIcon}
         {label}
       </Button>
+      {starAsk ? <StarAsk /> : null}
       <p role="status" className="sr-only">
         {copied === null
           ? ""

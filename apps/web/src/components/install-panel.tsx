@@ -5,6 +5,7 @@ import { ArrowDown, Check, Copy } from "lucide-react";
 import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 import { AgentPicker, useAgent } from "@/components/agent-picker";
+import { StarAsk } from "@/components/repo-stats";
 import {
   type ChannelId,
   channels,
@@ -38,6 +39,9 @@ export function InstallPanel({
 }: InstallPanelProps) {
   const [agent, setAgent] = useAgent();
   const [copied, setCopied] = useState<CopyResult | null>(null);
+  // Stays once a copy has worked: the confirmation is gone before a link
+  // under it could be followed.
+  const [starAsk, setStarAsk] = useState(false);
   const target = { collection, skill: skill ?? "" };
   const channel = channels[agent];
   const perSkill = skill === undefined && channel.scope === "skill";
@@ -72,6 +76,7 @@ export function InstallPanel({
     navigator.clipboard.writeText(text).then(
       () => {
         setCopied({ agent, ok: true });
+        setStarAsk(true);
         // A no-op when analytics is off (see instrumentation-client.ts).
         posthog.capture(
           "install_command_copied",
@@ -176,6 +181,7 @@ export function InstallPanel({
           {label}
         </Button>
       )}
+      {starAsk ? <StarAsk /> : null}
       <p role="status" className="sr-only">
         {result === null
           ? ""
