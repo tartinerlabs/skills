@@ -68,6 +68,7 @@ export const collections: Collection[] = [
       { name: "regional-pricing", added: "2026-12-02" },
       { name: "logo-design", added: "2026-12-05" },
       { name: "link-previews", added: "2026-12-06" },
+      { name: "video", added: "2026-12-07" },
     ],
   },
   {

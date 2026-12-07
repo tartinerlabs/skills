@@ -15,9 +15,9 @@ import { getSkills } from "./skills";
 
 const repoRoot = join(process.cwd(), "..", "..");
 
-test("loads exactly the 30 skills in the collections table", () => {
+test("loads exactly the 31 skills in the collections table", () => {
   const skills = getSkills();
-  assert.equal(skills.length, 30);
+  assert.equal(skills.length, 31);
   assert.deepEqual(
     skills.map((skill) => skill.command),
     collections.flatMap((collection) =>

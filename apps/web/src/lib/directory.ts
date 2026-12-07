@@ -53,6 +53,7 @@ export const featured = [
   "visual-design",
   "logo-design",
   "link-previews",
+  "video",
   "create-pr",
   "github-issues",
   "i18n",

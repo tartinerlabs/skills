@@ -24,7 +24,7 @@ Language-aware agent skills with first-class JS/TS support. Skills detect your l
 
 ## 📦 Skills
 
-Thirty skills in six collections, each its own plugin. In Claude Code, run them as `/<collection>:<skill>`, or just ask.
+Thirty-one skills in six collections, each its own plugin. In Claude Code, run them as `/<collection>:<skill>`, or just ask.
 
 | Collection | Skill | What it does | Directory |
 | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ Thirty skills in six collections, each its own plugin. In Claude Code, run them 
 | | [visual-design](plugins/design/skills/visual-design) | Pick a visual direction and apply it as tokens, or audit a UI | [page](https://skills.tartinerlabs.com/skills/visual-design) |
 | | [logo-design](plugins/design/skills/logo-design) | Design or review a logo as SVG and export its favicons and app icons | [page](https://skills.tartinerlabs.com/skills/logo-design) |
 | | [link-previews](plugins/design/skills/link-previews) | Set up or review how a shared link looks: Open Graph tags, the preview image, and video | [page](https://skills.tartinerlabs.com/skills/link-previews) |
+| | [video](plugins/design/skills/video) | Make videos in Remotion or HyperFrames: story, pacing, captions, audio, and render checks | [page](https://skills.tartinerlabs.com/skills/video) |
 | | [accessibility](plugins/design/skills/accessibility) | Build and audit accessible UI against WCAG 2.2 AA | [page](https://skills.tartinerlabs.com/skills/accessibility) |
 | | [apple-featuring](plugins/design/skills/apple-featuring) | Prepare an Apple app for App Store featuring and the Design Awards | [page](https://skills.tartinerlabs.com/skills/apple-featuring) |
 | | [regional-pricing](plugins/design/skills/regional-pricing) | Set App Store prices per country and measure the revenue change | [page](https://skills.tartinerlabs.com/skills/regional-pricing) |
