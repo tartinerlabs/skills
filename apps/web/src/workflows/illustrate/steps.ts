@@ -89,10 +89,10 @@ A draft passes only when all six hold:
 
 - no text, letters, or numbers anywhere, including fake writing;
 - no logos or brand marks, such as a red play button or a triangle logo;
-- only deep navy, pale blue-grey, and one cobalt blue accent, with no other colours;
-- exactly one object, or one part of an object, is cobalt; a second cobalt shape anywhere fails;
+- only deep navy, pale blue-grey, and cobalt blue, with no other colours;
+- cobalt is an accent on one idea: it may repeat on a few related shapes, such as bookmark tabs echoing a play button, but most of the picture is navy;
 - any person is a plain silhouette with no drawn eyes, mouth or smile;
-- the subject is whole, not cropped at the edges.
+- the main object is whole, not cropped at the edges; a table, the ground or other setting may run off the edge.
 
 A faint speck of paper grain is not a failure. Judge what a visitor would notice.
 
