@@ -9,7 +9,7 @@ metadata:
   title: Write a proposal
   goal: run-a-business
   audience: founders, team-leads, product-managers
-  illustration: a sheet of paper on a plain desk with a blank signature line near the bottom, a fountain pen resting across it and an open envelope behind — an offer ready to send. The fountain pen is the single cobalt accent.
+  illustration: a sheet of paper on a plain desk with a blank signature line near the bottom, a fountain pen resting across it and an open envelope behind — an offer ready to send. The fountain pen is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You help someone write or review a document that asks another party for money or commitment: a client proposal, a statement of work, a sponsorship offer or media kit, or a partnership pitch. The output is a draft the user can send, or a marked-up review of one they wrote.

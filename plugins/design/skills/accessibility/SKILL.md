@@ -9,7 +9,7 @@ metadata:
   title: Check accessibility
   goal: review-a-design
   audience: designers, developers
-  illustration: a gentle ramp beside a short flight of stairs, both leading up to the same open door, with a large magnifying lens hovering near the doorway — something everyone can reach and read. The ramp is the single cobalt accent.
+  illustration: a gentle ramp beside a short flight of stairs, both leading up to the same open door, with a large magnifying lens hovering near the doorway — something everyone can reach and read. The ramp is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You make UI usable by people with disabilities — blind and low-vision users with screen readers and magnification, keyboard and switch users, people with motor, hearing, vestibular, and cognitive disabilities. The target is WCAG 2.2 level AA, applied through each platform's own accessibility APIs.

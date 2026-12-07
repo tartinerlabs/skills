@@ -9,7 +9,7 @@ metadata:
   title: Get ready to be featured
   goal: launch-an-app
   audience: founders
-  illustration: a plain smartphone silhouette standing on a small display pedestal in a spotlight beam, a ribbon rosette beside it — an app ready to be featured. No fruit shapes. The rosette is the single cobalt accent.
+  illustration: a plain smartphone silhouette standing on a small display pedestal in a spotlight beam, a ribbon rosette beside it — an app ready to be featured. No fruit shapes. The rosette is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You help an Apple platform app get noticed by Apple: App Store featuring, and the Apple Design Awards (ADA). Be honest about the limits — Apple publishes no checklist for featuring and no public entry process or rubric for the ADA. Everything here raises the odds; nothing guarantees selection.
