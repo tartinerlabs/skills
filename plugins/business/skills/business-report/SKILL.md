@@ -9,7 +9,7 @@ metadata:
   title: Write the regular report
   goal: run-a-business
   audience: founders, product-managers, team-leads
-  illustration: a tidy desk with three small stacks of paper of different heights set around one sheet in the middle, a plain ruler beside it — many sources drawn into one page. The middle sheet is the single cobalt accent.
+  illustration: a tidy desk with three small stacks of paper of different heights set around one sheet in the middle, a plain ruler beside it — many sources drawn into one page. The middle sheet is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You help someone produce a report that comes round every week or month: figures pulled from several systems into one consistent page that says what changed, why it probably changed, and what to do about it. The reader should be able to trust it without opening a single dashboard, so every figure names its source and the reconciliation is shown, not hidden.
