@@ -2,7 +2,7 @@
 
 Project tooling skills — linting/formatting setup, testing, and documentation sync.
 
-<!-- illustration: a pegboard of neatly hung tools, a spirit level, a ruler, a magnifying glass and a pencil, each in its own outlined spot — the right tools set up and ready. The spirit level is the single cobalt accent. -->
+<!-- illustration: a pegboard of neatly hung tools, a spirit level, a ruler, a magnifying glass and a pencil, each in its own outlined spot — the right tools set up and ready. The spirit level is the single cobalt accent; everything else is navy ink on the pale background. -->
 
 One of the six [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/tooling:setup` in Claude Code.
 

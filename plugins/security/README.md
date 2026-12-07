@@ -2,7 +2,7 @@
 
 Security skills — OWASP audits, secret scanning, and dependency supply-chain hardening.
 
-<!-- illustration: a small stone tower with its drawbridge raised over a narrow moat, a lantern glowing in its one window — a project and its supply chain kept safe. The lantern is the single cobalt accent. -->
+<!-- illustration: a small stone tower with its drawbridge raised over a narrow moat, a lantern glowing in its one window — a project and its supply chain kept safe. The lantern is the single cobalt accent; everything else is navy ink on the pale background. -->
 
 One of the six [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/security:security` in Claude Code.
 
