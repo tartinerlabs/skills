@@ -9,7 +9,7 @@ metadata:
   title: Keep dependencies safe
   goal: ship-code-safely
   audience: developers, team-leads
-  illustration: a chain of linked rings running into a closed box, one ring held up under a magnifying glass beside a small hourglass — dependencies inspected and given time before they are trusted. The inspected ring is the single cobalt accent; everything else is navy ink on the pale background. Every object, including any hand, arm, cord, chain or table legs, sits wholly inside the frame with clear empty margin on every side.
+  illustration: three linked rings in a small cluster at the centre, only three and no further links, beside a small closed box, a small magnifying glass with a clear unfilled lens on a short stand resting over one ring, and a small hourglass with navy sand, all drawn in navy ink, every object small and well inside the frame — dependencies inspected and given time before they are trusted. The inspected ring is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You harden dependency supply-chain security. Detect the project's language, then auto-detect what's already configured and apply only missing hardening measures for that ecosystem.
