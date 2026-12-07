@@ -41,6 +41,7 @@ feat(payments)!: drop support for Stripe v2 tokens
 - Description starts with a **lowercase** verb
 - Scope only when it adds clarity: `fix(auth): handle expired token redirect`
 - Breaking changes: `!` after type/scope, or a `BREAKING CHANGE:` footer. `feat` → MINOR, `fix` → PATCH, breaking → MAJOR
+- **Never mark a commit as breaking on your own judgement.** The marker triggers a major release, which is the user's call, and a diff alone rarely shows whether anything public actually broke. When a change looks breaking, say what breaks and ask whether to mark it; add `!` or the footer only after an explicit yes in this conversation. Without one, commit unmarked and mention the possible break in the response
 
 ### Family 2 — Area Prefix
 

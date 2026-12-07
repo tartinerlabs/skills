@@ -48,6 +48,7 @@ A commit request stages and commits only — it must never pull, stash, restore 
 4. Assess scope of changes (see [rules/change-scope.md](rules/change-scope.md))
 5. Stage only the explicit, related paths for this change — never blanket-stage unrelated modifications
 6. Choose the commit type or leading verb from branch context, not the staged diff alone (see [rules/commit-type.md](rules/commit-type.md))
+   - A breaking-change marker is never automatic: if the change looks breaking, ask the user whether to mark it, and add the marker only when they say yes (see [rules/message-format.md](rules/message-format.md))
 7. Run the Pre-Commit Security Check above
 8. Create the commit with a message following [rules/message-format.md](rules/message-format.md)
 
