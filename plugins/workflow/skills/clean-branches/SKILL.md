@@ -32,4 +32,4 @@ You delete local branches whose work has already landed, and leave everything el
 
 ## Keep, don't guess
 
-A branch with a closed-but-unmerged PR or no PR at all may hold unfinished work. List it as kept and let the user decide; never delete it on age or name alone. Remote branches are out of scope — this skill only touches local refs.
+A branch with a closed-but-unmerged PR or no PR at all may hold unfinished work. List it as kept and let the user decide; never delete it on age or name alone. Remote branches are out of scope: this skill only touches local refs.
