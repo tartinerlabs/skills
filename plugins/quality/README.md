@@ -2,7 +2,7 @@
 
 Code quality skills — refactoring, naming conventions, project structure, internationalisation, AI integration, and SDK environment checks.
 
-<!-- illustration: a hand plane gliding along a short board whose both ends sit inside the frame, the board and its curls of shaving drawn as navy outlines with no cream or wood colour, the shavings falling away to leave a smooth, even surface — tidying code until it reads cleanly. The plane's blade is the single cobalt accent; everything else is navy ink on the pale background. Every object, including any hand, arm, cord, chain or table legs, sits wholly inside the frame with clear empty margin on every side. -->
+<!-- illustration: a compact hand plane resting on its own on a small plain flat block, both drawn in navy ink outline with a pale fill, with one broad blade angled through its body, one small curled shaving in navy ink lying beside the block, the group small and centred with wide empty margin on every side — tidying code until it reads cleanly. The blade of the plane is the single cobalt accent; everything else is navy ink on the pale background. -->
 
 One of the six [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/quality:refactor` in Claude Code.
 
