@@ -26,42 +26,42 @@ Language-aware agent skills with first-class JS/TS support. Skills detect your l
 
 Thirty skills in six collections, each its own plugin. In Claude Code, run them as `/<collection>:<skill>`, or just ask.
 
-| Collection | Skill | What it does |
-| --- | --- | --- |
-| 🔀 **workflow** | [clean-branches](plugins/workflow/skills/clean-branches) | Delete branches that already landed, including squash-merged PRs |
-| | [commit](plugins/workflow/skills/commit) | Clean commits in the repo's convention, with secret scanning |
-| | [create-branch](plugins/workflow/skills/create-branch) | Create a branch with naming validation and issue linking |
-| | [create-pr](plugins/workflow/skills/create-pr) | Push and open a GitHub PR or GitLab MR with a structured description |
-| | [github-actions](plugins/workflow/skills/github-actions) | Create and audit workflows for SHA pinning, permissions, and caching |
-| | [github-issues](plugins/workflow/skills/github-issues) | Create, update, query, and comment on issues |
-| 🧹 **quality** | [refactor](plugins/quality/skills/refactor) | Find and fix dead code, deep nesting, and design-pattern issues |
-| | [naming-format](plugins/quality/skills/naming-format) | Audit and fix filename and export naming |
-| | [project-structure](plugins/quality/skills/project-structure) | Audit directory structure for colocation and anti-patterns |
-| | [i18n](plugins/quality/skills/i18n) | Prepare apps for translation — catalogs, locale formats, time zones, RTL |
-| | [ai-integration](plugins/quality/skills/ai-integration) | Build and review LLM code that swaps models with one config change |
-| | [sdk-config](plugins/quality/skills/sdk-config) | Drop env checks an SDK already does; keep the ones that matter |
-| 🛡️ **security** | [security](plugins/security/skills/security) | OWASP Top 10 audit with secret and dependency scanning |
-| | [deps](plugins/security/skills/deps) | Harden the dependency supply chain (JS/TS, Python, Go) |
-| 🛠️ **tooling** | [setup](plugins/tooling/skills/setup) | Set up lint, format, git hooks, and secret scanning (JS/TS, Python, Go) |
-| | [testing](plugins/tooling/skills/testing) | Write and run unit and component tests (JS/TS, Python, Go) |
-| | [update-project](plugins/tooling/skills/update-project) | Keep AGENTS.md, README.md, skills, and rules in step with the project |
-| 🎨 **design** | [ux-psychology](plugins/design/skills/ux-psychology) | Apply or audit UX psychology — Hick, Fitts, cognitive load, Gestalt |
-| | [visual-design](plugins/design/skills/visual-design) | Pick a visual direction and apply it as tokens, or audit a UI |
-| | [logo-design](plugins/design/skills/logo-design) | Design or review a logo as SVG and export its favicons and app icons |
-| | [link-previews](plugins/design/skills/link-previews) | Set up or review how a shared link looks: Open Graph tags, the preview image, and video |
-| | [accessibility](plugins/design/skills/accessibility) | Build and audit accessible UI against WCAG 2.2 AA |
-| | [apple-featuring](plugins/design/skills/apple-featuring) | Prepare an Apple app for App Store featuring and the Design Awards |
-| | [regional-pricing](plugins/design/skills/regional-pricing) | Set App Store prices per country and measure the revenue change |
-| 💼 **business** | [monetisation](plugins/business/skills/monetisation) | Choose how a product earns, with the arithmetic and the tests that confirm or stop it |
-| | [pricing](plugins/business/skills/pricing) | Set a price, package the plans, and change a price safely |
-| | [idea-validation](plugins/business/skills/idea-validation) | Check an idea is worth building, with kill criteria set in advance |
-| | [business-report](plugins/business/skills/business-report) | Turn exports from several systems into one sourced, reconciled report |
-| | [fact-check](plugins/business/skills/fact-check) | Check a draft's numbers and sources before it goes out |
-| | [proposal](plugins/business/skills/proposal) | Write or review a client proposal, statement of work, or sponsorship offer |
+| Collection | Skill | What it does | Directory |
+| --- | --- | --- | --- |
+| 🔀 [**workflow**](https://skills.tartinerlabs.com/plugins/workflow) | [clean-branches](plugins/workflow/skills/clean-branches) | Delete branches that already landed, including squash-merged PRs | [page](https://skills.tartinerlabs.com/skills/clean-branches) |
+| | [commit](plugins/workflow/skills/commit) | Clean commits in the repo's convention, with secret scanning | [page](https://skills.tartinerlabs.com/skills/commit) |
+| | [create-branch](plugins/workflow/skills/create-branch) | Create a branch with naming validation and issue linking | [page](https://skills.tartinerlabs.com/skills/create-branch) |
+| | [create-pr](plugins/workflow/skills/create-pr) | Push and open a GitHub PR or GitLab MR with a structured description | [page](https://skills.tartinerlabs.com/skills/create-pr) |
+| | [github-actions](plugins/workflow/skills/github-actions) | Create and audit workflows for SHA pinning, permissions, and caching | [page](https://skills.tartinerlabs.com/skills/github-actions) |
+| | [github-issues](plugins/workflow/skills/github-issues) | Create, update, query, and comment on issues | [page](https://skills.tartinerlabs.com/skills/github-issues) |
+| 🧹 [**quality**](https://skills.tartinerlabs.com/plugins/quality) | [refactor](plugins/quality/skills/refactor) | Find and fix dead code, deep nesting, and design-pattern issues | [page](https://skills.tartinerlabs.com/skills/refactor) |
+| | [naming-format](plugins/quality/skills/naming-format) | Audit and fix filename and export naming | [page](https://skills.tartinerlabs.com/skills/naming-format) |
+| | [project-structure](plugins/quality/skills/project-structure) | Audit directory structure for colocation and anti-patterns | [page](https://skills.tartinerlabs.com/skills/project-structure) |
+| | [i18n](plugins/quality/skills/i18n) | Prepare apps for translation — catalogs, locale formats, time zones, RTL | [page](https://skills.tartinerlabs.com/skills/i18n) |
+| | [ai-integration](plugins/quality/skills/ai-integration) | Build and review LLM code that swaps models with one config change | [page](https://skills.tartinerlabs.com/skills/ai-integration) |
+| | [sdk-config](plugins/quality/skills/sdk-config) | Drop env checks an SDK already does; keep the ones that matter | [page](https://skills.tartinerlabs.com/skills/sdk-config) |
+| 🛡️ [**security**](https://skills.tartinerlabs.com/plugins/security) | [security](plugins/security/skills/security) | OWASP Top 10 audit with secret and dependency scanning | [page](https://skills.tartinerlabs.com/skills/security) |
+| | [deps](plugins/security/skills/deps) | Harden the dependency supply chain (JS/TS, Python, Go) | [page](https://skills.tartinerlabs.com/skills/deps) |
+| 🛠️ [**tooling**](https://skills.tartinerlabs.com/plugins/tooling) | [setup](plugins/tooling/skills/setup) | Set up lint, format, git hooks, and secret scanning (JS/TS, Python, Go) | [page](https://skills.tartinerlabs.com/skills/setup) |
+| | [testing](plugins/tooling/skills/testing) | Write and run unit and component tests (JS/TS, Python, Go) | [page](https://skills.tartinerlabs.com/skills/testing) |
+| | [update-project](plugins/tooling/skills/update-project) | Keep AGENTS.md, README.md, skills, and rules in step with the project | [page](https://skills.tartinerlabs.com/skills/update-project) |
+| 🎨 [**design**](https://skills.tartinerlabs.com/plugins/design) | [ux-psychology](plugins/design/skills/ux-psychology) | Apply or audit UX psychology — Hick, Fitts, cognitive load, Gestalt | [page](https://skills.tartinerlabs.com/skills/ux-psychology) |
+| | [visual-design](plugins/design/skills/visual-design) | Pick a visual direction and apply it as tokens, or audit a UI | [page](https://skills.tartinerlabs.com/skills/visual-design) |
+| | [logo-design](plugins/design/skills/logo-design) | Design or review a logo as SVG and export its favicons and app icons | [page](https://skills.tartinerlabs.com/skills/logo-design) |
+| | [link-previews](plugins/design/skills/link-previews) | Set up or review how a shared link looks: Open Graph tags, the preview image, and video | [page](https://skills.tartinerlabs.com/skills/link-previews) |
+| | [accessibility](plugins/design/skills/accessibility) | Build and audit accessible UI against WCAG 2.2 AA | [page](https://skills.tartinerlabs.com/skills/accessibility) |
+| | [apple-featuring](plugins/design/skills/apple-featuring) | Prepare an Apple app for App Store featuring and the Design Awards | [page](https://skills.tartinerlabs.com/skills/apple-featuring) |
+| | [regional-pricing](plugins/design/skills/regional-pricing) | Set App Store prices per country and measure the revenue change | [page](https://skills.tartinerlabs.com/skills/regional-pricing) |
+| 💼 [**business**](https://skills.tartinerlabs.com/plugins/business) | [monetisation](plugins/business/skills/monetisation) | Choose how a product earns, with the arithmetic and the tests that confirm or stop it | [page](https://skills.tartinerlabs.com/skills/monetisation) |
+| | [pricing](plugins/business/skills/pricing) | Set a price, package the plans, and change a price safely | [page](https://skills.tartinerlabs.com/skills/pricing) |
+| | [idea-validation](plugins/business/skills/idea-validation) | Check an idea is worth building, with kill criteria set in advance | [page](https://skills.tartinerlabs.com/skills/idea-validation) |
+| | [business-report](plugins/business/skills/business-report) | Turn exports from several systems into one sourced, reconciled report | [page](https://skills.tartinerlabs.com/skills/business-report) |
+| | [fact-check](plugins/business/skills/fact-check) | Check a draft's numbers and sources before it goes out | [page](https://skills.tartinerlabs.com/skills/fact-check) |
+| | [proposal](plugins/business/skills/proposal) | Write or review a client proposal, statement of work, or sponsorship offer | [page](https://skills.tartinerlabs.com/skills/proposal) |
 
 The design skills cover web, Apple platforms, Android, and React Native/Expo. In Claude Code, the `security` plugin adds the [`deps-hardening`](plugins/security/agents/deps-hardening.md) agent and `design` adds the read-only [`ux-audit`](plugins/design/agents/ux-audit.md), [`visual-audit`](plugins/design/agents/visual-audit.md), and [`a11y-audit`](plugins/design/agents/a11y-audit.md) agents for whole-app reviews.
 
-**Also in this marketplace:** [`xcode-skills`](xcode-skills), fifteen Apple-authored skills exported unchanged from Xcode 27 (`xcode-skills@tartinerlabs`), and eleven Claude Code [mods](mods/README.md) (`<mod>@tartinerlabs`).
+**Also in this marketplace:** [`xcode-skills`](xcode-skills), fifteen Apple-authored skills exported unchanged from Xcode 27 (`xcode-skills@tartinerlabs`), and eleven Claude Code [mods](mods/README.md) (`<mod>@tartinerlabs`; [browse them](https://skills.tartinerlabs.com/mods)).
 
 ## 🚀 Installation
 
