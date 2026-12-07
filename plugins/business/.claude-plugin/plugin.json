@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "business",
   "displayName": "business",
-  "version": "2.20.1",
+  "version": "2.21.0",
   "description": "Business skills — monetisation, pricing, idea validation, reporting, fact-checking, and proposals",
   "author": {
     "name": "Tartiner Labs",
