@@ -21,7 +21,7 @@ pnpm build                               # next build for the site
 pnpm check                               # all of the above through Turborepo; CI runs it all but build
 ```
 
-Behavioural evals (full agent sessions on your own Claude usage; each case builds a throwaway git repo):
+Behavioural evals live in `plugins/<collection>/evals/` and run full agent sessions on your own Claude usage; each case builds a throwaway git repo. Allow the tools the collection's skills need:
 
 ```bash
 claude plugin eval plugins/workflow --scaffold --allow-tools Bash
@@ -30,11 +30,13 @@ claude plugin eval plugins/security --scaffold --allow-tools Bash Edit Write
 
 The repo is a pnpm workspace run by Turborepo (`turbo.json`): `plugins/*`, `mods` (`@repo/mods`), the validator in `scripts/validate-skills` (`@repo/validate-skills`), the catalog in `packages/catalog` (`@repo/catalog`) and the directory site in `apps/web` (`@repo/web`) are its packages. The validator's one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files stay private and dependency-free, since OpenCode's git install packs them. CI (`validate.yml`) runs the `pnpm check` tasks except `build` (Vercel builds the site) as parallel steps, with the stable Claude Code CLI and, once the `TURBO_TEAM` repository variable is set, the Vercel Remote Cache through OIDC. Biome lints and formats TypeScript, JavaScript and JSON; the manifests release-please rewrites, Markdown, YAML and the mod sources (`mods/*/**`) are left out of it. In docs, write `pnpm dlx`, never `pnx`.
 
+`.agents/skills/` holds third-party skills for working on this repo (such as portless), not product skills. They are installed with `pnpm dlx skills add`, pinned in `skills-lock.json` and restored with `pnpm dlx skills install`. Keep the folder and the lock committed together: the lock is also what stops skills.sh from offering them as this repo's own.
+
 ## Architecture
 
 ### Collections
 
-Skills ship as six themed **collection plugins** under `plugins/<collection>/`: `workflow`, `quality`, `security`, `tooling`, `design`, `business`. Each skill lives at `plugins/<collection>/skills/<name>/SKILL.md`. The `collections` table in `packages/catalog/src/catalog.ts` is the source of truth — every skill must belong to exactly one collection, so a new skill must be added there with the date it was added (and to the matching grouping in `skills.sh.json`). Once installed in Claude Code, skills are invoked as `/<collection>:<skill>`.
+Skills ship as six themed **collection plugins** under `plugins/<collection>/`: `workflow`, `quality`, `security`, `tooling`, `design`, `business`. Each skill lives at `plugins/<collection>/skills/<name>/SKILL.md`. The `collections` table in `packages/catalog/src/catalog.ts` is the source of truth — every skill must belong to exactly one collection, so a new skill must be added there with the date it was added (see [Adding a skill](#adding-a-skill)). Once installed in Claude Code, skills are invoked as `/<collection>:<skill>`.
 
 `apple-featuring` and `regional-pricing` are App Store business skills parked in `design`; when a third App Store skill arrives, move them to a new collection (a breaking rename — call it out in the release).
 
@@ -47,7 +49,7 @@ The root `plugin.json` owns a collection's identity, and `catalog.ts` owns its s
 - **No symlinks inside a collection plugin** — Codex silently skips them when copying to its cache; the validator fails on any.
 - Root `plugin.json` targets Agent Plugins **1.0.0** with a closed schema (`$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords`, `extensions`). Codex rejects anything else; don't bump the spec version until Codex supports it.
 - Keep every plugin subdirectory-sourced — Claude Code silently drops a plugin sourced at the marketplace root (`source: "./"`) when another plugin exists.
-- OpenCode installs via `opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/<collection>'` (the ref is required; without one the install fails with an unknown git error). The git install packs the subdirectory like an npm package, so it needs the collection's private, dependency-free `package.json` and copies only real files. `opencode.js` is a plain `{ id, setup }` object using only Node built-ins; it reads each `skills/<name>/SKILL.md` and registers it through `ctx.skill.transform`. IDs `tartinerlabs.<collection>` must stay unique. See `docs/opencode-v2-plugins.md`.
+- OpenCode installs via `opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/<collection>'` (the ref is required; without one the install fails with an unknown git error). The git install packs the subdirectory like an npm package, so it needs the collection's private, dependency-free `package.json` and copies only real files. `opencode.js` is a plain `{ id, setup }` object using only Node built-ins; it reads each `skills/<name>/SKILL.md` and registers it through `ctx.skill.transform`. IDs `tartinerlabs.<collection>` must stay unique. Reinstalling a branch spec reuses OpenCode's cached copy, so test a new revision with a full commit hash (`#<hash>::path:…`). When a skill loads, OpenCode samples at most 10 of its supporting files, so `SKILL.md` names each `rules/` and `references/` file it needs. Single skills installed through skills.sh load natively from `.agents/skills`, without the plugin.
 - skills.sh discovers the skills through the marketplace manifests; the `Skills` CI workflow validates that distribution on push to `main`. Context7 is a documentation source, not a distribution channel (`ctx7 skills install` was deprecated upstream).
 - Client-specific components live in the plugin too (e.g. agents under `plugins/security/agents/` and `plugins/design/agents/`). An agent's `skills:` preload lists the plugin's skills by bare name (`accessibility`, not `design:accessibility`): both forms resolve when the agent runs as a subagent. `claude --agent` doesn't preload either form, so test a preload by delegating to the agent and checking `--debug-file` for `Preloaded skill '<name>'`.
 - **Claude Code takes precedence**: a change that helps another channel must not regress Claude Code. When plugin copy changes, update every channel intentionally; don't expose Claude-only hooks in Cursor/Codex metadata.
@@ -112,6 +114,15 @@ effort: medium
 - Skills are generic — never shape a skill around the app or brief that prompted it.
 - **House style**: lightweight guides, not procedures. State a preference and its reason, then license the exception. `plugins/tooling/skills/setup/` is the reference (each rule pairs `### Why This Matters` with `### Alternatives`). Hard `STOP` language belongs in only three places: `commit`'s refusal when a scanner reports a leak, `setup`'s block on skills.sh `-a '*'`/`--all`, and `deps`'s release-age gate and ban on resolving audit findings with overrides.
 - **`SKILL.md` is the agnostic overview**: detection, routing, the workflow, and the table of rules. Tool-, language-, and forge-specific detail — exact commands, flags, config, templates — goes in `rules/` or `references/<platform>.md`, each linked directly from `SKILL.md`. A hard `STOP` stays in `SKILL.md`, since a supporting file may not be loaded.
+
+## Adding a skill
+
+1. Create `plugins/<collection>/skills/<name>/SKILL.md`, with the directory named after `name`. Commit real files, never a symlink.
+2. Fill in the frontmatter from [Skill Format](#skill-format), site metadata included. Copy the shape from an existing skill; the validator names any field that is missing.
+3. Write the body in the house style. Put one file per check in `rules/` and reference each from `SKILL.md`; orphans fail validation.
+4. Add the skill to its collection in `packages/catalog/src/catalog.ts`, with today's date as `added`.
+5. List it in every copy of the collection's skill list: the `skills.sh.json` grouping, the collection's README table, the root README table, and the `Includes N skills` sentence in the collection's Codex interface. `pnpm validate` fails until they all match.
+6. Commit it as `feat`, and leave versions to release-please.
 
 ## Conventions
 

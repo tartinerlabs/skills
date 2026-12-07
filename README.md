@@ -20,11 +20,11 @@ for Claude Code, Codex, Cursor, OpenCode, Antigravity, and [skills.sh](https://s
 
 [![The Tartiner Labs skills directory](./docs/images/homepage.png)](https://skills.tartinerlabs.com)
 
-Language-aware agent skills with first-class JS/TS support. Skills detect your language, commit format, package manager, and git host (GitHub or GitLab) and follow them. Each ships modular rules in `rules/` that you can edit, add, or remove independently, and secret scanning is built into `commit`, `security`, and `setup`.
+Language-aware agent skills with first-class JS/TS support. Skills detect your language, commit format, package manager, and git host (GitHub or GitLab) and follow them. Skills with several checks keep each one in its own file under `rules/`, which you can edit, add, or remove independently, and secret scanning is built into `commit`, `security`, and `setup`.
 
 ## 📦 Skills
 
-Thirty-one skills in six collections, each its own plugin. In Claude Code, run them as `/<collection>:<skill>`, or just ask.
+The skills come in collections, each its own plugin. In Claude Code, run them as `/<collection>:<skill>`, or just ask.
 
 | Collection | Skill | What it does | Directory |
 | --- | --- | --- | --- |

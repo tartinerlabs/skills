@@ -11,9 +11,9 @@
 
 ## 🚀 Install
 
-```
-/plugin marketplace add tartinerlabs/skills
-/plugin install <mod>@tartinerlabs
+```bash
+claude plugin marketplace add tartinerlabs/skills
+claude plugin install <mod>@tartinerlabs
 ```
 
 ## 🧰 Mods
