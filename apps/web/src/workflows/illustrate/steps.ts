@@ -1,4 +1,4 @@
-import { FatalError, RetryableError } from "workflow";
+import { FatalError, getWritable, RetryableError } from "workflow";
 import { z } from "zod";
 import type { IllustrationItem } from "../../lib/illustration-subjects";
 import type { IllustrationKind } from "../../lib/mod-images";
@@ -39,6 +39,43 @@ export type Publish = {
   subject: string;
   ref: string;
 };
+
+// One line of a run's `logs` stream. The stream is kept with the run, so
+// what a run did can still be read in the Workflow dashboard once the
+// function logs have expired.
+export type LogEntry = {
+  level: "info" | "warn";
+  message: string;
+  at: string;
+};
+
+// Writes a line to the run's `logs` stream and to the function logs. Called
+// only inside steps, as a stream cannot be written from the workflow itself.
+// A failed write is ignored, since a log line must never fail a step; outside
+// a run, as in the tests, there is no stream to write to.
+async function note(level: LogEntry["level"], message: string): Promise<void> {
+  console[level](message);
+  try {
+    const writer = getWritable<LogEntry>({ namespace: "logs" }).getWriter();
+    try {
+      await writer.write({ level, message, at: new Date().toISOString() });
+    } finally {
+      writer.releaseLock();
+    }
+  } catch {
+    // Nothing to do: the function log above still has the line.
+  }
+}
+
+// Closes the run's `logs` stream, so a reader knows the run is done.
+export async function closeLogs(): Promise<void> {
+  "use step";
+  try {
+    await getWritable<LogEntry>({ namespace: "logs" }).close();
+  } catch {
+    // Already closed, or no stream: nothing to do.
+  }
+}
 
 const reviewerModel = "anthropic/claude-sonnet-5.5";
 
@@ -123,6 +160,7 @@ export async function drawDraft(
   // retry, a replay, or an earlier push) is reused rather than paid for again.
   try {
     const existing = await head(pathname);
+    await note("info", `${kind}:${slug}: reused draft ${existing.url}`);
     return { kind, slug, path, url: existing.url, prompt, hash, subject };
   } catch (error) {
     if (!(error instanceof BlobNotFoundError)) {
@@ -168,12 +206,14 @@ export async function drawDraft(
         allowOverwrite: false,
         cacheControlMaxAge: 31_536_000,
       });
+      await note("info", `${kind}:${slug}: drew draft ${blob.url}`);
       return { kind, slug, path, url: blob.url, prompt, hash, subject };
     } catch (error) {
       // An upload whose answer was lost may still have landed; the draft is
       // then already there under its name.
       const landed = await head(pathname).catch(() => null);
       if (landed) {
+        await note("info", `${kind}:${slug}: drew draft ${landed.url}`);
         return { kind, slug, path, url: landed.url, prompt, hash, subject };
       }
       if (attempt === 3) {
@@ -231,7 +271,16 @@ export async function reviewDraft(draft: Draft): Promise<Verdict> {
         },
       ],
     });
-    return result.output;
+    const verdict = result.output;
+    if (verdict.passes) {
+      await note("info", `${draft.kind}:${draft.slug}: review passed`);
+    } else {
+      await note(
+        "warn",
+        `${draft.kind}:${draft.slug}: review failed (${verdict.failed.join("; ")}), so nothing was published. Correction: ${verdict.correction}`,
+      );
+    }
+    return verdict;
   } catch (error) {
     if (isPermanent(error)) {
       throw new FatalError(`The reviewer refused: ${error.message}`);
@@ -361,10 +410,15 @@ export async function writeManifest({
     });
   } catch (error) {
     if (error instanceof BlobPreconditionFailedError) {
+      await note(
+        "info",
+        `${kind}:${slug}: the manifest changed meanwhile, trying again`,
+      );
       return false;
     }
     throw error;
   }
+  await note("info", `${kind}:${slug}: published ${url}`);
   return true;
 }
 
