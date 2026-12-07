@@ -14,6 +14,7 @@ import {
   agentPluginManifest,
   agentPluginSchema,
   type Collection,
+  codexExtension,
   countLines,
   marketplaces,
   maxCompatibilityLen,
@@ -93,7 +94,8 @@ function buildFixture(t: TestContext): string {
       version,
     };
     if (manifest === agentPluginManifest(name)) {
-      fields.$schema = agentPluginSchema;
+      writeRootManifest(root, {}, undefined, name);
+      continue;
     }
     writeJSONFile(join(root, manifest), fields);
   }
@@ -869,11 +871,23 @@ test("allows shared fenced code across skills", (t) => {
 
 // The root plugin.json owns a collection's identity; every copy must match it.
 function setRootDescription(root: string, description: string): void {
-  writeJSONFile(join(root, agentPluginManifest("workflow")), {
+  writeRootManifest(root, { description });
+}
+
+// writeRootManifest writes a collection's root plugin.json (workflow unless
+// named) with a minimal Codex interface, then any fields given.
+function writeRootManifest(
+  root: string,
+  fields: Record<string, unknown>,
+  codexInterface: Record<string, unknown> = { displayName: "Workflow" },
+  name = "workflow",
+): void {
+  writeJSONFile(join(root, agentPluginManifest(name)), {
     $schema: agentPluginSchema,
-    name: "workflow",
+    name,
     version,
-    description,
+    extensions: { [codexExtension]: { interface: codexInterface } },
+    ...fields,
   });
 }
 
@@ -1014,13 +1028,13 @@ test("flags a root README missing a skill", (t) => {
 
 test("flags a Codex skill list out of step with the collection", (t) => {
   const root = buildFixture(t);
-  writeJSONFile(join(root, "plugins/workflow/.codex-plugin/plugin.json"), {
-    name: "workflow",
-    version,
-    interface: {
+  writeRootManifest(
+    root,
+    {},
+    {
       longDescription: "Workflow skills.\n\nIncludes 2 skills: demo, gone.",
     },
-  });
+  );
   assertSomeError(
     validateFixture(root),
     "lists 2 skills (demo, gone), want 1 (demo)",
@@ -1126,10 +1140,7 @@ test("flags a package.json with the wrong name", (t) => {
 
 test("flags an author that differs from the root", (t) => {
   const root = buildFixture(t);
-  writeJSONFile(join(root, agentPluginManifest("workflow")), {
-    $schema: agentPluginSchema,
-    name: "workflow",
-    version,
+  writeRootManifest(root, {
     author: { name: "Tartiner Labs", url: "https://example.com/a" },
   });
   writeJSONFile(
@@ -1147,12 +1158,29 @@ test("flags an author that differs from the root", (t) => {
 
 test("flags a Codex websiteURL that differs from the homepage", (t) => {
   const root = buildFixture(t);
-  writeJSONFile(join(root, "plugins/workflow/.codex-plugin/plugin.json"), {
+  writeRootManifest(
+    root,
+    { homepage: "https://example.com/home" },
+    { websiteURL: "https://example.com" },
+  );
+  assertSomeError(
+    validateFixture(root),
+    "`websiteURL` differs from `homepage`",
+  );
+});
+
+test("flags a root manifest without a Codex interface", (t) => {
+  const root = buildFixture(t);
+  writeJSONFile(join(root, agentPluginManifest("workflow")), {
+    $schema: agentPluginSchema,
     name: "workflow",
     version,
-    interface: { websiteURL: "https://example.com" },
   });
-  assertSomeError(validateFixture(root), "`interface.websiteURL` differs");
+  assertSomeError(
+    validateFixture(root),
+    `extensions["${codexExtension}"].interface`,
+    "missing",
+  );
 });
 
 test("flags a marketplace entry with the wrong source", (t) => {
@@ -1217,25 +1245,23 @@ test("flags a skill listed twice in a skills.sh grouping", (t) => {
 
 test("flags a Codex long description that opens with another description", (t) => {
   const root = buildFixture(t);
-  setRootDescription(root, "Workflow skills");
-  writeJSONFile(join(root, "plugins/workflow/.codex-plugin/plugin.json"), {
-    name: "workflow",
-    version,
-    description: "Workflow skills",
-    interface: {
-      longDescription: "Git helpers.\n\nIncludes 1 skill: demo.",
-    },
-  });
+  writeRootManifest(
+    root,
+    { description: "Workflow skills" },
+    { longDescription: "Git helpers.\n\nIncludes 1 skill: demo." },
+  );
   assertSomeError(validateFixture(root), "does not open with the description");
 });
 
 test("flags a Codex long description without the skill sentence", (t) => {
   const root = buildFixture(t);
-  writeJSONFile(join(root, "plugins/workflow/.codex-plugin/plugin.json"), {
-    name: "workflow",
-    version,
-    interface: { longDescription: "Workflow skills.\n\nIncludes one skill." },
-  });
+  writeRootManifest(
+    root,
+    {},
+    {
+      longDescription: "Workflow skills.\n\nIncludes one skill.",
+    },
+  );
   assertSomeError(validateFixture(root), "must list the skills as");
 });
 

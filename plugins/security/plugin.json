@@ -16,5 +16,24 @@
     "secrets",
     "deps",
     "supply-chain"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Security",
+        "shortDescription": "Security and dependency skills",
+        "longDescription": "Security skills — OWASP audits, secret scanning, and dependency supply-chain hardening.\n\nIncludes 2 skills: deps, security.",
+        "developerName": "Tartiner Labs",
+        "category": "Security",
+        "websiteURL": "https://github.com/tartinerlabs/skills",
+        "capabilities": [
+          "Audit code for vulnerabilities",
+          "Run secret and dependency scanners",
+          "Edit files"
+        ],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
 }

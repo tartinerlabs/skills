@@ -17,5 +17,24 @@
     "testing",
     "git-hooks",
     "docs"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Tooling",
+        "shortDescription": "Setup, testing and docs skills",
+        "longDescription": "Project tooling skills — linting/formatting setup, testing, and documentation sync.\n\nIncludes 3 skills: setup, testing, update-project.",
+        "developerName": "Tartiner Labs",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/tartinerlabs/skills",
+        "capabilities": [
+          "Run package manager commands",
+          "Edit configuration files",
+          "Write tests"
+        ],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
 }

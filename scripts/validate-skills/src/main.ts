@@ -40,12 +40,9 @@ function collectionSkillsDir(name: string): string {
 }
 
 // The per-channel manifest folders inside each collection plugin.
-const channels = [
-  ".codex-plugin",
-  ".claude-plugin",
-  ".cursor-plugin",
-  ".antigravity-plugin",
-];
+// Codex has no folder of its own: it reads the root plugin.json, with its
+// display text and logo under `extensions["com.openai"].interface`.
+const channels = [".claude-plugin", ".cursor-plugin", ".antigravity-plugin"];
 
 // Plugin manifests whose `version` release-please keeps in sync with the
 // released version (via `extra-files` in release-please-config.json).
@@ -70,13 +67,12 @@ function channelManifests(name: string): string[] {
   return channels.map((channel) => `plugins/${name}/${channel}/plugin.json`);
 }
 
-// The skills.sh grouping file and the Codex manifest whose `interface` text
-// repeats the collection's description and skill list.
+// The skills.sh grouping file, which repeats each collection's description
+// and skill list.
 export const skillsShFile = "skills.sh.json";
 
-function codexManifest(name: string): string {
-  return `plugins/${name}/.codex-plugin/plugin.json`;
-}
+// The Agent Plugins extension namespace Codex reads from the root plugin.json.
+export const codexExtension = "com.openai";
 
 // The Claude marketplace is the only one that lists the Claude-only mods.
 const claudeMarketplace = ".claude-plugin/marketplace.json";
@@ -784,12 +780,6 @@ function validateSyncedCopies(
           );
         }
       }
-      const websiteURL = objectField(copy.interface).websiteURL;
-      if (websiteURL !== undefined && websiteURL !== owner.homepage) {
-        errors.push(
-          `${copyPath}: \`interface.websiteURL\` differs from \`homepage\` in ${ownerPath}`,
-        );
-      }
     }
   }
 
@@ -954,14 +944,25 @@ function validateCollectionText(
       }
     }
 
-    const codexPath = codexManifest(coll.name);
-    const codex = readJSONQuietly(root, codexPath);
-    if (codex === null) {
+    const owner = rootManifests.get(coll.name);
+    if (owner === undefined) {
       continue;
     }
-    const longDescription = stringField(
-      objectField(codex.interface).longDescription,
+    const ownerPath = agentPluginManifest(coll.name);
+    const codexPath = `${ownerPath} \`extensions["${codexExtension}"].interface\``;
+    const codex = objectField(
+      objectField(objectField(owner.extensions)[codexExtension]).interface,
     );
+    if (Object.keys(codex).length === 0) {
+      errors.push(
+        `${codexPath}: missing — Codex takes the plugin's display name, text and logo from it`,
+      );
+      continue;
+    }
+    if (codex.websiteURL !== undefined && codex.websiteURL !== owner.homepage) {
+      errors.push(`${codexPath}: \`websiteURL\` differs from \`homepage\``);
+    }
+    const longDescription = stringField(codex.longDescription);
     if (longDescription === "") {
       continue;
     }
@@ -971,20 +972,20 @@ function validateCollectionText(
         withoutFullStop(description)
     ) {
       errors.push(
-        `${codexPath}: \`interface.longDescription\` does not open with the description in ${agentPluginManifest(coll.name)}`,
+        `${codexPath}: \`longDescription\` does not open with the description in ${agentPluginManifest(coll.name)}`,
       );
     }
     const match = longDescription.match(codexSkillListRE);
     if (match === null) {
       errors.push(
-        `${codexPath}: \`interface.longDescription\` must list the skills as \`Includes N skills: a, b.\``,
+        `${codexPath}: \`longDescription\` must list the skills as \`Includes N skills: a, b.\``,
       );
       continue;
     }
     const listed = match[2].split(",").map((name) => name.trim());
     if (Number(match[1]) !== expected.length || !sameList(listed, expected)) {
       errors.push(
-        `${codexPath}: \`interface.longDescription\` lists ${match[1]} skills (${listNames(listed)}), want ${expected.length} (${listNames(expected)})`,
+        `${codexPath}: \`longDescription\` lists ${match[1]} skills (${listNames(listed)}), want ${expected.length} (${listNames(expected)})`,
       );
     }
   }

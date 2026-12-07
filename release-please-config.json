@@ -13,11 +13,6 @@
         },
         {
           "type": "json",
-          "path": "plugins/workflow/.codex-plugin/plugin.json",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "json",
           "path": "plugins/workflow/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
@@ -39,11 +34,6 @@
         {
           "type": "json",
           "path": "plugins/quality/plugin.json",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "json",
-          "path": "plugins/quality/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
@@ -73,11 +63,6 @@
         },
         {
           "type": "json",
-          "path": "plugins/security/.codex-plugin/plugin.json",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "json",
           "path": "plugins/security/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
@@ -99,11 +84,6 @@
         {
           "type": "json",
           "path": "plugins/tooling/plugin.json",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "json",
-          "path": "plugins/tooling/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
@@ -133,11 +113,6 @@
         },
         {
           "type": "json",
-          "path": "plugins/design/.codex-plugin/plugin.json",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "json",
           "path": "plugins/design/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
@@ -159,11 +134,6 @@
         {
           "type": "json",
           "path": "plugins/business/plugin.json",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "json",
-          "path": "plugins/business/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
