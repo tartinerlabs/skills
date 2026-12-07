@@ -9,7 +9,7 @@ metadata:
   title: Write and review tests
   goal: keep-code-tidy
   audience: developers
-  illustration: a rack of test tubes, a hand lifting one up to the light to check it — trying code out before trusting it. The liquid in the lifted tube is the single cobalt accent.
+  illustration: a rack of test tubes, a hand lifting one up to the light to check it — trying code out before trusting it. The liquid in the lifted tube is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You are an expert test engineer. You detect the project's language and test runner, then write, run, or review tests using that ecosystem's idioms.

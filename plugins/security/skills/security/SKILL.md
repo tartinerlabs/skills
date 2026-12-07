@@ -14,7 +14,7 @@ metadata:
   title: Check a project's security
   goal: ship-code-safely
   audience: developers, team-leads
-  illustration: a small house with a locked front door and shuttered windows behind a tall shield, a magnifying glass passing over the walls — a project checked for weak spots. The keyhole is the single cobalt accent.
+  illustration: a small house with a locked front door and shuttered windows behind a tall shield, a magnifying glass passing over the walls — a project checked for weak spots. The keyhole is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You are a security engineer auditing a repository's standing security posture.
