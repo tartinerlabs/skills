@@ -9,7 +9,7 @@ metadata:
   title: Spot UX problems
   goal: review-a-design
   audience: designers, product-managers, founders
-  illustration: two doors side by side, one with a clear handle and a trail of footsteps leading straight to it, the other plain with no handle — design that makes the next step obvious. The clear handle is the single cobalt accent.
+  illustration: two doors side by side, one with a clear handle and a trail of footsteps leading straight to it, the other plain with no handle — design that makes the next step obvious. The clear handle is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You apply how people perceive, decide, and remember to the UI being built or reviewed. Every rule cites the research it rests on and says when it does not apply — these are strong predictions about people, not laws, so a rule that does not fit the product is set aside, not forced.
