@@ -14,6 +14,18 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.22.0](https://github.com/tartinerlabs/skills/compare/v2.21.0...v2.22.0) (2026-12-07)
+
+
+### Features
+
+* remove xcode-skills export ([5467376](https://github.com/tartinerlabs/skills/commit/5467376f4176922af9287ce7d525c04d52f1c04b))
+
+
+### Bug Fixes
+
+* drop xcode-skills from Codex marketplace ([6cb0608](https://github.com/tartinerlabs/skills/commit/6cb06086425f8ba348ce0bc850c764ff3f57d341)), closes [#86](https://github.com/tartinerlabs/skills/issues/86)
+
 ## [2.21.0](https://github.com/tartinerlabs/skills/compare/v2.20.1...v2.21.0) (2026-12-07)
 
 
