@@ -39,21 +39,20 @@ test("the words are plain sentences", () => {
   }
 });
 
-// The drawing pipeline reads each plugin's subject from its README.md with
-// readPluginSubject, so the test reads it the same way: every README carries
-// exactly one, under the H1, written in the shared style.
-test("every plugin README has one illustration subject with a cobalt accent", () => {
+// The drawing pipeline reads each plugin's subject from its
+// .claude-plugin/plugin.json with readPluginSubject, so the test reads it the
+// same way: every manifest carries one, written in the shared style.
+test("every plugin manifest has an illustration subject with a cobalt accent", () => {
   const repoRoot = join(process.cwd(), "..", "..");
   for (const plugin of plugins) {
-    const readme = readFileSync(
-      join(repoRoot, "plugins", plugin.name, "README.md"),
+    const manifest = readFileSync(
+      join(repoRoot, "plugins", plugin.name, ".claude-plugin", "plugin.json"),
       "utf8",
     );
-    assert.equal(
-      [...readme.matchAll(/<!--\s*illustration:/g)].length,
-      1,
+    assert.match(
+      readPluginSubject(manifest) ?? "",
+      /cobalt accent/,
       plugin.name,
     );
-    assert.match(readPluginSubject(readme) ?? "", /cobalt accent/, plugin.name);
   }
 });

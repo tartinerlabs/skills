@@ -42,7 +42,7 @@ import { illustrate, illustrateToken } from "../../../workflows/illustrate";
 // fresh ones.
 //
 // A push to main that changes mods/README.md, any file in a skill's folder or
-// a collection's README starts one illustrate run per mod, skill or plugin
+// a collection's .claude-plugin/plugin.json starts one illustrate run per mod, skill or plugin
 // whose picture is missing or drawn from another subject. Other events are
 // acknowledged and ignored, so Connect does not retry them.
 

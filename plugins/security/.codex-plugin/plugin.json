@@ -21,7 +21,7 @@
     "shortDescription": "Security and dependency skills",
     "longDescription": "Security skills — OWASP audits, secret scanning, and dependency supply-chain hardening.\n\nIncludes 2 skills: deps, security.",
     "developerName": "Tartiner Labs",
-    "category": "Developer Tools",
+    "category": "Security",
     "websiteURL": "https://github.com/tartinerlabs/skills",
     "capabilities": [
       "Audit code for vulnerabilities",
