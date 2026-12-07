@@ -15,7 +15,7 @@ export const directoryParsers = {
   query: parseAsString.withDefault(""),
   goal: parseAsStringLiteral(goals),
   audience: parseAsArrayOf(parseAsStringLiteral(audiences)).withDefault([]),
-  sort: parseAsStringLiteral(sorts).withDefault("featured"),
+  sort: parseAsStringLiteral(sorts).withDefault("a-z"),
 };
 
 export const directoryUrlKeys: UrlKeys<typeof directoryParsers> = {

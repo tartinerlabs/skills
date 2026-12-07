@@ -5,7 +5,12 @@ import { Directory } from "@/components/directory";
 import { JsonLd } from "@/components/json-ld";
 import { LandingLinks } from "@/components/landing-page";
 import { StatsSummary } from "@/components/stats-summary";
-import { toDirectoryItem } from "@/lib/directory";
+import {
+  featured,
+  featuredShown,
+  goalLabels,
+  toDirectoryItem,
+} from "@/lib/directory";
 import { landingSkills, landings } from "@/lib/landing";
 import { getMods } from "@/lib/mods";
 import { getPlugins } from "@/lib/plugins";
@@ -52,6 +57,9 @@ export default async function Home() {
   const items = skills.map(toDirectoryItem);
   const plugins = getPlugins(skills);
   const mods = getMods();
+  const picks = featured
+    .slice(0, featuredShown)
+    .flatMap((name) => skills.filter((skill) => skill.name === name));
 
   return (
     <main
@@ -69,6 +77,40 @@ export default async function Home() {
         }))}
         plugins={plugins.map(({ name, title }) => ({ name, title }))}
       />
+      <section
+        aria-labelledby="featured-heading"
+        className="flex flex-col gap-5 pt-6 pb-6"
+      >
+        <div className="flex flex-col gap-2">
+          <code className="type-path text-muted">
+            /featured · {pad(picks.length)}
+          </code>
+          <h2 id="featured-heading" className="type-heading m-0">
+            Featured.{" "}
+            <span className="text-muted">A good first skill for each job.</span>
+          </h2>
+        </div>
+        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 p-0">
+          {picks.map((skill) => (
+            <li key={skill.name}>
+              <Link
+                href={`/skills/${skill.name}`}
+                className="flex h-full flex-col gap-2 rounded-3xl bg-surface p-5 shadow-surface transition-colors hover:bg-surface-secondary"
+              >
+                <span className="type-nav text-muted">
+                  {goalLabels[skill.goal]}
+                </span>
+                <span className="text-xl font-semibold tracking-[-0.02em]">
+                  {skill.title}
+                </span>
+                <span className="text-sm leading-normal text-muted">
+                  {skill.shortDescription}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <Directory
         items={items}
         sponsor={sponsor}

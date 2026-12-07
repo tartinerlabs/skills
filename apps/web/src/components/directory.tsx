@@ -131,7 +131,7 @@ const defaultState: DirectoryState = {
   query: "",
   goal: null,
   audience: [],
-  sort: "featured",
+  sort: "a-z",
 };
 
 // Only the browser reads the URL, so the page stays one static file. The
@@ -219,9 +219,9 @@ function DirectoryView({
   const sortOptions: readonly Sort[] = items.some(hasCount)
     ? sorts
     : sorts.filter((s) => s !== "installs");
-  // A shared "Most installed" link sorts as Featured until the counts load,
-  // and for good if they can't.
-  const sort = sortOptions.includes(state.sort) ? state.sort : "featured";
+  // A shared "Most installed" link sorts A–Z until the counts load, and for
+  // good if they can't.
+  const sort = sortOptions.includes(state.sort) ? state.sort : "a-z";
   const filters = { query, goal, audience };
   const shown = sortItems(filterItems(items, filters), sort);
   const byGoal = goalCounts(items, filters);

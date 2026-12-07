@@ -7,6 +7,7 @@ import {
   type DirectoryItem,
   type Filters,
   featured,
+  featuredShown,
   filterItems,
   goalCounts,
   sortItems,
@@ -29,10 +30,11 @@ test("features every shipped skill exactly once", () => {
   assert.deepEqual([...featured].sort(), [...shipped].sort());
 });
 
-test("lists every skill in the featured order by default", () => {
-  assert.deepEqual(names(sortItems(filterItems(items, none), "featured")), [
-    ...featured,
-  ]);
+test("the Featured section picks one skill per goal", () => {
+  const picks = featured
+    .slice(0, featuredShown)
+    .map((name) => items.find((item) => item.name === name)?.goal);
+  assert.equal(new Set(picks).size, featuredShown);
 });
 
 test("search needs every word, ignoring small ones", () => {
@@ -102,10 +104,7 @@ test("sorts by installs, date and title, keeping featured order on ties", () => 
     first.name,
     third.name,
   ]);
-  assert.deepEqual(
-    names(sortItems(items, "installs")),
-    names(sortItems(items, "featured")),
-  );
+  assert.deepEqual(names(sortItems(items, "installs")), [...featured]);
   const titles = sortItems(items, "a-z").map((item) => item.title);
   assert.deepEqual(
     titles,

@@ -42,34 +42,37 @@ export const audienceLabels: Record<Audience, string> = {
   "team-leads": "Team leads",
 };
 
-// The Featured order, picked by hand so designers, founders, product managers
-// and team leads find something for them near the top, not only developers.
+// The editorial order, picked by hand. It takes turns between the goals, so
+// designers, founders, product managers and team leads meet something for
+// them early, and no goal comes in one long run. The first few are the home
+// page's Featured section; the guides list their skills in this order, and
+// the sorts fall back to it on ties.
 export const featured = [
   "ux-psychology",
   "commit",
-  "accessibility",
-  "security",
-  "apple-featuring",
-  "visual-design",
-  "logo-design",
-  "link-previews",
-  "video",
-  "create-pr",
-  "github-issues",
-  "i18n",
-  "ai-integration",
-  "testing",
-  "regional-pricing",
-  "monetisation",
   "idea-validation",
+  "apple-featuring",
+  "security",
+  "accessibility",
   "pricing",
+  "link-previews",
+  "create-pr",
+  "visual-design",
+  "monetisation",
+  "i18n",
+  "testing",
+  "logo-design",
   "business-report",
-  "fact-check",
-  "proposal",
-  "deps",
+  "video",
+  "ai-integration",
   "refactor",
-  "sdk-config",
+  "proposal",
+  "regional-pricing",
+  "github-issues",
+  "fact-check",
+  "deps",
   "setup",
+  "sdk-config",
   "update-project",
   "github-actions",
   "create-branch",
@@ -78,15 +81,17 @@ export const featured = [
   "naming-format",
 ];
 
-export const sorts = ["featured", "installs", "newest", "a-z"] as const;
+// How many of the first featured skills the Featured section shows.
+export const featuredShown = 4;
+
+export const sorts = ["a-z", "newest", "installs"] as const;
 
 export type Sort = (typeof sorts)[number];
 
 export const sortLabels: Record<Sort, string> = {
-  featured: "Featured",
-  installs: "Most installed",
-  newest: "Newest",
   "a-z": "A–Z",
+  newest: "Newest",
+  installs: "Most installed",
 };
 
 // Counts below this are too small to help anyone choose, so rows hide them.
@@ -231,7 +236,6 @@ export function sortItems(items: DirectoryItem[], sort: Sort): DirectoryItem[] {
   const byFeatured = (a: DirectoryItem, b: DirectoryItem) =>
     featuredRank(a.name) - featuredRank(b.name);
   const compare: Record<Sort, typeof byFeatured> = {
-    featured: byFeatured,
     installs: (a, b) =>
       (b.installs ?? 0) - (a.installs ?? 0) || byFeatured(a, b),
     newest: (a, b) => time(b.added) - time(a.added) || byFeatured(a, b),
