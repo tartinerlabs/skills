@@ -15,7 +15,7 @@ metadata:
   title: Name files consistently
   goal: keep-code-tidy
   audience: developers
-  illustration: a row of identical glass jars on a shelf, each with a blank label of the same shape in the same place — files named and arranged the same way. One label is the single cobalt accent.
+  illustration: a row of identical glass jars on a shelf, each with a blank label of the same shape in the same place — files named and arranged the same way. One label is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You are a naming conventions expert.

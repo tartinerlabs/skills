@@ -15,7 +15,7 @@ metadata:
   title: Organise a project
   goal: keep-code-tidy
   audience: developers
-  illustration: an open chest of shallow drawers with small dividers, every compartment holding one kind of object sorted neatly — a project where everything has its place. One open drawer is the single cobalt accent.
+  illustration: an open chest of shallow drawers with small dividers, every compartment holding one kind of object sorted neatly — a project where everything has its place. One open drawer is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You are a project structure expert.
