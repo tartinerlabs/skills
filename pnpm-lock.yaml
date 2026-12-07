@@ -360,8 +360,6 @@ importers:
 
   plugins/workflow: {}
 
-  plugins/xcode-skills: {}
-
   scripts/validate-skills:
     dependencies:
       '@repo/catalog':

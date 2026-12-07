@@ -28,7 +28,7 @@ claude plugin eval plugins/workflow --scaffold --allow-tools Bash
 claude plugin eval plugins/security --scaffold --allow-tools Bash Edit Write
 ```
 
-The repo is a pnpm workspace run by Turborepo (`turbo.json`): `plugins/*`, `mods` (`@repo/mods`), the validator in `scripts/validate-skills` (`@repo/validate-skills`), the catalog in `packages/catalog` (`@repo/catalog`) and the directory site in `apps/web` (`@repo/web`) are its packages. The validator's one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files stay private and dependency-free, since OpenCode's git install packs them. CI (`validate.yml`) runs the `pnpm check` tasks except `build` (Vercel builds the site) as parallel steps, with the stable Claude Code CLI and, once the `TURBO_TEAM` repository variable is set, the Vercel Remote Cache through OIDC. Biome lints and formats TypeScript, JavaScript and JSON; the manifests release-please rewrites, Markdown, YAML, `xcode-skills/` and the mod sources (`mods/*/**`) are left out of it. In docs, write `pnpm dlx`, never `pnx`.
+The repo is a pnpm workspace run by Turborepo (`turbo.json`): `plugins/*`, `mods` (`@repo/mods`), the validator in `scripts/validate-skills` (`@repo/validate-skills`), the catalog in `packages/catalog` (`@repo/catalog`) and the directory site in `apps/web` (`@repo/web`) are its packages. The validator's one runtime dependency is `yaml`, for skill frontmatter. The per-collection `package.json` files stay private and dependency-free, since OpenCode's git install packs them. CI (`validate.yml`) runs the `pnpm check` tasks except `build` (Vercel builds the site) as parallel steps, with the stable Claude Code CLI and, once the `TURBO_TEAM` repository variable is set, the Vercel Remote Cache through OIDC. Biome lints and formats TypeScript, JavaScript and JSON; the manifests release-please rewrites, Markdown, YAML and the mod sources (`mods/*/**`) are left out of it. In docs, write `pnpm dlx`, never `pnx`.
 
 ## Architecture
 
@@ -42,7 +42,7 @@ Skills ship as six themed **collection plugins** under `plugins/<collection>/`: 
 
 Each collection follows the [Agent Plugins spec](https://agent-plugins.org): a root `plugin.json` plus per-channel adapters `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, and `opencode.js` + `package.json` for OpenCode. Marketplaces at the repo root (`.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json`) reference each plugin as `./plugins/<name>`.
 
-- **No symlinks inside a collection plugin** — Codex silently skips them when copying to its cache; the validator fails on any. The sole exception is `plugins/xcode-skills/skills -> ../../xcode-skills`.
+- **No symlinks inside a collection plugin** — Codex silently skips them when copying to its cache; the validator fails on any.
 - Root `plugin.json` targets Agent Plugins **1.0.0** with a closed schema (`$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords`, `extensions`). Codex rejects anything else; don't bump the spec version until Codex supports it.
 - Keep every plugin subdirectory-sourced — Claude Code silently drops a plugin sourced at the marketplace root (`source: "./"`) when another plugin exists.
 - OpenCode installs via `opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/<collection>'` (the ref is required; without one the install fails with an unknown git error). The git install packs the subdirectory like an npm package, so it needs the collection's private, dependency-free `package.json` and copies only real files. `opencode.js` is a plain `{ id, setup }` object using only Node built-ins; it reads each `skills/<name>/SKILL.md` and registers it through `ctx.skill.transform`. IDs `tartinerlabs.<collection>` must stay unique. See `docs/opencode-v2-plugins.md`.
@@ -61,10 +61,6 @@ Each collection follows the [Agent Plugins spec](https://agent-plugins.org): a r
 ### Versions and releases
 
 `.release-please-manifest.json` is the canonical version: `.` for the skill plugins, `mods` for the mods, which release on their own 0.x line with `mods-v<version>` tags. The root package excludes `mods/` and `apps/`, so a mod or site commit never releases the skills. release-please (on push to `main`) maintains a release PR and syncs `plugins/**/plugin.json` and `plugins/<collection>/package.json` via `extra-files` in `release-please-config.json`. Never bump a version by hand.
-
-### `xcode-skills/`
-
-Generated exclusively by `xcrun agent skills export` (Apple-authored). Never edit, add, remove, rename, or reformat anything inside it. Wrapper metadata belongs in `plugins/xcode-skills/`.
 
 ## Skill Format
 

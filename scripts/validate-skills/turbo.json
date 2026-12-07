@@ -9,7 +9,6 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/plugins/**",
-        "$TURBO_ROOT$/xcode-skills/**",
         "$TURBO_ROOT$/.github/workflows/**",
         "$TURBO_ROOT$/.claude-plugin/marketplace.json",
         "$TURBO_ROOT$/.cursor-plugin/marketplace.json",

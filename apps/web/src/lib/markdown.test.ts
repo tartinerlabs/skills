@@ -55,7 +55,6 @@ test("llms.txt links every plugin's Markdown page once", () => {
     const link = `(https://skills.example.com/plugins/${name}.md)`;
     assert.equal(text.split(link).length - 1, 1, name);
   }
-  assert.ok(!text.includes("xcode-skills"));
 });
 
 test("a plugin's Markdown lists its skills and installs the whole plugin", () => {
@@ -93,7 +92,6 @@ test("the plugins index links each plugin once", () => {
     const link = `(https://skills.example.com/plugins/${name}.md)`;
     assert.equal(text.split(link).length - 1, 1, name);
   }
-  assert.ok(!text.includes("xcode-skills"));
 });
 
 test("llms.txt says when to use the skills, before the link lists", () => {

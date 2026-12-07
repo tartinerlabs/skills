@@ -9,7 +9,6 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
-      "!xcode-skills",
       "!**/*.md",
       "!**/*.yml",
       "!**/*.yaml",

@@ -39,11 +39,8 @@ test("subjectFileFor knows skill and plugin subject files by path", () => {
   });
 });
 
-test("subjectFileFor rejects Xcode Skills, nested paths and bad slugs", () => {
+test("subjectFileFor rejects nested paths and bad slugs", () => {
   for (const path of [
-    "plugins/xcode-skills/.claude-plugin/plugin.json",
-    "plugins/xcode-skills/skills/swiftui/SKILL.md",
-    "xcode-skills/swiftui/SKILL.md",
     "README.md",
     "mods/README.md",
     "plugins/README.md",
@@ -82,11 +79,7 @@ test("subjectFilesInPush lists added and modified subject files once", () => {
       },
       {
         added: [],
-        modified: [
-          "plugins/workflow/.claude-plugin/plugin.json",
-          "plugins/xcode-skills/.claude-plugin/plugin.json",
-          42,
-        ],
+        modified: ["plugins/workflow/.claude-plugin/plugin.json", 42],
         removed: ["plugins/security/.claude-plugin/plugin.json"],
       },
       null,
@@ -158,7 +151,6 @@ test("subjectFilesInPush counts any file in a skill's folder as the skill", () =
         modified: [
           "plugins/quality/skills/i18n/references/python.md",
           "plugins/quality/skills/i18n/SKILL.md",
-          "plugins/xcode-skills/skills/swiftui/rules/x.md",
           "plugins/workflow/skills/Commit/rules/x.md",
           "plugins/workflow/skills/commit",
           "plugins/workflow/docs/notes.md",
@@ -323,9 +315,6 @@ test("rawGitHubUrl rejects odd refs and non-subject paths", () => {
     );
   }
   assert.throws(() => rawGitHubUrl(sha, "../secrets"));
-  assert.throws(() =>
-    rawGitHubUrl(sha, "plugins/xcode-skills/.claude-plugin/plugin.json"),
-  );
 });
 
 function fakeFetch(status: number, body = "") {
@@ -471,11 +460,6 @@ test("isItemPath accepts only the file that holds the item's subject", () => {
       slug: "commit",
       path: "plugins/workflow/skills/commit/SKILL.md",
     },
-    {
-      kind: "plugins" as const,
-      slug: "xcode-skills",
-      path: "plugins/xcode-skills/.claude-plugin/plugin.json",
-    },
     { kind: "plugins" as const, slug: "workflow", path: modsReadmePath },
   ]) {
     assert.equal(isItemPath(item), false, JSON.stringify(item));
@@ -498,7 +482,6 @@ test("contentsPathOnMain gives the API path of a subject file on main", () => {
   for (const path of [
     "README.md",
     "../secrets",
-    "plugins/xcode-skills/.claude-plugin/plugin.json",
     "plugins/workflow/.claude-plugin/plugin.json?ref=evil",
   ]) {
     assert.throws(() => contentsPathOnMain(path), /Not a subject file/, path);

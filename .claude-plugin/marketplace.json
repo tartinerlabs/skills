@@ -42,12 +42,6 @@
       "description": "Business skills — monetisation, pricing, idea validation, reporting, fact-checking, and proposals"
     },
     {
-      "name": "xcode-skills",
-      "source": "./plugins/xcode-skills",
-      "category": "skills",
-      "description": "Apple-authored agent skills exported unchanged from Xcode 27 for Swift and Apple platform development"
-    },
-    {
       "name": "auto-resume",
       "source": "./mods/auto-resume",
       "category": "mods",

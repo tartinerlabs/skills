@@ -7,7 +7,6 @@
       "inputs": [
         "$TURBO_EXTENDS$",
         "$TURBO_ROOT$/plugins/*/skills/**",
-        "!$TURBO_ROOT$/plugins/xcode-skills/**",
         "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
         "$TURBO_ROOT$/.release-please-manifest.json",
         "$TURBO_ROOT$/.claude-plugin/marketplace.json",
@@ -34,7 +33,6 @@
       "inputs": [
         "$TURBO_EXTENDS$",
         "$TURBO_ROOT$/plugins/*/skills/**",
-        "!$TURBO_ROOT$/plugins/xcode-skills/**",
         "$TURBO_ROOT$/packages/catalog/src/catalog.ts",
         "$TURBO_ROOT$/.release-please-manifest.json",
         "$TURBO_ROOT$/.claude-plugin/marketplace.json",

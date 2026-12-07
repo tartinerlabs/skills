@@ -534,18 +534,6 @@ test("a skills manifest that cannot be read answers 502", async () => {
   assert.equal(start.mock.calls.length, 0);
 });
 
-test("a push to main touching only Xcode Skills draws nothing", async () => {
-  const response = await POST(
-    forwarded(
-      "push",
-      push("refs/heads/main", ["plugins/xcode-skills/skills/foo/SKILL.md"]),
-    ),
-  );
-  assert.equal(response.status, 204);
-  assert.equal(fetch.mock.calls.length, 0);
-  assert.equal(start.mock.calls.length, 0);
-});
-
 test("a push to another branch draws nothing", async () => {
   const response = await POST(
     forwarded(

@@ -62,7 +62,7 @@ Thirty-one skills in six collections, each its own plugin. In Claude Code, run t
 
 The design skills cover web, Apple platforms, Android, and React Native/Expo. In Claude Code, the `security` plugin adds the [`deps-hardening`](plugins/security/agents/deps-hardening.md) agent and `design` adds the read-only [`ux-audit`](plugins/design/agents/ux-audit.md), [`visual-audit`](plugins/design/agents/visual-audit.md), and [`a11y-audit`](plugins/design/agents/a11y-audit.md) agents for whole-app reviews.
 
-**Also in this marketplace:** [`xcode-skills`](xcode-skills), fifteen Apple-authored skills exported unchanged from Xcode 27 (`xcode-skills@tartinerlabs`), and eleven Claude Code [mods](mods/README.md) (`<mod>@tartinerlabs`; [browse them](https://skills.tartinerlabs.com/mods)).
+**Also in this marketplace:** eleven Claude Code [mods](mods/README.md) (`<mod>@tartinerlabs`; [browse them](https://skills.tartinerlabs.com/mods)).
 
 ## 🚀 Installation
 
@@ -133,10 +133,20 @@ agy plugin install ./skills/plugins/business
 
 </details>
 
+### Using Xcode?
+
+Xcode 27 ships Apple's own agent skills for SwiftUI, App Intents, testing, Instruments and more. Export them straight from Xcode into your agent's skills folder, here Claude Code's:
+
+```bash
+xcrun agent skills export --output-dir ~/.claude/skills
+```
+
+Add `--replace-existing` to refresh them after an Xcode update.
+
 ## 🤝 Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and [AGENTS.md](AGENTS.md) for how the repo is put together. Run `pnpm check` before opening a pull request.
 
 ## 📄 License
 
-[MIT](LICENSE) for Tartiner Labs-authored content. `xcode-skills/` is Apple-authored material, published unmodified with attribution.
+[MIT](LICENSE) for Tartiner Labs-authored content.

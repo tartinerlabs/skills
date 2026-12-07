@@ -30,9 +30,6 @@ export const modsReadmePath = "mods/README.md";
 
 const slugPattern = /^[a-z0-9-]+$/;
 
-// Xcode Skills are Apple's own export and carry no subjects of ours.
-const excludedCollections = new Set(["xcode-skills"]);
-
 // Whether a repo path holds a subject: a skill's SKILL.md or a collection's
 // .claude-plugin/plugin.json. Skills are known by their path, not the catalog, since a new skill
 // is not in the deployed catalog yet.
@@ -41,12 +38,7 @@ export function subjectFileFor(
 ): { kind: SubjectKind; slug: string } | null {
   const parts = path.split("/");
   const collection = parts[1];
-  if (
-    parts[0] !== "plugins" ||
-    !collection ||
-    excludedCollections.has(collection) ||
-    !slugPattern.test(collection)
-  ) {
+  if (parts[0] !== "plugins" || !collection || !slugPattern.test(collection)) {
     return null;
   }
   if (

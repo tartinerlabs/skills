@@ -14,7 +14,6 @@ test("there is a plugin for every collection, and only those", () => {
     plugins.map((plugin) => plugin.name),
     collections.map((collection) => collection.name),
   );
-  assert.ok(!plugins.some((plugin) => plugin.name === "xcode-skills"));
   for (const collection of collections) {
     const plugin = plugins.find((p) => p.name === collection.name);
     assert.equal(plugin?.skills.length, collection.skills.length);

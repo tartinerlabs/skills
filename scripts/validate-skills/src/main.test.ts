@@ -84,8 +84,6 @@ function buildFixture(t: TestContext): string {
   writeTextFile(join(root, demoDir, "SKILL.md"), validSkill);
   writeTextFile(join(root, demoDir, "rules/foo.md"), "# Foo\n");
 
-  mkdirSync(join(root, "xcode-skills/sample"), { recursive: true });
-
   for (const manifest of pluginManifests) {
     const name = manifest.split("/")[1];
     const fields: Record<string, string> = { name, version };
@@ -100,8 +98,6 @@ function buildFixture(t: TestContext): string {
       plugins: [],
     });
   }
-
-  symlinkSync("../../xcode-skills", join(root, "plugins/xcode-skills/skills"));
 
   return root;
 }
@@ -404,29 +400,6 @@ test("release-please syncs every plugin manifest via extra-files", () => {
       `${manifest} is missing from extra-files`,
     );
   }
-});
-
-test("flags broken wrapper symlink", (t) => {
-  const root = buildFixture(t);
-  rmSync(join(root, "plugins/xcode-skills/skills"));
-  symlinkSync(
-    "../../does-not-exist",
-    join(root, "plugins/xcode-skills/skills"),
-  );
-  assertSomeError(validateFixture(root), "plugins/xcode-skills/skills");
-});
-
-test("flags wrapper symlink with wrong target", (t) => {
-  const root = buildFixture(t);
-  // Point at a valid, existing directory so only the target comparison can
-  // catch the swap.
-  rmSync(join(root, "plugins/xcode-skills/skills"));
-  symlinkSync("../workflow/skills", join(root, "plugins/xcode-skills/skills"));
-  assertSomeError(
-    validateFixture(root),
-    "plugins/xcode-skills/skills",
-    "expected `../../xcode-skills`",
-  );
 });
 
 // Codex skips symlinks when it copies a plugin into its cache, so a symlinked
@@ -845,16 +818,4 @@ test("allows shared fenced code across skills", (t) => {
   writeTextFile(join(root, demoDir, "SKILL.md"), `${validSkill}\n${shared}\n`);
   addSecondSkill(root, "other", shared);
   assertNoErrors(validate(root, twoSkillCollections("other")));
-});
-
-// The content budgets are scoped to collection skills; the generated
-// xcode-skills/ export carries much larger Apple-authored files and must never
-// be measured.
-test("ignores content budgets in Xcode export", (t) => {
-  const root = buildFixture(t);
-  writeTextFile(
-    join(root, "xcode-skills/sample/SKILL.md"),
-    `# Sample\n${"Filler prose line.\n".repeat(maxSkillLines * 3)}`,
-  );
-  assertNoErrors(validateFixture(root));
 });

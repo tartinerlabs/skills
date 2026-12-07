@@ -3,15 +3,7 @@
 //
 // Run from the repo root: pnpm validate
 
-import {
-  type Dirent,
-  existsSync,
-  lstatSync,
-  readdirSync,
-  readFileSync,
-  readlinkSync,
-  statSync,
-} from "node:fs";
+import { type Dirent, existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { audiences, type Collection, collections, goals } from "@repo/catalog";
 import { parse as parseYaml } from "yaml";
@@ -58,7 +50,6 @@ function manifestPaths(): string[] {
     plugins.push(coll.name);
     manifests.push(agentPluginManifest(coll.name));
   }
-  plugins.push("xcode-skills");
 
   for (const plugin of plugins) {
     for (const channel of [
@@ -87,15 +78,6 @@ export const marketplaces = [
   ".agents/plugins/marketplace.json",
 ];
 
-// The xcode-skills wrapper exposes the untouched Xcode export through one
-// `skills` symlink, whose exact destination is checked.
-const wrapperSymlinks = [
-  { path: "plugins/xcode-skills/skills", target: "../../xcode-skills" },
-];
-
-// `xcode-skills/` is a generated Xcode export — its skill content is
-// deliberately excluded from the rules checks below. Only the
-// `plugins/xcode-skills` manifests (in pluginManifests) are validated.
 const actionPinningRule =
   "plugins/workflow/skills/github-actions/rules/action-pinning.md";
 
@@ -125,8 +107,7 @@ const maxSkillNameLen = 64;
 // Content budgets, measured like `wc -l`. SKILL.md is the always-loaded entry
 // point, so detail belongs in rules/ or references/ instead. Both ceilings sit
 // just above the current maxima — raise them only with a reason, since the
-// point is to make growth deliberate. Scoped to collection skills: the generated
-// xcode-skills/ export carries much larger Apple-authored files.
+// point is to make growth deliberate.
 export const maxSkillLines = 125;
 export const maxRuleLines = 150;
 
@@ -644,40 +625,6 @@ function validateAgentPluginManifest(
   }
 }
 
-function checkSymlink(
-  root: string,
-  linkPath: string,
-  expectedTarget: string,
-  errors: string[],
-): void {
-  const fullPath = join(root, linkPath);
-
-  try {
-    if (!lstatSync(fullPath).isSymbolicLink()) {
-      errors.push(`${linkPath}: expected a symlink`);
-      return;
-    }
-    const actualTarget = readlinkSync(fullPath);
-    if (actualTarget !== expectedTarget) {
-      errors.push(
-        `${linkPath}: points at \`${actualTarget}\`, expected \`${expectedTarget}\``,
-      );
-      return;
-    }
-    if (!statSync(fullPath).isDirectory()) {
-      errors.push(`${linkPath}: symlink target is not a directory`);
-    }
-  } catch {
-    errors.push(`${linkPath}: broken or missing symlink`);
-  }
-}
-
-function validateSymlinks(root: string, errors: string[]): void {
-  for (const link of wrapperSymlinks) {
-    checkSymlink(root, link.path, link.target, errors);
-  }
-}
-
 // Collection plugins must hold exactly their assigned skills as real
 // directories, and each skill must belong to exactly one collection so a
 // newly added skill cannot silently ship in none (or two) of the plugins.
@@ -885,7 +832,6 @@ export function validate(root: string, colls: Collection[]): string[] {
 
   validateDuplicateBlocks(root, skills, errors);
   validatePlugins(root, colls, errors);
-  validateSymlinks(root, errors);
   validateContainment(root, colls, errors);
   validateActionPinning(root, skills, errors);
 
