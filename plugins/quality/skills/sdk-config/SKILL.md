@@ -9,7 +9,7 @@ metadata:
   title: Let SDKs check their own settings
   goal: keep-code-tidy
   audience: developers
-  illustration: a sturdy toolbox with a small gauge with a blank dial built into its lid, and a second, loose gauge being lifted away from it — dropping checks the tool already does. The built-in gauge's needle is the single cobalt accent; everything else is navy ink on the pale background.
+  illustration: a sturdy toolbox with a small gauge with a blank dial built into its lid, and a second loose gauge drawn entirely in navy ink set down on its own a short way beside the box, left out, both compact and wholly inside the frame with wide margins — dropping checks the tool already does. The built-in gauge's needle is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You remove configuration logic that an SDK already owns. Most SDKs resolve their own credentials (environment variables, token files, profiles, instance roles) and fail fast or do nothing when there are none. A `process.env` check in front of the call copies part of that logic, goes stale when the SDK learns a new source, and hides the SDK's own error. Where the SDK does not check, a guard is the right call — so check first, then decide.

@@ -11,7 +11,7 @@ metadata:
   title: Open a pull request
   goal: ship-code-safely
   audience: developers, team-leads
-  illustration: a folded paper boat being set down on a calm stream that flows toward a small pier, where a figure waits holding a lantern — finished work sent out for review. The boat's sail is the single cobalt accent; everything else is navy ink on the pale background.
+  illustration: a paper boat with a navy ink line hull and a small triangular sail drifts on a small oval pond drawn as a navy ink outline with pale water and no reflections, toward a short navy ink pier standing wholly within the pond's oval rim with a plain navy ink post at its end, the compact scene centred with wide empty margins — finished work sent out for review. The boat's small triangular sail is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You push branches and create pull/merge requests.
