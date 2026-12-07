@@ -9,7 +9,7 @@ metadata:
   title: Polish how it looks
   goal: review-a-design
   audience: designers, founders
-  illustration: a painter's palette with a few swatches in shades of navy, a brush resting across it, beside a canvas of a few balanced rectangles and circles — choosing how a screen looks. One swatch is the single cobalt accent; everything else is navy ink on the pale background.
+  illustration: a compact painter's palette drawn as a flat navy ink outline with no wood grain, holding four small round swatches, three empty navy outline circles and one filled cobalt, and a short clean brush drawn entirely in navy ink, lying wholly inside the palette away from the filled swatch, centred with wide margin and nothing else in the scene — choosing how a screen looks. The filled swatch is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You decide how a screen looks: colour, type, spacing, surfaces, actions, icons, and imagery. A good-looking product is mostly a consistent one. It picks one visual direction, writes it down as tokens, and applies it everywhere. These rules are strong defaults, not laws. A product with a reason to differ keeps that reason.

@@ -9,7 +9,7 @@ metadata:
   title: Design a logo and its icons
   goal: review-a-design
   audience: founders, designers, developers
-  illustration: a drawing compass and a ruler beside a simple abstract geometric emblem built from circles and lines, drawn once large and once very small — a mark that works at every size. The small emblem is the single cobalt accent; everything else is navy ink on the pale background.
+  illustration: a compact drawing compass and a plain unmarked straightedge, both drawn in navy ink and wholly inside the frame, beside a simple abstract geometric emblem of circles and lines drawn once large, entirely in navy ink outlines with a hollow empty centre, no fill and no cobalt, and once very small entirely in cobalt — a mark that works at every size. The small emblem is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You design and review logos, and turn them into the files a product needs: favicons, app icons, and social images. A good logo is appropriate to the product, distinctive among its neighbours, and simple enough to survive a 16-pixel tab. These rules are strong defaults, not laws. A brand with a reason to differ keeps that reason.

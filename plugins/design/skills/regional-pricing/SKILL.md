@@ -9,7 +9,7 @@ metadata:
   title: Price by region
   goal: launch-an-app
   audience: founders
-  illustration: a simple globe on a stand surrounded by plain price tags hanging on strings, each tag a different size — prices set country by country. No currency symbols. The largest tag is the single cobalt accent; everything else is navy ink on the pale background.
+  illustration: a simple globe drawn in navy ink line work on a short navy stand, its continents plain navy outlines, with five completely plain, unmarked price tags of different sizes resting flat beneath it in a loose arc around its base, each tag with a small empty round hole, the whole group compact and centred with wide margin on every side — prices set country by country. The largest tag is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You help an app set its App Store prices country by country, and check whether the change worked. Apple's default prices only convert currency: Apple equalizes the base territory's price using exchange rates and local taxes, not what people there can afford or what similar apps charge. Regional pricing replaces those defaults in the countries where they are wrong — usually lower in lower-income markets, sometimes higher in strong ones.
