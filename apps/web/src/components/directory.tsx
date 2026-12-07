@@ -50,6 +50,10 @@ const allGoals = "all";
 // after the last one when fewer are shown).
 const sponsorRowAfter = 3;
 
+// The untouched list shows this many skills until "Show all" is pressed. A
+// search or a filter shows every match.
+const skillsShown = 10;
+
 function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
@@ -207,7 +211,9 @@ function DirectoryView({
   const [agent, setAgent] = useAgent();
   // Below md the filters fold away so the list starts near the top.
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const firstRevealedRef = useRef<HTMLAnchorElement>(null);
   const goalLabelId = useId();
   const audienceLabelId = useId();
   const filtersId = useId();
@@ -228,10 +234,24 @@ function DirectoryView({
   // The column is kept while counts load, so the rows don't reflow when they
   // arrive.
   const showInstalls = metrics === undefined || shown.some(hasCount);
-  const sponsorIndex = Math.min(sponsorRowAfter, shown.length) - 1;
+  const capped =
+    !showAll &&
+    activeFilters === 0 &&
+    query === "" &&
+    shown.length > skillsShown;
+  const rows = capped ? shown.slice(0, skillsShown) : shown;
+  const sponsorIndex = Math.min(sponsorRowAfter, rows.length) - 1;
   const columns = showInstalls
     ? "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_80px_24px]"
     : "md:grid-cols-[28px_minmax(0,2.4fr)_minmax(0,1.2fr)_24px]";
+
+  // The button leaves the page once pressed, so focus moves to the first
+  // skill it revealed. Only the button sets showAll.
+  useEffect(() => {
+    if (showAll) {
+      firstRevealedRef.current?.focus();
+    }
+  }, [showAll]);
 
   function clearFilters() {
     update({ query: "", goal: null, audience: [] });
@@ -391,7 +411,12 @@ function DirectoryView({
           </div>
 
           <p role="status" className="sr-only">
-            {shown.length === 1 ? "1 skill" : `${shown.length} skills`} shown
+            {capped
+              ? `${rows.length} of ${shown.length} skills`
+              : shown.length === 1
+                ? "1 skill"
+                : `${shown.length} skills`}{" "}
+            shown
           </p>
 
           {shown.length === 0 ? (
@@ -430,7 +455,7 @@ function DirectoryView({
                 <span />
               </div>
               <ol aria-label="Skills" className="m-0 list-none p-0">
-                {shown.map((item, index) => (
+                {rows.map((item, index) => (
                   <Fragment key={item.name}>
                     <li
                       className={`relative grid grid-cols-[28px_minmax(0,1fr)_24px] items-center gap-4 border-b border-separator px-6 py-4 transition-colors last:border-b-0 hover:bg-surface-secondary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-focus lg:[&:has(+[data-sponsor]:last-child)]:border-b-0 ${columns}`}
@@ -443,6 +468,7 @@ function DirectoryView({
                       </span>
                       <div className="flex min-w-0 flex-col gap-1">
                         <Link
+                          ref={index === skillsShown ? firstRevealedRef : null}
                           href={`/skills/${item.name}`}
                           className="text-[1.0625rem] font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:content-['']"
                         >
@@ -486,6 +512,16 @@ function DirectoryView({
               </ol>
             </div>
           )}
+
+          {capped ? (
+            <Button
+              variant="outline"
+              fullWidth
+              onPress={() => setShowAll(true)}
+            >
+              Show all {shown.length} skills
+            </Button>
+          ) : null}
 
           {shown.length > 0 ? (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-dashed border-border p-6">

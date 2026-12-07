@@ -25,7 +25,10 @@ export function SiteHeader() {
       </Link>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
         <SiteNav />
-        <RepoStats />
+        {/* Below md the footer's GitHub link stands in for these. */}
+        <div className="hidden md:contents">
+          <RepoStats />
+        </div>
         <ThemeToggle />
       </div>
     </header>
