@@ -11,7 +11,7 @@ metadata:
   title: Clear out old branches
   goal: keep-code-tidy
   audience: developers
-  illustration: a small tree beside a pair of pruning shears, its spent side branches lying neatly cut at its foot while the trunk stands clean — clearing away branches whose work has already landed. The shears' blades are the single cobalt accent.
+  illustration: a small tree beside a pair of pruning shears, its spent side branches lying neatly cut at its foot, their cut ends drawn in the same navy ink, while the trunk stands clean — clearing away branches whose work has already landed. The shears' blades are the single cobalt accent.
 ---
 
 You delete local branches whose work has already landed, and leave everything else alone.
