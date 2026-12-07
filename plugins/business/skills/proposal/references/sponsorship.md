@@ -27,7 +27,7 @@ A media kit is a standing page that answers the first questions before anyone as
 | **Rules** | What the user will not promote, and how sponsored content is labelled |
 | **Contact** | One address and how fast a reply comes |
 
-Choose figures the sponsor can compare: for example subscribers and open rate for a newsletter, downloads per episode for a podcast, monthly active users for a product, attendance for an event. Use the definition the source tool uses and name the tool. Do not quote an industry benchmark from memory to make a figure look good; if a benchmark helps, look up a current one and cite it with its date.
+Choose figures the sponsor can compare: for example subscribers and open rate for a newsletter, downloads per episode for a podcast, monthly active users for a product, attendance for an event. Use the definition the source tool uses and name the tool. Where the user has not supplied a figure, write the kit anyway and leave a labelled placeholder such as `[subscribers, source, date]` for them to fill; never estimate one or round one up. Do not quote an industry benchmark from memory to make a figure look good; if a benchmark helps, look up a current one and cite it with its date.
 
 Publishing prices is the default worth preferring, since it filters out sponsors who cannot afford the slot and saves both sides a round of email. Leaving prices out is reasonable when each deal is bespoke; say "on request" and accept that some sponsors will not ask.
 
@@ -49,14 +49,14 @@ Offer only what can be delivered and measured. Promise the placement and the rep
 
 Paid placements generally have to be recognisable as advertising to the audience, and the rule depends on the country and the platform. Look up the current rule for where the audience is before the offer goes out, and write the labelling into the terms. In the United Kingdom, start at the Advertising Standards Authority's guidance, [Recognising ads: Social media and influencer marketing](https://www.asa.org.uk/advice-online/recognising-ads-social-media.html), which covers social media; other formats have their own entries on the same site. In the United States, look up the Federal Trade Commission's current endorsement guidance on ftc.gov. Elsewhere, look for the advertising regulator's guidance. This is a legal topic: flag it and suggest a professional check where the sums or the audience are large.
 
-State what the sponsor does not get: control over editorial content, user data, or a say in the roadmap, unless the user has chosen to sell those and the audience has been told. An offer that hides this from the audience is a dark pattern, and it damages the trust the sponsor is paying for.
+State what the sponsor does not get: control over editorial content, a say in the roadmap, or the audience's personal data. Subscriber lists, user records and contact details are not part of an offer. Where a sponsor wants to reach people directly, offer something each person opts into, such as a link they choose to follow or a sign-up they fill in themselves. The audience's trust is what the sponsor is paying for, and handing over their data spends it.
 
 ## The partnership pitch
 
 A partnership asks for commitment more than money: an integration, a co-marketing effort, a referral arrangement, a distribution deal. The same order holds, with the benefit stated for both sides.
 
 - **What each side gets,** in concrete terms. A pitch with a benefit for one side only is a request for a favour; call it that and keep it short.
-- **What each side gives:** time, people, audience, money, data.
+- **What each side gives:** time, people, access to an audience, money, or aggregate figures. Personal records of customers or users are not something to trade.
 - **The smallest first step.** Prefer a small pilot with an end date to a broad agreement, because it is easier to approve and shows whether the fit is real.
 - **How both will know it worked:** one measure, agreed in advance, and a date to read it.
 - **Who owns it** on each side.

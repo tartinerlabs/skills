@@ -21,6 +21,7 @@ Skipping steps is reasonable when the answer is already known: a product with pa
 ## Keep the tests honest
 
 - A "coming soon" price must say so. Do not show a buy button that leads nowhere without telling the visitor, and never take a card for something that does not exist yet without stating when it will and how to get the money back.
+- Taking payment before delivery carries rules on delivery dates, refunds and cancellation that differ by country. Flag this before a pre-sale opens and point the user to a qualified professional where the sums or the audience are large.
 - Interest is not payment. Sign-ups to a waiting list overstate demand; count them as a reason to run the next test, not as revenue.
 - Friends and existing followers convert better than strangers. Note where the test audience came from.
 
