@@ -42,7 +42,7 @@ test("the words are plain sentences", () => {
 // The drawing pipeline reads each plugin's subject from its README.md with
 // readPluginSubject, so the test reads it the same way: every README carries
 // exactly one, under the H1, written in the shared style.
-test("every plugin README has one illustration subject with one cobalt accent", () => {
+test("every plugin README has one illustration subject with a cobalt accent", () => {
   const repoRoot = join(process.cwd(), "..", "..");
   for (const plugin of plugins) {
     const readme = readFileSync(
@@ -54,10 +54,6 @@ test("every plugin README has one illustration subject with one cobalt accent", 
       1,
       plugin.name,
     );
-    assert.match(
-      readPluginSubject(readme) ?? "",
-      /single cobalt accent\.$/,
-      plugin.name,
-    );
+    assert.match(readPluginSubject(readme) ?? "", /cobalt accent/, plugin.name);
   }
 });

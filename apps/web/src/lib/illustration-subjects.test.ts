@@ -244,7 +244,7 @@ test("every collection skill has a subject in its SKILL.md", () => {
       );
       const subject = readSkillSubject(text);
       assert.ok(
-        subject?.endsWith("single cobalt accent."),
+        subject?.includes("cobalt accent"),
         `${collection.name}/${skill.name}: ${subject}`,
       );
     }

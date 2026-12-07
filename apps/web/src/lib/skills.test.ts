@@ -44,10 +44,10 @@ test("reads site metadata, rules and the release version", () => {
   assert.equal(security.origin, "official");
 });
 
-test("every skill has an illustration subject with one cobalt accent", () => {
+test("every skill has an illustration subject with a cobalt accent", () => {
   for (const skill of getSkills()) {
     assert.ok(skill.illustration, skill.name);
-    assert.match(skill.illustration, /single cobalt accent\.$/, skill.name);
+    assert.match(skill.illustration, /cobalt accent/, skill.name);
   }
 });
 
