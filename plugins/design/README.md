@@ -28,6 +28,24 @@ Claude Code only.
 | [ux-audit](agents/ux-audit.md) | Read-only UX psychology audit of a whole app or several screens. Use for full-app or multi-screen UX reviews — returns a severity-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo. |
 | [visual-audit](agents/visual-audit.md) | Read-only visual design audit of a whole app or several screens — colour, typography, spacing, surfaces, buttons, icons, and imagery. Use for full-app or multi-screen UI audits, design reviews, or polish passes — returns an impact-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo, and reviews screenshots and mockups. |
 
+## Examples
+
+Ask your agent in plain words, or name the skill:
+
+- "Audit the onboarding flow for UX problems."
+- "Make this dashboard look less generic."
+- "Check the checkout screen against WCAG 2.2 AA."
+- "Design a logo for my app and export the favicon set."
+- "Is my iOS app ready to be featured on the App Store?"
+- "Set regional prices for my subscription."
+
+## What it runs and sends
+
+- Reads code, screenshots and mockups in your project, and edits UI code when you ask for changes. Audits report first and change nothing until you ask.
+- `logo-design` writes SVG files, and exports PNG or ICO files with an image tool already on your machine or in the project.
+- `regional-pricing` reads public App Store pages and searches the web for comparable apps' prices. With your access, it reads prices through the `asc` CLI or App Store Connect, and changes them only after your go-ahead.
+- The `a11y-audit`, `ux-audit` and `visual-audit` agents are read-only.
+
 ## Installation
 
 **Claude Code**
@@ -52,6 +70,21 @@ pnpm dlx skills add tartinerlabs/skills/ux-psychology
 ```
 
 The [root README](../../README.md#installation) has the details for every channel.
+
+## Troubleshooting
+
+- **A skill doesn't show up.** Check that the plugin is installed and enabled (`claude plugin list` in Claude Code), then start a new session.
+- **The audit agents are missing.** They run in Claude Code only; elsewhere, ask the skill for an audit instead.
+- **`regional-pricing` can't read your prices.** Install and sign in to the `asc` CLI, or give it the current prices from App Store Connect.
+
+## Support
+
+- Questions and bugs: [open an issue](https://github.com/tartinerlabs/skills/issues).
+- Security problems: [report a vulnerability privately](https://github.com/tartinerlabs/skills/security/advisories/new).
+
+## Privacy
+
+The plugin collects no data and has no server of its own: no telemetry, no analytics, and nothing stored outside your project. The calls listed under [What it runs and sends](#what-it-runs-and-sends) go to services you already use, under your own login, and those services' privacy policies apply.
 
 ## License
 

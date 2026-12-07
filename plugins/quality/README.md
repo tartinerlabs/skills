@@ -17,6 +17,23 @@ One of the six [Tartiner Labs skill collections](../../README.md). Once the plug
 | [ai-integration](skills/ai-integration) | Review and build LLM code so a model swap is a config change — one model registry, gateway routing and fallbacks, validated output, safe tools, cost limits |
 | [sdk-config](skills/sdk-config) | Drop `process.env` checks in front of SDKs that resolve their own credentials, handle the failure once, and keep guards where nothing else checks (JS/TS, Python, Go) |
 
+## Examples
+
+Ask your agent in plain words, or name the skill:
+
+- "Refactor src/utils: remove dead code and flatten deep nesting."
+- "Audit the file and export naming in this project."
+- "Where should this new hook live?"
+- "Make the AI code here easy to switch models."
+- "Prepare the settings screen for translation."
+- "Remove the process.env checks in front of SDKs that read their own keys."
+
+## What it runs and sends
+
+- Reads and edits files in your project, and renames or moves files with `git mv` when you ask for a fix.
+- Audits report first and change nothing until you ask for a fix.
+- Makes no network calls of its own. `ai-integration` tells the agent to read the current model list from your AI gateway or provider, or to ask you, rather than write a model ID from memory.
+
 ## Installation
 
 **Claude Code**
@@ -41,6 +58,20 @@ pnpm dlx skills add tartinerlabs/skills/refactor
 ```
 
 The [root README](../../README.md#installation) has the details for every channel.
+
+## Troubleshooting
+
+- **A skill doesn't show up.** Check that the plugin is installed and enabled (`claude plugin list` in Claude Code), then start a new session.
+- **The skill reports instead of editing.** `refactor`, `naming-format` and `project-structure` audit by default. Ask them to fix, or pass `fix` as the argument.
+
+## Support
+
+- Questions and bugs: [open an issue](https://github.com/tartinerlabs/skills/issues).
+- Security problems: [report a vulnerability privately](https://github.com/tartinerlabs/skills/security/advisories/new).
+
+## Privacy
+
+The plugin collects no data and has no server of its own: no telemetry, no analytics, and nothing stored outside your project. It makes no network calls of its own.
 
 ## License
 
