@@ -12,8 +12,8 @@ export const illustrationSize = "1536x1024";
 
 // The look every illustration shares. Each adds its own subject: a mod in an
 // `<!-- illustration: … -->` comment under its heading in mods/README.md, a
-// skill in its SKILL.md's `metadata.illustration`, and a plugin in an
-// `<!-- illustration: … -->` comment under the H1 of its README.
+// skill in its SKILL.md's `metadata.illustration`, and a plugin in its
+// .claude-plugin/plugin.json's `metadata.illustration`.
 export const illustrationStyle =
   "Flat editorial illustration of a small scene, wide 3:2 landscape composition with room around the main object. " +
   "Pale cool blue-grey background (#EEF2F7). Bold, mostly solid shapes in deep navy ink (#1B2333) rather than " +

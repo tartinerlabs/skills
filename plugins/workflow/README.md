@@ -2,8 +2,6 @@
 
 Git and GitHub workflow skills — commits, branches, pull requests, issues, and CI actions.
 
-<!-- illustration: a short compact conveyor with one gentle bend carrying one plain unmarked sealed parcel from a small workbench to a small plain open hatch, the conveyor, workbench and hatch frame all drawn in navy ink, the whole small group centred with a clear empty margin on every side — work moving from the first change to a reviewed pull request. The parcel is the single cobalt accent; everything else is navy ink on the pale background. -->
-
 One of the six [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/workflow:clean-branches` in Claude Code.
 
 ## Skills

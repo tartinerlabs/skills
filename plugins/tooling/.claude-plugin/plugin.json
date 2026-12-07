@@ -20,5 +20,8 @@
     "git-hooks",
     "docs"
   ],
+  "metadata": {
+    "illustration": "a pegboard of neatly hung tools, a spirit level, a ruler, a magnifying glass and a pencil, each in its own outlined spot — the right tools set up and ready. The spirit level is the single cobalt accent; everything else is navy ink on the pale background."
+  },
   "skills": "./skills/"
 }

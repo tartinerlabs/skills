@@ -25,10 +25,13 @@ test("subjectFileFor knows skill and plugin subject files by path", () => {
     kind: "skills",
     slug: "commit",
   });
-  assert.deepEqual(subjectFileFor("plugins/workflow/README.md"), {
-    kind: "plugins",
-    slug: "workflow",
-  });
+  assert.deepEqual(
+    subjectFileFor("plugins/workflow/.claude-plugin/plugin.json"),
+    {
+      kind: "plugins",
+      slug: "workflow",
+    },
+  );
   // A new skill is recognised before the catalog lists it.
   assert.deepEqual(subjectFileFor("plugins/design/skills/brand-new/SKILL.md"), {
     kind: "skills",
@@ -38,21 +41,25 @@ test("subjectFileFor knows skill and plugin subject files by path", () => {
 
 test("subjectFileFor rejects Xcode Skills, nested paths and bad slugs", () => {
   for (const path of [
-    "plugins/xcode-skills/README.md",
+    "plugins/xcode-skills/.claude-plugin/plugin.json",
     "plugins/xcode-skills/skills/swiftui/SKILL.md",
     "xcode-skills/swiftui/SKILL.md",
     "README.md",
     "mods/README.md",
     "plugins/README.md",
+    "plugins/workflow/README.md",
+    "plugins/workflow/plugin.json",
+    "plugins/workflow/.codex-plugin/plugin.json",
+    "plugins/workflow/.claude-plugin/marketplace.json",
     "plugins/workflow/skills/commit/rules/SKILL.md",
     "plugins/workflow/skills/commit/README.md",
     "plugins/workflow/docs/README.md",
     "plugins/workflow/skills/SKILL.md",
-    "plugins/Workflow/README.md",
+    "plugins/Workflow/.claude-plugin/plugin.json",
     "plugins/workflow/skills/Commit/SKILL.md",
     "plugins/workflow/skills/../SKILL.md",
     "plugins/workflow/skills/commit/skill.md",
-    "/plugins/workflow/README.md",
+    "/plugins/workflow/.claude-plugin/plugin.json",
     "",
   ]) {
     assert.equal(subjectFileFor(path), null, path);
@@ -65,18 +72,22 @@ test("subjectFilesInPush lists added and modified subject files once", () => {
     after: sha,
     commits: [
       {
-        added: ["plugins/design/skills/brand-new/SKILL.md", "README.md"],
-        modified: ["plugins/workflow/README.md"],
+        added: [
+          "plugins/design/skills/brand-new/SKILL.md",
+          "README.md",
+          "plugins/quality/README.md",
+        ],
+        modified: ["plugins/workflow/.claude-plugin/plugin.json"],
         removed: ["plugins/quality/skills/refactor/SKILL.md"],
       },
       {
         added: [],
         modified: [
-          "plugins/workflow/README.md",
-          "plugins/xcode-skills/README.md",
+          "plugins/workflow/.claude-plugin/plugin.json",
+          "plugins/xcode-skills/.claude-plugin/plugin.json",
           42,
         ],
-        removed: ["plugins/security/README.md"],
+        removed: ["plugins/security/.claude-plugin/plugin.json"],
       },
       null,
       "not a commit",
@@ -85,7 +96,7 @@ test("subjectFilesInPush lists added and modified subject files once", () => {
       added: [],
       modified: [
         "plugins/workflow/skills/commit/SKILL.md",
-        "plugins/workflow/README.md",
+        "plugins/workflow/.claude-plugin/plugin.json",
       ],
       removed: [],
     },
@@ -99,7 +110,7 @@ test("subjectFilesInPush lists added and modified subject files once", () => {
     {
       kind: "plugins",
       slug: "workflow",
-      path: "plugins/workflow/README.md",
+      path: "plugins/workflow/.claude-plugin/plugin.json",
     },
     {
       kind: "skills",
@@ -183,7 +194,7 @@ test("subjectFilesInPush gives nothing for garbage", () => {
     [],
     {},
     { commits: "many" },
-    { commits: [{ added: "plugins/workflow/README.md" }] },
+    { commits: [{ added: "plugins/workflow/.claude-plugin/plugin.json" }] },
     { head_commit: null },
   ]) {
     assert.deepEqual(subjectFilesInPush(payload), []);
@@ -251,33 +262,35 @@ test("every collection skill has a subject in its SKILL.md", () => {
   }
 });
 
-const readme = [
-  "# workflow",
-  "",
-  "<!-- illustration: a winding road",
-  "   through gates. -->",
-  "",
-  "Git and GitHub workflow skills.",
-  "",
-  "<!-- illustration: a second comment is ignored -->",
-  "",
-  "## Skills",
-  "",
-  "<!-- illustration: under another heading -->",
-].join("\n");
+const manifest = JSON.stringify(
+  {
+    name: "workflow",
+    keywords: ["git"],
+    metadata: { illustration: "a winding road\n   through  gates." },
+  },
+  null,
+  2,
+);
 
-test("readPluginSubject reads the first comment under the H1", () => {
-  assert.equal(readPluginSubject(readme), "a winding road through gates.");
+test("readPluginSubject reads metadata.illustration, whitespace collapsed", () => {
+  assert.equal(readPluginSubject(manifest), "a winding road through gates.");
 });
 
-test("readPluginSubject gives null without a comment under the H1", () => {
+test("readPluginSubject gives null for anything malformed", () => {
   for (const text of [
     "",
-    "<!-- illustration: before any heading -->\n\n# workflow",
-    "# workflow\n\nNo comment.\n\n## Skills\n\n<!-- illustration: too late -->",
-    "# workflow\n\n<!-- illustration: -->",
-    "# workflow\n\n<!-- illustration: never closed",
-    "## Not an H1\n\n<!-- illustration: nope -->",
+    "# workflow\n\n<!-- illustration: a README comment -->",
+    '{ "name": "workflow"',
+    "[]",
+    "null",
+    '"a string"',
+    '{ "name": "workflow" }',
+    '{ "metadata": "text" }',
+    '{ "metadata": null }',
+    '{ "metadata": { "illustration": 42 } }',
+    '{ "metadata": { "illustration": ["a"] } }',
+    '{ "metadata": { "illustration": "   " } }',
+    '{ "illustration": "not under metadata" }',
   ]) {
     assert.equal(readPluginSubject(text), null, text);
   }
@@ -285,29 +298,34 @@ test("readPluginSubject gives null without a comment under the H1", () => {
 
 test("rawGitHubUrl builds the URL for a SHA or a simple branch", () => {
   assert.equal(
-    rawGitHubUrl(sha, "plugins/workflow/README.md"),
-    `https://raw.githubusercontent.com/tartinerlabs/skills/${sha}/plugins/workflow/README.md`,
+    rawGitHubUrl(sha, "plugins/workflow/.claude-plugin/plugin.json"),
+    `https://raw.githubusercontent.com/tartinerlabs/skills/${sha}/plugins/workflow/.claude-plugin/plugin.json`,
   );
   assert.equal(
     rawGitHubUrl("main", "plugins/workflow/skills/commit/SKILL.md"),
     "https://raw.githubusercontent.com/tartinerlabs/skills/main/plugins/workflow/skills/commit/SKILL.md",
   );
   assert.equal(
-    rawGitHubUrl("claude/new-skill", "plugins/workflow/README.md"),
-    "https://raw.githubusercontent.com/tartinerlabs/skills/claude/new-skill/plugins/workflow/README.md",
+    rawGitHubUrl(
+      "claude/new-skill",
+      "plugins/workflow/.claude-plugin/plugin.json",
+    ),
+    "https://raw.githubusercontent.com/tartinerlabs/skills/claude/new-skill/plugins/workflow/.claude-plugin/plugin.json",
   );
 });
 
 test("rawGitHubUrl rejects odd refs and non-subject paths", () => {
   for (const ref of ["", "..", "main/../evil", "/main", "main/", "a b", "?x"]) {
     assert.throws(
-      () => rawGitHubUrl(ref, "plugins/workflow/README.md"),
+      () => rawGitHubUrl(ref, "plugins/workflow/.claude-plugin/plugin.json"),
       /Not a commit SHA or branch name/,
       ref,
     );
   }
   assert.throws(() => rawGitHubUrl(sha, "../secrets"));
-  assert.throws(() => rawGitHubUrl(sha, "plugins/xcode-skills/README.md"));
+  assert.throws(() =>
+    rawGitHubUrl(sha, "plugins/xcode-skills/.claude-plugin/plugin.json"),
+  );
 });
 
 function fakeFetch(status: number, body = "") {
@@ -341,10 +359,10 @@ test("fetchSubject reads a plugin subject, and null for a missing file", async (
   const file = {
     kind: "plugins" as const,
     slug: "workflow",
-    path: "plugins/workflow/README.md",
+    path: "plugins/workflow/.claude-plugin/plugin.json",
   };
   assert.deepEqual(
-    await fetchSubject(sha, file, fakeFetch(200, readme).fetcher),
+    await fetchSubject(sha, file, fakeFetch(200, manifest).fetcher),
     {
       kind: "plugins",
       slug: "workflow",
@@ -362,7 +380,7 @@ test("fetchSubject throws on other failures so the step retries", async () => {
   const file = {
     kind: "plugins" as const,
     slug: "workflow",
-    path: "plugins/workflow/README.md",
+    path: "plugins/workflow/.claude-plugin/plugin.json",
   };
   await assert.rejects(fetchSubject(sha, file, fakeFetch(500).fetcher), /500/);
 });
@@ -405,8 +423,12 @@ test("subjectIn reads each kind's subject from its file", () => {
   );
   assert.equal(
     subjectIn(
-      { kind: "plugins", slug: "workflow", path: "plugins/workflow/README.md" },
-      readme,
+      {
+        kind: "plugins",
+        slug: "workflow",
+        path: "plugins/workflow/.claude-plugin/plugin.json",
+      },
+      manifest,
     ),
     "a winding road through gates.",
   );
@@ -427,7 +449,7 @@ test("isItemPath accepts only the file that holds the item's subject", () => {
     isItemPath({
       kind: "plugins",
       slug: "workflow",
-      path: "plugins/workflow/README.md",
+      path: "plugins/workflow/.claude-plugin/plugin.json",
     }),
   );
   for (const item of [
@@ -442,7 +464,7 @@ test("isItemPath accepts only the file that holds the item's subject", () => {
     {
       kind: "skills" as const,
       slug: "workflow",
-      path: "plugins/workflow/README.md",
+      path: "plugins/workflow/.claude-plugin/plugin.json",
     },
     {
       kind: "plugins" as const,
@@ -452,7 +474,7 @@ test("isItemPath accepts only the file that holds the item's subject", () => {
     {
       kind: "plugins" as const,
       slug: "xcode-skills",
-      path: "plugins/xcode-skills/README.md",
+      path: "plugins/xcode-skills/.claude-plugin/plugin.json",
     },
     { kind: "plugins" as const, slug: "workflow", path: modsReadmePath },
   ]) {
@@ -470,14 +492,14 @@ test("contentsPathOnMain gives the API path of a subject file on main", () => {
     "/contents/plugins/workflow/skills/commit/SKILL.md?ref=main",
   );
   assert.equal(
-    contentsPathOnMain("plugins/workflow/README.md"),
-    "/contents/plugins/workflow/README.md?ref=main",
+    contentsPathOnMain("plugins/workflow/.claude-plugin/plugin.json"),
+    "/contents/plugins/workflow/.claude-plugin/plugin.json?ref=main",
   );
   for (const path of [
     "README.md",
     "../secrets",
-    "plugins/xcode-skills/README.md",
-    "plugins/workflow/README.md?ref=evil",
+    "plugins/xcode-skills/.claude-plugin/plugin.json",
+    "plugins/workflow/.claude-plugin/plugin.json?ref=evil",
   ]) {
     assert.throws(() => contentsPathOnMain(path), /Not a subject file/, path);
   }

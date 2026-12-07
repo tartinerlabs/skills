@@ -34,7 +34,7 @@ const slugPattern = /^[a-z0-9-]+$/;
 const excludedCollections = new Set(["xcode-skills"]);
 
 // Whether a repo path holds a subject: a skill's SKILL.md or a collection's
-// README. Skills are known by their path, not the catalog, since a new skill
+// .claude-plugin/plugin.json. Skills are known by their path, not the catalog, since a new skill
 // is not in the deployed catalog yet.
 export function subjectFileFor(
   path: string,
@@ -49,7 +49,11 @@ export function subjectFileFor(
   ) {
     return null;
   }
-  if (parts.length === 3 && parts[2] === "README.md") {
+  if (
+    parts.length === 4 &&
+    parts[2] === ".claude-plugin" &&
+    parts[3] === "plugin.json"
+  ) {
     return { kind: "plugins", slug: collection };
   }
   if (
@@ -161,20 +165,25 @@ export function readSkillSubject(skillMd: string): string | null {
   return typeof subject === "string" ? collapse(subject) : null;
 }
 
-// A plugin's subject: the first `<!-- illustration: … -->` comment between
-// its README's H1 and the next heading.
-export function readPluginSubject(readme: string): string | null {
-  const lines = readme.replace(/\r\n/g, "\n").split("\n");
-  const start = lines.findIndex((line) => line.startsWith("# "));
-  if (start < 0) {
+// A plugin's subject: `metadata.illustration` in its
+// .claude-plugin/plugin.json. Anything malformed gives no subject rather
+// than an error.
+export function readPluginSubject(manifest: string): string | null {
+  let fields: unknown;
+  try {
+    fields = JSON.parse(manifest);
+  } catch {
     return null;
   }
-  const end = lines.findIndex(
-    (line, index) => index > start && /^#{1,6} /.test(line),
-  );
-  const body = lines.slice(start + 1, end < 0 ? undefined : end).join("\n");
-  const subject = /<!--\s*illustration:\s*([\s\S]*?)\s*-->/.exec(body)?.[1];
-  return subject ? collapse(subject) : null;
+  if (fields === null || typeof fields !== "object") {
+    return null;
+  }
+  const metadata = (fields as Record<string, unknown>).metadata;
+  if (metadata === null || typeof metadata !== "object") {
+    return null;
+  }
+  const subject = (metadata as Record<string, unknown>).illustration;
+  return typeof subject === "string" ? collapse(subject) : null;
 }
 
 // The subject an item has in the text of its subject file.

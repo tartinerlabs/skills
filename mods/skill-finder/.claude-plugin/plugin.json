@@ -6,5 +6,6 @@
   "author": {
     "name": "Tartiner Labs",
     "url": "https://tartinerlabs.com"
-  }
+  },
+  "license": "MIT"
 }

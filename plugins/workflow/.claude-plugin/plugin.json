@@ -22,5 +22,8 @@
     "github-actions",
     "ci"
   ],
+  "metadata": {
+    "illustration": "a short compact conveyor with one gentle bend carrying one plain unmarked sealed parcel from a small workbench to a small plain open hatch, the conveyor, workbench and hatch frame all drawn in navy ink, the whole small group centred with a clear empty margin on every side — work moving from the first change to a reviewed pull request. The parcel is the single cobalt accent; everything else is navy ink on the pale background."
+  },
   "skills": "./skills/"
 }

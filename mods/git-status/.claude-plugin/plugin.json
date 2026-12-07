@@ -7,6 +7,7 @@
     "name": "Tartiner Labs",
     "url": "https://tartinerlabs.com"
   },
+  "license": "MIT",
   "types": "./types/index.d.ts",
   "userConfig": {
     "method": {

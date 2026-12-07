@@ -2,8 +2,6 @@
 
 Design skills — UX psychology, visual design, logo design, link previews, video, accessibility, Apple featuring readiness, and App Store regional pricing for web, SaaS, and mobile apps.
 
-<!-- illustration: a set square, a drawing compass and a small sketch of a screen laid out in simple rectangles and circles, all drawn in navy ink and grouped compactly in the centre with wide empty margin on every side and no desk or table — designing screens that work and look right. The set square is the single cobalt accent; everything else is navy ink on the pale background. -->
-
 One of the six [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/design:ux-psychology` in Claude Code.
 
 ## Skills

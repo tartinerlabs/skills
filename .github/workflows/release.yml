@@ -13,6 +13,19 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
+      - id: release
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      # The plugin directories track the `release` branch, so they only see
+      # released skills. A mods-only release leaves it where it is.
+      - name: Move the release branch
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ steps.release.outputs.sha }}
+        run: |
+          gh api -X PATCH "repos/$REPO/git/refs/heads/release" -f sha="$SHA" -F force=false \
+            || gh api -X POST "repos/$REPO/git/refs" -f ref=refs/heads/release -f sha="$SHA"

@@ -20,5 +20,8 @@
     "revenue",
     "validation"
   ],
+  "metadata": {
+    "illustration": "a small shop counter with a ledger book lying open, a cash tin and a hand bell, a blank price board hanging above — the business side of a product. No currency symbols. The cash tin is the single cobalt accent; everything else is navy ink on the pale background."
+  },
   "skills": "./skills/"
 }

@@ -2,8 +2,6 @@
 
 Business skills — monetisation, pricing, idea validation, reporting, fact-checking, and proposals.
 
-<!-- illustration: a small shop counter with a ledger book lying open, a cash tin and a hand bell, a blank price board hanging above — the business side of a product. No currency symbols. The cash tin is the single cobalt accent; everything else is navy ink on the pale background. -->
-
 One of the six [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/business:monetisation` in Claude Code.
 
 ## Skills

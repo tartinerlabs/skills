@@ -122,14 +122,17 @@ function readmes(atPush: string, onMain = atPush) {
 }
 
 const skillPath = "plugins/workflow/skills/commit/SKILL.md";
-const pluginPath = "plugins/workflow/README.md";
+const pluginPath = "plugins/workflow/.claude-plugin/plugin.json";
 
 function skillMd(subject: string): string {
   return `---\nname: commit\nmetadata:\n  illustration: ${subject}\n---\n\n# Commit\n`;
 }
 
-function pluginReadme(subject: string): string {
-  return `# Workflow\n\n<!-- illustration: ${subject} -->\n\n## Skills\n`;
+function pluginManifest(subject: string): string {
+  return JSON.stringify({
+    name: "workflow",
+    metadata: { illustration: subject },
+  });
 }
 
 // Serves each kind's manifest from `manifests`, keyed by kind.
@@ -355,7 +358,7 @@ test("a push that changes a skill's subject starts its draw", async () => {
 });
 
 test("a push that changes a plugin's subject starts its draw", async () => {
-  serve({ [pluginPath]: pluginReadme("a workflow") });
+  serve({ [pluginPath]: pluginManifest("a workflow") });
   const response = await POST(
     forwarded("push", push("refs/heads/main", [pluginPath])),
   );
@@ -375,7 +378,7 @@ test("a skill or plugin already drawn from its subject is not drawn again", asyn
   serve(
     {
       [skillPath]: skillMd("a commit"),
-      [pluginPath]: pluginReadme("a workflow"),
+      [pluginPath]: pluginManifest("a workflow"),
     },
     {},
   );
@@ -408,7 +411,7 @@ test("a mod heading that is not a lowercase slug is not started", async () => {
 test("a skill or plugin without a subject is not drawn", async () => {
   serve({
     [skillPath]: "---\nname: commit\n---\n",
-    [pluginPath]: "# Workflow\n",
+    [pluginPath]: '{ "name": "workflow" }',
   });
   const response = await POST(
     forwarded("push", push("refs/heads/main", [skillPath, pluginPath])),
@@ -421,7 +424,7 @@ test("the draw cap is shared across mods, skills and plugins", async () => {
   serve({
     "mods/README.md": readme("alpha", "beta"),
     [skillPath]: skillMd("a commit"),
-    [pluginPath]: pluginReadme("a workflow"),
+    [pluginPath]: pluginManifest("a workflow"),
   });
   const response = await POST(
     forwarded(
@@ -446,7 +449,7 @@ test("a held skill does not count against the shared cap", async () => {
   serve({
     "mods/README.md": readme("alpha", "beta"),
     [skillPath]: skillMd("a commit"),
-    [pluginPath]: pluginReadme("a workflow"),
+    [pluginPath]: pluginManifest("a workflow"),
   });
   getHookByToken.mockImplementation(async (token: string) => {
     if (token === "illustrate:skills:commit") {
@@ -475,11 +478,11 @@ test("a skill whose subject on main differs is not drawn", async () => {
   serve(
     {
       [skillPath]: skillMd("a commit"),
-      [pluginPath]: pluginReadme("a workflow"),
+      [pluginPath]: pluginManifest("a workflow"),
     },
     {
       [skillPath]: skillMd("a newer commit"),
-      [pluginPath]: pluginReadme("a workflow"),
+      [pluginPath]: pluginManifest("a workflow"),
     },
   );
   const response = await POST(
@@ -513,7 +516,7 @@ test("a skill that cannot be read at the pushed commit answers 502", async () =>
 
 test("a plugin main does not answer for answers 502", async () => {
   vi.spyOn(console, "warn").mockImplementation(() => {});
-  serve({ [pluginPath]: pluginReadme("a workflow") }, {});
+  serve({ [pluginPath]: pluginManifest("a workflow") }, {});
   const response = await POST(
     forwarded("push", push("refs/heads/main", [pluginPath])),
   );

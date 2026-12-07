@@ -63,9 +63,13 @@ const cases = [
     changed: "---\nname: alpha\nmetadata:\n  illustration: a boat\n---\n",
   },
   {
-    item: { kind: "plugins", slug: "alpha", path: "plugins/alpha/README.md" },
-    text: "# Alpha\n\n<!-- illustration: a lighthouse -->\n",
-    changed: "# Alpha\n\n<!-- illustration: a boat -->\n",
+    item: {
+      kind: "plugins",
+      slug: "alpha",
+      path: "plugins/alpha/.claude-plugin/plugin.json",
+    },
+    text: '{ "metadata": { "illustration": "a lighthouse" } }',
+    changed: '{ "metadata": { "illustration": "a boat" } }',
   },
 ] as const;
 
@@ -212,7 +216,10 @@ test("drawDraft fails for good with no subject or a path that does not hold the 
   files("### 🧩 alpha\n");
   await assert.rejects(drawDraft(mods.item, sha), FatalError);
   await assert.rejects(
-    drawDraft({ ...cases[1].item, path: "plugins/alpha/README.md" }, sha),
+    drawDraft(
+      { ...cases[1].item, path: "plugins/alpha/.claude-plugin/plugin.json" },
+      sha,
+    ),
     FatalError,
   );
   assert.equal(blob.head.mock.calls.length, 0);
@@ -281,7 +288,10 @@ test("writeManifest refuses a draft from elsewhere, another prompt, kind or file
     FatalError,
   );
   await assert.rejects(
-    writeManifest({ ...publish, path: "plugins/alpha/README.md" }),
+    writeManifest({
+      ...publish,
+      path: "plugins/alpha/.claude-plugin/plugin.json",
+    }),
     FatalError,
   );
   assert.equal(blob.put.mock.calls.length, 0);

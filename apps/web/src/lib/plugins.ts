@@ -21,8 +21,8 @@ export type Plugin = {
   license: string;
 };
 
-// The subjects of the plugins' illustrations live in each plugin's README.md
-// instead, where the drawing pipeline reads them; the site never shows them.
+// The subjects of the plugins' illustrations live in each plugin's
+// .claude-plugin/plugin.json instead, where the drawing pipeline reads them; the site never shows them.
 const pluginCopy: Record<string, { about: string; short: string }> = {
   workflow: {
     about:
