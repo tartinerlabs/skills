@@ -29,13 +29,12 @@ The `xcode-skills` collection contains fifteen skills authored by Apple and expo
 claude plugin marketplace add tartinerlabs/skills
 claude plugin install xcode-skills@tartinerlabs
 
-# Codex
-codex plugin add xcode-skills@tartinerlabs
-
-# Direct installer
+# Direct installer, which also covers Codex
 pnpm dlx skills add https://github.com/tartinerlabs/skills/tree/main/xcode-skills
 ```
 
-In Codex and Claude Code, skills use the `xcode-skills:<skill-name>` namespace. In Cursor, install `xcode-skills` from the `tartinerlabs` marketplace.
+In Claude Code, skills use the `xcode-skills:<skill-name>` namespace. In Cursor, install `xcode-skills` from the `tartinerlabs` marketplace.
+
+The Codex marketplace leaves this plugin out. Its `skills` directory links to the export at the repository root, and Codex loads only skills that sit inside the plugin's own directory, so the plugin would install with no skills. Use the direct installer for Codex.
 
 Some workflows expect Xcode's agent runtime, including Xcode project tools, device interaction, or subagent support.
