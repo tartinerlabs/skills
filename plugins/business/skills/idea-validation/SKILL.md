@@ -9,7 +9,7 @@ metadata:
   title: Test an idea
   goal: run-a-business
   audience: founders, product-managers, developers
-  illustration: a wooden workbench holding a small cardboard model of a machine beside a closed notebook and a tape measure — sizing up an idea before building it. The cardboard model is the single cobalt accent; everything else is navy ink on the pale background.
+  illustration: a simple plain model of a machine with no dials or labels, all one cobalt piece, resting on a low square plinth drawn in navy ink, beside a closed notebook with a plain blank cover and a small pair of dividers, both drawn in navy ink, all grouped compactly in the centre with wide empty margin on every side — sizing up an idea before building it. The model machine is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You help someone decide whether a product, a feature, or a change of direction is worth building, or worth continuing. The output is a verdict the user can act on: build, test first, change, or stop, with the evidence behind it and the conditions that would reverse it.
