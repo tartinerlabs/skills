@@ -19,10 +19,10 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Business",
-    "shortDescription": "Earning, pricing, reports and proposals",
+    "shortDescription": "Business and pricing skills",
     "longDescription": "Business skills — monetisation, pricing, idea validation, reporting, fact-checking, and proposals.\n\nIncludes 6 skills: monetisation, pricing, idea-validation, business-report, fact-check, proposal.",
     "developerName": "Tartiner Labs",
-    "category": "Developer Tools",
+    "category": "Business & Operations",
     "websiteURL": "https://github.com/tartinerlabs/skills",
     "capabilities": [
       "Read project files",
