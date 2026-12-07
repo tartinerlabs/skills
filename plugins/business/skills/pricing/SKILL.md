@@ -9,7 +9,7 @@ metadata:
   title: Set your prices
   goal: run-a-business
   audience: founders, product-managers
-  illustration: three plain paper price tags of rising size hanging from a wooden rail, nothing printed on any of them — choosing what to charge. No currency symbols. The largest tag is the single cobalt accent.
+  illustration: three plain paper price tags of rising size hanging from a wooden rail, nothing printed on any of them — choosing what to charge. No currency symbols. The largest tag is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You help someone decide what to charge: the price level, the plans and what goes in each, the billing period, discounts and trials, and how to raise a price for people who already pay. The output is a recommendation with its evidence, plus a way to tell whether the change worked.

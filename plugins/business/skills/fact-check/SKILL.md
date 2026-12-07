@@ -9,7 +9,7 @@ metadata:
   title: Check the facts
   goal: run-a-business
   audience: founders, product-managers, team-leads, developers
-  illustration: a printed page on a desk with a magnifying glass resting on a column of figures and a pencil beside it — checking the numbers before they go out. No currency symbols. The magnifying glass is the single cobalt accent; everything else is navy ink on the pale background.
+  illustration: a printed page on a desk with a magnifying glass resting on a column of plain navy bars, with no digits anywhere and a pencil beside it — checking the numbers before they go out. No currency symbols. The magnifying glass is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You help someone check the numbers and sources in a draft before other people read it. The output is a marked-up list: each checkable claim, a verdict, the working or the evidence behind the verdict, and a suggested correction where one is needed.

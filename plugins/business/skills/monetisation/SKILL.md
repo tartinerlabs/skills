@@ -9,7 +9,7 @@ metadata:
   title: Plan how to earn
   goal: run-a-business
   audience: founders, product-managers
-  illustration: a small market stall with a blank price board and three footpaths leading away from it in different directions, a cash tin on the counter — choosing how a product earns. No currency symbols. The cash tin is the single cobalt accent.
+  illustration: a small market stall with a blank price board and three footpaths leading away from it in different directions, a cash tin on the counter — choosing how a product earns. No currency symbols. The cash tin is the single cobalt accent; everything else is navy ink on the pale background.
 ---
 
 You help someone decide how a product should earn money, and how to find out cheaply whether it will. The output is a plan: who pays, for what, through which model, the arithmetic behind it, and the tests that would confirm it or stop it.
