@@ -97,7 +97,7 @@ PR #42 checks passed, ready to /merge                                        ←
 
 ### 📊 limit-watch
 
-<!-- illustration: two plain round gauges drawn in navy ink, one small and one large, standing side by side on short feet with no ground line, their faces plain and empty, the large gauge's needle also navy ink, the pair small and centred with wide empty margin on every side — keeping an eye on a short and a long allowance. The needle of the small gauge is the single cobalt accent; everything else is navy ink on the pale background. -->
+<!-- illustration: two round gauges side by side, one small and one large, their needles part-way round, on a quiet desk — keeping an eye on a short and a long allowance. The needle of the small gauge is the single cobalt accent. -->
 
 Draws the 5-hour and weekly usage limits above the prompt with live reset countdowns, green under 60%, yellow to 80% and red past it. Toasts once a window passes 80% and again at 95%. Any other window the API reports, such as a gateway spend limit, shows under its own name. Terminal only: in the desktop app it does nothing, as the usage card shows the limits.
 
@@ -208,7 +208,7 @@ hono (by honojs): honojs/skills@hono (5.3K installs), honojs/skills@hono-jsx …
 
 ### ⛅ token-weather
 
-<!-- illustration: a plain glass cylinder drawn in navy ink outline, partly filled with water, beneath three small hollow clouds drawn as navy ink outlines in an empty sky with no sun, rays or rain, the group small and centred — forecasting how full the context window is getting. The water inside the cylinder is the single cobalt accent; everything else is navy ink on the pale background. -->
+<!-- illustration: a tall rain gauge partly filled, under a sky of small clouds with a sun half behind one of them — forecasting how full a space is getting. The fill line in the gauge is the single cobalt accent. -->
 
 Draws a forecast of the context window above the prompt, with tokens used, a sparkline of the last 12 turns and the change since the last turn. In the desktop app, where the composer shows the fill, it draws the sparkline and change alone.
 
@@ -237,7 +237,7 @@ After a `git push`, a pull request's branch included, or a `gh pr merge`, whethe
 
 ### ▶️ youtube
 
-<!-- illustration: a compact video screen drawn in navy ink outline with a play triangle, from which a short plain film ribbon drawn in navy ink unspools into a small stack of sheets with a few simple wavy strokes and small unfilled chapter tabs drawn in navy ink outline, all wholly inside the frame — a video handed over as its transcript and chapters. The play triangle is the single cobalt accent; everything else is navy ink on the pale background. -->
+<!-- illustration: a simple video screen with a play triangle, from which a ribbon of film unspools and turns into stacked sheets of paper with abstract wavy lines and small bookmark tabs for chapters — a video handed over as its transcript and chapters. No red play button. The play triangle is the single cobalt accent. -->
 
 Finds YouTube links in a prompt (`watch`, `youtu.be`, `shorts`, `live` and `embed`, up to three per prompt) and fetches each video's title, channel, length, description, chapters and English transcript with [yt-dlp](https://github.com/yt-dlp/yt-dlp). They reach Claude beside the prompt, so you can ask it to apply a tutorial to your code. The transcript is in timestamped paragraphs, one every 30 seconds or so. If yt-dlp is not installed, the mod offers to install it with Homebrew, uv or pipx, and stops asking for the rest of the session if you say no.
 
