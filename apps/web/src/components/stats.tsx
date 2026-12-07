@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useId } from "react";
 import { CopiesTrend, weekOf } from "@/components/copies-trend";
-import { repoUrl } from "@/components/repo-stats";
+import { minStarsShown, repoUrl } from "@/components/repo-stats";
 import { PluginSplit, WeekChange } from "@/components/stats-summary";
 import {
   copiesByAgent,
@@ -18,9 +18,6 @@ import {
   weekChange,
 } from "@/lib/stats";
 import { useMetrics } from "@/lib/use-metrics";
-
-// A star count below this says little, so the figure waits for it.
-const minStarsShown = 50;
 
 const card =
   "flex flex-col gap-[18px] rounded-3xl bg-surface p-6 shadow-surface";
