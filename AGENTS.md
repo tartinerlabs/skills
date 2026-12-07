@@ -40,7 +40,9 @@ Skills ship as six themed **collection plugins** under `plugins/<collection>/`: 
 
 ### Plugin manifests (hand-maintained, no generator)
 
-Each collection follows the [Agent Plugins spec](https://agent-plugins.org): a root `plugin.json` plus per-channel adapters `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, and `opencode.js` + `package.json` for OpenCode. Marketplaces at the repo root (`.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json`, and Codex's `.agents/plugins/marketplace.json`, which Codex reads ahead of the Claude one and so keeps the Claude-only mods out) reference each plugin as `./plugins/<name>`. A plugin's description is the same in all three.
+Each collection follows the [Agent Plugins spec](https://agent-plugins.org): a root `plugin.json` plus per-channel adapters `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, and `opencode.js` + `package.json` for OpenCode. Marketplaces at the repo root (`.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json`, and Codex's `.agents/plugins/marketplace.json`, which Codex reads ahead of the Claude one and so keeps the Claude-only mods out) reference each plugin as `./plugins/<name>`.
+
+The root `plugin.json` owns a collection's identity, and `catalog.ts` owns its skill list. Every copy is still written by hand, and `pnpm validate` fails when one differs from its owner: the channel manifests and `package.json` (description, homepage, repository, license, keywords, author name and URL, and version; `name` is the collection's, or `tartinerlabs-<collection>` in `package.json`; Codex's `interface.websiteURL` is the homepage), the marketplace entries, the `skills.sh.json` grouping, the plugin README's opening line and skills table, the Codex `interface.longDescription`, and the root README's skills table. Change the owner first, then copy.
 
 - **No symlinks inside a collection plugin** — Codex silently skips them when copying to its cache; the validator fails on any.
 - Root `plugin.json` targets Agent Plugins **1.0.0** with a closed schema (`$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords`, `extensions`). Codex rejects anything else; don't bump the spec version until Codex supports it.
@@ -56,7 +58,7 @@ Each collection follows the [Agent Plugins spec](https://agent-plugins.org): a r
 
 ### Mods
 
-`mods/<name>/` holds Claude Code mods: plugins whose `hooks/hooks.json` loads a TypeScript hooks module. They are Claude-Code-only, so they appear in `.claude-plugin/marketplace.json` alone (as `./mods/<name>`), never in the Cursor or Codex marketplaces, and carry no per-channel adapters. The skill validator and the `collections` table do not cover them; `claude plugin validate --strict` and `claude plugin test` do. `mods/AGENTS.md` has the layout, the desktop-first rule and the testing notes.
+`mods/<name>/` holds Claude Code mods: plugins whose `hooks/hooks.json` loads a TypeScript hooks module. They are Claude-Code-only, so they appear in `.claude-plugin/marketplace.json` alone (as `./mods/<name>`), never in the Cursor or Codex marketplaces, and carry no per-channel adapters. The `collections` table does not cover them. The skill validator checks only that each mod is listed once in the Claude marketplace, the mods package's release-please `extra-files` and the `mods/README.md` table, at the mods version, and that none of them lists a mod that no longer exists. A mod's marketplace description is meant to be shorter than its `plugin.json` one (the site shows them as the summary and the page lead), so it is not compared. `claude plugin validate --strict` and `claude plugin test` cover the rest. `mods/AGENTS.md` has the layout, the desktop-first rule and the testing notes.
 
 ### Versions and releases
 
