@@ -89,6 +89,14 @@ const goalCopy: Record<Goal, Omit<Landing, "kind" | "slug" | "path">> = {
       "get an app ready for launch: App Store featuring, prices by country and other languages",
     plainLanguage: true,
   },
+  "run-a-business": {
+    lead: "Skills to run a",
+    word: "business",
+    label: "Run a business",
+    teaches:
+      "run the business side of a product: how it earns, what to charge, whether an idea is worth building, reports, proposals and checking the numbers",
+    plainLanguage: true,
+  },
   "ship-code-safely": {
     lead: "Skills to ship code",
     word: "safely",

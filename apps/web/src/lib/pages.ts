@@ -38,7 +38,7 @@ export const infoPages = {
       {
         heading: "Where the skills work",
         paragraphs: [
-          "The skills follow the open Agent Skills format, so one file works in many agents. They install in Claude Code and the Claude app, Codex, Cursor, OpenCode and Antigravity, and one at a time through skills.sh. They ship in themed plugins (workflow, quality, security, tooling and design), each installing its set of skills in one go, and every release is validated before it goes out. Alongside them are mods for Claude Code: small add-ons that change Claude Code itself, such as a line above the prompt showing usage limits or git status.",
+          "The skills follow the open Agent Skills format, so one file works in many agents. They install in Claude Code and the Claude app, Codex, Cursor, OpenCode and Antigravity, and one at a time through skills.sh. They ship in themed plugins (workflow, quality, security, tooling, design and business), each installing its set of skills in one go, and every release is validated before it goes out. Alongside them are mods for Claude Code: small add-ons that change Claude Code itself, such as a line above the prompt showing usage limits or git status.",
         ],
         links: [
           { label: "Agent Skills format", href: "https://agentskills.io" },

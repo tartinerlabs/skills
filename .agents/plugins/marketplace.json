@@ -70,6 +70,19 @@
       "category": "Design"
     },
     {
+      "name": "business",
+      "description": "Business skills — monetisation, pricing, idea validation, reporting, fact-checking, and proposals",
+      "source": {
+        "source": "local",
+        "path": "./plugins/business"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "xcode-skills",
       "description": "Apple-authored agent skills exported unchanged from Xcode 27 for Swift and Apple platform development",
       "source": {

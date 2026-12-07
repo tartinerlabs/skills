@@ -348,6 +348,8 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
 
+  plugins/business: {}
+
   plugins/design: {}
 
   plugins/quality: {}

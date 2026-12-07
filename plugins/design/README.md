@@ -4,7 +4,7 @@ Design skills — UX psychology, visual design, logo design, link previews, acce
 
 <!-- illustration: an architect's desk with a set square, a drawing compass and a sketch of a screen laid out in simple rectangles and circles — designing screens that work and look right. The set square is the single cobalt accent. -->
 
-One of the five [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/design:ux-psychology` in Claude Code.
+One of the six [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/design:ux-psychology` in Claude Code.
 
 ## Skills
 

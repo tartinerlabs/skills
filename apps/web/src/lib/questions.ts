@@ -20,6 +20,7 @@ function audienceName(audience: Audience): string {
 const goalWants: Record<Goal, string> = {
   "review-a-design": "review a design",
   "launch-an-app": "launch an app",
+  "run-a-business": "run a business",
   "ship-code-safely": "ship code safely",
   "keep-code-tidy": "keep code tidy",
 };

@@ -29,6 +29,7 @@ export type DirectoryItem = {
 export const goalLabels: Record<Goal, string> = {
   "review-a-design": "Review a design",
   "launch-an-app": "Launch an app",
+  "run-a-business": "Run a business",
   "ship-code-safely": "Ship code safely",
   "keep-code-tidy": "Keep code tidy",
 };
@@ -58,6 +59,12 @@ export const featured = [
   "ai-integration",
   "testing",
   "regional-pricing",
+  "monetisation",
+  "idea-validation",
+  "pricing",
+  "business-report",
+  "fact-check",
+  "proposal",
   "deps",
   "refactor",
   "sdk-config",

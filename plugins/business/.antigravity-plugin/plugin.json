@@ -1,0 +1,22 @@
+{
+  "name": "business",
+  "displayName": "business",
+  "version": "2.20.1",
+  "description": "Business skills — monetisation, pricing, idea validation, reporting, fact-checking, and proposals",
+  "author": {
+    "name": "Tartiner Labs",
+    "url": "https://github.com/tartinerlabs"
+  },
+  "repository": "https://github.com/tartinerlabs/skills",
+  "license": "MIT",
+  "keywords": [
+    "monetisation",
+    "monetization",
+    "business-model",
+    "pricing",
+    "revenue",
+    "validation"
+  ],
+  "skills": "./skills/",
+  "logo": "assets/icon.svg"
+}

@@ -150,11 +150,12 @@ test("keeps the README's install commands in step with the site", () => {
         channels[id]
           .steps({ collection: collection.name, skill })
           .map((step) => step.code);
-      const other = second ? codes(second) : [];
+      // A collection with one skill is compared against a made-up name.
+      const other = codes(second ?? "another-skill");
       // Codes that name the skill (e.g. `/workflow:commit`) are per skill and
       // stay out of the README; the rest must appear there verbatim.
       for (const [index, code] of codes(first).entries()) {
-        if (!code || (second && other[index] !== code)) continue;
+        if (!code || other[index] !== code) continue;
         assert.ok(readme.includes(code), `README is missing: ${code}`);
       }
     }

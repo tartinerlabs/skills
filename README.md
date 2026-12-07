@@ -2,7 +2,7 @@
 
 # 🧩 Tartiner Labs Skills
 
-**Agent skills for git workflows, code quality, security, tooling, and design**
+**Agent skills for git workflows, code quality, security, tooling, design, and business**
 <br />
 for Claude Code, Codex, Cursor, OpenCode, Antigravity, and [skills.sh](https://skills.sh).
 
@@ -24,7 +24,7 @@ Language-aware agent skills with first-class JS/TS support. Skills detect your l
 
 ## 📦 Skills
 
-Twenty-three skills in five collections, each its own plugin. In Claude Code, run them as `/<collection>:<skill>`, or just ask.
+Thirty skills in six collections, each its own plugin. In Claude Code, run them as `/<collection>:<skill>`, or just ask.
 
 | Collection | Skill | What it does |
 | --- | --- | --- |
@@ -52,6 +52,12 @@ Twenty-three skills in five collections, each its own plugin. In Claude Code, ru
 | | [accessibility](plugins/design/skills/accessibility) | Build and audit accessible UI against WCAG 2.2 AA |
 | | [apple-featuring](plugins/design/skills/apple-featuring) | Prepare an Apple app for App Store featuring and the Design Awards |
 | | [regional-pricing](plugins/design/skills/regional-pricing) | Set App Store prices per country and measure the revenue change |
+| 💼 **business** | [monetisation](plugins/business/skills/monetisation) | Choose how a product earns, with the arithmetic and the tests that confirm or stop it |
+| | [pricing](plugins/business/skills/pricing) | Set a price, package the plans, and change a price safely |
+| | [idea-validation](plugins/business/skills/idea-validation) | Check an idea is worth building, with kill criteria set in advance |
+| | [business-report](plugins/business/skills/business-report) | Turn exports from several systems into one sourced, reconciled report |
+| | [fact-check](plugins/business/skills/fact-check) | Check a draft's numbers and sources before it goes out |
+| | [proposal](plugins/business/skills/proposal) | Write or review a client proposal, statement of work, or sponsorship offer |
 
 The design skills cover web, Apple platforms, Android, and React Native/Expo. In Claude Code, the `security` plugin adds the [`deps-hardening`](plugins/security/agents/deps-hardening.md) agent and `design` adds the read-only [`ux-audit`](plugins/design/agents/ux-audit.md), [`visual-audit`](plugins/design/agents/visual-audit.md), and [`a11y-audit`](plugins/design/agents/a11y-audit.md) agents for whole-app reviews.
 
@@ -71,6 +77,7 @@ claude plugin install quality@tartinerlabs
 claude plugin install security@tartinerlabs
 claude plugin install tooling@tartinerlabs
 claude plugin install design@tartinerlabs
+claude plugin install business@tartinerlabs
 ```
 
 **[Claude app](https://claude.com/docs/cowork/guide/plugins)** — open **Customize → Plugins**, select **Add marketplace**, enter `tartinerlabs/skills`, and install the collections you want.
@@ -94,6 +101,7 @@ codex plugin add quality@tartinerlabs
 codex plugin add security@tartinerlabs
 codex plugin add tooling@tartinerlabs
 codex plugin add design@tartinerlabs
+codex plugin add business@tartinerlabs
 ```
 
 **[Cursor](https://cursor.com/docs/plugins)** — open **Customize**, choose **From GitHub Repository**, paste `https://github.com/tartinerlabs/skills`, and install the collections you want.
@@ -106,6 +114,7 @@ opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/quality'
 opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/security'
 opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/tooling'
 opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/design'
+opencode plugin add 'github:tartinerlabs/skills#main::path:plugins/business'
 ```
 
 **[Antigravity](https://antigravity.google/docs/plugins)** — installs from a local clone; start a new conversation afterwards:
@@ -118,6 +127,7 @@ agy plugin install ./skills/plugins/quality
 agy plugin install ./skills/plugins/security
 agy plugin install ./skills/plugins/tooling
 agy plugin install ./skills/plugins/design
+agy plugin install ./skills/plugins/business
 ```
 
 </details>
