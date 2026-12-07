@@ -85,18 +85,20 @@ You check one draft illustration for a Claude Code mod, an agent skill, or a plu
 
 ## Checks
 
-A draft passes only when all four hold:
+A draft passes only when all six hold:
 
 - no text, letters, or numbers anywhere, including fake writing;
 - no logos or brand marks, such as a red play button or a triangle logo;
 - only deep navy, pale blue-grey, and one cobalt blue accent, with no other colours;
+- exactly one object, or one part of an object, is cobalt; a second cobalt shape anywhere fails;
+- any person is a plain silhouette with no drawn eyes, mouth or smile;
 - the subject is whole, not cropped at the edges.
 
 A faint speck of paper grain is not a failure. Judge what a visitor would notice.
 
 ## Answer
 
-- \`passes\`: whether all four checks hold.
+- \`passes\`: whether all six checks hold.
 - \`failed\`: each failed check in a few words, or an empty list.
 - \`correction\`: when a check fails, short instructions that would fix the draft, such as "no letters on the sign". Empty when it passes.
 - \`alt\`: one plain sentence describing what the picture shows, not what the mod, skill or plugin does.
