@@ -7,6 +7,7 @@
     "name": "Tartiner Labs",
     "url": "https://tartinerlabs.com"
   },
+  "license": "MIT",
   "userConfig": {
     "fallback": {
       "type": "string",
