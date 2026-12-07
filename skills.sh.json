@@ -50,6 +50,18 @@
       ]
     },
     {
+      "title": "Business",
+      "description": "Business skills — monetisation, pricing, idea validation, reporting, fact-checking, and proposals.",
+      "skills": [
+        "monetisation",
+        "pricing",
+        "idea-validation",
+        "business-report",
+        "fact-check",
+        "proposal"
+      ]
+    },
+    {
       "title": "Xcode",
       "description": "Apple-authored skills exported from Xcode, redistributed unmodified.",
       "skills": [

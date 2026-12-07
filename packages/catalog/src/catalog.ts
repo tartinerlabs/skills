@@ -70,12 +70,24 @@ export const collections: Collection[] = [
       { name: "link-previews", added: "2026-12-06" },
     ],
   },
+  {
+    name: "business",
+    skills: [
+      { name: "monetisation", added: "2026-12-07" },
+      { name: "pricing", added: "2026-12-07" },
+      { name: "idea-validation", added: "2026-12-07" },
+      { name: "business-report", added: "2026-12-07" },
+      { name: "fact-check", added: "2026-12-07" },
+      { name: "proposal", added: "2026-12-07" },
+    ],
+  },
 ];
 
 // `metadata.goal`: the one job a skill helps with, as the site groups them.
 export const goals = [
   "review-a-design",
   "launch-an-app",
+  "run-a-business",
   "ship-code-safely",
   "keep-code-tidy",
 ] as const;

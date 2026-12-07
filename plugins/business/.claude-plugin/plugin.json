@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "business",
+  "displayName": "business",
+  "version": "2.20.1",
+  "description": "Business skills — monetisation, pricing, idea validation, reporting, fact-checking, and proposals",
+  "author": {
+    "name": "Tartiner Labs",
+    "url": "https://github.com/tartinerlabs"
+  },
+  "homepage": "https://github.com/tartinerlabs/skills",
+  "repository": "https://github.com/tartinerlabs/skills",
+  "license": "MIT",
+  "icon": "./assets/icon.svg",
+  "keywords": [
+    "monetisation",
+    "monetization",
+    "business-model",
+    "pricing",
+    "revenue",
+    "validation"
+  ],
+  "skills": "./skills/"
+}

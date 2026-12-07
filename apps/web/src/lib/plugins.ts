@@ -49,6 +49,11 @@ const pluginCopy: Record<string, { about: string; short: string }> = {
       "Review a design for UX problems, polish how it looks, check accessibility, and get an app ready for the App Store.",
     short: "UX, looks, accessibility and the App Store.",
   },
+  business: {
+    about:
+      "The business side of a product: choose how it earns, set prices, test an idea before building, write the regular report, check the numbers and write proposals.",
+    short: "Earning, pricing, reports and proposals.",
+  },
 };
 
 // The /plugins lead, on the page and in /plugins.md. It names the agents that

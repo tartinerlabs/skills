@@ -12,8 +12,8 @@ import { getSkills } from "./skills";
 
 test("there is a guide page for every audience and goal, each with skills", () => {
   const skills = getSkills();
-  assert.equal(landings.length, 9);
-  assert.equal(new Set(landings.map((landing) => landing.path)).size, 9);
+  assert.equal(landings.length, 10);
+  assert.equal(new Set(landings.map((landing) => landing.path)).size, 10);
   for (const landing of landings) {
     const listed = landingSkills(landing, skills);
     assert.ok(listed.length > 0, landing.path);
