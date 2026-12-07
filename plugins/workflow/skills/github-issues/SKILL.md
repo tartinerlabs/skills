@@ -11,7 +11,7 @@ metadata:
   title: Write clear issues
   goal: ship-code-safely
   audience: developers, product-managers, team-leads
-  illustration: a cork board of neatly pinned index cards covered in abstract wavy lines, a hand pinning up one new card — a clear issue added to the board. The pin on the new card is the single cobalt accent; everything else is navy ink on the pale background.
+  illustration: a cork board of neatly pinned index cards covered in abstract wavy lines, a hand pinning up one new card — a clear issue added to the board. The pin on the new card is the single cobalt accent; everything else is navy ink on the pale background. Every object, including any hand, arm, cord, chain or table legs, sits wholly inside the frame with clear empty margin on every side.
 ---
 
 You create, update, query, and comment on issues, on whichever forge hosts the repository.
