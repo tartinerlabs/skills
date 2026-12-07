@@ -84,14 +84,14 @@ export const featured = [
 // How many of the first featured skills the Featured section shows.
 export const featuredShown = 4;
 
-export const sorts = ["a-z", "newest", "installs"] as const;
+export const sorts = ["installs", "newest", "a-z"] as const;
 
 export type Sort = (typeof sorts)[number];
 
 export const sortLabels: Record<Sort, string> = {
-  "a-z": "A–Z",
-  newest: "Newest",
   installs: "Most installed",
+  newest: "Newest",
+  "a-z": "A–Z",
 };
 
 // Counts below this are too small to help anyone choose, so rows hide them.

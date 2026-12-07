@@ -131,7 +131,7 @@ const defaultState: DirectoryState = {
   query: "",
   goal: null,
   audience: [],
-  sort: "a-z",
+  sort: "installs",
 };
 
 // Only the browser reads the URL, so the page stays one static file. The
@@ -216,12 +216,9 @@ function DirectoryView({
 
   const hasCount = (item: DirectoryItem) =>
     (item.installs ?? 0) >= minInstallsShown;
-  const sortOptions: readonly Sort[] = items.some(hasCount)
-    ? sorts
-    : sorts.filter((s) => s !== "installs");
-  // A shared "Most installed" link sorts A–Z until the counts load, and for
-  // good if they can't.
-  const sort = sortOptions.includes(state.sort) ? state.sort : "a-z";
+  // Until the counts load, or when they can't, every skill ties on installs,
+  // so "Most installed" shows the editorial order and reorders once they come.
+  const { sort } = state;
   const filters = { query, goal, audience };
   const shown = sortItems(filterItems(items, filters), sort);
   const byGoal = goalCounts(items, filters);
@@ -382,7 +379,7 @@ function DirectoryView({
               </Select.Trigger>
               <Select.Popover>
                 <ListBox>
-                  {sortOptions.map((s) => (
+                  {sorts.map((s) => (
                     <ListBox.Item key={s} id={s} textValue={sortLabels[s]}>
                       {sortLabels[s]}
                       <ListBox.ItemIndicator />
