@@ -15,10 +15,11 @@ export const illustrationSize = "1536x1024";
 // skill in its SKILL.md's `metadata.illustration`, and a plugin in an
 // `<!-- illustration: … -->` comment under the H1 of its README.
 export const illustrationStyle =
-  "Minimal flat editorial illustration, wide 3:2 landscape composition with generous empty space. " +
-  "Pale cool blue-grey background (#EEF2F7). Shapes drawn in deep navy ink (#1B2333) with exactly one " +
-  "cobalt blue accent (#3D5AFE), subtle paper grain, soft rounded geometry, no gradients, no text, " +
-  "no letters, no numbers, no logos, no brand marks, no UI screenshots.";
+  "Flat editorial illustration of a small scene, wide 3:2 landscape composition with room around the main object. " +
+  "Pale cool blue-grey background (#EEF2F7). Bold, mostly solid shapes in deep navy ink (#1B2333) rather than " +
+  "thin outlines, set in a simple setting such as a desk, a shelf or the ground, which may run off the edge of the frame. " +
+  "Cobalt blue (#3D5AFE) marks the key idea and may repeat on a few related shapes. Subtle paper grain, soft rounded " +
+  "geometry, no gradients, no text, no letters, no numbers, no logos, no brand marks, no UI screenshots.";
 
 // What can have an illustration. Each kind is a folder in the public Blob
 // store, with its images and its own manifest, keyed by slug.
@@ -194,8 +195,13 @@ export function isStale(entry: ModImage | undefined, subject: string): boolean {
   if (entry.subject !== undefined) {
     return normalise(entry.subject) !== normalise(subject);
   }
-  const prompt = illustrationPrompt(normalise(subject));
-  return entry.prompt !== prompt && !entry.prompt.startsWith(`${prompt} `);
+  // Only the subject counts, so a change to the shared style redraws
+  // nothing: the prompt is read from its "Subject:" on.
+  const marker = " Subject: ";
+  const at = entry.prompt.indexOf(marker);
+  const drawn = at === -1 ? "" : entry.prompt.slice(at + marker.length);
+  const wanted = normalise(subject);
+  return drawn !== wanted && !drawn.startsWith(`${wanted} `);
 }
 
 // The mods to draw: those with a subject whose picture is missing or stale,

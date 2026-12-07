@@ -268,6 +268,12 @@ test("isStale judges entries without a subject by their prompt", () => {
   );
   assert.ok(isStale(legacy, "a bush"));
   assert.ok(isStale(legacy, "a tree with roots"));
+  assert.ok(
+    !isStale(
+      { ...entry, prompt: "An older house style. Subject: a tree" },
+      "a tree",
+    ),
+  );
 });
 
 test("staleModSlugs lists mods with a subject and a missing or stale picture", () => {
