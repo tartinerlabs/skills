@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.26.1](https://github.com/tartinerlabs/skills/compare/mods-v0.26.0...mods-v0.26.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* resync drifted descriptions and lists ([90bcf5e](https://github.com/tartinerlabs/skills/commit/90bcf5e60cd2e0a2d036dbafa200a6d863220bc6))
+
 ## [0.26.0](https://github.com/tartinerlabs/skills/compare/mods-v0.25.0...mods-v0.26.0) (2026-12-07)
 
 

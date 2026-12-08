@@ -14,6 +14,18 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.23.0](https://github.com/tartinerlabs/skills/compare/v2.22.0...v2.23.0) (2026-12-08)
+
+
+### Features
+
+* check duplicated facts against their owner ([578e5f0](https://github.com/tartinerlabs/skills/commit/578e5f0f7f936e22260c092031aed63bc34c2c3b))
+
+
+### Bug Fixes
+
+* resync drifted descriptions and lists ([90bcf5e](https://github.com/tartinerlabs/skills/commit/90bcf5e60cd2e0a2d036dbafa200a6d863220bc6))
+
 ## [2.22.0](https://github.com/tartinerlabs/skills/compare/v2.21.0...v2.22.0) (2026-12-07)
 
 
