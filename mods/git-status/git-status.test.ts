@@ -1,5 +1,5 @@
 import { describe, expect, mock, test as it } from 'claude-code/testing'
-import { parse, treeGroups } from './hooks/register'
+import { parse, treeGroups } from './hooks/tree'
 
 const BAND = {
   hasSurvey: false,

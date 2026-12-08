@@ -1,5 +1,5 @@
 import { describe, expect, mock, test as it } from 'claude-code/testing'
-import { checksEntry, parseStack, tally } from './hooks/register'
+import { checksEntry, parseStack, tally } from './hooks/pull-request'
 
 const BAND = {
   hasSurvey: false,
