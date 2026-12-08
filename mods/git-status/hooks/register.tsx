@@ -1,7 +1,9 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, Timer } from 'claude-code'
 
-import type { Checks, Pr, Stack, Tree } from '../types'
+import type { Pr, Stack, Tree } from '../types'
+import { checksEntry, clean, isReady, mergeEntry, parseStack, tally } from './pull-request'
+import { parse, plural, treeGroups } from './tree'
 
 // Catches edits made outside Claude Code, between tool calls.
 const POLL_MS = 15_000
@@ -95,77 +97,9 @@ function refreshTree($: EngineInterface) {
 }
 
 const FIELDS = 'number,url,headRefOid,state,isDraft,mergeable,mergeStateStatus,statusCheckRollup'
-const FAILED = ['FAILURE', 'ERROR', 'TIMED_OUT', 'CANCELLED', 'ACTION_REQUIRED', 'STARTUP_FAILURE']
 
 // Held by the host, so a hot reload keeps the band and does not toast the same result twice.
 const current = atom({ plugin: 'git-status', key: 'pr' } as const, null as Pr | null)
-
-/** Drops control characters, so a check name or gh output cannot carry terminal escapes. */
-export const clean = (text: string) => text.replace(/[\u0000-\u001f\u007f-\u009f]/g, '')
-
-type Rollup = { __typename?: string; name?: string; context?: string; status?: string; conclusion?: string; state?: string; workflowName?: string; detailsUrl?: string }
-
-const RUN_ID = /\/actions\/runs\/(\d+)\//
-
-/** Drops check runs from a workflow's older runs, such as one cancelled when a push started a newer run. */
-export function latestRuns(rollup: readonly Rollup[]): Rollup[] {
-  const runOf = (check: Rollup) => Number(RUN_ID.exec(check.detailsUrl ?? '')?.[1] ?? 0)
-  const newest = new Map<string, number>()
-  for (const check of rollup) {
-    if (check.workflowName) newest.set(check.workflowName, Math.max(newest.get(check.workflowName) ?? 0, runOf(check)))
-  }
-
-  return rollup.filter(check => !check.workflowName || runOf(check) === newest.get(check.workflowName))
-}
-
-/** Tallies `statusCheckRollup`, which mixes check runs (`status`, `conclusion`) and commit statuses (`state`). */
-export function tally(all: readonly Rollup[]): Checks {
-  const rollup = latestRuns(all)
-  const checks: Checks = { total: rollup.length, passed: 0, pending: 0, failed: [] }
-  for (const check of rollup) {
-    const result = check.__typename === 'StatusContext' ? check.state : check.status === 'COMPLETED' ? check.conclusion : 'PENDING'
-    if (FAILED.includes(result ?? '')) checks.failed.push(clean(check.name ?? check.context ?? '?'))
-    else if (result === 'PENDING' || result === 'EXPECTED' || !result) checks.pending += 1
-    else checks.passed += 1
-  }
-
-  return checks
-}
-
-/** True once the pull request can merge as is: open, checks green, nothing blocking it. */
-export function isReady(pr: Pr) {
-  return !pr.isDraft && pr.mergeable === 'MERGEABLE' && pr.checks.failed.length === 0 && pr.checks.pending === 0 && ['CLEAN', 'HAS_HOOKS'].includes(pr.mergeStateStatus)
-}
-
-/** The band's checks entry and its colour. */
-export function checksEntry({ total, passed, pending, failed }: Checks): [string, string] {
-  if (total === 0) return ['no checks', 'gray']
-  if (failed.length) return [`❌ ${failed.length} failing: ${failed.join(', ')}`, 'red']
-  if (pending) return [`⏳ ${passed}/${total} checks`, 'yellow']
-
-  return [`✅ ${total}/${total} checks`, 'green']
-}
-
-/** The band's merge entry and its colour. */
-export function mergeEntry(pr: Pr): [string, string] {
-  if (pr.isDraft) return ['draft', 'gray']
-  if (pr.mergeable === 'CONFLICTING') return ['conflicts', 'red']
-  if (pr.mergeStateStatus === 'BEHIND') return ['behind base', 'yellow']
-  if (pr.mergeStateStatus === 'BLOCKED') return ['blocked', 'yellow']
-  if (isReady(pr)) return ['ready · /merge', 'green']
-
-  return ['waiting', 'gray']
-}
-
-type StackView = { trunk: string; currentBranch: string; branches: { name: string; isMerged: boolean; pr?: { number: number } }[] }
-
-/** The current branch's place among the unmerged layers of `gh stack view --json`, or null when it is not one. */
-export function parseStack(view: StackView): Stack | null {
-  const layers = view.branches.filter(b => !b.isMerged).map(b => ({ branch: b.name, pr: b.pr?.number }))
-  const index = layers.findIndex(l => l.branch === view.currentBranch)
-
-  return index < 0 ? null : { position: index + 1, total: layers.length, trunk: view.trunk, layers }
-}
 
 async function fetchStack($: EngineInterface): Promise<Stack | null> {
   // Exits non-zero off a stack, and where the gh-stack extension is not installed.
@@ -372,48 +306,4 @@ export const register: Register = (on, options) => {
       </Box>
     )
   })
-}
-
-/** Reads `git status --porcelain=v2 --branch`. */
-export function parse(status: string): Omit<Tree, 'stash' | 'operation'> {
-  const tree = { branch: '', ahead: 0, behind: 0, staged: 0, modified: 0, untracked: 0, conflicts: 0 }
-  let oid = ''
-  for (const line of status.split('\n')) {
-    if (line.startsWith('# branch.oid ')) oid = line.slice(13)
-    else if (line.startsWith('# branch.head ')) tree.branch = line.slice(14)
-    else if (line.startsWith('# branch.ab ')) {
-      const [ahead, behind] = line.slice(12).split(' ')
-      tree.ahead = Number(ahead) || 0
-      tree.behind = Math.abs(Number(behind) || 0)
-    } else if (line.startsWith('1 ') || line.startsWith('2 ')) {
-      if (line[2] !== '.') tree.staged++
-      if (line[3] !== '.') tree.modified++
-    } else if (line.startsWith('u ')) tree.conflicts++
-    else if (line.startsWith('? ')) tree.untracked++
-  }
-  // A detached HEAD reads as its short commit.
-  if (tree.branch === '(detached)') tree.branch = oid === '(initial)' ? oid : oid.slice(0, 7)
-
-  return tree
-}
-
-/**
- * The band's tree as groups of coloured parts, joined by `·` between groups and `,` within one:
- * `↑ 1 ahead, ↓ 8 behind · ● 1 staged, ✎ 1 changed, + 2 new · ⚠ merging, ✖ 1 conflict · ⚑ 2 stashed`, or `✓ clean`.
- */
-export function treeGroups(tree: Tree): [string, string][][] {
-  const groups: [string, string][][] = [
-    [tree.ahead && [`↑ ${tree.ahead} ahead`, 'green'], tree.behind && [`↓ ${tree.behind} behind`, 'yellow']],
-    [tree.staged && [`● ${tree.staged} staged`, 'green'], tree.modified && [`✎ ${tree.modified} changed`, 'yellow'], tree.untracked && [`+ ${tree.untracked} new`, 'gray']],
-    [tree.operation && [`⚠ ${tree.operation}`, 'red'], tree.conflicts && [`✖ ${plural(tree.conflicts, 'conflict')}`, 'red']],
-    [tree.stash && [`⚑ ${tree.stash} stashed`, 'magenta']],
-  ].map(group => group.filter((part): part is [string, string] => Array.isArray(part)))
-
-  const shown = groups.filter(group => group.length)
-
-  return shown.length ? shown : [[['✓ clean', 'green']]]
-}
-
-function plural(n: number, word: string) {
-  return `${n} ${word}${n === 1 ? '' : 's'}`
 }
