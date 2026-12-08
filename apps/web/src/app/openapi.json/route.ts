@@ -1,4 +1,5 @@
-import { json, openApiDocument, openApiMediaType } from "@/lib/api";
+import { json } from "@/lib/api";
+import { openApiDocument, openApiMediaType } from "@/lib/openapi";
 import { siteUrl } from "@/lib/site";
 
 // The API's OpenAPI 3.1 description, linked from /llms.txt and
