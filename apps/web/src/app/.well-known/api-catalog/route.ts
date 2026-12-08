@@ -1,4 +1,4 @@
-import { apiCatalog, apiCatalogType } from "@/lib/api";
+import { apiCatalog, apiCatalogType } from "@/lib/openapi";
 import { siteUrl } from "@/lib/site";
 
 // The API catalog (RFC 9727): a linkset pointing to the OpenAPI description.
