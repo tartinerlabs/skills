@@ -28,6 +28,10 @@ type Env = {
   isFailed?: boolean
   files?: Record<string, string>
   dirs?: Record<string, string[]>
+  /** The surfaces the session draws on; none (the default) is a -p run. */
+  surfaces?: string[]
+  /** What the user picks in the dialog, or undefined to dismiss it. */
+  answer?: string
 }
 
 /** Stands in for Bash, the registries, the skills CLI, the file system, the store, toasts and the transcript. */
@@ -38,6 +42,7 @@ function fake(on: Parameters<Parameters<typeof it>[1]>[1], env: Env = {}) {
   const reads: string[] = []
   const toasts: string[] = []
   const notes: string[] = []
+  const questions: { question: string; options: string[] }[] = []
   const files = env.files ?? {}
   const mtimes: Record<string, number> = {}
   const repository = env.repository ?? 'git+https://github.com/honojs/hono.git'
@@ -74,6 +79,13 @@ function fake(on: Parameters<Parameters<typeof it>[1]>[1], env: Env = {}) {
   on('fs.read', ($, e) => (reads.push(e.path), e.path in files ? { value: files[e.path]! } : { deny: 'ENOENT' }))
   on('fs.list', ($, e) => ({ value: (env.dirs?.[e.path] ?? []).map(name => ({ name, kind: 'dir', size: 0, mtimeMs: 0, isLink: false })) }))
   on('ui.toast', ($, e) => (toasts.push(e.text), { value: undefined }))
+  if (env.surfaces) on('session.surfaces', () => ({ value: env.surfaces as never }))
+  on('tool.call', { tool: 'AskUserQuestion' }, ($, e) => {
+    const [q] = e.questions as { question: string; header: string; options: { label: string }[]; multiSelect: boolean }[]
+    questions.push({ question: q!.question, options: q!.options.map(o => o.label) })
+    if (env.answer === undefined) return { deny: 'dismissed' }
+    return { result: { questions: e.questions, answers: { [q!.question]: env.answer } }, text: env.answer } as never
+  })
   on('session.append', ($, e, next) => {
     notes.push(e.message.content.map(b => (b.type === 'text' ? b.text : '')).join(''))
     return next(e)
@@ -85,7 +97,7 @@ function fake(on: Parameters<Parameters<typeof it>[1]>[1], env: Env = {}) {
     mtimes[path] = (mtimes[path] ?? 1) + 1
   }
 
-  return { ran, fetched, agents, reads, toasts, notes, change }
+  return { ran, fetched, agents, reads, toasts, notes, questions, change }
 }
 
 type Test$ = Parameters<Parameters<typeof it>[1]>[0]
@@ -115,6 +127,39 @@ describe('skill-finder', () => {
       const judged = await $.tool.judge({ tool: 'Bash', input: { command: 'npx skills add honojs/skills' }, tool_use_id: 'call-1' })
       expect(judged.decision).toBe('ask')
       expect((await $.tool.judge({ tool: 'Bash', input: { command: 'pnpm add hono' }, tool_use_id: 'call-2' })).decision).toBe('allow')
+    })
+  })
+
+  describe('asking in the dialog', () => {
+    it('should ask which skills to install and install the ones picked', async ($, on) => {
+      const clock = mock.clock(on, { now: 0 })
+      const env = fake(on, { surfaces: ['desktop'], answer: 'hono (5.3K installs)' })
+
+      await bash($, 'pnpm add hono')
+      await clock.advance(1)
+
+      expect(env.questions).toEqual([
+        { question: "Install honojs's official skills for hono?", options: ['hono (5.3K installs)', 'hono-jsx (1.1K installs)', 'Not now'] },
+      ])
+      expect(env.ran).toContain('pnpm --config.minimum-release-age-strict=true dlx skills add honojs/skills@hono -a claude-code -y')
+      expect(env.ran.some(r => r.includes('hono-jsx') && r.includes(' add '))).toBe(false)
+      expect(env.toasts).toEqual(['Skill Finder: installed honojs/skills@hono'])
+      expect(env.notes).toEqual([])
+    })
+
+    it('should install nothing on "Not now" or a dismissed dialog, and not ask again', async ($, on) => {
+      const clock = mock.clock(on, { now: 0 })
+      const env = fake(on, { surfaces: ['terminal'] })
+
+      await bash($, 'pnpm add hono')
+      await clock.advance(1)
+      await bash($, 'pnpm add hono')
+      await clock.advance(1)
+
+      expect(env.questions).toHaveLength(1)
+      expect(env.ran.some(r => r.includes(' add '))).toBe(false)
+      expect(env.toasts).toEqual([])
+      expect(env.notes).toEqual([])
     })
   })
 

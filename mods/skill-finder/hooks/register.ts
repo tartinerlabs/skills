@@ -3,7 +3,7 @@ import { INSTALL_REASON, installedPackages, isSkillInstall } from './commands'
 import { type Ecosystem, type EcosystemId, ECOSYSTEMS, type JsManager, type Pkg } from './ecosystems'
 import { cargoDependencies, goDependencies, npmDependencies, pythonDependencies, pythonProjectName, swiftDependencies, tomlWorkspace, workspacePatterns } from './manifests'
 import { githubOwner, githubRepo } from './names'
-import { type Finding, type Found, formatNote, parseFind, skillsArgv } from './skills-cli'
+import { type Finding, type Found, formatInstalls, formatNote, parseFind, skillsArgv } from './skills-cli'
 
 /** What one package's lookup came to, kept across sessions so each package is looked up once. */
 type Lookup = { owner: string; skills: Found[] } | null
@@ -202,7 +202,29 @@ async function find($: EngineInterface, manager: JsManager, packages: Pkg[], isS
   return isComplete
 }
 
-/** Tells Claude of each skill not yet told for this project, so a project hears of a skill once. */
+const NOT_NOW = 'Not now'
+
+/**
+ * Asks the user which of one package's skills to install, and installs those they pick.
+ * Their pick is the ask, so the install needs no second prompt; a dismissed dialog is a "not now".
+ */
+async function offer($: EngineInterface, manager: JsManager, finding: Finding) {
+  const labels = new Map(finding.skills.map(s => [`${s.id.split('@').pop()} (${formatInstalls(s.installs)} installs)`, s.id]))
+  const answer = await $.ui
+    .ask(`Install ${finding.owner}'s official skills for ${finding.name}?`, { options: [...labels.keys(), NOT_NOW], header: 'Skills', multiSelect: true })
+    .catch(() => NOT_NOW)
+  const picked = answer.split(', ')
+  if (picked.includes(NOT_NOW)) return
+  for (const id of picked.flatMap(label => labels.get(label) ?? [])) {
+    const { exitCode } = await $.process.run(skillsArgv(manager, ['add', id, '-a', 'claude-code', '-y']), { timeoutMs: 120_000 }).catch(() => ({ exitCode: -1 }))
+    $.ui.toast(exitCode === 0 ? `Skill Finder: installed ${id}` : `Skill Finder: ${id} didn't install`)
+  }
+}
+
+/**
+ * Offers each skill not yet offered in this project, so a project hears of a skill once.
+ * Where nobody can answer a dialog (a -p run), Claude gets a note instead, to raise with the user.
+ */
 async function tell($: EngineInterface, manager: JsManager, found: Finding[], isScan: boolean) {
   const key = `project:${await $.session.cwd()}`
   const told = new Set(((await $.store.get(key)) as string[] | undefined) ?? [])
@@ -210,6 +232,11 @@ async function tell($: EngineInterface, manager: JsManager, found: Finding[], is
   if (!fresh.length) return
   await $.store.set(key, [...told, ...fresh.flatMap(f => f.skills.map(s => s.id))])
 
+  const surfaces = await $.session.surfaces().catch(() => [])
+  if (surfaces.length) {
+    for (const finding of fresh) await offer($, manager, finding)
+    return
+  }
   $.ui.toast(`Skill Finder: official skills for ${fresh.map(f => f.name).join(', ')}`)
   await $.session.append({ message: { type: 'user', content: [{ type: 'text', text: formatNote(manager, fresh, isScan) }] } })
 }

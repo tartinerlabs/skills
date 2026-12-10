@@ -28,7 +28,7 @@ claude plugin install <mod>@tartinerlabs
 | 📦 | [package-manager](#-package-manager) | Terminal and desktop | Blocked tool calls | Holds Claude to the project's package manager and stops it weakening the supply-chain guards |
 | 📝 | [release-notes](#-release-notes) | Terminal and desktop | Band above the prompt, toast | Drafts App Store release notes for Xcode projects when the version is bumped |
 | 📱 | [resource-watch](#-resource-watch) | Terminal and desktop | Band above the prompt, toast | Shows which session is using each simulator, Claude Design project or the Xcode app, and messages the other session on a clash |
-| 🧭 | [skill-finder](#-skill-finder) | Terminal and desktop | Toast, Claude's context, permission prompt | Finds skills from the maintainers of the packages a project uses, in JavaScript, Python, Go, Rust and Swift, and asks you before any skill is installed |
+| 🧭 | [skill-finder](#-skill-finder) | Terminal and desktop | Question dialog, toast, permission prompt | Finds skills from the maintainers of the packages a project uses, in JavaScript, Python, Go, Rust and Swift, and asks you which to install |
 | ⛅ | [token-weather](#-token-weather) | Terminal and desktop | Band above the prompt | Forecasts how full the context window is |
 | ▲ | [vercel-watch](#-vercel-watch) | Terminal and desktop | Band above the prompt, toasts, Claude's context | Follows the Vercel deploy of a push, preview or production, or a merge, and tells Claude when one fails |
 | ▶️ | [youtube](#️-youtube) | Terminal and desktop | Toast, Claude's context | Hands Claude the transcript, chapters and description of YouTube links in a prompt |
@@ -189,19 +189,20 @@ Finds [skills.sh](https://skills.sh) skills published by the maintainers of the 
 | Rust | `Cargo.toml`, workspace members and target tables included | `cargo add` | crates.io's `repository` field |
 | Swift | `Package.swift` | `swift package add-dependency` | the package URL |
 
-It searches with `skills find --owner`, run through the project's JavaScript package manager, or else the first of pnpm, Bun and npm installed (pnpm in strict release-age mode). Community skills by anyone else are left out, as are an owner's skills with under 100 installs, which are most often repository chores. When it finds some, it toasts and tells Claude the top three per package, so Claude can mention one that fits the work and is not already installed. A project hears of each skill once.
+It searches with `skills find --owner`, run through the project's JavaScript package manager, or else the first of pnpm, Bun and npm installed (pnpm in strict release-age mode). Community skills by anyone else are left out, as are an owner's skills with under 100 installs, which are most often repository chores. When it finds some, it asks you in Claude Code's question dialog which of the top three per package to install, and installs the ones you pick for Claude Code; where no dialog can be shown, Claude gets them in a note instead. A project hears of each skill once.
 
 Nothing runs on a timer. The lookups run in the background at two moments:
 
 - **After Claude installs a package** and the install succeeds.
 - **When a session starts**, for the dependencies already in the project, up to 50. Once a project is scanned, a session start checks only each ecosystem's lockfile, one file each, and scans again only once one of them changes. Each package is looked up once and remembered across sessions, a package its registry does not have included.
 
-The mod installs nothing itself. Any `skills add` or `skills install` Claude runs goes to you first, whatever the permission mode or allow rules, auto mode included.
+It is in beta: asking in the question dialog is new, and how and when it asks may change. The mod installs only what you pick. Any `skills add` or `skills install` Claude runs itself goes to you first, whatever the permission mode or allow rules, auto mode included.
 
 ```text
 > add hono to the api
-Skill Finder: official skills for hono                                          ← toast
-hono (by honojs): honojs/skills@hono (5.3K installs), honojs/skills@hono-jsx …   ← Claude's context
+Install honojs's official skills for hono?                                      ← dialog
+[ ] hono (5.3K installs)   [ ] hono-jsx (1.1K installs)   [ ] Not now
+Skill Finder: installed honojs/skills@hono                                      ← toast
 ```
 
 <sub>📁 [`mods/skill-finder`](skill-finder)</sub>

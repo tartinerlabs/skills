@@ -34,6 +34,6 @@ describe('skills-cli', () => {
   it('should tell Claude to ask before installing', () => {
     const note = formatNote('pnpm', [{ name: 'hono', owner: 'honojs', skills: [{ id: 'honojs/skills@hono', installs: 5300 }] }])
     expect(note).toContain('- hono (by honojs): honojs/skills@hono (5.3K installs)')
-    expect(note).toContain('only on their yes, with `pnpm dlx skills add <owner/repo@skill>`')
+    expect(note).toContain('Never install one without asking the user first; on their yes, run `pnpm dlx skills add <owner/repo@skill>`')
   })
 })

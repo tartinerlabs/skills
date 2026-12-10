@@ -37,7 +37,7 @@ export function parseFind(stdout: string, owner: string) {
   return skills.sort((a, b) => b.installs - a.installs).slice(0, MAX_SKILLS)
 }
 
-const formatInstalls = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : String(n)).replace('.0', '')
+export const formatInstalls = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : String(n)).replace('.0', '')
 
 /** The note Claude reads: each package's official skills and how to install one, on the user's yes. */
 export function formatNote(manager: JsManager, found: Finding[], isScan = false) {
@@ -47,6 +47,6 @@ export function formatNote(manager: JsManager, found: Finding[], isScan = false)
   return [
     `skill-finder: the maintainers of packages ${isScan ? 'this project depends on' : 'Claude just installed'} publish agent skills on skills.sh:`,
     ...lines,
-    `If one fits this work and is not already among your skills, mention it to the user in a line. Install one only on their yes, with \`${runner} skills add <owner/repo@skill>\`.`,
+    `At the end of your next reply, tell the user in one line which of these are available, leaving out any already among your skills, and ask whether to install one. Never install one without asking the user first; on their yes, run \`${runner} skills add <owner/repo@skill>\`.`,
   ].join('\n')
 }
