@@ -8,18 +8,23 @@ import { createHash } from "node:crypto";
 // The image model, through AI Gateway.
 export const illustrationModel = "openai/gpt-image-2.6-flare";
 
-export const illustrationSize = "1536x1024";
+export const illustrationSize = "1248x832";
 
 // The look every illustration shares. Each adds its own subject: a mod in an
 // `<!-- illustration: … -->` comment under its heading in mods/README.md, a
 // skill in its SKILL.md's `metadata.illustration`, and a plugin in its
 // .claude-plugin/plugin.json's `metadata.illustration`.
 export const illustrationStyle =
-  "Flat editorial illustration of a small scene, wide 3:2 landscape composition with room around the main object. " +
+  "Flat editorial illustration of a small scene, wide 3:2 landscape composition. The main object is large and whole, " +
+  "filling much of the frame. " +
   "Pale cool blue-grey background (#EEF2F7). Bold, mostly solid shapes in deep navy ink (#1B2333) rather than " +
-  "thin outlines, set in a simple setting such as a desk, a shelf or the ground, which may run off the edge of the frame. " +
-  "Cobalt blue (#3D5AFE) marks the key idea and may repeat on a few related shapes. Subtle paper grain, soft rounded " +
-  "geometry, no gradients, no text, no letters, no numbers, no logos, no brand marks, no UI screenshots.";
+  "thin outlines, set in a simple setting such as a desk, a shelf or the ground, drawn as solid navy shapes, which may " +
+  "run off the edge of the frame. Add a supporting object only when it fits the subject, and draw it in navy. " +
+  "Cobalt blue (#3D5AFE) marks only the key idea the subject names and may repeat on a few shapes that are part of it; " +
+  "everything else is navy or the background colour. People are plain featureless navy silhouettes. " +
+  "Use only navy, cobalt and the background colour: no skin tones, no cream or white fills, no other colours. " +
+  "Subtle paper grain, soft rounded geometry, no gradients, no motion lines or burst marks, no text, no letters, " +
+  "no numbers, no logos, no brand marks, no UI screenshots.";
 
 // What can have an illustration. Each kind is a folder in the public Blob
 // store, with its images and its own manifest, keyed by slug.
