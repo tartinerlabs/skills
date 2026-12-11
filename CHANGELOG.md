@@ -14,6 +14,18 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.24.0](https://github.com/tartinerlabs/skills/compare/v2.23.0...v2.24.0) (2026-12-11)
+
+
+### Features
+
+* ask which skills to install in a dialog ([f3508cd](https://github.com/tartinerlabs/skills/commit/f3508cd09ff5fcad1dfddaa058607e6ccabc912f))
+
+
+### Bug Fixes
+
+* flag generated-UI defaults in visual-design ([07afdd4](https://github.com/tartinerlabs/skills/commit/07afdd42eaabe58a922efeebc3da1a41126126bc))
+
 ## [2.23.0](https://github.com/tartinerlabs/skills/compare/v2.22.0...v2.23.0) (2026-12-08)
 
 

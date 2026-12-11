@@ -1,7 +1,7 @@
 {
   "name": "youtube",
   "displayName": "YouTube",
-  "version": "0.26.1",
+  "version": "0.27.0",
   "description": "Reads the YouTube links in a prompt with yt-dlp and hands Claude each video's title, channel, description, chapters and transcript.",
   "author": {
     "name": "Tartiner Labs",

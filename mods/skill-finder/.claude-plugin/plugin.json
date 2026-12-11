@@ -1,7 +1,7 @@
 {
   "name": "skill-finder",
   "displayName": "Skill Finder (Beta)",
-  "version": "0.26.1",
+  "version": "0.27.0",
   "description": "Finds skills from the maintainers of the packages a project uses on skills.sh, in JavaScript, Python, Go, Rust and Swift, and asks you which to install.",
   "author": {
     "name": "Tartiner Labs",
