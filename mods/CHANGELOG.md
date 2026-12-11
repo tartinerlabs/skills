@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.0](https://github.com/tartinerlabs/skills/compare/mods-v0.26.1...mods-v0.27.0) (2026-12-11)
+
+
+### Features
+
+* ask which skills to install in a dialog ([f3508cd](https://github.com/tartinerlabs/skills/commit/f3508cd09ff5fcad1dfddaa058607e6ccabc912f))
+
 ## [0.26.1](https://github.com/tartinerlabs/skills/compare/mods-v0.26.0...mods-v0.26.1) (2026-12-08)
 
 
