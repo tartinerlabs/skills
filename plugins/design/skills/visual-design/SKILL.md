@@ -51,17 +51,21 @@ Choose one direction before the first screen. Mixing directions is the most comm
 | Direction | Neutrals | Accent | Type | Imagery | Depth |
 |---|---|---|---|---|---|
 | **Restrained** | Near-white or near-black, barely tinted | One, on two or three elements per screen | One sans; large tabular numbers | None; the data is the hero | Layering and blur, few cards |
-| **Product showcase** | Tinted toward the accent | One, plus a dark ink button | Heavy sans headline, one accented word | Real interface pieces, rotated and overlapping | Large radii, soft shadows |
+| **Product showcase** | Tinted toward the accent | One, plus a dark ink button | Heavy sans headline | Real interface pieces, rotated and overlapping | Large radii, soft shadows |
 | **Character-led** | Warm paper | Two to four soft tints, each with a meaning | Friendly or rounded sans, handwritten notes | One mascot with a pose per state | Flat, almost no shadow |
-| **Editorial** | Paper or cream | One or two, muted | Display serif, italic for emphasis | Sparse line drawings or photography | Almost none; type carries it |
+| **Editorial** | Paper, tinted from the subject | One or two, muted | Display face from the subject's world | Sparse line drawings or photography | Almost none; type carries it |
 
 Pick from what the product does and who uses it: a finance or data tool leans Restrained, a consumer app competing for attention leans Product showcase, a habit or wellbeing app leans Character-led, and a content- or craft-led brand leans Editorial. Then draw the direction from the product's own subject matter (its content, its domain, what it produces) so it does not look like every other app in that direction.
+
+Some choices inside a direction are now common enough in generated UI to read as defaults: an accented word in a showcase headline, and cream with a display serif and a clay accent in Editorial. Use them when the brief asks for them or the subject suggests them, and accept that they cost some distinctiveness.
 
 Write the direction down as tokens in the project's own format (`references/` shows how per platform):
 - 4–6 colours: a tinted neutral scale, ink, one accent, and status colours
 - 2–3 type roles: display, body, and numeric or mono if needed
 - Radius, spacing, and shadow scales
 - One imagery mode
+
+Check the tokens against the subject before building. Ask whether a similar brief for a different product would arrive at the same palette, type, and layout. Revise any part that would, and say in one line what changed and why. A direction that survives this check belongs to the product; one that does not is a default ([rules/generic-defaults.md](rules/generic-defaults.md)).
 
 Compare options on the real product ([rules/real-screenshots.md](rules/real-screenshots.md)), not on invented mockups. When the accent is undecided, show ranked candidates rather than asking about colours ([rules/accent-choice.md](rules/accent-choice.md)).
 

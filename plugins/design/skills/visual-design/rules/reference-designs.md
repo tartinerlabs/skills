@@ -10,7 +10,7 @@ tags: inspiration, dribbble, mobbin, moodboard, concept-shots
 
 ### When Building
 
-- **Name the pattern, then generalise it.** "Two-line heavy headline with one accented word" or "real UI tiles rotated behind the headline" can move to another product. A specific layout or illustration cannot.
+- **Name the pattern, then generalise it.** "Two-line heavy headline over a short subline" or "real UI tiles rotated behind the headline" can move to another product. A specific layout or illustration cannot.
 - **Borrow from one direction.** A Character-led mascot next to a Restrained finance hero looks like two products. Choose the direction first (Step 3 of the skill), then use only references that fit it.
 - **Replace their imagery with the product's content** (`rules/imagery.md`). The reference's pastel 3D shapes become the product's real interface, data, or subject matter.
 - **Separate showcase from daily screens.** References show the loudest version of a direction. Daily screens use the same tokens at a lower volume.
@@ -36,9 +36,9 @@ same purple gradient.
 ### Correct
 
 ```text
-From reference 3: heavy two-line headline, one accented word, the ink
-pill button pinned to the bottom. Our own content replaces the mascot;
-social proof is left out until we have real numbers.
+From reference 3: heavy two-line headline, the ink pill button pinned
+to the bottom. Our own content replaces the mascot; social proof is
+left out until we have real numbers.
 ```
 
 ### Why This Matters

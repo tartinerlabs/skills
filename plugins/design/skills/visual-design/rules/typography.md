@@ -16,8 +16,8 @@ tags: type-scale, fonts, display, tabular-numbers, leading, casing
 - **The system font is a valid display face.** A heavier weight (Heavy or Black) or a different width (Expanded, Condensed) gives it character without shipping a font. Add a custom display face only when the direction calls for it (Editorial serif, a brand face).
 - **Display sizes get tight leading** (about 1.0–1.15) and slightly tighter tracking where the font does not do this itself. Body text gets about 1.4–1.6 and a line length of 45–75 characters. Leave tracking alone on Apple text styles, which adjust it per size.
 - **Tabular figures** for anything in a column or changing over time: prices, balances, countdowns, timecodes, frame numbers. Proportional digits make values jitter and columns misalign. Right-align numeric columns so digits line up by place value.
-- **Sentence case** for headlines and buttons. All caps only for short labels or a deliberate expanded-display style, with added tracking.
-- **One accented word** in a showcase headline at most. Never colour the whole line.
+- **Sentence case** for headlines and buttons. All caps sparingly, with added tracking: a deliberate expanded-display style or a label that needs to stand apart. A tracked all-caps label above every heading reads as a template.
+- **Set a headline word apart only when it carries the point**, such as a number or the product's name. A single italic or accent-coloured word is one of the commonest template signs. Never colour the whole line.
 - **Keep text scalable.** Use the platform's scaling text styles or relative units so Dynamic Type and browser zoom still work.
 
 ### When Auditing
@@ -28,6 +28,7 @@ tags: type-scale, fonts, display, tabular-numbers, leading, casing
 - Display text at body line height, or body text at display line height
 - Fixed point sizes that ignore text scaling
 - Headlines in Title Case Everywhere, or whole sentences in all caps
+- An all-caps label above every heading, or one headline word set apart for no reason
 - A label-sized style (for example Apple's `.headline` at 17pt) used as a screen title
 
 ### Incorrect
