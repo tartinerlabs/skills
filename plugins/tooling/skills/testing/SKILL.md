@@ -73,6 +73,8 @@ Create the test file following project conventions:
 
 Run the tests with the project's own test command — the script in its manifest if there is one, otherwise the runner's default from the ecosystem guide.
 
+While iterating, running only the tests a change affects, or only the ones that just failed, keeps the loop fast where the runner supports it (the ecosystem guide names the flags). Finish with the full suite before reporting: a narrowed run can miss tests that depend on files it did not track, and if the full suite was not run, say so.
+
 When the tests need an iOS simulator or an Android emulator, use one that already exists, and ask the user before creating or deleting one ([rules/shared-devices.md](rules/shared-devices.md), with commands in [references/apple-simulator.md](references/apple-simulator.md) and [references/android-emulator.md](references/android-emulator.md)).
 
 When writing or fixing, read the error output of a failure and work out whether the test or the implementation is wrong before editing either. Fix the implementation by default, and change the test only when the test itself is wrong ([rules/test-integrity.md](rules/test-integrity.md) → Fix the Code, Not the Test). Then re-run.

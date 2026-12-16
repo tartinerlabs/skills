@@ -1,7 +1,7 @@
 ---
 title: JS/TS Runner Patterns
 impact: HIGH
-tags: vitest, jest, node-test, mocking, setup, teardown, globals
+tags: vitest, jest, node-test, mocking, fake-timers, setup, teardown, globals, affected-tests
 ---
 
 **Contents**
@@ -12,6 +12,7 @@ tags: vitest, jest, node-test, mocking, setup, teardown, globals
 - Setup and Teardown
 - Assertions
 - Async Testing
+- Running Affected Tests
 - Config Detection
 
 **Rule**: Use the detected JS/TS runner's idioms correctly — globals/imports, mock utilities, and proper setup/teardown. The examples below use Vitest; the equivalents for **Jest** and **node:test** are noted inline.
@@ -82,6 +83,19 @@ vi.mock('./api', () => ({
 }));
 ```
 
+#### Fake Timers and `node:timers`
+
+`vi.useFakeTimers()` replaces the global `setTimeout` and its relatives, but code that imports them from `node:timers` or `node:timers/promises` keeps the real ones, so the test waits out real delays or fails intermittently. On Vitest 5.1 or later, `fakeNodeBuiltins` fakes those modules too. It is off by default and Vitest plans to turn it on in the next major version, so Vitest recommends enabling it in the config now:
+
+```ts
+// vitest.config.ts
+export default defineConfig({
+  test: { fakeTimers: { fakeNodeBuiltins: true } },
+});
+```
+
+`vi.useFakeTimers({ fakeNodeBuiltins: true })` enables it for a single test. On an older Vitest, upgrade, or inject the timer function so the test can pass a fake one.
+
 ### Setup and Teardown
 
 Use `beforeEach` / `afterEach` to reset shared state. Prefer `beforeEach` over `beforeAll` to isolate tests.
@@ -128,6 +142,25 @@ it('throws for missing user', async () => {
   await expect(fetchUser('unknown')).rejects.toThrow('Not found');
 });
 ```
+
+### Running Affected Tests
+
+While iterating on a change, run the tests it affects rather than the whole suite, then run the full suite once before reporting. Check the installed version first: the Vitest flags marked 5.1 do not exist in earlier releases.
+
+| Goal | Vitest | Jest |
+|---|---|---|
+| Tests affected by edits since the last run, committed or not | `vitest run --since-last-run` (5.1+, experimental) | — |
+| Tests affected by uncommitted changes | `vitest run --changed` | `jest --onlyChanged` |
+| Tests affected by everything on the branch | `vitest run --changed origin/main` | `jest --changedSince=origin/main` |
+| Only the tests that failed last run | `vitest run --last-failed` (5.1+) | `jest --onlyFailures` |
+
+Pass the flags through the project's test script (for example `pnpm test --changed`, or `npm test -- --changed`).
+
+- **`--since-last-run`** suits agents. It compares file modification times with the last run rather than asking Git, so it still works right after a commit (when `--changed` finds nothing), in a temporary worktree, in a container, or outside a repository. Its first run runs everything to record what each test loads, and a test file that failed keeps running until it passes.
+- **`--changed <ref>`** suits a baseline shared with people and CI, such as the branch against `origin/main` before opening a pull request.
+- **`--last-failed`** reruns failed tests by name while fixing them, and combines with `-t` to narrow further.
+
+None of these replaces the final full run. `--since-last-run` cannot see a file that no test loaded last time, such as a new `.env` or `__mocks__` file, or a file whose modification time a checkout set in the past, and `--changed` sees only what differs from its Git reference. `node:test` has no equivalent; pass it the test files you want to run.
 
 ### Config Detection
 
