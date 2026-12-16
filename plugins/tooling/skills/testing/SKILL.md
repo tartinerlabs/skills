@@ -2,7 +2,7 @@
 name: testing
 description: Use when writing tests, running tests, adding test coverage, debugging test failures, tests fail after a code change, or fixing a bug that needs a regression test. Detects the language and its test runner (JS/TS, Python, Go, Rust) for unit and component testing.
 license: MIT
-allowed-tools: Read Glob Grep Write Edit Bash(nub *) Bash(nubx *) Bash(pnpm *) Bash(npm *) Bash(bun *) Bash(yarn *) Bash(pytest *) Bash(python *) Bash(python3 *) Bash(go *) Bash(cargo *)
+allowed-tools: Read Glob Grep Write Edit Bash(nub *) Bash(nubx *) Bash(pnpm *) Bash(npm *) Bash(bun *) Bash(yarn *) Bash(pytest *) Bash(python *) Bash(python3 *) Bash(go *) Bash(cargo *) Bash(xcrun simctl *) Bash(emulator *) Bash(adb *) Bash(avdmanager *)
 compatibility: Any language with a test runner; JS/TS (Vitest/Jest/node:test) is best-supported, Python (pytest/unittest), Go (go test) and Rust (cargo test) covered via references/
 metadata:
   short-description: Write, run, and review tests.
@@ -34,6 +34,7 @@ These rules carry the language-neutral principles — read them regardless of ec
 | Test integrity | HIGH | [rules/test-integrity.md](rules/test-integrity.md) |
 | Test structure | HIGH | [rules/test-structure.md](rules/test-structure.md) |
 | Test quality | MEDIUM | [rules/test-quality.md](rules/test-quality.md) |
+| Shared simulators and emulators (when tests run on a device) | MEDIUM | [rules/shared-devices.md](rules/shared-devices.md) |
 
 ## Workflow
 
@@ -71,6 +72,8 @@ Create the test file following project conventions:
 ### Step 4: Run and Verify
 
 Run the tests with the project's own test command — the script in its manifest if there is one, otherwise the runner's default from the ecosystem guide.
+
+When the tests need an iOS simulator or an Android emulator, use one that already exists, and ask the user before creating or deleting one ([rules/shared-devices.md](rules/shared-devices.md), with commands in [references/apple-simulator.md](references/apple-simulator.md) and [references/android-emulator.md](references/android-emulator.md)).
 
 When writing or fixing, read the error output of a failure and work out whether the test or the implementation is wrong before editing either. Fix the implementation by default, and change the test only when the test itself is wrong ([rules/test-integrity.md](rules/test-integrity.md) → Fix the Code, Not the Test). Then re-run.
 
