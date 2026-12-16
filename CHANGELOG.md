@@ -14,6 +14,13 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.25.0](https://github.com/tartinerlabs/skills/compare/v2.24.0...v2.25.0) (2026-12-16)
+
+
+### Features
+
+* add affected-test runs to testing skill ([a5b3200](https://github.com/tartinerlabs/skills/commit/a5b3200164d122fc5cc736fb65ca19bb1aa6f5ce))
+
 ## [2.24.0](https://github.com/tartinerlabs/skills/compare/v2.23.0...v2.24.0) (2026-12-16)
 
 
