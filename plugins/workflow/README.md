@@ -14,6 +14,7 @@ One of the six [Tartiner Labs skill collections](../../README.md). Once the plug
 | [create-pr](skills/create-pr) | Push branch and create a pull/merge request (GitHub or GitLab) with structured description and auto-assignment |
 | [github-actions](skills/github-actions) | Create and audit GitHub Actions workflows with SHA pinning, permissions, and caching checks |
 | [github-issues](skills/github-issues) | Create, update, query, and comment on issues (GitHub, or GitLab via glab) |
+| [xcode-cloud](skills/xcode-cloud) | Plan simple Xcode Cloud workflows, write `ci_scripts`, and fix failed builds |
 
 ## Examples
 
@@ -25,6 +26,7 @@ Ask your agent in plain words, or name the skill:
 - "File a bug: the login page crashes on Safari."
 - "Audit the GitHub Actions workflows for unpinned actions."
 - "Delete the local branches that are already merged."
+- "Set up Xcode Cloud for this app."
 
 ## What it runs and sends
 
@@ -32,6 +34,7 @@ Ask your agent in plain words, or name the skill:
 - Runs `gh` (GitHub) or `glab` (GitLab) under your own login to read and create issues, branches and pull or merge requests. `github-actions` calls the GitHub API to look up the commit SHA behind an action's release.
 - `commit` scans the staged changes with GitLeaks or TruffleHog, on your machine, before every commit.
 - Edits workflow files under `.github/workflows/` when you ask `github-actions` to fix or create them.
+- `xcode-cloud` writes `ci_scripts/`, TestFlight notes and `.gitignore` entries in your repository. Xcode Cloud workflows live in App Store Connect: it lists the settings for you to apply, and changes a workflow through an App Store Connect API tool only after you confirm.
 - Pushes and creates on GitHub or GitLab only as part of the step you asked for, such as opening a pull request.
 
 ## Installation
