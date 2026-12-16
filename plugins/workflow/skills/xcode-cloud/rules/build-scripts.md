@@ -26,7 +26,8 @@ fi
 # which Config/Base.xcconfig includes with #include? "Secrets.xcconfig".
 set -eu
 
-cd "$CI_PRIMARY_REPOSITORY_PATH"
+# Work from the folder that holds the project or workspace, which need not be the repository root.
+cd "$(dirname "$CI_PROJECT_FILE_PATH")"
 
 if [ -z "${ANALYTICS_TOKEN:-}" ]; then
   echo "warning: ANALYTICS_TOKEN is not set; this build sends no analytics"
@@ -40,6 +41,7 @@ Alongside the script:
 
 - Mark the environment variable **Secret** in the workflow's Environment section, so Xcode Cloud masks it in logs. Never `echo` its value.
 - Add the generated file to `.gitignore`, and include it with `#include?` so local builds work without it.
+- Resolve paths from the project's folder (`dirname "$CI_PROJECT_FILE_PATH"`), not the repository root (`CI_PRIMARY_REPOSITORY_PATH`). In a monorepo the project sits below the root, and `ci_scripts`, `TestFlight` and the xcconfig files all live beside the project.
 - An xcconfig reads `//` as the start of a comment and expands `$(...)`. A value that may contain either (a URL, a base64 key) arrives cut short; check the format in the script and fail with a clear error, or store a hex or plain token.
 
 ### What to Test (optional)
@@ -51,7 +53,7 @@ Xcode Cloud reads `TestFlight/WhatToTest.<locale>.txt` (for example `WhatToTest.
 set -eu
 [ -d "${CI_APP_STORE_SIGNED_APP_PATH:-}" ] || exit 0
 
-cd "$CI_PRIMARY_REPOSITORY_PATH"
+cd "$(dirname "$CI_PROJECT_FILE_PATH")"
 mkdir -p TestFlight
 cp "release-notes/current.txt" TestFlight/WhatToTest.en-US.txt
 ```
