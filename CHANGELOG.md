@@ -14,6 +14,21 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.24.0](https://github.com/tartinerlabs/skills/compare/v2.23.0...v2.24.0) (2026-12-16)
+
+
+### Features
+
+* add shared simulator and emulator rule ([c3891f7](https://github.com/tartinerlabs/skills/commit/c3891f7c97ff52204f23d07fd3f088f5f35a0570))
+* add xcode-cloud skill ([b7cfd00](https://github.com/tartinerlabs/skills/commit/b7cfd000a252d39640695949d46cbb053b38f93c))
+* ask which skills to install in a dialog ([f3508cd](https://github.com/tartinerlabs/skills/commit/f3508cd09ff5fcad1dfddaa058607e6ccabc912f))
+
+
+### Bug Fixes
+
+* cover shared inputs and nested projects ([1cea8d0](https://github.com/tartinerlabs/skills/commit/1cea8d0db84910d3b0593a246333b94ff7d861bd))
+* flag generated-UI defaults in visual-design ([07afdd4](https://github.com/tartinerlabs/skills/commit/07afdd42eaabe58a922efeebc3da1a41126126bc))
+
 ## [2.23.0](https://github.com/tartinerlabs/skills/compare/v2.22.0...v2.23.0) (2026-12-08)
 
 
