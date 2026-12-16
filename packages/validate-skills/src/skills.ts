@@ -1,4 +1,4 @@
-// Per-skill checks: frontmatter, site metadata, line budgets, eager-load
+// Per-skill checks: frontmatter, site metadata, eager-load
 // phrasing and the rules/ and references/ files.
 
 import { existsSync, readFileSync } from "node:fs";
@@ -31,13 +31,6 @@ const maxDescriptionLen = 1024;
 export const maxCompatibilityLen = 500;
 const maxSkillNameLen = 64;
 
-// Content budgets, measured like `wc -l`. SKILL.md is the always-loaded entry
-// point, so detail belongs in rules/ or references/ instead. Both ceilings sit
-// just above the current maxima — raise them only with a reason, since the
-// point is to make growth deliberate.
-export const maxSkillLines = 125;
-export const maxRuleLines = 150;
-
 // Collect every `<subdir>/<name>.md` path a SKILL.md refers to. Template
 // placeholders such as `references/<lang>.md` contain `<`, which is outside
 // the character class, so they are simply ignored rather than treated as a
@@ -67,16 +60,6 @@ function checkSubdir(
       continue;
     }
     fileSet.add(entry.name.slice(0, -".md".length));
-    try {
-      const lines = countLines(readFileSync(join(dir, entry.name), "utf8"));
-      if (lines > maxRuleLines) {
-        errors.push(
-          `${skill.dir}: ${subdir}/${entry.name} is ${lines} lines (max ${maxRuleLines}) — split it or trim the examples`,
-        );
-      }
-    } catch {
-      // Unreadable files are skipped, as a missing directory is.
-    }
   }
 
   for (const name of [...referenced].sort()) {
@@ -263,11 +246,6 @@ function validateSiteMetadata(
   }
 }
 
-// countLines matches `wc -l` for newline-terminated files.
-export function countLines(source: string): number {
-  return source.replace(/\n+$/, "").split("\n").length;
-}
-
 // Flag phrasing that tells the agent to read every rule file up front, which
 // loads a skill's whole rules/ directory on every invocation.
 function checkEagerLoad(
@@ -285,7 +263,7 @@ function checkEagerLoad(
 }
 
 // SKILL.md must exist, carry the portable frontmatter checked in
-// validateFrontmatter, stay within maxSkillLines, avoid eager-load phrasing,
+// validateFrontmatter, avoid eager-load phrasing,
 // and have its referenced `rules/*.md` and `references/*.md` files resolve
 // (with none left orphaned).
 export function validateSkill(
@@ -309,12 +287,6 @@ export function validateSkill(
 
   validateFrontmatter(skill, source, errors);
   checkEagerLoad(skill, source, errors);
-  const lines = countLines(source);
-  if (lines > maxSkillLines) {
-    errors.push(
-      `${skill.dir}: SKILL.md is ${lines} lines (max ${maxSkillLines}) — move detail into rules/ or references/`,
-    );
-  }
   checkSubdir(
     root,
     skill,

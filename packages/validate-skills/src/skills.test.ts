@@ -11,12 +11,7 @@ import {
   validSkill,
   writeTextFile,
 } from "./fixture.ts";
-import {
-  countLines,
-  maxCompatibilityLen,
-  maxRuleLines,
-  maxSkillLines,
-} from "./skills.ts";
+import { maxCompatibilityLen } from "./skills.ts";
 
 test("passes on valid fixture", (t) => {
   const root = buildFixture(t);
@@ -309,31 +304,4 @@ test("allows hard-stop phrasing without read instruction", (t) => {
     ),
   );
   assertNoErrors(validateFixture(root));
-});
-
-test("flags skill file over line budget", (t) => {
-  const root = buildFixture(t);
-  const padding = "\nFiller prose line.".repeat(maxSkillLines);
-  writeTextFile(join(root, demoDir, "SKILL.md"), `${validSkill}${padding}\n`);
-  assertSomeError(validateFixture(root), demoDir, "SKILL.md is", "max 125");
-});
-
-test("allows skill file at line budget", (t) => {
-  const root = buildFixture(t);
-  let source = validSkill;
-  while (countLines(source) < maxSkillLines) {
-    source += "Filler prose line.\n";
-  }
-  assert.equal(countLines(source), maxSkillLines, "fixture setup");
-  writeTextFile(join(root, demoDir, "SKILL.md"), source);
-  assertNoErrors(validateFixture(root));
-});
-
-test("flags oversized rule file", (t) => {
-  const root = buildFixture(t);
-  writeTextFile(
-    join(root, demoDir, "rules/foo.md"),
-    `# Foo\n${"Filler prose line.\n".repeat(maxRuleLines)}`,
-  );
-  assertSomeError(validateFixture(root), demoDir, "rules/foo.md is", "max 150");
 });
