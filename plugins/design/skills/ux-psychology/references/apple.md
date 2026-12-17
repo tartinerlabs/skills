@@ -4,6 +4,13 @@ Apple's Human Interface Guidelines (HIG) are what Apple users have learned — J
 
 Read **Shared** below, then only the sections for the platforms the change targets — from the Xcode target's supported destinations, `platforms:` in `Package.swift`, or `#if os(...)` branches. A multiplatform SwiftUI app reads each section its change affects.
 
+**Xcode MCP.** When Xcode's MCP server is connected, use it in preference to memory. Find its tools by what they do, since the prefix depends on how the server was registered, and open the project first (`XcodeListWorkspaces` or `XcodeOpenWorkspace`).
+
+- `DocumentationSearch` searches Apple's developer documentation and the Human Interface Guidelines. Search it before naming an API or a HIG pattern. New hardware and OS releases bring new patterns faster than this guide changes; iPhone Duo's vertical bar and `ArrangementView` are recent examples.
+- `RenderPreview` renders a SwiftUI preview, so you can look at the screen you are judging instead of reading it from code.
+
+Without the server, read Apple's documentation and the HIG online.
+
 ## Shared
 
 - **System components first** — `NavigationStack`/`NavigationSplitView`, `TabView`, toolbars, sheets, menus, `.confirmationDialog`, `.alert`. Each adapts to the platform it runs on; custom replacements must be rebuilt per platform and drift from the OS

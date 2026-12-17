@@ -11,6 +11,7 @@ tags: troubleshooting, build-logs, post-actions, signing
 1. The build report in Xcode (Report navigator → Cloud) or App Store Connect's Xcode Cloud tab, or the build run through an App Store Connect API tool.
 2. The failed action. Its issue counts point to errors, warnings and failed tests; when the counts are empty the failure is in signing, export or a script, so open the action's logs.
 3. Custom build script output, which appears in the same logs.
+4. For a compile error or a failing test, a local run. When Xcode's MCP server is connected, `BuildProject` and `GetBuildLog` (filtered by severity or file) reproduce a compile error, and `RunSomeTests` reruns the failed tests. Find the tools by what they do, since the prefix depends on how the server was registered. A local pass with a cloud failure points at the environment: the Xcode version the workflow selects, `ci_scripts`, or an uncommitted file.
 
 ### Common causes
 
