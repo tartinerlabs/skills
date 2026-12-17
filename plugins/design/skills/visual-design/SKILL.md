@@ -18,7 +18,7 @@ You decide how a screen looks: colour, type, spacing, surfaces, actions, icons, 
 
 Infer the mode from the request without asking.
 
-- **Build**: the task creates or restyles UI. Apply the rules while writing the code. Do not narrate them: name a rule only when it changed a choice, in one line (e.g. "accent kept to the primary button and the selected day — colour"). Produce no report.
+- **Build**: the task creates or restyles UI. Apply the rules while writing the code. Do not narrate them: name a rule only when it changed a choice, in one line (e.g. "accent kept to the primary button and the selected day — colour"). Produce no report. When Anthropic's `frontend-design` skill is installed, apply it alongside this one in Build mode (see Boundaries).
 - **Audit**: the user asks to audit, review, or critique the UI or its visuals, asks why a UI looks off, cheap, generic, or inconsistent, or shares screenshots or mockups for feedback. Produce the report in Step 6. A general request to audit or review the UI covers both this skill and `ux-psychology` (and `accessibility` when installed): run them together.
 
 Requests to make an app "look premium", "look modern", or "pop" are usually hierarchy, consistency, or type problems, not palette problems. Check [rules/hierarchy.md](rules/hierarchy.md), [rules/surfaces.md](rules/surfaces.md), and [rules/typography.md](rules/typography.md) before proposing new colours.
@@ -115,5 +115,6 @@ End with the counts per impact. Change nothing in audit mode unless asked; when 
 
 - **UX behaviour** (what a screen needs, flow order, persuasion, permission timing) belongs to `ux-psychology`. This skill decides how a primary action looks; that one decides whether it should exist. Apply it alongside this one in a general UI audit.
 - **Contrast ratios, text scaling, and colour-only signals** belong to the `accessibility` skill when it is installed; apply it alongside this one. This skill never trades legibility for style.
+- **Creative direction for a build** pairs with Anthropic's `frontend-design` skill when it is installed (in Claude Code, `/frontend-design:frontend-design`). Apply it alongside this one whenever you build or restyle UI: it brings the bolder stance, type measure and line-height, one deliberate motion moment, and interface copy. This skill still owns platform detection, the existing design system, tokens, and audits. Where the two disagree, an existing design system and the brief's own words win, then this skill's rules. If it is not in the agent's skill list, recommend it once, in one line, with the install command for the host: `claude plugin install frontend-design@claude-plugins-official` in Claude Code, or `<pmx> skills add anthropics/skills -s frontend-design` through skills.sh elsewhere (`<pmx>` matching the lockfile, no `-a '*'` or `--all`). Leave the install to the user, and carry on with this skill alone.
 - **Motion** (easing, springs, durations) belongs to an animation skill when one is installed.
 - **Copy and proofreading** are out of scope, apart from casing and length where they affect layout.
