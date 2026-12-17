@@ -2,6 +2,8 @@
 
 An app icon is the logo's symbol adapted to a shape and material the system controls. Start from the symbol-only variant (`rules/logo-system.md`) and give the system flat, unmasked artwork; it adds the corner shape, the Liquid Glass material, and the shadows.
 
+**Xcode MCP.** When Xcode's MCP server is connected, search Apple's current app icon guidance with its `DocumentationSearch` tool (found by what it does, since the prefix depends on how the server was registered) before relying on the sizes below. Icon sizes, layers and materials change with OS releases. Without the server, read the Human Interface Guidelines online.
+
 ## Canvas
 
 | Platform | Master size | Shape the system applies |

@@ -36,6 +36,17 @@ Apple's system fonts (SF Pro, SF Mono, New York) are licensed for Apple platform
 - **Blur**: `expo-blur` (`BlurView`) for floating bars over scrolling content. `expo-glass-effect` (`GlassView`) gives Liquid Glass on iOS 26+ and falls back to a plain view elsewhere, so the design must work without it.
 - **Corner radius**: the same radius scale on both platforms. Set `borderCurve: 'continuous'` on iOS for Apple-style corners.
 
+## Foldables (iPhone Duo, Android Foldables)
+
+The same tokens serve the folded and open screens. Only the layout widens, so a foldable needs no second theme.
+
+- **Inset the content, not the background.** On iPhone Duo, a vertical rail of system bars takes an 84 pt inset on the left or right edge, depending on posture and Split View window. Pad the scroll view's content container with `react-native-safe-area-context`'s insets (`SafeAreaView edges={['left', 'right']}` inside a `ScrollView` with `contentInsetAdjustmentBehavior="automatic"`). Background colour and images still run edge to edge.
+- **Add insets to spacing tokens, never replace them.** A floating button or toast sits at `right: insets.right + space.md`, not `right: space.md`. Horizontal carousels and full-bleed rows need their own end padding, or the last card hides under the rail.
+- **Read both sides.** The rail follows the device's camera edge, not the reading direction, so RTL layouts read both `left` and `right` insets.
+- **No hard-coded bar heights.** With native tabs, `insets.bottom` includes the tab bar only while it runs along the bottom. Use the insets rather than a fixed tab-bar height token.
+- **Measure at render time.** Width changes when the device folds or enters Split View, so read `useWindowDimensions()` during render or let flex decide. A cached width leaves layouts at the wrong size.
+- **Line grid gaps up with the fold.** An even column count alone does not keep cards off it: the rail inset on one side shifts the grid's midpoint away from a centred fold. Prefer a system container that places panes around the fold. For a custom grid, size the columns and gaps from the fold's position rather than from the column count.
+
 ## Actions and Icons
 
 - Build one `Button` component that implements the button system (`rules/actions.md`), with `Pressable` pressed states and `android_ripple`

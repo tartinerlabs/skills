@@ -2,6 +2,13 @@
 
 System controls are accessible by default — `Button`, `Toggle`, `Picker`, `Slider`, `NavigationLink`, `List` expose names, roles, and state to VoiceOver, Voice Control, Switch Control, and Full Keyboard Access. Most work is labelling custom views and images, grouping, and honouring user settings.
 
+**Xcode MCP.** When Xcode's MCP server is connected, use it in preference to memory. Find its tools by what they do, since the prefix depends on how the server was registered, and open the project first (`XcodeListWorkspaces` or `XcodeOpenWorkspace`).
+
+- `DocumentationSearch` searches Apple's accessibility documentation and the Human Interface Guidelines. Search it before naming an accessibility modifier or trait.
+- `RenderPreview` renders a SwiftUI preview and the variants it offers, so you can check large text sizes and contrast on the real screen when the preview provides them.
+
+Without the server, read Apple's documentation online and check in the Accessibility Inspector.
+
 ## Names, Roles, and Grouping (SwiftUI)
 
 | Need | API |

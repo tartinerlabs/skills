@@ -2,6 +2,13 @@
 
 Apple's system colours, text styles, and materials already adapt to light and dark mode, accessibility settings, and new OS designs. Customise on top of them: put the direction in a few asset-catalog colours, a display treatment, and the content. Leave the system chrome alone.
 
+**Xcode MCP.** When Xcode's MCP server is connected, use it in preference to memory. Find its tools by what they do, since the prefix depends on how the server was registered, and open the project first (`XcodeListWorkspaces` or `XcodeOpenWorkspace`).
+
+- `DocumentationSearch` searches Apple's developer documentation and the Human Interface Guidelines. Search it before naming a colour, material, text style or modifier, since each OS release adds and renames them.
+- `RenderPreview` renders a SwiftUI preview and the variants it offers, so you judge the real screen rather than the code.
+
+Without the server, read Apple's documentation and the HIG online.
+
 ## Colour
 
 - **Colour sets in the asset catalog** with Any and Dark appearances (and High Contrast variants where needed). Xcode generates `Color.ink`, `Color.surface`, and so on from them.
