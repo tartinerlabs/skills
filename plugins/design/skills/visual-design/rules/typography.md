@@ -6,7 +6,7 @@ tags: type-scale, fonts, display, tabular-numbers, leading, casing
 
 **Rule**: Use one type scale and only its steps. Give the display role a distinct weight or face, set body text for reading, and give numbers that line up or change tabular figures.
 
-**Evidence**: Bringhurst, *The Elements of Typographic Style*, sets the measure (line length) and leading conventions. Research on reading speed (Dyson 2004) shows comprehension falls with very long or very short lines. Apple's HIG and Material 3 both ship a fixed type scale tied to text scaling.
+**Evidence**: Bringhurst, *The Elements of Typographic Style*, sets the measure (line length) and leading conventions. On screen, most studies report faster reading with longer lines, up to about 100 characters, while readers prefer moderate lengths (Dyson 2004), so the 45–75 range is for comfort rather than speed. Apple's HIG and Material 3 both ship a fixed type scale tied to text scaling.
 
 ### When Building
 
