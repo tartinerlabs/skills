@@ -5,6 +5,10 @@ import { backoff, countdown, span } from './hooks/register'
 const NOW = Date.parse('2026-10-07T10:00:00Z')
 const RESET = '2026-10-07T12:00:00Z'
 const TWO_HOURS = 2 * 60 * 60_000
+// The countdown ticks once a simulated second, and thousands of ticks take a slow CI runner past
+// the five-second test timeout, so tests that wait out a reset start two minutes before it.
+const NEAR = Date.parse(RESET) - 2 * 60_000
+const LEAD = 2 * 60_000
 const EXHAUSTED = [
   { kind: 'five_hour', percentUsed: 100, resetsAt: RESET },
   { kind: 'seven_day', percentUsed: 40, resetsAt: '2026-10-10T00:00:00Z' },
@@ -13,8 +17,7 @@ const EXHAUSTED = [
 describe('auto-resume', () => {
   it('should send continue a minute after the exhausted window resets', async ($, on) => {
     // Hooks registered here sit beneath the mod and stand in for Claude Code.
-    // The countdown ticks once a simulated second, so start two minutes before the reset to keep the test quick.
-    const clock = mock.clock(on, { now: Date.parse(RESET) - 2 * 60_000 })
+    const clock = mock.clock(on, { now: NEAR })
     const sent: string[] = []
     on('session.start', ($, e) => ({ cwd: e.cwd }))
     on('command.register', () => ({ value: undefined }))
@@ -31,7 +34,7 @@ describe('auto-resume', () => {
 
     await clock.advance(1000)
     expect(status.at(-1)).toBe('⏸ auto-resume in 2:59')
-    await clock.advance(2 * 60_000 - 1000)
+    await clock.advance(LEAD - 1000)
     expect(status.at(-1)).toBe('⏸ auto-resume in 1:00')
     expect(sent).toEqual([])
     await clock.advance(60_000)
@@ -110,7 +113,7 @@ describe('auto-resume', () => {
   })
 
   it('should wait for a limit the windows do not report, read from its message', async ($, on) => {
-    const clock = mock.clock(on, { now: NOW })
+    const clock = mock.clock(on, { now: NEAR })
     const sent: string[] = []
     // A model's own limit: the 5-hour and weekly windows are not used up.
     const windows = [{ kind: 'five_hour', percentUsed: 30, resetsAt: RESET }]
@@ -121,10 +124,10 @@ describe('auto-resume', () => {
     on('prompt.submit', ($, e) => (sent.push(e.text), e))
 
     await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
-    // 10:00 UTC is 18:00 in Singapore, so 8pm is two hours away.
+    // 11:58 UTC is 19:58 in Singapore, so 8pm is two minutes away.
     await $.classic.StopFailure({ error: 'rate_limit', last_assistant_message: "You've hit your Opus limit · resets 8pm (Asia/Singapore). /model to switch models." })
-    expect((await $.command.run({ command: 'auto-resume' })).text).toBe('Resuming in 2h 1m.')
-    await clock.advance(TWO_HOURS)
+    expect((await $.command.run({ command: 'auto-resume' })).text).toBe('Resuming in 3m.')
+    await clock.advance(LEAD)
     expect(sent).toEqual([])
     await clock.advance(60_000)
     expect(sent).toEqual(['continue'])
@@ -155,9 +158,9 @@ describe('auto-resume', () => {
 })
 
 describe('auto-resume beside the built-in auto-continue', () => {
-  // A terminal session with a person at the prompt, stopped on a limit that resets in two hours.
+  // A terminal session with a person at the prompt, stopped on a limit that resets in two minutes.
   async function limited($: Parameters<Parameters<typeof it>[1]>[0], on: Parameters<Parameters<typeof it>[1]>[1], setting?: boolean) {
-    const clock = mock.clock(on, { now: NOW })
+    const clock = mock.clock(on, { now: NEAR })
     const sent: string[] = []
     const status: (string | undefined)[] = []
     on('session.start', ($, e) => ({ cwd: e.cwd }))
@@ -177,7 +180,7 @@ describe('auto-resume beside the built-in auto-continue', () => {
 
   it('should wait without a countdown and still resume when the built-in does not', async ($, on) => {
     const { clock, sent, status } = await limited($, on)
-    await clock.advance(TWO_HOURS)
+    await clock.advance(LEAD)
     expect(status.filter(Boolean)).toEqual([])
     expect(sent).toEqual([])
     await clock.advance(60_000)
@@ -186,7 +189,7 @@ describe('auto-resume beside the built-in auto-continue', () => {
 
   it('should stand down once the built-in resumes', async ($, on) => {
     const { clock, sent } = await limited($, on)
-    await clock.advance(TWO_HOURS)
+    await clock.advance(LEAD)
     await $.classic.Notification({ message: 'Continuing', notification_type: 'quota_auto_resume_fired' })
     expect((await $.command.run({ command: 'auto-resume' })).text).toBe('No resume pending.')
     await clock.advance(TWO_HOURS)
@@ -206,14 +209,14 @@ describe('auto-resume beside the built-in auto-continue', () => {
     const { clock, sent, status } = await limited($, on)
     await $.classic.Notification({ message: 'Not continuing', notification_type: 'quota_auto_resume_disabled' })
     await clock.advance(1000)
-    expect(status.at(-1)).toBe('⏸ auto-resume in 2:00:59')
-    await clock.advance(TWO_HOURS + 60_000)
+    expect(status.at(-1)).toBe('⏸ auto-resume in 2:59')
+    await clock.advance(LEAD + 60_000)
     expect(sent).toEqual(['continue'])
   })
 
   it('should count down when the built-in is turned off', async ($, on) => {
     const { status } = await limited($, on, false)
-    expect(status.at(-1)).toBe('⏸ auto-resume in 2:01:00')
+    expect(status.at(-1)).toBe('⏸ auto-resume in 3:00')
   })
 })
 
