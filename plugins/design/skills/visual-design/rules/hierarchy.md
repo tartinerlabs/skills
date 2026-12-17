@@ -6,7 +6,7 @@ tags: focal-point, hierarchy, emphasis, text-levels, hero-number
 
 **Rule**: Every screen has one focal element: a headline, one key number, or the hero content. Everything else is visibly secondary. Use at most three text levels, separated by size and weight.
 
-**Evidence**: Eye-tracking studies (Nielsen Norman Group, F- and layer-cake scanning patterns) show people land on the largest, highest-contrast element first and scan from there. When there is no clear entry point, they scan the screen instead of reading it. Contrast in size and weight is the strongest cue for where to look.
+**Evidence**: Nielsen Norman Group's visual hierarchy guidance (Gordon 2021) builds hierarchy from scale, colour and contrast, and grouping: make the most important element the biggest, and never rely on colour alone. Without strong cues, people fall back to scanning the page in an F-shaped pattern instead of reading it (Pernice 2017).
 
 ### When Building
 

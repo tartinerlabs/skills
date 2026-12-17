@@ -6,7 +6,7 @@ tags: spacing-scale, grid, alignment, screen-template, rhythm
 
 **Rule**: Space everything from one scale, align to a small number of edges, and give every screen in a flow the same template so only the content changes.
 
-**Evidence**: The Gestalt law of proximity (Wertheimer 1923) holds that nearby items are seen as related, so spacing is how a layout shows groups. Apple's HIG and Material 3 both define layout margins and a 4 or 8 point base grid.
+**Evidence**: The Gestalt law of proximity (Wertheimer 1923) holds that nearby items are seen as related, so spacing is how a layout shows groups. Material Design spaces layouts on an 8dp grid, with 4dp steps for small elements. Apple's HIG has no base grid; it defines standard margins, safe areas, and layout guides.
 
 ### When Building
 
