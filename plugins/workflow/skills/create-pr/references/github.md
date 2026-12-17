@@ -6,6 +6,16 @@ The GitHub path for step 7 of the workflow in `SKILL.md`. Detected by a `github.
 
 `gh pr create --assignee @me` — `@me` resolves to the authenticated user.
 
+## Closing Keywords
+
+GitHub reads `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves` and `resolved` in the PR description ([GitHub docs](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/using-keywords-in-issues-and-pull-requests)). A colon (`Closes: #10`) and uppercase also work.
+
+- Same repository: `Closes #10`. Another repository: `Fixes owner/repo#100`
+- Several issues need a keyword each: `Closes #10, closes #12`, not `Closes #10, #12`, which GitHub does not document as closing `#12`
+- Keywords act only when the PR targets the default branch; on any other base GitHub ignores them and links nothing
+- A PR links at most 10 issues, keyword and manual links together
+- GitHub reads keywords in the description and in commit messages, not in PR comments. To unlink an issue, edit the keyword out of the description
+
 ## Base Selection and Stacks
 
 Use the base chosen in step 1. If the branch was cut from a non-default branch that itself has an open PR (check the merge base, then `gh pr list --head <parent>`), create with `--base <parent-branch>` — the diff stays scoped to this layer. That makes a plain chain of dependent PRs, which is the default: GitHub does not link them into a stack (public preview) on its own, so `gh stack view` reports the branch is not part of one. Link them only when the user asks for a stack, with the `gh stack` extension below. Stacks are same-repository only.

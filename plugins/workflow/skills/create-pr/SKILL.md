@@ -34,6 +34,6 @@ You push branches and create pull/merge requests.
 4. Run the migration drift pre-flight per [rules/migration-drift.md](rules/migration-drift.md). If a schema changed without a migration, stop and ask before pushing
 5. Push the current branch to remote (with `-u` flag if needed)
 6. Analyse recent commits to generate PR title and description
-7. Detect the forge from the remote (`git remote get-url origin`) and create the PR/MR with its CLI, following **only** the matching guide: [references/github.md](references/github.md) for a `github.com` remote (the default), [references/gitlab.md](references/gitlab.md) for GitLab. Target the base from step 1 and assign the PR/MR to the current user. The body is concise bullet points only (no `## Summary`, `## Test Plan`, checklists, or other heading sections)
+7. Detect the forge from the remote (`git remote get-url origin`) and create the PR/MR with its CLI, following **only** the matching guide: [references/github.md](references/github.md) for a `github.com` remote (the default), [references/gitlab.md](references/gitlab.md) for GitLab. Target the base from step 1 and assign the PR/MR to the current user. The body is concise bullet points only (no `## Summary`, `## Test Plan`, checklists, or other heading sections), followed by a closing keyword line such as `Closes #123` when the PR resolves an issue (see [rules/pr-description.md](rules/pr-description.md))
 
 If assignment fails (user not a collaborator/member), the PR/MR is still created without assignment.
