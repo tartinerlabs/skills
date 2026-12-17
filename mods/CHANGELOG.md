@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.1](https://github.com/tartinerlabs/skills/compare/mods-v0.27.0...mods-v0.27.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* speed up slow auto-resume tests ([a9bdbdc](https://github.com/tartinerlabs/skills/commit/a9bdbdcdc9ef2b25e361884941bc021cd5f0424d))
+
 ## [0.27.0](https://github.com/tartinerlabs/skills/compare/mods-v0.26.1...mods-v0.27.0) (2026-12-16)
 
 

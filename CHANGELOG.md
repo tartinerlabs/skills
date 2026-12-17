@@ -14,6 +14,21 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.27.0](https://github.com/tartinerlabs/skills/compare/v2.26.0...v2.27.0) (2026-12-17)
+
+
+### Features
+
+* add closing keywords to PR descriptions ([44830a1](https://github.com/tartinerlabs/skills/commit/44830a1e954fdaf33684b9c2f7c7bbc60322319c))
+* add foldables guidance to Expo references ([274192b](https://github.com/tartinerlabs/skills/commit/274192b3620d70380624a8b3986450fc5ac6d1a3))
+* add Xcode MCP notes to Apple references ([583341e](https://github.com/tartinerlabs/skills/commit/583341e76ed14a158d884c07c615bde2e7ed5535))
+* base foldable layouts on window width ([b27ba40](https://github.com/tartinerlabs/skills/commit/b27ba40c40fac9bc18970fb4698890c9b4a98954))
+
+
+### Bug Fixes
+
+* correct visual-design evidence citations ([c4ecf1c](https://github.com/tartinerlabs/skills/commit/c4ecf1c8b871a6959833ade88c7d0544cab4422f))
+
 ## [2.26.0](https://github.com/tartinerlabs/skills/compare/v2.25.0...v2.26.0) (2026-12-17)
 
 
