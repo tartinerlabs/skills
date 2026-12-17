@@ -45,7 +45,7 @@ The same tokens serve the folded and open screens. Only the layout widens, so a 
 - **Read both sides.** The rail follows the device's camera edge, not the reading direction, so RTL layouts read both `left` and `right` insets.
 - **No hard-coded bar heights.** With native tabs, `insets.bottom` includes the tab bar only while it runs along the bottom. Use the insets rather than a fixed tab-bar height token.
 - **Measure at render time.** Width changes when the device folds or enters Split View, so read `useWindowDimensions()` during render or let flex decide. A cached width leaves layouts at the wrong size.
-- **Grids with an even column count** let the fold fall between columns instead of through a card.
+- **Line grid gaps up with the fold.** An even column count alone does not keep cards off it: the rail inset on one side shifts the grid's midpoint away from a centred fold. Prefer a system container that places panes around the fold. For a custom grid, size the columns and gaps from the fold's position rather than from the column count.
 
 ## Actions and Icons
 
