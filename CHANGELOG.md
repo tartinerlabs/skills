@@ -14,6 +14,13 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.26.0](https://github.com/tartinerlabs/skills/compare/v2.25.0...v2.26.0) (2026-12-17)
+
+
+### Features
+
+* pair design skills with frontend-design ([e65d976](https://github.com/tartinerlabs/skills/commit/e65d97620b340f9bb33ed30490015a0942b8ac77))
+
 ## [2.25.0](https://github.com/tartinerlabs/skills/compare/v2.24.0...v2.25.0) (2026-12-16)
 
 
