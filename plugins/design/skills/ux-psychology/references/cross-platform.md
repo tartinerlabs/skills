@@ -41,6 +41,20 @@ First-class path. Check the installed versions before relying on an API.
 - `KeyboardAvoidingView` (or the router/screen's keyboard handling) so the focused field and primary button stay visible
 - Touch targets: `hitSlop` to reach 44 pt (iOS) / 48 dp (Android) on small icons (`rules/fitts-law.md`)
 
+### Foldables (iPhone Duo, Android Foldables)
+
+A foldable is one app on two screens. Users fold and unfold mid-task, so the app keeps its state and changes only its layout.
+
+- **Design for a phone that gets wider, not for a tablet.** Treat the folded screen as compact width and the open screen as regular width. Let layouts widen, for example one column becoming two, rather than switching to a different design. Keep the same features, screen order and state on both screens, as Jakob's Law needs (`rules/jakobs-law.md`).
+- **Let the system place the chrome.** On iPhone Duo, the status bar, back button, toolbar items and tab bar move into a vertical rail on one edge when folded, sit on the edge of the open screen in landscape, and go back to top and bottom bars in open portrait. Expo Router's native `Stack` and `NativeTabs` move into the rail on their own. A JavaScript header or custom tab bar (`<TabList>`) does not, and leaves an empty gap or overlaps the rail. Back or Close stays first in the rail, then the main actions, then an overflow menu, so keep header actions few and give each one an icon.
+- **Keep the fold free of anything to read or tap.** On a partly open device, content split across the fold is hard to read and easy to mis-tap. For two-pane screens (list and detail, map and results), prefer a system container that places the panes for you (Expo Router's `SplitView` or `@expo/ui`'s `ArrangementView` on iOS) over measuring the fold yourself. The system already moves alerts, menus and sheets off the fold.
+- **Read the hinge only when the posture changes the task.** A camera or video app in a half-open, stood-up posture is the classic case: controls on the lower half, picture on the upper. `expo-hinge` (`useHinge()`) reports the angle and status on iOS and Android. On Android the status is never `closed`, so check for an angle near `0` instead. Most screens never need it.
+- **Turn the rail off only for a full-screen experience.** Video players, cameras and games may hide it per screen (`expo-status-bar`'s `verticalBarBehaviorIOS="disabled"`). Keep the choice the same each time that screen shows, so the controls do not jump.
+- **Orientation locks can be refused.** On iOS 27 a resizable app cannot rely on `requireFullScreen` or `lockAsync`, so a portrait-only screen still has to fill the screen when the device opens.
+- **Check each posture** in the foldable simulator before calling the screen done: folded, open in both orientations, half open, Split View, folding with a screen open (scroll position and input survive), and a standard phone (no change).
+
+These APIs are new and change quickly. Check the installed versions and the current Expo docs before relying on a name.
+
 ### Feedback
 
 - `Pressable` with a visible pressed style on every touchable; `android_ripple` on Android
