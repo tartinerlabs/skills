@@ -39,7 +39,14 @@ tags: score, status-word, daily-summary, metrics, readiness, health, interpretat
 **Where else the verdict goes:**
 - **Widgets and complications** show the verdict word and score, not the score alone. A widget is a glance; a number without a word fails it.
 - **Notifications** lead with the verdict and the advice ("Ready: a good day for a hard effort"), not "Your score is 82".
+- **The top of the screen** may carry the state as a soft background glow behind the score, in the verdict's colour, as long as the word is still there and the text over it keeps its contrast (the `visual-design` skill's colour rule, state-tinted hero areas).
 - **Store screenshots** show a verdict screen with plausible data, since it is the product's idea in one frame (the `visual-design` skill's store-assets reference).
+
+**Figures people might act on:** a score derived from health, money, or safety data can lead someone to train through an illness or skip a payment. Say what the figure is and is not, where it is shown:
+- **A one-line note under the figure group**, in the secondary colour, the first time and on its detail screen: where the data comes from and that it is a guide, not a diagnosis ("From your watch, not a medical device. Use it as a reference."). Not a modal, not a wall of text, and not repeated on every card.
+- **Say why an input is asked for, where it is asked.** A short footnote under personal details (age, weight, income) saying what each one changes in the figures, and where the data is stored ("Used to estimate your calories. Stays on this device.").
+- **Point to a person when the figure is alarming.** A verdict at the bad end of a health or money range says who to talk to, plainly, without the mascot (`rules/mascots.md`, `rules/emotional-design.md`).
+- **The full statement** lives in the settings footer and the legal pages (`references/settings.md`). Regulated products follow their regulator's wording, which overrides this guidance.
 
 **Without a daily metric:** apps that track deadlines, balances, or progress use the same pattern with a countdown or a status: "On track · 3 renewals this quarter, the next in 41 days."
 
@@ -52,6 +59,7 @@ tags: score, status-word, daily-summary, metrics, readiness, health, interpretat
 - A confident verdict from too little data, with no "not enough data yet" state
 - A verdict with no way to see why or to add missing context
 - Widgets or notifications that show the bare number
+- Health, money, or safety figures with no note on what they are based on and that they are not advice, or inputs asked for with no reason given
 - Different thresholds for the same verdict in the app, the widget, and the notification
 
 ### Incorrect

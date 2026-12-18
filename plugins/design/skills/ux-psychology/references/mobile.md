@@ -57,6 +57,16 @@ A pre-permission screen must be honest: no fake system-style dialogs, no "Allow"
 - Keep any tour to the few things not obvious from the UI itself; skippable, and never blocking the first real action
 - Start with a small first step and count completed steps as progress (`rules/commitment.md`, `rules/goal-gradient.md`)
 
+## Reading and Learning Tabs
+
+Apps that teach as well as track (fitness, sleep, money, language) often give guides and articles their own tab:
+
+- **Sections by theme**, each a heading, a one-line description of what is in it, a "See all" link, and a horizontal shelf of cards. Name sections by what the person wants to know ("Understanding your heart", "Sleeping better"), not by content type ("Articles", "Videos")
+- **Shelves show that they scroll**: the last card is cut off at the edge, and each shelf scrolls on its own without moving the page (`rules/signifiers.md`). Never auto-rotate them
+- **Cards show the item, not a template**: an illustration or photo, the title, and the reading time or format; a quiet New badge for recent items and the lock style for premium ones (`references/paywalls.md`, locked content)
+- **Link articles from where they are relevant.** A card about recovery belongs on the screen showing a low recovery score as much as in the library tab; the tab is for browsing, the in-context link is what people read
+- **Keep the place**: returning to the tab restores each shelf's scroll position and marks items already read
+
 ## Text Input
 
 - Choose the right keyboard (email, number, phone, URL) and autofill hints so the OS fills what it knows (`rules/defaults.md`)

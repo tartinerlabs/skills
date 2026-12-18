@@ -32,6 +32,7 @@ tags: palette, accent, neutrals, tokens, dark-mode, category-colours
   | `on-accent` | ink or white, whichever passes contrast | the same check, again |
 
 - **Follow the system mode by default**, with an in-app override (System, Light, Dark) in settings. Showcase assets pick one mode per set (`references/store-assets.md`).
+- **State-tinted hero areas are status, not decoration.** A daily-verdict screen may tint the area behind its big score with the state's colour: a soft radial glow or a gradient fading into the canvas over the top third of the screen, keyed to the verdict band. It stays within the status rule because it changes only when the state changes. Keep it to one screen (the home or verdict screen), at low saturation so the score and verdict word over it keep 4.5:1 for text and 3:1 for the score's large figures, built from the status ramps rather than the accent so it never reads as a selection, and cross-fading over about half a second when the band changes. The verdict word still carries the state (the `ux-psychology` skill's verdicts rule); in dark mode the glow is dimmer, not brighter. A warning-red glow on a bad day should be calm enough that the person is not alarmed before reading the word.
 - **Colour comes from the content.** Artwork, photos, charts, and the user's data bring the colour. The interface around them stays neutral.
 - **Name tokens by role** (`surface`, `ink`, `accent`, `category-3`), not by hue (`blue-500`), so the palette can change without renaming every use.
 
@@ -44,6 +45,7 @@ tags: palette, accent, neutrals, tokens, dark-mode, category-colours
 - Dark mode made by inverting light mode (pure black surfaces, pure white text, unadjusted accent), or dark surfaces too close in lightness to tell apart
 - One accent value for every state, with hover and pressed faked by opacity or a different hue
 - Hex values hard-coded in components instead of tokens
+- A state-tinted background that uses the accent, changes without the state changing, or drops text below contrast
 - Contrast below WCAG AA (hand off to the `accessibility` skill)
 
 ### Incorrect

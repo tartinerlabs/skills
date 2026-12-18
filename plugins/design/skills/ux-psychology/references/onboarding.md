@@ -55,6 +55,7 @@ A typical sequence for an app with a mascot. The no-mascot version of each scree
 ### Introduction and Name
 
 - **Reveal text line by line** (about 0.3–0.6 s per line, faster for short lines). The first line can be faded, the second full strength: the eye follows the reveal. Under Reduce Motion, show all lines at once.
+- **Hold the button until the text has finished**, then fade it in at the position it will keep for the whole sequence, so the layout does not jump. A tap anywhere during the reveal finishes it at once and shows the button; never make people wait for text they have already read. Keep a full screen's reveal under about 2 seconds. Under Reduce Motion the text and the button appear together.
 - **Ask one thing per screen**, in very large type (the input text at display size). Autofocus the field, raise the keyboard, and put the continue control next to the field or on the keyboard's return key, so it stays above the keyboard.
 - **Use the name straight away**, on the next screen, and then where a person would use it: greetings, celebrations, the paywall's opening line. Not on every screen, and never in error messages ("[Name], that didn't work" reads as a scolding).
 - **Name rules**: accept any characters, any length within reason, and emoji. Trim spaces. Do not split into first and last name. Let them change it later in settings. If they skip, never use a placeholder like "there" or "friend" in a way that looks like a bug.
@@ -68,6 +69,7 @@ Show the one idea the app is built on (a score, a path, a balance, a countdown) 
 - **One sentence below**, at body size, saying what the person will do with it: "Staying inside the path means building fitness without overdoing it."
 - **One to three screens at most.** If the idea needs more, it is too complicated for onboarding; teach the rest in context (`rules/progressive-disclosure.md`).
 - **Reduce Motion**: show the final frame with the annotations in place.
+- **Connect the screens**: when two explainers follow each other, morph the first into the second (the path collapses into the next concept's range, the marker moves to its new place) so they read as one idea growing, not two slides.
 
 ### Permission Explainers
 
@@ -99,6 +101,15 @@ The screen where the app imports, analyses, or prepares, showing the work as it 
 - **If it takes longer than a few seconds**, let them continue into the app and finish in the background (`mobile.md`, Interruptions and State).
 - **If there is nothing to import** (a new user), replace the counts with what was set up: "Your week starts Monday", "Reminders set for 9am".
 
+### Companion Devices and Surfaces
+
+A watch app, widget, or Live Activity that carries the app's daily answer is worth one screen, after setup and before the hand-off, for the people who have the device:
+
+- **Show it only when it applies**: the watch screen only when a paired watch is detected or likely, a widget screen on every phone
+- **Show the companion with the person's own result** where the setup produced one, rendered in a device frame, with two or three small cards around it naming what it shows
+- **One headline, one sentence, one button** ("Got it"), plus a secondary "Add widget" or "Open on your watch" only when the platform lets the app start that action; otherwise say where to find it in one line
+- **Never block on it**: the screen is informational, and adding the widget can wait for later (`rules/progressive-disclosure.md`)
+
 ### Hand-off
 
 - The paywall, when there is one, comes after the setup screen, so it can name what the person just set up (`paywalls.md`, Framing and Pricing). It opens with their name and the outcome they chose.
@@ -106,6 +117,8 @@ The screen where the app imports, analyses, or prepares, showing the work as it 
 - The first real screen opens with their data already in it and a verdict for today (`rules/verdicts.md`). An empty first screen after a long onboarding wastes the build-up (`rules/peak-end.md`).
 
 ## Pacing, Progress, and Escape
+
+**Keep the scene still between conversational screens.** Where several screens share one illustrated scene (the mascot in its setting, the signature visual), keep the scene in place and cross-fade only the words and the button area. A scene that slides in fresh on every screen reads as a new chapter each time and makes a short sequence feel long. Change the scene once, when the topic changes (from introduction to setup).
 
 - **Progress indicator**: segmented dots or a short bar at the top. Count only the screens that need input; auto-advancing screens do not need a dot.
 - **Back works everywhere** except after a system prompt has been answered.
@@ -153,7 +166,9 @@ The screen where the app imports, analyses, or prepares, showing the work as it 
 - A paywall before the person has seen anything of the product, or one with a hidden close button
 - An empty first screen after the sequence ends
 - Animations that ignore Reduce Motion
-- The primary button moving or changing shape from screen to screen
+- The primary button moving or changing shape from screen to screen, or appearing only after a reveal that a tap cannot skip
+- Each conversational screen sliding in a fresh scene, or explainers shown as unconnected slides
+- A watch or widget screen shown to people without the device, or one that blocks the sequence
 - No way back, no skip on optional questions, or a killed app restarting the sequence
 
 ## Neighbouring Skills

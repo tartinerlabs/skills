@@ -16,6 +16,7 @@ tags: affordances, discoverability, gestures, hover, interactive-states
 - **Hover is an enhancement** — row actions revealed on hover also reachable by keyboard and touch (`references/web.md`)
 - **Non-interactive things don't look interactive** — no button styling on labels, no underlines on plain text, no pointer cursor on static cards
 - **Scroll cues** — partially visible items at the edge show that more content exists
+- **Say where a row goes** — a chevron for a screen inside the app, an outward arrow for anything that leaves it (a website, the store, system Settings), a switch for a setting that applies at once. A chevron that opens a browser breaks the promise (`references/settings.md`)
 
 ### When Auditing
 
@@ -23,6 +24,7 @@ tags: affordances, discoverability, gestures, hover, interactive-states
 - Actions reachable only by swipe, long-press, or hover
 - Disabled-looking controls that work, or active-looking ones that do nothing
 - Icon-only buttons with unfamiliar icons and no label or tooltip
+- Rows that leave the app with no outward-arrow cue, or chevrons on rows that do not push a screen
 
 ### Incorrect
 

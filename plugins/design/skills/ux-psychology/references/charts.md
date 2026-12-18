@@ -33,6 +33,7 @@ A Stats, Trends, or History tab on a phone works best in a fixed order, so the p
 
 - **Tapping a chart opens its detail**, a full screen with a larger chart, the period switcher, and the list of values behind it. The summary chart on a home screen stays small and static.
 - **Keep the axes still when the period changes**, or animate between them; a chart that jumps to a new scale looks like a new chart, and people lose the comparison they were making.
+- **Switch the metric, keep the chart.** When several metrics share one time axis (load, duration, distance), a row of chips under the period switcher picks which one the chart shows, instead of stacking four charts. One chip is selected at a time, filled in ink or the accent with a second cue (the `visual-design` skill's actions rule); the summary number, unit, and axis change with it, and the chips scroll sideways when they outgrow the width. Summary tiles under a chart can do the same job: tapping a tile selects it and swaps the chart above. Either way, the chart animates between metrics rather than redrawing, and the selected metric is remembered for the next visit.
 - **Personal records** ("Longest run: 14.2 km, 3 March") belong on this screen as a short list, not as confetti on every chart.
 
 ## The Person's Own Baseline
@@ -79,6 +80,26 @@ Phones have no hover. The pattern people already know from system health and fin
 - **Tapping a day opens that day**, with the entries behind it and the way to edit or add one.
 - **Count streaks kindly.** Say how rest days, skipped days, and illness affect the streak before the person loses one, and offer a way to keep it fair (a planned rest day, a freeze). A streak that resets without warning punishes the people most engaged (`rules/emotional-design.md`, `rules/goal-gradient.md`).
 - **A year view** is a grid of small squares by week: the pattern matters there, not the individual day.
+
+**A timeline grouped by day** suits apps that log several kinds of entry (a workout, a night's sleep, a vitals check):
+
+- **A date heading per day**, relative for recent days ("Today", "Yesterday", "Tuesday") and absolute after a week, sticky while its entries scroll past.
+- **A thin vertical rail beside each day**, coloured by that day's overall verdict, so a scroll down the list reads as a run of good and bad days before any row is read. The colour follows the day's verdict word, which the heading or first row states (`rules/verdicts.md`).
+- **Compact entries under it**: a pill or short row per entry with an icon, the number-first title ("0.8 km Outdoor Walk", "Fair sleep"), and at most one small visual (a dot strip, a sparkline). Each opens its own detail.
+- **Days with nothing logged** collapse into one line ("3 days with no entries") rather than three empty headings (Little, Missing, or No Data, below).
+
+## Periodic Recaps
+
+A weekly, monthly, or yearly recap turns the history into a story the person wants to see, and a reason to come back that is about them, not the app.
+
+- **A fixed rhythm**: the weekly recap on the same morning each week, the monthly on the first, the yearly in the last week of the year or on the anniversary of their first entry. Announce a new one once, as a dismissible card at the top of the feed or one notification ("Your November recap is here. You showed up 29 times."), and keep past recaps in a list on the stats or history screen, newest first, the unread one marked New.
+- **Lead with the person's best numbers, then the honest rest.** Totals, records, the best day, a comparison with the previous period, and one insight sentence; a recap of a hard month is still kind ("A quieter month. Your longest walk was still 6 km."). Never shame a low period (`rules/emotional-design.md`).
+- **A story-style sequence suits a recap**: one figure per full-screen card, tap or swipe to advance, a progress bar per card at the top, and a final shareable card. Each card holds still until tapped, with a pause on press, and Reduce Motion shows them without the transitions; never auto-advance faster than the text can be read (the `accessibility` skill's motion and timing rule).
+- **Sharing**: the share image is designed for it, with the app's name and the period, and never includes data the person has not chosen to show (exact weight, location).
+- **Too little data for a recap** says so and shows what would make one ("Log 3 more days this week for a recap"), rather than a recap built on two entries.
+- **A mascot fits recaps** when the app has one (`rules/mascots.md`); without one, the signature chart or visual does the celebrating.
+
+When past recaps are a premium feature, show them locked rather than hidden (`references/paywalls.md`, locked content).
 
 ## Little, Missing, or No Data
 
@@ -140,6 +161,8 @@ The behaviour above, per stack. Check the installed version before relying on an
 - A legend where direct labels would fit; state carried by colour alone
 - A chart with no text summary or no way to reach its values
 - A widget or notification trying to show a full chart
+- Four stacked charts of the same period where one chart with a metric switcher would do
+- Recaps that shame a low period, auto-advance faster than people can read, or share data the person did not choose to show
 
 ## Neighbouring Skills
 

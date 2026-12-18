@@ -18,7 +18,7 @@ Do not build, even when asked casually — flag it and offer the honest version:
 - **Sneaking** — items, insurance, or donations added to the cart by default; costs revealed only at the last step
 - **Pre-ticked consent** — marketing, data sharing, or add-ons opted in by default
 - **Disguised ads and fake system UI** — ads styled as content, pre-permission screens styled as OS dialogs
-- **Nagging** — the same request after every dismissal
+- **Nagging** — the same request after every dismissal, or the same upgrade offer on several surfaces of one screen (`references/paywalls.md`, Upgrade Entries Inside the App)
 - **Trick wording** — double negatives in opt-outs, "Accept" large and "Reject" hidden in a link
 - **Fake social proof** — invented reviews, counters, or testimonials
 
