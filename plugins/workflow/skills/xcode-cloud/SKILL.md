@@ -37,7 +37,7 @@ When the ask is unclear, audit and report first.
 Workflows are stored in App Store Connect, not in the repository: the skill cannot edit them as files.
 
 - **Workflow settings**: give the user the exact settings to apply in Xcode (Report navigator → Cloud → Manage Workflows) or in App Store Connect's Xcode Cloud tab. If the session has a tool that reads or changes workflows through the App Store Connect API, read with it freely, but change, start or delete a workflow only after the user confirms the exact change: builds use the team's compute hours, and a deleted workflow loses its history.
-- **Repository files**: the skill writes these itself — `ci_scripts/` next to the project or workspace, `TestFlight/WhatToTest.<locale>.txt`, `.gitignore` entries for generated secrets, and the project's docs on how it builds.
+- **Repository files**: the skill writes these itself — `ci_scripts/` next to the project or workspace, `TestFlight/WhatToTest.<locale>.txt` when testers need notes on every build, `.gitignore` entries for generated secrets, and the project's docs on how it builds.
 
 ## Set Up
 

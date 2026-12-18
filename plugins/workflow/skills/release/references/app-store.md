@@ -26,8 +26,9 @@ What's New is the only release note Apple shows users, and Guideline 2.3.12 requ
 | Reader | Field | How it gets there |
 |--------|-------|-------------------|
 | App Store users | What's New in This Version | Pushed with the listing (below) |
-| TestFlight testers | What to Test | `ci_post_xcodebuild.sh` writes `TestFlight/WhatToTest.<locale>.txt` from the listing ([asc.md](asc.md#what-to-test-from-the-listing)) |
 | Forge readers | The release's body | Copied when the version is tagged |
+
+TestFlight's What to Test is optional. Without it, testers see a build with no notes, which is fine for a small team that knows what changed. When testers need notes on every build, type them in App Store Connect, or add a build script that copies the listing's What's New ([asc.md](asc.md#what-to-test-from-the-listing)); never keep a separate testers' notes file.
 
 Keep no `CHANGELOG.md`, archive folder or second notes file next to it: users and App Review never see them, and a developer changelog has to be rewritten for users anyway. Earlier versions' notes stay at their tags and in the forge's releases.
 

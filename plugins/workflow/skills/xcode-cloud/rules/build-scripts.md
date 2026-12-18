@@ -46,17 +46,9 @@ Alongside the script:
 
 ### What to Test (optional)
 
-Xcode Cloud reads `TestFlight/WhatToTest.<locale>.txt` (for example `WhatToTest.en-US.txt`) next to the project when it uploads a build. Commit the file, or generate it in `ci_post_xcodebuild.sh` for App Store–signed builds only:
+Xcode Cloud reads `TestFlight/WhatToTest.<locale>.txt` (for example `WhatToTest.en-US.txt`) next to the project when it uploads a build, and shows it to testers. Without the file, builds arrive with no notes, which suits a small team that knows what changed; add it only when testers need notes on every build.
 
-```sh
-#!/bin/sh
-set -eu
-[ -d "${CI_APP_STORE_SIGNED_APP_PATH:-}" ] || exit 0
-
-cd "$(dirname "$CI_PROJECT_FILE_PATH")"
-mkdir -p TestFlight
-cp "release-notes/current.txt" TestFlight/WhatToTest.en-US.txt
-```
+Generate it in `ci_post_xcodebuild.sh`, for App Store–signed builds only, from the notes the project already keeps rather than from a second file to maintain. When the project keeps its notes in the store listing's What's New, the `release` skill has the script.
 
 ### Why This Matters
 

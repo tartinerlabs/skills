@@ -27,7 +27,7 @@ Pass `--platform MAC_OS` (or `TV_OS`, `VISION_OS`) for another platform's versio
 
 ## What to Test from the listing
 
-In `ci_scripts/ci_post_xcodebuild.sh`, for App Store–signed builds, write each locale's What's New as TestFlight's What to Test. `plutil` reads JSON and ships with macOS:
+Optional: only for a project whose testers need notes on every build. In `ci_scripts/ci_post_xcodebuild.sh`, for App Store–signed builds, write each locale's What's New as TestFlight's What to Test. `plutil` reads JSON and ships with macOS:
 
 ```sh
 #!/bin/sh
