@@ -10,24 +10,44 @@ The site has two audiences, and both arrive from somewhere specific: a search, a
 - **Existing users need the service pages**: support, the privacy policy, terms, the changelog, account deletion. These are linked from the store listing and from the app's settings, so they must exist, load fast, and read in the app's own voice
 - **The site describes the app as it is**: the same features, plans, and screens as the current release. A site that promises what the app does not do sends people to the store and then to a one-star review
 
-## Carry the App's Look to the Web
+## Carry the App's Identity, Not a Template
 
-A visitor who installs should feel they arrived where the site promised. The site and the app share one direction, not two.
+A visitor who installs should feel they arrived where the site promised. The site shares the app's identity: its tokens, type, voice, and mascot rule. It does not share a page template with other apps, and the app's own screens do not dictate the site's layout. Two apps by the same maker should be told apart from a glance at their homepages, the way their icons are.
 
 - **Same tokens**: the canvas tint, ink, single accent, status colours, radii, and type families come from the app's token source, exported to CSS custom properties, not picked again by eye (the visual-design skill covers tokens per platform)
 - **Same type**: the app's display and body families, loaded as web fonts; numerals in the same tabular style the app uses for scores and figures
 - **Same buttons**: if the app's primary action is an ink pill, the site's is too. The store badges are not restyled to match (see below), so the site's own buttons carry the look
 - **Light and dark follow the system**, as the app does, with the same pairs of values. A site that is always dark for an app that is light by default shows people a different product
-- **The mascot appears only if the app has one**, in the same poses and the same moments it has in the app (`rules/mascots.md`). An app without a mascot does not gain one on its website; its hero is the product's own screen
+- **The mascot appears only if the app has one**, in the same poses and the same moments it has in the app (`rules/mascots.md`). An app without a mascot does not gain one on its website; its hero is the product's own screen or content
 - **Same voice**: headings and microcopy sound like the app's onboarding and empty states (`rules/microcopy.md`)
 - **Motion matches too**: the same easing and pace as the app's transitions, and none at all under `prefers-reduced-motion`
+- **The volume goes up**: a homepage is a showcase surface, like onboarding and store art, so it carries the direction louder than the app's daily screens (the visual-design skill's showcase rule). Bigger type, a bolder use of the accent, and more space than any screen in the app, all from the same tokens
 
-## The Hero Shows the App
+## Pick a Direction for Each App
 
-The first screenful shows the app's core screen, the one that answers the person's question (a score, the day's answer, the verdict), with plausible data, on a device frame that matches the platform the visitor is on.
+The visual-design skill settles one direction per product (Restrained, Product showcase, Character-led, Editorial, or the product's own). The site follows its app's direction, so a maker's sites differ because their apps differ. Choose the composition from what the app does and who it is for, not from the last site you built.
+
+| The app's direction | A homepage that fits it |
+|------|------|
+| **Product showcase**: the app's screen is the attraction | The real screen large, in or out of a device frame; screens cropped to the one moment that matters; sections that each show one feature working |
+| **Character-led**: a mascot carries the bad news and the wins | The mascot in a scene from the app's world, speaking in the app's voice; the screen supports it rather than leads |
+| **Restrained**: trust, precision, privacy, a quick utility | Type and whitespace lead; one calm screenshot or none above the fold; the proof (security, accuracy, what is never collected) moved up the page |
+| **Editorial**: content or craft is the product | The content itself at poster scale (a recipe, a route, a photo), with the app as the way to get more of it; long-form sections rather than feature cards |
+| **The answer is a number or a verdict** (a score, a balance, a days-left count) | The answer itself as the headline, set in the app's numerals at display size, with the screen that produced it beside or below |
+
+These are starting points, not a fixed list. Then take the rest from the subject: a sleep app's page can be dark by default if the app is; a travel app can open on a map; a finance tool can lead with a figure.
+
+- **Vary the structure, not only the colours**: hero composition, section order, the shape of the feature sections, and where proof sits all follow this app's audience and doubts (`references/landing-pages.md`, Order Sections by the Visitor's Questions). Swapping the accent on one shared layout produces the sameness this guide avoids
+- **Share the plumbing, not the page**: across a maker's apps, the footer structure, the legal and support pages, the badge component, and the install logic can be one shared kit. The homepage and feature pages are designed per app
+- **Check it like a direction**: put this site next to the maker's other app sites and the category's leaders. If the layout could take another app's name and screenshots with no other change, it is a template; revise the hero and at least one section until it could only be this app (the visual-design skill's check for defaults)
+
+## The Hero Shows the Real App
+
+Whatever the composition, the first screenful shows something real from the app: its core screen, the answer it gives, its mascot in its own moment, or the content it produces. The direction (above) decides which, and how big.
 
 - **Real captures, not mock-ups**: reuse the store screenshot captures and their seeded demo data, so the site, the store listing, and the app match (the visual-design skill's store asset guide covers capture and seeding)
-- **One device, one screen** in the hero. A fanned stack of five phones shows that the app has screens, not what it does
+- **One moment, not a tour**: whether in a device frame, cropped to one card, or set as type, the hero shows one thing the app does. A fanned stack of five phones shows that the app has screens, not what it does
+- **A device frame is a choice, not a default**: it says "this is an app" at a glance, which helps a showcase page; a Restrained or Editorial page may show the content without one. When a frame is used, match it to the visitor's platform
 - **A short loop of the real interaction** can replace the still: muted, no sound needed to follow it, under about 10 seconds, with a pause control, and a still frame under reduced motion (WCAG 2.2.2 requires pausing anything that moves for more than 5 seconds)
 - **The hero still loads first**: an image or poster frame in the initial HTML, never lazy-loaded (`references/landing-pages.md`, Load the Hero First)
 
@@ -112,6 +132,7 @@ Pages get shared more than they get visited directly. Every page, and every page
 ## When Auditing
 
 - A site in a different palette, type, or button style from the app, or a mascot on the site that the app does not have (or the reverse)
+- Several apps by the same maker on the same homepage layout with only the colours and screenshots swapped, or a composition that ignores the app's direction (a phone-in-hand hero for an app whose answer is a single number)
 - A hero showing drawings, a stack of phones, or a screen the app no longer has
 - Store badges redrawn, recoloured, animated, translated by hand, crowded, or out of date
 - Only one store's badge, or badges that link to a sign-up form first; no QR code or phone path on desktop
