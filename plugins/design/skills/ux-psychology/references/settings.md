@@ -27,7 +27,8 @@ Group headings are one or two words ("Personalise", "Need help?", "Legal"). Dest
 - **The trailing glyph says where the row goes** (`rules/signifiers.md`): a chevron for a screen inside the app, an outward arrow for anything that leaves it (a website, the store, the system Settings app, a social profile), a switch for a setting that applies at once, nothing for a row that opens a sheet or picker in place
 - **Explain a setting below it, not in a help screen.** A footnote under a toggle or group says what it changes and why someone would want it: "Show the score as a percentage instead of a word." One or two sentences, in the secondary colour
 - **Apply changes immediately.** No Save button on settings; a change shows its effect on the next screen. A change that cannot be undone, or that affects data (switching units converts history), says so before it applies
-- **Link system settings, do not copy them.** Notification permission, location access, and health permissions live in the OS; the row shows their state and opens the system screen (`references/apple.md`, `references/android.md`)
+- **Link system settings, do not copy them.** Notification permission and location access live in the OS; the row shows their state and opens the system screen (`references/apple.md`, `references/android.md`)
+- **Health data access can be unknown.** On Apple platforms HealthKit never reveals whether read access was denied, so a health row must not claim "On" or "Off" for reads. Show what the app can see instead ("Last synced: today, 7:02" or "No sleep data yet"), say where to change access (the Health app's Sharing settings), and let the empty states work either way (`onboarding.md`, Platform Implementation). Where the platform does report the state, as with Health Connect on Android, show it
 
 ## Units and Regional Preferences
 

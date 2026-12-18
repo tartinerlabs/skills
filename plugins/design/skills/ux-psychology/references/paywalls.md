@@ -67,7 +67,7 @@ After onboarding, free users meet the offer again in the app itself. Where it ap
 - **Show the offer's terms where it is shown**: what is free, for how long, and the price after, one tap from the pill, not only on the paywall
 - **After it ends, it ends.** No "extended for you" offer the next day, or the countdown taught people to wait
 
-**When auditing:** more than one upgrade entry on a screen; an upgrade card above the person's own daily data; a dismissed card that returns on the next launch; locks on today's answer; locked controls that look disabled or do nothing; blurred real user data; an offer countdown that restarts, differs between screens, or continues after the offer; offer colours applied to navigation.
+**When auditing:** more than one upgrade entry on a screen, beyond the permanent entry plus one contextual card; an upgrade card above the person's own daily data; a dismissed card that returns on the next launch; locks on today's answer; locked controls that look disabled or do nothing; blurred real user data; an offer countdown that restarts, differs between screens, or continues after the offer; offer colours applied to navigation.
 
 ## Patterns to Avoid
 
