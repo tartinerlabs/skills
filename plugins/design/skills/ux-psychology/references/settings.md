@@ -14,7 +14,7 @@ People scan settings for one word (`rules/scanning.md`), so group rows under sho
 
 1. **Who they are**: name, photo, and the account's status in one header block. Tapping it opens the details they gave (name, birthday, height, goals), each editable in place
 2. **Their plan**: what they pay for and when it renews, or the free plan with the one upgrade entry (`references/paywalls.md`, Upgrade Entries Inside the App). Subscribers see a **Manage subscription** row that opens the store's own management screen, and every app with purchases keeps a **Restore purchases** row here. Perks that come with the plan (partner discounts, early features) sit under it
-3. **How the app works for them**: units, notifications, connected devices and health sources, appearance, language. These are the rows people change most after setup
+3. **How the app works for them**: units, notifications, connected devices and health sources, language, and an appearance row on Android only (Apple platforms follow the system setting; the visual-design skill's colour rule covers why). These are the rows people change most after setup
 4. **Help**: tips or a guide, FAQ, and a way to reach a person (email or in-app chat) with the app version and device attached automatically
 5. **Getting involved** (optional): write a review, recommend to a friend, follow on social, join a beta
 6. **Legal**: privacy policy, terms, data export, delete account, sign out
