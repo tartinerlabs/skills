@@ -14,6 +14,26 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.29.0](https://github.com/tartinerlabs/skills/compare/v2.28.0...v2.29.0) (2026-12-18)
+
+
+### Features
+
+* add chart guide and chart styling rule ([cc14050](https://github.com/tartinerlabs/skills/commit/cc14050a867d791aca8a25a8034c37cc410def66))
+* add guide for mobile app websites ([829200c](https://github.com/tartinerlabs/skills/commit/829200cc681a65eefcbe7c40267b321e15167f8d))
+* add mascot, verdict and store asset rules ([18f3055](https://github.com/tartinerlabs/skills/commit/18f305507c47d9fd997506d63e5f1aa215710403))
+* cover upgrade entries, settings and recaps ([8ec2f60](https://github.com/tartinerlabs/skills/commit/8ec2f60d9c6e5bfc30e9b6976f6eb316821c742d))
+
+
+### Bug Fixes
+
+* badges per store, web-safe app fonts ([cf51843](https://github.com/tartinerlabs/skills/commit/cf51843d92517ff70d6db3d3344e07aa4b7f4e10))
+* cite Apple's store page requirements ([7fe4dfb](https://github.com/tartinerlabs/skills/commit/7fe4dfb67cfcf7cbb485e4b32e6ae51bcaa365eb))
+* correct Android rationale and Expo demo flag ([f54a28c](https://github.com/tartinerlabs/skills/commit/f54a28c7dea7fd42ecb02e910f7fee882f169da8))
+* keep muted chart marks at 3:1 contrast ([8945270](https://github.com/tartinerlabs/skills/commit/89452708315f42f20ae2683ca89db55591743178))
+* pick a website direction per app ([d1a4b88](https://github.com/tartinerlabs/skills/commit/d1a4b88fc504a11763bc2114be4d72326025fc60))
+* unknown health access and upgrade audit ([76b5b68](https://github.com/tartinerlabs/skills/commit/76b5b6881f3b96d4ad9431f6b0845718bbb753d8))
+
 ## [2.28.0](https://github.com/tartinerlabs/skills/compare/v2.27.0...v2.28.0) (2026-12-18)
 
 
