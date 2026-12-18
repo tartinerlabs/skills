@@ -12,6 +12,7 @@
         "github-issues",
         "github-actions",
         "xcode-cloud",
+        "release",
         "clean-branches"
       ]
     },

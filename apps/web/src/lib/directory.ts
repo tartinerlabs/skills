@@ -76,6 +76,7 @@ export const featured = [
   "update-project",
   "github-actions",
   "xcode-cloud",
+  "release",
   "create-branch",
   "clean-branches",
   "project-structure",

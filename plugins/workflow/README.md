@@ -14,6 +14,7 @@ One of the six [Tartiner Labs skill collections](../../README.md). Once the plug
 | [create-pr](skills/create-pr) | Push branch and create a pull/merge request (GitHub or GitLab) with structured description and auto-assignment |
 | [github-actions](skills/github-actions) | Create and audit GitHub Actions workflows with SHA pinning, permissions, and caching checks |
 | [github-issues](skills/github-issues) | Create, update, query, and comment on issues (GitHub, or GitLab via glab) |
+| [release](skills/release) | Release every version the same way: version numbers, release notes, release branches, tags, and App Store submission and rollout |
 | [xcode-cloud](skills/xcode-cloud) | Plan simple Xcode Cloud workflows, write `ci_scripts`, and fix failed builds |
 
 ## Examples
