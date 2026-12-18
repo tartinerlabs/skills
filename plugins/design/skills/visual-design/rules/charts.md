@@ -15,7 +15,7 @@ tags: charts, data-visualisation, rings, sparklines, gridlines, chart-colour, ca
 | Token | Use | Typical value |
 |---|---|---|
 | `chart.mark` | The data: bars, the line, ring fills | Ink, or the accent when the chart is the screen's hero |
-| `chart.markMuted` | Past periods, unselected marks, "so far" | `chart.mark` at about 25–35% |
+| `chart.markMuted` | Past periods, unselected marks, "so far" | A lighter step of `chart.mark` that still reaches 3:1 against the canvas (a mid grey on light, about 45–60% ink); quieter than the highlight through hue and weight, never by fading below 3:1 |
 | `chart.highlight` | The current period, the selection, a personal best | The accent |
 | `chart.band` | The "your usual" or reference range | Ink or accent at about 8–14% |
 | `chart.goal` | The goal line | Ink secondary, dashed |
@@ -29,7 +29,7 @@ tags: charts, data-visualisation, rings, sparklines, gridlines, chart-colour, ca
 - **Colour follows meaning.** Status zones (low, normal, high) use the verdict colours; a series that is just "this week" uses ink. Never use red and green for anything but bad and good, and never only red and green.
 
 **Marks sized for a phone.**
-- **Bars**: wider than the gap between them on a week view; corner radius up to half the bar width, on the top only or on both ends for floating bars. A zero value shows a small stub or a dot in `chart.grid`, and a missing value shows nothing, so the two read differently.
+- **Bars**: wider than the gap between them on a week view; corner radius up to half the bar width, on the top only or on both ends for floating bars. A zero value shows a small stub or a dot in `chart.markMuted` (it is data, so it needs 3:1 like any mark), and a missing value shows nothing, so the two read differently.
 - **Lines**: 2–3 pt, round caps and joins. A smooth curve only when the data is continuous, and then a monotone one that never overshoots the data (a curve that dips below zero between two positive values is lying). Show points only on sparse data and on the selection.
 - **Areas**: a single fill under one line, fading from about 20% to transparent, is fine. Several filled series overlapping are not; use lines.
 - **Bands**: a soft fill with no outline, behind the data, labelled at its edge.
@@ -46,7 +46,7 @@ tags: charts, data-visualisation, rings, sparklines, gridlines, chart-colour, ca
 
 **Type.** The header number in the display role with tabular figures, or in the mono face (`rules/typography.md`); units in the secondary size next to it.
 
-**Dark mode.** Do not just invert. Muted marks need a little more opacity on a dark canvas to stay visible; the accent may need its lighter step; gridlines that vanish need a touch more ink. Check each chart token against its canvas in both modes.
+**Dark mode.** Do not just invert. Muted marks need their own dark value that still reaches 3:1 against the dark canvas; the accent may need its lighter step; gridlines that vanish need a touch more ink. Check each chart token against its canvas in both modes.
 
 **Motion.** Draw a chart in once when it first appears (about 300–500 ms, ease-out); morph between periods rather than redrawing from zero; show the final frame when the system asks for reduced motion. The timing belongs to an animation skill, when installed.
 
