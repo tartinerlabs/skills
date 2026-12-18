@@ -14,6 +14,22 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.28.0](https://github.com/tartinerlabs/skills/compare/v2.27.0...v2.28.0) (2026-12-18)
+
+
+### Features
+
+* add app-store-submit agent ([535c862](https://github.com/tartinerlabs/skills/commit/535c862f6651031e3719aee59fe7c3fff504f4bb))
+* add release skill ([7a7463b](https://github.com/tartinerlabs/skills/commit/7a7463bcf838889ca75196a4100fa0d83e7c3b39))
+* make design audits stage-aware ([9c26916](https://github.com/tartinerlabs/skills/commit/9c269164c437cbbdeb3a023add5f2cdafc879e14))
+
+
+### Bug Fixes
+
+* handle empty notes and older patches ([b9269f6](https://github.com/tartinerlabs/skills/commit/b9269f6a9a57aa439fe3992fdd87020faab56b6f))
+* make What to Test notes optional ([91c60e1](https://github.com/tartinerlabs/skills/commit/91c60e1166cada87dd42d003ac515c9fbfa3e7af))
+* route whole-app audits to design agents ([37db8d0](https://github.com/tartinerlabs/skills/commit/37db8d0f737d1fc80a9f5373ad039af5797d1093))
+
 ## [2.27.0](https://github.com/tartinerlabs/skills/compare/v2.26.0...v2.27.0) (2026-12-17)
 
 
