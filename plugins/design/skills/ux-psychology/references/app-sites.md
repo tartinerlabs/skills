@@ -96,10 +96,10 @@ Any page that matches something in the app (a shared result, a profile, an invit
 
 These pages are linked from the store listing and from the app's settings. Write them for the person who needs them, in the same plain voice as the app (`references/settings.md`).
 
-- **Privacy policy**: App Store Connect requires a privacy policy URL for every app, and Google Play asks for one in the Play Console. Say what the app collects, why, where it goes, how long it is kept, and how to get it deleted, in that order, in plain words first and legal terms after
+- **Privacy policy**: App Review requires every app to link its privacy policy both in the App Store Connect metadata and inside the app, where it is easy to find; Google Play asks for one in the Play Console. Say what the app collects, why, where it goes, how long it is kept, and how to get it deleted, in that order, in plain words first and legal terms after
 - **Account deletion on the web**: if people can create an account, Google Play requires a web page where they can request deletion without reinstalling the app. Say what is deleted, what is kept and for how long, and whether a subscription must be cancelled first (and how)
-- **Support**: how to get help, what to include (app version, device), the answers to the five most common questions, and a contact that a person reads. The store listing's support link lands here
-- **Terms**: for auto-renewing subscriptions, App Review expects working links to the terms of use and privacy policy; keep them current with the plans the app sells
+- **Support**: how to get help, what to include (app version, device), the answers to the five most common questions, and a contact that a person reads. App Store Connect requires a support URL for every app, so the store listing's support link lands here
+- **Terms**: Apple requires an app with auto-renewing subscriptions to link its terms of use and privacy policy both in the app (the paywall is the usual place) and in the App Store metadata, so the site hosts the terms at a stable URL. Keep them current with the plans the app sells
 - **Changelog**: what changed in each release, in the same words as the store's release notes, newest first
 - **Press kit**: icon, screenshots in light and dark, the preview video, a short description, and the mascot's poses if it has one (the visual-design skill's store asset guide)
 - **Same footer as the app's settings**: the legal entity, the not-advice line if the app shows figures people might act on (`rules/verdicts.md`), and links to every page above
