@@ -22,9 +22,11 @@ tags: cards, radius, shadow, elevation, blur, components
 - **Image-led cards can drop the box.** A photo or thumbnail already has an edge, so the text below it holds together through spacing alone. Removing the container gives the image full width and the text more room. If a box stays, run the image to the card's edge and pad only the text.
 - **Make one card the obvious choice when there is one.** On a plan picker, give the recommended card the only filled button, an accent border, and a raised surface, so the decision is half made before anyone reads. In a grid of equal cards with no natural order (articles, features), make one card larger to give the eye a starting point.
 - **Line up repeated cards.** When cards sit side by side, their prices, buttons, and feature lists should share rows even when one description runs longer.
+- **Rows for logged items.** A row for something the person did or recorded (a workout, a meal, an expense, a night's sleep) has a fixed anatomy: a type icon tile on the leading edge; a title that leads with the number in the display face's semibold ("2.53 km Outdoor Walk", "$42.10 Groceries"); a secondary line with the date or time; up to three small chips in tabular figures for the supporting values (duration, pace, category); and, on the trailing edge, a small thumbnail of the item's own shape (the route traced as a line, a sparkline of the session, the meal photo) that makes the row recognisable before it is read. The thumbnail uses the chart tokens, has no axes, and is decorative to assistive technology; the row's accessible label reads the title, date, and values. Rows open the item's detail.
 - **No card inside a card.** For nested grouping, use spacing, a divider, or a tinted inset area.
 - **A small component set**: one card style, one list row, one sheet, one chip. Variants come from content, not from new shapes.
 - **Blur or material only over scrolling content**: tab bars, toolbars, and sheets floating above a list. Not on static cards. Keep text over blur legible in both modes.
+- **A floating tab bar with one round action.** Consumer apps with one frequent action (log, add, start) can float the tab bar above the content and set the action apart as a round button beside it or at its centre. On Apple platforms use the system tab bar, which floats on its own from iOS 26, and its separate search-role tab or a system bottom accessory for the extra action, rather than a custom bar (`references/apple.md`). On Android and the web, a custom floating bar is fine: the bar on a blurred or raised surface, the action in ink or the accent, and content padded so its last row clears both. React Native and Expo follow each OS (`references/cross-platform.md`).
 - **Showcase screens may go bigger**: larger radii, stronger floating shadows, overlapping tiles. Daily screens use the same scale at its smaller end.
 
 ### When Auditing
@@ -41,6 +43,7 @@ tags: cards, radius, shadow, elevation, blur, components
 - Edge highlights, inset wells, or gradients in a direction that is meant to be flat
 - Blur on static elements, or text that becomes unreadable over blur
 - Near-identical components that differ by a few points
+- Rows for logged items that bury the number in the middle, or vary their layout by type
 
 ### Incorrect
 

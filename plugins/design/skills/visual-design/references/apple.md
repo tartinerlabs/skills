@@ -32,6 +32,7 @@ Without the server, read Apple's documentation and the HIG online.
 - **Materials** (`.regularMaterial`, `.thinMaterial`) for custom floating elements over scrolling content
 - **Liquid Glass** (OS 26) belongs on the navigation layer: system bars, tab bars, toolbars, and sheets get it automatically. For custom floating controls use `.glassEffect()`. Never put glass on scrolling content or on cards in a list.
 - **`TabView` as Apple ships it.** Keep the default tab bar: no custom background, selection colour, icon sizing, or hand-drawn replacement. The selected tab already takes the app's `AccentColor`, and SF Symbols switch to their filled variant on their own. The ink-for-selection advice in `rules/actions.md` is for the app's own controls, not the system tab bar.
+- **One extra action beside the tabs**: from iOS 26 the system tab bar floats over content on its own. Set the app's main action apart with a search-role tab (`Tab(role: .search)`), which the system draws as a separate round button, when the action is search-like, or with `.tabViewBottomAccessory` for a persistent control above the bar. Do not draw a custom bar to get a round button.
 - **Corner radii**: `.clipShape(.rect(cornerRadius: 20, style: .continuous))` for Apple's continuous corners. For nested corners, use `ConcentricRectangle` or `ContainerRelativeShape` inside a container that sets `.containerShape(_:)`, so inner corners follow the container's radius.
 - **Shadows**: one soft `.shadow(color: .black.opacity(0.08), radius: 16, y: 8)` style at most. Use none in dark mode.
 
@@ -46,6 +47,14 @@ Without the server, read Apple's documentation and the HIG online.
 - **SF Symbols** in one rendering mode per context (`.monochrome`, `.hierarchical`, `.palette`). Symbols match the weight of adjacent text automatically.
 - **Symbol effects** (`.symbolEffect`) for small state changes, sparingly
 - **Widgets, Live Activities, and App Store screenshots** are showcase surfaces: use the signature visual and the direction at full volume
+
+## Charts
+
+- **Swift Charts** for every chart that is not a ring or a calendar grid. Map the chart tokens (`rules/charts.md`) with `.foregroundStyle(_:)` per mark, or `.chartForegroundStyleScale(_:)` when categories are the point.
+- **Bars**: `BarMark` with `.cornerRadius(_:style:)`; **lines**: `LineMark` with `.lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))` and `.interpolationMethod(.monotone)` for continuous data; **areas** under one line with `AreaMark` and a `LinearGradient` fading to clear.
+- **Bands and goals**: `RectangleMark(yStart:yEnd:)` in the band token for a fixed range across the plot, `AreaMark(x:yStart:yEnd:)` for a band that follows the data, `RuleMark(y:)` with a dashed `StrokeStyle` for the goal.
+- **Quiet axes**: `.chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { AxisGridLine(); AxisValueLabel() } }`, and `.chartXAxis` with only the labels that place the data. Set the label font and colour from the type scale with `.font(_:)` and `.foregroundStyle(_:)` on `AxisValueLabel`.
+- **Rings** drawn with `Circle().trim(from:to:)` and `.stroke(style: StrokeStyle(lineWidth:, lineCap: .round))` over a track circle; donuts with two or three parts as `SectorMark(angle:innerRadius:angularInset:)`.
 
 ## Platform Notes
 

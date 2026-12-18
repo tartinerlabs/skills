@@ -1,6 +1,6 @@
 # Paywalls and Subscription Flows
 
-How the rules apply to the screens that ask someone to start a trial or subscribe: the paywall at the end of onboarding, the one in front of a premium feature, the upgrade entry in settings, and the offer shown when someone leaves or cancels. Load this alongside the platform guide.
+How the rules apply to the screens that ask someone to start a trial or subscribe: the paywall at the end of onboarding, the one in front of a premium feature, the standing upgrade entries and locked content inside the app, and the offer shown when someone leaves or cancels. Load this alongside the platform guide.
 
 The source throughout is Mobbin's 2026 study of 2,995 paywalls ("We Studied 2,995 Paywalls. Here's What Actually Converts."). The case-study figures below are as that video reports them; they are not independently verified. Treat them as directions to test, not as results to expect. Note which metric each one moved: the outcome-preview and single-action cases report trial starts, the card-up-front case reports paying customers, and the video gives no paid-conversion figure for the trial-start cases. A gain in trial starts is not a gain in revenue until payments confirm it.
 
@@ -39,6 +39,35 @@ Choose by what you are optimising for. More trial starts with a lower conversion
 - **Show what is missing.** A free-vs-premium comparison table, a short video of the product in use, or a plain bullet list all work. Video conveys value faster than static screenshots
 - **Offer a smaller step on exit.** When someone dismisses an annual offer, a one-time sheet offering the monthly plan is fair. Show it once and make it easy to close; repeating it after every dismissal is nagging (`rules/deceptive-patterns.md`)
 - **Prefer a longer trial to a last-minute discount.** Discounts shown on close teach users to close paywalls and wait for the offer. Keep discounts for real sales such as Black Friday
+
+## Upgrade Entries Inside the App
+
+After onboarding, free users meet the offer again in the app itself. Where it appears, how often, and how it ranks against the person's own content decides whether it reads as an invitation or as an ad they learn to skip (banner blindness, `rules/scanning.md`).
+
+**Standing entries.** A free app usually needs one place that is always there and one that appears in context:
+
+- **One permanent entry**, in a fixed place: a row near the top of settings or the account sheet, or a small premium button in the header. A round premium button beside a floating tab bar is a fixed place too, but it competes with the app's main action, so use it only when the app has no other round action there (the `visual-design` skill's surfaces rule)
+- **At most one upgrade card on a home or feed screen**, placed below the day's own answer (the verdict, today's items), never above it. The person came to check their data; the card comes after it
+- **Tie the copy to something they just used or reached for**: "See your full sleep history" after they scrolled past a week, not a generic "Unlock full access"
+- **Dismissible, and dismissal sticks.** Closing the card hides it for a stated period (a week, until the next new feature), and the permanent entry stays for when they change their mind. A card that returns on the next launch is nagging (`rules/deceptive-patterns.md`)
+- **Count the entries on one screen.** A banner, a tab-bar button, and a locked tile all opening the same paywall on one screen is three asks; keep one, or two when one is the permanent entry
+
+**Locked content.** Showing what premium adds, in place, sells better than describing it on the paywall, as long as the free screen stays useful:
+
+- **Show the locked item, not a hole.** Keep its name, icon, and shape, replace the value with a lock and a neutral placeholder (a dash, a short bar), and make the whole tile open the paywall at the matching feature. Blurred real values are a tease that reads as withholding the person's own data; use them only for sample data, labelled as such
+- **The person's own recent data stays free.** Lock depth (history beyond a period, advanced metrics, past recaps), not the answer to today's question; a free app whose home screen is mostly locks feels broken, not premium
+- **One lock style everywhere**: the same padlock glyph, placement, and placeholder on tiles, list rows, period chips ("2024" in a year switcher), recap cards, and articles, so people learn it once (`rules/jakobs-law.md`)
+- **Locked is not disabled.** A locked control is tappable and explains itself on the paywall; a greyed-out control that does nothing is a dead end (`rules/signifiers.md`)
+- **Mark it for assistive technology**: the accessible name says "Heart rate variability, premium" rather than reading a lock icon or a blank value
+
+**Real time-limited offers.** An introductory offer that genuinely ends (a first month free for new users, a launch week) can appear outside the paywall:
+
+- **The end time is real and per person**: computed from when the offer started for them, the same on every surface, and gone when it ends. Never reset (`rules/deceptive-patterns.md`)
+- **Two surfaces at most**: the feed card and the account sheet, each with a quiet "Ends in 23 h" pill. Recolouring app chrome (the tab bar, the header) for an offer turns navigation into an ad and fights the accent's job of marking the selection (the `visual-design` skill's colour rule)
+- **Show the offer's terms where it is shown**: what is free, for how long, and the price after, one tap from the pill, not only on the paywall
+- **After it ends, it ends.** No "extended for you" offer the next day, or the countdown taught people to wait
+
+**When auditing:** more than one upgrade entry on a screen, beyond the permanent entry plus one contextual card; an upgrade card above the person's own daily data; a dismissed card that returns on the next launch; locks on today's answer; locked controls that look disabled or do nothing; blurred real user data; an offer countdown that restarts, differs between screens, or continues after the offer; offer colours applied to navigation.
 
 ## Patterns to Avoid
 

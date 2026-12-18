@@ -18,6 +18,21 @@ tags: palette, accent, neutrals, tokens, dark-mode, category-colours
 - **Check token collisions.** When the accent is close to a category or status colour, a selected item reads as a category or an error. Use ink for selection and primary actions instead (`rules/actions.md`).
 - **Status colours** (success, warning, error) have their own tokens and are used only for status, never as decoration.
 - **Design dark mode as its own palette, not an inversion.** Build elevation from lightness steps (base → raised → raised further), and space them roughly twice as far apart as the light-mode surfaces: dark shades look closer together, so a mirrored light palette loses its separation. Raised surfaces are always lighter in dark mode. Move the accent to a lighter, slightly desaturated step of its ramp so it does not glow, and use off-white text, not pure white.
+- **Pair the modes deliberately.** A tinted light canvas (the neutral nudged a few degrees toward the accent's hue, at very low saturation) and a near-black dark canvas (also tinted, not `#000`) make one product in two moods. Write both as the same named tokens, so components never check the mode:
+
+  | Token | Light | Dark |
+  |---|---|---|
+  | `canvas` | tinted off-white | tinted near-black |
+  | `surface` | white or a step lighter than canvas | a step lighter than canvas |
+  | `surface-raised` | white with a soft shadow | another step lighter, no shadow |
+  | `ink` | tinted near-black | off-white |
+  | `ink-secondary` | ink at lower contrast | off-white at lower contrast |
+  | `on-ink` | the canvas colour (text on an ink button) | the canvas colour |
+  | `accent` | base step | a lighter, slightly desaturated step |
+  | `on-accent` | ink or white, whichever passes contrast | the same check, again |
+
+- **Follow the system mode by default**, with an in-app override (System, Light, Dark) in settings. Showcase assets pick one mode per set (`references/store-assets.md`).
+- **State-tinted hero areas are status, not decoration.** A daily-verdict screen may tint the area behind its big score with the state's colour: a soft radial glow or a gradient fading into the canvas over the top third of the screen, keyed to the verdict band. It stays within the status rule because it changes only when the state changes. Keep it to one screen (the home or verdict screen), at low saturation so the score and verdict word over it keep 4.5:1 for text and 3:1 for the score's large figures, built from the status ramps rather than the accent so it never reads as a selection, and cross-fading over about half a second when the band changes. The verdict word still carries the state (the `ux-psychology` skill's verdicts rule); in dark mode the glow is dimmer, not brighter. A warning-red glow on a bad day should be calm enough that the person is not alarmed before reading the word.
 - **Colour comes from the content.** Artwork, photos, charts, and the user's data bring the colour. The interface around them stays neutral.
 - **Name tokens by role** (`surface`, `ink`, `accent`, `category-3`), not by hue (`blue-500`), so the palette can change without renaming every use.
 
@@ -30,6 +45,7 @@ tags: palette, accent, neutrals, tokens, dark-mode, category-colours
 - Dark mode made by inverting light mode (pure black surfaces, pure white text, unadjusted accent), or dark surfaces too close in lightness to tell apart
 - One accent value for every state, with hover and pressed faked by opacity or a different hue
 - Hex values hard-coded in components instead of tokens
+- A state-tinted background that uses the accent, changes without the state changing, or drops text below contrast
 - Contrast below WCAG AA (hand off to the `accessibility` skill)
 
 ### Incorrect

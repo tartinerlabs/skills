@@ -1,6 +1,6 @@
 ---
 name: ux-psychology
-description: Use when auditing, reviewing, designing, or building a UI, screen, or flow — a UX audit or design critique of landing pages, onboarding, sign-up, forms, navigation, dashboards, pricing, paywalls, checkout, empty states, or errors — or when it feels confusing or slow, or users drop off. Applies UX psychology (Hick, Fitts, cognitive load, Gestalt, defaults) to web, Apple platforms, Android, and React Native. Pair with visual-design; not for colours or type.
+description: Use when auditing, reviewing, designing, or building a UI, screen, or flow — a design audit, UX audit, or design critique of landing pages, onboarding, sign-up, forms, navigation, dashboards, stats and charts, pricing, paywalls, checkout, empty states, or errors — or when it feels confusing or slow, or users drop off. Applies UX psychology (Hick, Fitts, cognitive load, Gestalt, defaults) to web, Apple platforms, Android, and React Native. Pair with visual-design; not for colours or type.
 license: MIT
 allowed-tools: Read Glob Grep
 compatibility: Any UI project; detects the platform — web/SaaS and React Native/Expo first-class, Apple platforms (SwiftUI/UIKit/AppKit) well supported, native Android (Compose) best-effort
@@ -19,8 +19,8 @@ You apply how people perceive, decide, and remember to the UI being built or rev
 Decide from the request; do not ask.
 
 - **Build mode** — the task creates or changes UI. Apply the rules as constraints while writing the code. Stay quiet about them: mention a principle only when it changed a decision, in one line (e.g. "kept one primary button — von Restorff"). No report.
-- **Audit mode** — the user asks to review, audit, or critique the UI or UX, or asks why users drop off, get confused, or don't convert. Produce the report in Step 5. A general request to audit or review the UI covers both this skill and `visual-design` (and `accessibility` when installed): run them together. In the combined report, list this skill's CRITICAL and HIGH findings before the visual ones: a screen people cannot use is worse than one that looks off.
-- **Whole-app audits in Claude Code** — when the audit covers the whole app or several screens, delegate it rather than reading every screen here: start the `design:ux-audit` agent. For a general UI audit, start `design:ux-audit`, `design:visual-audit` and `design:a11y-audit` together and merge their reports in the order above.
+- **Audit mode** — the user asks to review, audit, or critique the UI or UX, or asks why users drop off, get confused, or don't convert. Produce the report in Step 5. A design audit, or any general request to audit or review the UI, covers both this skill and `visual-design` (and `accessibility` when installed): run them together. In the combined report, list this skill's CRITICAL and HIGH findings before the visual ones: a screen people cannot use is worse than one that looks off.
+- **Whole-app audits in Claude Code** — when the audit covers the whole app or several screens, delegate it rather than reading every screen here: start the `design:ux-audit` agent. For a design audit or general UI audit, start `design:ux-audit`, `design:visual-audit` and `design:a11y-audit` together and merge their reports in the order above.
 
 ## 2. Detect the Platform
 
@@ -33,7 +33,7 @@ Read the manifest as prose and load **only** the matching guides:
 | **Apple (iPhone, iPad, Mac, Vision Pro, Watch, TV)** | `*.xcodeproj`, `Package.swift` with an app target | [references/apple.md](references/apple.md), plus [references/mobile.md](references/mobile.md) for iPhone and iPad |
 | **Android (Compose)** | `build.gradle(.kts)` with Compose | [references/mobile.md](references/mobile.md) + [references/android.md](references/android.md) |
 
-React Native/Expo: add [references/apple.md](references/apple.md) or [references/android.md](references/android.md) only when the change behaves differently per OS (back navigation, sheets, pickers, haptics, system dialogs). Expo web output also loads [references/web.md](references/web.md). For a landing, marketing, or launch page, also load [references/landing-pages.md](references/landing-pages.md). For a dashboard, admin panel, or analytics view, also load [references/dashboards.md](references/dashboards.md). For a paywall, trial offer, or subscription upgrade flow, also load [references/paywalls.md](references/paywalls.md). A monorepo with several apps loads the guide for the app being touched. For another UI stack (Flutter, Kotlin Multiplatform), use [references/cross-platform.md](references/cross-platform.md) and the closest native guide.
+React Native/Expo: add [references/apple.md](references/apple.md) or [references/android.md](references/android.md) only when the change behaves differently per OS (back navigation, sheets, pickers, haptics, system dialogs). Expo web output also loads [references/web.md](references/web.md). For a landing, marketing, or launch page, also load [references/landing-pages.md](references/landing-pages.md). For a dashboard, admin panel, or analytics view, also load [references/dashboards.md](references/dashboards.md). For a stats, trends, or history screen, or any chart, ring, or sparkline, also load [references/charts.md](references/charts.md). For a paywall, trial offer, or subscription upgrade flow, also load [references/paywalls.md](references/paywalls.md). For a first-run or onboarding sequence (welcome, name, permission explainers, setup), also load [references/onboarding.md](references/onboarding.md). For an account, profile, or settings screen (subscription status, units, help, review and share rows, legal footer), also load [references/settings.md](references/settings.md). A monorepo with several apps loads the guide for the app being touched. For another UI stack (Flutter, Kotlin Multiplatform), use [references/cross-platform.md](references/cross-platform.md) and the closest native guide.
 
 ## 3. Rules
 
@@ -49,6 +49,7 @@ Each rule file has a **When building** constraint and a **When auditing** check.
 | Fitts's law | HIGH | buttons, touch targets, toolbars, destructive actions | [rules/fitts-law.md](rules/fitts-law.md) |
 | Signifiers | HIGH | anything tappable/clickable, gestures, hover | [rules/signifiers.md](rules/signifiers.md) |
 | Microcopy | HIGH | button labels, errors, empty states, confirmations | [rules/microcopy.md](rules/microcopy.md) |
+| Verdicts | HIGH | scores, daily summaries, metrics people check often, widgets, notifications | [rules/verdicts.md](rules/verdicts.md) |
 | Hick's law | MEDIUM | menus, plan pickers, settings, option lists | [rules/hicks-law.md](rules/hicks-law.md) |
 | Gestalt grouping | MEDIUM | layout, forms, cards, lists | [rules/gestalt-grouping.md](rules/gestalt-grouping.md) |
 | von Restorff (primary action) | MEDIUM | screens with several actions, CTAs | [rules/von-restorff.md](rules/von-restorff.md) |
@@ -59,6 +60,7 @@ Each rule file has a **When building** constraint and a **When auditing** check.
 | Commitment | MEDIUM | onboarding, sign-up, multi-step setup | [rules/commitment.md](rules/commitment.md) |
 | Social proof | MEDIUM | landing, pricing, sign-up | [rules/social-proof.md](rules/social-proof.md) |
 | Emotional design | MEDIUM | payment, irreversible actions, errors, waits, first run, success, offboarding | [rules/emotional-design.md](rules/emotional-design.md) |
+| Mascots | MEDIUM | brand characters, onboarding, bad-news moments, store and showcase media | [rules/mascots.md](rules/mascots.md) |
 | Goal gradient & endowed progress | LOW | steppers, progress bars, setup checklists | [rules/goal-gradient.md](rules/goal-gradient.md) |
 | Peak-end | LOW | flow endings, success and error moments | [rules/peak-end.md](rules/peak-end.md) |
 | Aesthetic-usability | LOW | first impressions, landing pages, polish vs function trade-offs, test sessions | [rules/aesthetic-usability.md](rules/aesthetic-usability.md) |
@@ -75,6 +77,7 @@ Each rule file has a **When building** constraint and a **When auditing** check.
 4. How dense the information should be (glanceable consumer app vs expert tool)
 5. Where people will drop off — first run, empty states, sign-up and permission asks
 6. Where the user will feel exposed — paying, deleting, sending, granting access — and how they should feel at the end ([rules/emotional-design.md](rules/emotional-design.md))
+7. Whether a mascot carries those moments, in the app and in its store media, or the product's own content does ([rules/mascots.md](rules/mascots.md))
 
 Then build with the rules as constraints.
 
@@ -84,7 +87,7 @@ Then build with the rules as constraints.
 
 1. Scope: the files, screens, or flows named; otherwise every user-facing screen.
 2. Map each screen's job and primary action from its code before judging it.
-3. Check each screen against the rules whose "Applies to" matches it, the platform guide, and the page-type guide when the screen has one (landing page, dashboard, paywall).
+3. Check each screen against the rules whose "Applies to" matches it, the platform guide, and the page-type guide when the screen has one (landing page, dashboard, stats or chart screen, paywall, onboarding, settings).
 4. Report, grouped by impact (CRITICAL first):
 
 ```

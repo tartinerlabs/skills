@@ -26,7 +26,19 @@ The sidebar holds what is global and persistent: navigation, the account or work
 - **Promotions and announcements in the sidebar read as ads** and are skipped (banner blindness, `rules/scanning.md`). At most one, dismissible, and never the only place important news appears
 - **Small screens** — the sidebar becomes the platform's own navigation (tab bar, drawer), and cards stack in priority order
 
+## Letting People Arrange Their Home
+
+People who check the same screen every day know which cards they read and which they scroll past. Let them choose:
+
+- **A Customise or Edit control at the end of the home feed** (or in its header menu), never a floating button over the content. It opens an edit mode where cards show a drag handle and a hide control, or a list of every card with switches and handles
+- **Start from a good default order.** Customising is for the few who care; the default still follows One Job per Dashboard above
+- **Hide, never delete.** Hidden cards are listed at the bottom of the edit mode so they can come back, and a Reset to default sits there too
+- **Reordering needs a non-drag way**: move up and move down actions, for keyboard, switch control, and screen reader users (the `accessibility` skill's targets and gestures rule)
+- **Save each change immediately** and show it on the home screen when edit mode closes
+
 ## Charts
+
+`references/charts.md` covers charts in full, including stats screens on phones, baselines, periods, and touch. On a dashboard:
 
 Cleveland & McGill (1984, *Journal of the American Statistical Association*) found people judge position along a common scale and length most accurately, and angle and area worst. NN/g ("Dashboards: Making Charts and Graphs Easier to Understand") draws the same conclusion for dashboards: length and 2D position communicate quantity fastest; gauges take more space and are harder to read.
 
@@ -85,5 +97,5 @@ Most pages in a dashboard are combinations of four parts: lists and tables, card
 This guide decides what a dashboard shows, where, and how it responds. When installed, defer to:
 
 - a **visual-design skill** for the type scale, colour, and card treatment (border or fill)
-- a **data-visualisation skill** for chart colours and mark styling
+- the **visual-design** skill's chart rule for chart colours and mark styling
 - an **animation skill** for the timing of hover, toast, and chart transitions

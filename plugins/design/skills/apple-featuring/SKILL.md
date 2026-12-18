@@ -66,3 +66,4 @@ End with what cannot be judged from the code (uniqueness against competitors, de
 - **Facts change.** Apple revises its featuring process and award categories, and its own pages have disagreed (two weeks vs three weeks of lead time). When a date or rule matters, tell the user to confirm it on Apple's current pages, linked in the references.
 - **No gaming the system.** No fake reviews, incentivised ratings, or misleading screenshots — they breach the App Store Review Guidelines and undermine the trust featuring depends on.
 - **UX depth** belongs to `ux-psychology`; platform conventions to its `apple.md` guide; a full accessibility audit is a separate job.
+- **How store media looks** (screenshots, preview videos, event art, nomination art) belongs to `visual-design` and its store-assets guide, and whether the app has a mascot to feature to `ux-psychology`'s mascot rule, when installed.

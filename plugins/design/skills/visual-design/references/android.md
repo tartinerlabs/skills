@@ -36,9 +36,17 @@ Material 3 is a token system: colour roles, a type scale, and a shape scale pass
 - `Button` (filled) for the primary, `FilledTonalButton` or `OutlinedButton` for secondary, and `TextButton` for tertiary
 - `ExtendedFloatingActionButton` only when the screen's primary action is creation, as Material intends
 - Selection in `FilterChip`, `SegmentedButton`, and `NavigationBar` takes its colour from the theme. When that collides with a category colour, set it to ink or the accent through the component's colours (for example `FilterChipDefaults.filterChipColors(selectedContainerColor = …)`).
+- **One frequent action**: a `FloatingActionButton` (or `ExtendedFloatingActionButton` with a label) above a `NavigationBar`, in ink or the accent, rather than an extra tab. A custom floating bar is acceptable on Android when it keeps the system's back and edge-to-edge insets.
 
 ## Icons and Imagery
 
 - **Material Symbols** (Outlined, Rounded, or Sharp) as one style, with filled for the active state
 - **Adaptive and themed launcher icons** (monochrome layer) so the icon follows the user's theme
 - **Play Store screenshots and feature graphics** are showcase surfaces
+
+## Charts
+
+- **Vico** (`compose` with the `compose-m3` theming module) for line and column charts: `CartesianChartHost` with `rememberCartesianChart`, `rememberLineCartesianLayer`, and `rememberColumnCartesianLayer`. Pass the chart tokens (`rules/charts.md`) as each layer's fills instead of the library's default colours, and keep only the axes that place the data (`VerticalAxis.rememberStart`, `HorizontalAxis.rememberBottom`, or `VerticalAxis.rememberEnd` for a trailing value axis on phones).
+- **Columns** with rounded tops through the column's shape; **lines** 2–3 dp with a single fill under one line at most.
+- **Rings and calendar grids** drawn with `Canvas` (`drawArc` with `Stroke(cap = StrokeCap.Round)` over a track arc), sized in dp and coloured from the theme.
+- **Map chart tokens to `MaterialTheme.colorScheme`** roles only when the product uses dynamic colour; otherwise keep the product's own chart tokens so charts look the same on every device.
