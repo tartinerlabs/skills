@@ -28,6 +28,8 @@ The sidebar holds what is global and persistent: navigation, the account or work
 
 ## Charts
 
+`references/charts.md` covers charts in full, including stats screens on phones, baselines, periods, and touch. On a dashboard:
+
 Cleveland & McGill (1984, *Journal of the American Statistical Association*) found people judge position along a common scale and length most accurately, and angle and area worst. NN/g ("Dashboards: Making Charts and Graphs Easier to Understand") draws the same conclusion for dashboards: length and 2D position communicate quantity fastest; gauges take more space and are harder to read.
 
 - **A line for change over time, bars for comparing categories.** Reach for a pie, donut, gauge, or radial chart only for a simple part-of-whole with two or three slices; decorative or novel chart shapes make the reader decode the chart before the data
@@ -85,5 +87,5 @@ Most pages in a dashboard are combinations of four parts: lists and tables, card
 This guide decides what a dashboard shows, where, and how it responds. When installed, defer to:
 
 - a **visual-design skill** for the type scale, colour, and card treatment (border or fill)
-- a **data-visualisation skill** for chart colours and mark styling
+- the **visual-design** skill's chart rule for chart colours and mark styling
 - an **animation skill** for the timing of hover, toast, and chart transitions

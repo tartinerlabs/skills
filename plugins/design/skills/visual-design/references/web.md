@@ -55,6 +55,13 @@ The web has no system design to fall back on, so the token layer is the design s
 - Product imagery as real rendered components or high-resolution screenshots, with `srcset` or the framework's image component
 - Store marketing visuals as the product, not as stock photography
 
+## Charts
+
+- **Chart tokens as CSS custom properties** (`--chart-mark`, `--chart-band`, `--chart-grid`, …) with dark-mode values, so SVG marks set with `fill: var(--chart-mark)` follow the theme without a re-render (`rules/charts.md`).
+- **Override the library's defaults**: colour cycle, gridlines, legend, and tooltip styles. The tooltip uses the product's surface, radius, and type, with the value in tabular figures.
+- `vector-effect: non-scaling-stroke` on lines in a responsive SVG, so stroke widths stay constant as the chart resizes.
+- Bars as rounded `rect` or `path` elements with the radius on the top corners; the baseline as one hairline.
+
 ## Marketing Pages
 
 Landing and pricing pages are showcase screens. They use the full direction: oversized headline, the signature visual, and one primary CTA style repeated down the page. The app behind the login uses the same tokens at a lower volume.

@@ -65,7 +65,8 @@ How the patterns in the rules translate into one Expo codebase. The look (canvas
 - **Mascot rendering**: the animation file through a state-machine runtime (`rive-react-native`), with a pose input set from the app state in one place; static poses as SVG through `react-native-svg` or as images through `expo-image`. Hide decorative poses from screen readers with `accessibilityElementsHidden` (iOS) and `importantForAccessibility="no-hide-descendants"` (Android).
 - **Signature visual**: a component drawn with `react-native-svg` or `@shopify/react-native-skia`, animated with Reanimated shared values, with the final frame when `useReducedMotion()` is true. The same component renders the onboarding hero, the empty state, and the screenshot frames.
 - **Widgets**: React Native views do not render in home-screen widgets. `expo-widgets` builds iOS and Android widgets (and iOS Live Activities) from `@expo/ui` SwiftUI and Jetpack Compose components, with no native code; otherwise use a native widget extension. Widgets show the verdict word and the score, in the same tokens.
-- **Check the installed versions** of `expo-router`, `rive-react-native`, and `@shopify/react-native-skia` before relying on an API; these packages change quickly.
+- **Charts**: Victory Native XL (`victory-native`) draws with Skia: `CartesianChart` with `Bar` (`roundedCorners={{ topLeft, topRight }}`), `Line` (`strokeWidth`, `curveType`), and `Area` (`y0={chartBounds.bottom}`), each coloured from the chart tokens in `theme.ts` (`rules/charts.md`). Pass a Skia font from `useFont` to `axisOptions` in the app's type face, and set the grid and label colours from the theme. Rings and calendar grids are simpler drawn directly with Skia (`Path` with a round stroke cap) or `react-native-svg`.
+- **Check the installed versions** of `expo-router`, `rive-react-native`, `victory-native`, and `@shopify/react-native-skia` before relying on an API; these packages change quickly.
 
 ## Flutter
 

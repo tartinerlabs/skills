@@ -48,6 +48,14 @@ Without the server, read Apple's documentation and the HIG online.
 - **Symbol effects** (`.symbolEffect`) for small state changes, sparingly
 - **Widgets, Live Activities, and App Store screenshots** are showcase surfaces: use the signature visual and the direction at full volume
 
+## Charts
+
+- **Swift Charts** for every chart that is not a ring or a calendar grid. Map the chart tokens (`rules/charts.md`) with `.foregroundStyle(_:)` per mark, or `.chartForegroundStyleScale(_:)` when categories are the point.
+- **Bars**: `BarMark` with `.cornerRadius(_:style:)`; **lines**: `LineMark` with `.lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))` and `.interpolationMethod(.monotone)` for continuous data; **areas** under one line with `AreaMark` and a `LinearGradient` fading to clear.
+- **Bands and goals**: `RectangleMark(yStart:yEnd:)` in the band token for a fixed range across the plot, `AreaMark(x:yStart:yEnd:)` for a band that follows the data, `RuleMark(y:)` with a dashed `StrokeStyle` for the goal.
+- **Quiet axes**: `.chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { AxisGridLine(); AxisValueLabel() } }`, and `.chartXAxis` with only the labels that place the data. Set the label font and colour from the type scale with `.font(_:)` and `.foregroundStyle(_:)` on `AxisValueLabel`.
+- **Rings** drawn with `Circle().trim(from:to:)` and `.stroke(style: StrokeStyle(lineWidth:, lineCap: .round))` over a track circle; donuts with two or three parts as `SectorMark(angle:innerRadius:angularInset:)`.
+
 ## Platform Notes
 
 - **iPad and Mac**: the same tokens with more whitespace. Use sidebars (`NavigationSplitView`), not a stretched phone layout.

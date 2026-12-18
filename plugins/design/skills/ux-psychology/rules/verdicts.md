@@ -29,7 +29,7 @@ tags: score, status-word, daily-summary, metrics, readiness, health, interpretat
 - Each value gets a word next to it: "Heart rate variability 48 ms · Normal", "Sleep 6 h 10 m · Below your usual".
 - **Compare with the person's own baseline** where one exists ("above your usual"), and with a general range only where the person has no history yet. Say which one you used.
 - **Colour follows the word, never replaces it.** The word, an arrow, or an icon carries the state for people who cannot see the colour (the `accessibility` skill, when installed).
-- **Trends as a small arrow or sparkline**, with the period stated ("7-day").
+- **Trends as a small arrow or sparkline**, with the period stated ("7-day"). The chart behind a metric, its period, and its "your usual" band follow `references/charts.md`.
 
 **Numbers that read well:**
 - Monospaced or tabular figures so values line up and do not jitter when they update (the `visual-design` skill's typography rule).

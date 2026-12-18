@@ -1,6 +1,6 @@
 ---
 name: ux-psychology
-description: Use when auditing, reviewing, designing, or building a UI, screen, or flow — a design audit, UX audit, or design critique of landing pages, onboarding, sign-up, forms, navigation, dashboards, pricing, paywalls, checkout, empty states, or errors — or when it feels confusing or slow, or users drop off. Applies UX psychology (Hick, Fitts, cognitive load, Gestalt, defaults) to web, Apple platforms, Android, and React Native. Pair with visual-design; not for colours or type.
+description: Use when auditing, reviewing, designing, or building a UI, screen, or flow — a design audit, UX audit, or design critique of landing pages, onboarding, sign-up, forms, navigation, dashboards, stats and charts, pricing, paywalls, checkout, empty states, or errors — or when it feels confusing or slow, or users drop off. Applies UX psychology (Hick, Fitts, cognitive load, Gestalt, defaults) to web, Apple platforms, Android, and React Native. Pair with visual-design; not for colours or type.
 license: MIT
 allowed-tools: Read Glob Grep
 compatibility: Any UI project; detects the platform — web/SaaS and React Native/Expo first-class, Apple platforms (SwiftUI/UIKit/AppKit) well supported, native Android (Compose) best-effort
@@ -33,7 +33,7 @@ Read the manifest as prose and load **only** the matching guides:
 | **Apple (iPhone, iPad, Mac, Vision Pro, Watch, TV)** | `*.xcodeproj`, `Package.swift` with an app target | [references/apple.md](references/apple.md), plus [references/mobile.md](references/mobile.md) for iPhone and iPad |
 | **Android (Compose)** | `build.gradle(.kts)` with Compose | [references/mobile.md](references/mobile.md) + [references/android.md](references/android.md) |
 
-React Native/Expo: add [references/apple.md](references/apple.md) or [references/android.md](references/android.md) only when the change behaves differently per OS (back navigation, sheets, pickers, haptics, system dialogs). Expo web output also loads [references/web.md](references/web.md). For a landing, marketing, or launch page, also load [references/landing-pages.md](references/landing-pages.md). For a dashboard, admin panel, or analytics view, also load [references/dashboards.md](references/dashboards.md). For a paywall, trial offer, or subscription upgrade flow, also load [references/paywalls.md](references/paywalls.md). For a first-run or onboarding sequence (welcome, name, permission explainers, setup), also load [references/onboarding.md](references/onboarding.md). A monorepo with several apps loads the guide for the app being touched. For another UI stack (Flutter, Kotlin Multiplatform), use [references/cross-platform.md](references/cross-platform.md) and the closest native guide.
+React Native/Expo: add [references/apple.md](references/apple.md) or [references/android.md](references/android.md) only when the change behaves differently per OS (back navigation, sheets, pickers, haptics, system dialogs). Expo web output also loads [references/web.md](references/web.md). For a landing, marketing, or launch page, also load [references/landing-pages.md](references/landing-pages.md). For a dashboard, admin panel, or analytics view, also load [references/dashboards.md](references/dashboards.md). For a stats, trends, or history screen, or any chart, ring, or sparkline, also load [references/charts.md](references/charts.md). For a paywall, trial offer, or subscription upgrade flow, also load [references/paywalls.md](references/paywalls.md). For a first-run or onboarding sequence (welcome, name, permission explainers, setup), also load [references/onboarding.md](references/onboarding.md). A monorepo with several apps loads the guide for the app being touched. For another UI stack (Flutter, Kotlin Multiplatform), use [references/cross-platform.md](references/cross-platform.md) and the closest native guide.
 
 ## 3. Rules
 
@@ -87,7 +87,7 @@ Then build with the rules as constraints.
 
 1. Scope: the files, screens, or flows named; otherwise every user-facing screen.
 2. Map each screen's job and primary action from its code before judging it.
-3. Check each screen against the rules whose "Applies to" matches it, the platform guide, and the page-type guide when the screen has one (landing page, dashboard, paywall).
+3. Check each screen against the rules whose "Applies to" matches it, the platform guide, and the page-type guide when the screen has one (landing page, dashboard, stats or chart screen, paywall).
 4. Report, grouped by impact (CRITICAL first):
 
 ```

@@ -1,6 +1,6 @@
 ---
 name: visual-design
-description: Use when auditing or choosing how a UI, screen, or page looks — a design audit, colour palette, typography, spacing, cards, buttons, icons, imagery, mascots, dark mode, App Store screenshots and store assets — or when it looks generic, flat, cluttered, dated, or inconsistent, or should look premium or modern. Picks a visual direction as tokens for web, Apple platforms, Android, and React Native; reviews screenshots, mockups, and code. Pair with ux-psychology for a UI audit; contrast goes to accessibility.
+description: Use when auditing or choosing how a UI, screen, or page looks — a design audit, colour palette, typography, spacing, cards, buttons, icons, imagery, charts, mascots, dark mode, App Store screenshots and store assets — or when it looks generic, flat, cluttered, dated, or inconsistent, or should look premium or modern. Picks a visual direction as tokens for web, Apple platforms, Android, and React Native; reviews screenshots, mockups, and code. Pair with ux-psychology for a UI audit; contrast goes to accessibility.
 license: MIT
 allowed-tools: Read Glob Grep
 compatibility: Any UI project; detects the platform and any existing design system (tokens, theme files, Tailwind config, component library, asset catalog, MaterialTheme) and builds on it. Can review screenshots and mockups before code exists
@@ -89,6 +89,7 @@ Each rule file has a **When building** constraint and a **When auditing** check.
 | Surfaces | MEDIUM | cards, sheets, tab bars, modals, shadows, radii | [rules/surfaces.md](rules/surfaces.md) |
 | Actions | MEDIUM | buttons, CTAs, selection states | [rules/actions.md](rules/actions.md) |
 | Imagery | MEDIUM | heroes, onboarding, empty states, widgets, store assets | [rules/imagery.md](rules/imagery.md) |
+| Charts | MEDIUM | charts, rings, sparklines, history calendars, stats screens | [rules/charts.md](rules/charts.md) |
 | Reference designs | MEDIUM | work from shared inspiration, Dribbble or Mobbin shots | [rules/reference-designs.md](rules/reference-designs.md) |
 | Generic defaults | MEDIUM | first impressions, "looks like a template" | [rules/generic-defaults.md](rules/generic-defaults.md) |
 | Iconography | LOW | icons, tab bars, toolbars | [rules/iconography.md](rules/iconography.md) |
