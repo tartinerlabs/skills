@@ -36,6 +36,7 @@ Material 3 is a token system: colour roles, a type scale, and a shape scale pass
 - `Button` (filled) for the primary, `FilledTonalButton` or `OutlinedButton` for secondary, and `TextButton` for tertiary
 - `ExtendedFloatingActionButton` only when the screen's primary action is creation, as Material intends
 - Selection in `FilterChip`, `SegmentedButton`, and `NavigationBar` takes its colour from the theme. When that collides with a category colour, set it to ink or the accent through the component's colours (for example `FilterChipDefaults.filterChipColors(selectedContainerColor = …)`).
+- **One frequent action**: a `FloatingActionButton` (or `ExtendedFloatingActionButton` with a label) above a `NavigationBar`, in ink or the accent, rather than an extra tab. A custom floating bar is acceptable on Android when it keeps the system's back and edge-to-edge insets.
 
 ## Icons and Imagery
 

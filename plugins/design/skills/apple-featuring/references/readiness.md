@@ -54,6 +54,7 @@ When the metadata is in the repo (for example `fastlane/metadata/`) or provided:
 
 - Screenshots show the real app and lead with the signature interaction — not a feature list over stock imagery
 - An app preview video demonstrates it in the first seconds
+- Screenshots, the preview, event media, and nomination art share one visual identity with the app: the same mascot when it has one, otherwise the same signature visual. Apple's Visuals and Graphics criterion asks for "a distinctive and cohesive theme"
 - The description opens with what the app does and for whom
 - Ratings and reviews come from real users — never incentivised or fabricated (App Store Review Guidelines)
 

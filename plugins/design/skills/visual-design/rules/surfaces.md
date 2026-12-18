@@ -25,6 +25,7 @@ tags: cards, radius, shadow, elevation, blur, components
 - **No card inside a card.** For nested grouping, use spacing, a divider, or a tinted inset area.
 - **A small component set**: one card style, one list row, one sheet, one chip. Variants come from content, not from new shapes.
 - **Blur or material only over scrolling content**: tab bars, toolbars, and sheets floating above a list. Not on static cards. Keep text over blur legible in both modes.
+- **A floating tab bar with one round action.** Consumer apps with one frequent action (log, add, start) can float the tab bar above the content and set the action apart as a round button beside it or at its centre. On Apple platforms use the system tab bar, which floats on its own from iOS 26, and its separate search-role tab or a system bottom accessory for the extra action, rather than a custom bar (`references/apple.md`). On Android and the web, a custom floating bar is fine: the bar on a blurred or raised surface, the action in ink or the accent, and content padded so its last row clears both. React Native and Expo follow each OS (`references/cross-platform.md`).
 - **Showcase screens may go bigger**: larger radii, stronger floating shadows, overlapping tiles. Daily screens use the same scale at its smaller end.
 
 ### When Auditing

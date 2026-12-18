@@ -18,6 +18,20 @@ tags: palette, accent, neutrals, tokens, dark-mode, category-colours
 - **Check token collisions.** When the accent is close to a category or status colour, a selected item reads as a category or an error. Use ink for selection and primary actions instead (`rules/actions.md`).
 - **Status colours** (success, warning, error) have their own tokens and are used only for status, never as decoration.
 - **Design dark mode as its own palette, not an inversion.** Build elevation from lightness steps (base → raised → raised further), and space them roughly twice as far apart as the light-mode surfaces: dark shades look closer together, so a mirrored light palette loses its separation. Raised surfaces are always lighter in dark mode. Move the accent to a lighter, slightly desaturated step of its ramp so it does not glow, and use off-white text, not pure white.
+- **Pair the modes deliberately.** A tinted light canvas (the neutral nudged a few degrees toward the accent's hue, at very low saturation) and a near-black dark canvas (also tinted, not `#000`) make one product in two moods. Write both as the same named tokens, so components never check the mode:
+
+  | Token | Light | Dark |
+  |---|---|---|
+  | `canvas` | tinted off-white | tinted near-black |
+  | `surface` | white or a step lighter than canvas | a step lighter than canvas |
+  | `surface-raised` | white with a soft shadow | another step lighter, no shadow |
+  | `ink` | tinted near-black | off-white |
+  | `ink-secondary` | ink at lower contrast | off-white at lower contrast |
+  | `on-ink` | the canvas colour (text on an ink button) | the canvas colour |
+  | `accent` | base step | a lighter, slightly desaturated step |
+  | `on-accent` | ink or white, whichever passes contrast | the same check, again |
+
+- **Follow the system mode by default**, with an in-app override (System, Light, Dark) in settings. Showcase assets pick one mode per set (`references/store-assets.md`).
 - **Colour comes from the content.** Artwork, photos, charts, and the user's data bring the colour. The interface around them stays neutral.
 - **Name tokens by role** (`surface`, `ink`, `accent`, `category-3`), not by hue (`blue-500`), so the palette can change without renaming every use.
 

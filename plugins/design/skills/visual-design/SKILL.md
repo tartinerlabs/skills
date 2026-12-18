@@ -1,6 +1,6 @@
 ---
 name: visual-design
-description: Use when auditing or choosing how a UI, screen, or page looks — colour palette, typography, spacing, cards, buttons, icons, imagery, dark mode — or when it looks generic, flat, cluttered, dated, or inconsistent, or should look premium or modern. Picks a visual direction as tokens for web, Apple platforms, Android, and React Native; reviews screenshots, mockups, and code. Pair with ux-psychology for a UI audit; contrast goes to accessibility.
+description: Use when auditing or choosing how a UI, screen, or page looks — a design audit, colour palette, typography, spacing, cards, buttons, icons, imagery, mascots, dark mode, App Store screenshots and store assets — or when it looks generic, flat, cluttered, dated, or inconsistent, or should look premium or modern. Picks a visual direction as tokens for web, Apple platforms, Android, and React Native; reviews screenshots, mockups, and code. Pair with ux-psychology for a UI audit; contrast goes to accessibility.
 license: MIT
 allowed-tools: Read Glob Grep
 compatibility: Any UI project; detects the platform and any existing design system (tokens, theme files, Tailwind config, component library, asset catalog, MaterialTheme) and builds on it. Can review screenshots and mockups before code exists
@@ -19,8 +19,8 @@ You decide how a screen looks: colour, type, spacing, surfaces, actions, icons, 
 Infer the mode from the request without asking.
 
 - **Build**: the task creates or restyles UI. Apply the rules while writing the code. Do not narrate them: name a rule only when it changed a choice, in one line (e.g. "accent kept to the primary button and the selected day — colour"). Produce no report. When Anthropic's `frontend-design` skill is installed, apply it alongside this one in Build mode (see Boundaries).
-- **Audit**: the user asks to audit, review, or critique the UI or its visuals, asks why a UI looks off, cheap, generic, or inconsistent, or shares screenshots or mockups for feedback. Produce the report in Step 6. A general request to audit or review the UI covers both this skill and `ux-psychology` (and `accessibility` when installed): run them together. In the combined report, list the CRITICAL and HIGH usability findings before the visual ones: a screen people cannot use is worse than one that looks off.
-- **Whole-app audits in Claude Code**: when the audit covers the whole app or several screens, delegate it rather than reading every screen here: start the `design:visual-audit` agent. For a general UI audit, start `design:ux-audit`, `design:visual-audit` and `design:a11y-audit` together and merge their reports in the order above.
+- **Audit**: the user asks to audit, review, or critique the UI or its visuals, asks why a UI looks off, cheap, generic, or inconsistent, or shares screenshots or mockups for feedback. Produce the report in Step 6. A design audit, or any general request to audit or review the UI, covers both this skill and `ux-psychology` (and `accessibility` when installed): run them together. In the combined report, list the CRITICAL and HIGH usability findings before the visual ones: a screen people cannot use is worse than one that looks off.
+- **Whole-app audits in Claude Code**: when the audit covers the whole app or several screens, delegate it rather than reading every screen here: start the `design:visual-audit` agent. For a design audit or general UI audit, start `design:ux-audit`, `design:visual-audit` and `design:a11y-audit` together and merge their reports in the order above.
 
 Requests to make an app "look premium", "look modern", or "pop" are usually hierarchy, consistency, or type problems, not palette problems. Check [rules/hierarchy.md](rules/hierarchy.md), [rules/surfaces.md](rules/surfaces.md), and [rules/typography.md](rules/typography.md) before proposing new colours.
 
@@ -35,7 +35,7 @@ Read the manifest as prose, then load **only** the matching guide:
 | **Apple platforms** | `*.xcodeproj`, or `Package.swift` with an app target | [references/apple.md](references/apple.md) |
 | **Android (Compose)** | Compose in `build.gradle(.kts)` | [references/android.md](references/android.md) |
 
-React Native/Expo also loads [references/apple.md](references/apple.md) or [references/android.md](references/android.md) when the work touches system chrome on that OS (tab bars, sheets, materials). Expo web output also loads [references/web.md](references/web.md). Flutter and other cross-platform stacks use [references/cross-platform.md](references/cross-platform.md).
+React Native/Expo also loads [references/apple.md](references/apple.md) or [references/android.md](references/android.md) when the work touches system chrome on that OS (tab bars, sheets, materials). Expo web output also loads [references/web.md](references/web.md). Flutter and other cross-platform stacks use [references/cross-platform.md](references/cross-platform.md). For App Store or Play screenshots, preview videos, custom product pages, in-app event media, featuring or award art, or a press kit, also load [references/store-assets.md](references/store-assets.md), whatever the stack.
 
 Then look for a design system already in place:
 - Token or theme files, CSS custom properties, or a Tailwind theme
@@ -58,7 +58,7 @@ Choose one direction before the first screen. Mixing directions is the most comm
 | **Character-led** | Warm paper | Two to four soft tints, each with a meaning | Friendly or rounded sans, handwritten notes | One mascot with a pose per state | Flat, almost no shadow |
 | **Editorial** | Paper, tinted from the subject | One or two, muted | Display face from the subject's world | Sparse line drawings or photography | Almost none; type carries it |
 
-Pick from what the product does and who uses it: a finance or data tool leans Restrained, a consumer app competing for attention leans Product showcase, a habit or wellbeing app leans Character-led, and a content- or craft-led brand leans Editorial. Then draw the direction from the product's own subject matter (its content, its domain, what it produces) so it does not look like every other app in that direction.
+Pick from what the product does and who uses it: a finance or data tool leans Restrained, a consumer app competing for attention leans Product showcase, a habit or wellbeing app leans Character-led, and a content- or craft-led brand leans Editorial. Character-led is the mascot route, so settle whether the product needs a character first (the `ux-psychology` skill's mascot rule decides it when installed): an anxious or guilt-laden subject with frequent bad news says yes; trust, precision, privacy, or a quick utility says no. With no mascot, pick another direction and make the product's own content the hero ([rules/imagery.md](rules/imagery.md)). Then draw the direction from the product's own subject matter (its content, its domain, what it produces) so it does not look like every other app in that direction.
 
 Some choices inside a direction are now common enough in generated UI to read as defaults: an accented word in a showcase headline, and cream with a display serif and a clay accent in Editorial. Use them when the brief asks for them or the subject suggests them, and accept that they cost some distinctiveness.
 

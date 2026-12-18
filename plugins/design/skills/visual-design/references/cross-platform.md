@@ -52,6 +52,21 @@ The same tokens serve the folded and open screens. Only the layout widens, so a 
 - Build one `Button` component that implements the button system (`rules/actions.md`), with `Pressable` pressed states and `android_ripple`
 - One icon library on both platforms (Lucide, Phosphor, or `@expo/vector-icons` with a single set), or SF Symbols on iOS via `expo-symbols` paired with Material Symbols on Android when the app follows each OS
 
+## A Consumer App Look in React Native and Expo
+
+How the patterns in the rules translate into one Expo codebase. The look (canvas, ink, accent, type, mascot or signature visual) is shared; the chrome stays native on each OS.
+
+- **Theme module with both modes.** One `theme.ts` exporting `light` and `dark` objects of the same shape, with the role tokens from `rules/color.md` (`canvas`, `surface`, `surfaceRaised`, `ink`, `inkSecondary`, `onInk`, `accent`, `onAccent`, status and verdict colours). A `useTheme()` hook picks one with `useColorScheme()`, and an override stored in settings wins over the system. Set `"userInterfaceStyle": "automatic"` in the app config so the system mode reaches the app.
+- **Verdict colours as tokens**: one token per verdict state (`state.rest`, `state.ready`, …), each with a light and dark value and its text colour, next to the thresholds table (the `ux-psychology` skill's verdicts rule).
+- **Fonts**: Geist and Geist Mono (or Inter and JetBrains Mono) embedded with the `expo-font` config plugin, with each weight declared for Android (see Fonts above). Numbers in Geist Mono or with `fontVariant: ['tabular-nums']`.
+- **The ink pill**: one `Button` with `variant: 'ink' | 'accent' | 'tinted' | 'text'`. The ink variant uses `theme.ink` as fill and `theme.onInk` as label, so it inverts by itself in dark mode. Height 52–56, `borderRadius` half the height, `borderCurve: 'continuous'` on iOS, `Pressable` pressed state, `android_ripple`, and `expo-haptics` `impactAsync(ImpactFeedbackStyle.Light)` on the accent variant only.
+- **Navigation chrome**: Expo Router's `NativeTabs` (`expo-router/native-tabs`) gives the floating Liquid Glass tab bar on iOS 26 and Material's on Android. The app's one frequent action goes in a trigger with `role="search"` (a separate round button on iOS 26) when it is search-like, or `NativeTabs.BottomAccessory` for a persistent control above the bar. Keep `minimizeBehavior` at its default unless the screen is a long reading view. Pass the accent through the tabs' tint, never a category colour.
+- **Showcase screens** (onboarding, paywall, empty states): full-bleed `canvas` background, the headline in the display weight, the mascot or signature visual in the top half, the pill at the bottom inside `useSafeAreaInsets().bottom`. Use a `Stack` screen with `headerShown: false` and a native modal (`presentation: "modal"` or `"formSheet"`) for the paywall.
+- **Mascot rendering**: the animation file through a state-machine runtime (`rive-react-native`), with a pose input set from the app state in one place; static poses as SVG through `react-native-svg` or as images through `expo-image`. Hide decorative poses from screen readers with `accessibilityElementsHidden` (iOS) and `importantForAccessibility="no-hide-descendants"` (Android).
+- **Signature visual**: a component drawn with `react-native-svg` or `@shopify/react-native-skia`, animated with Reanimated shared values, with the final frame when `useReducedMotion()` is true. The same component renders the onboarding hero, the empty state, and the screenshot frames.
+- **Widgets**: React Native views do not render in home-screen widgets. `expo-widgets` builds iOS and Android widgets (and iOS Live Activities) from `@expo/ui` SwiftUI and Jetpack Compose components, with no native code; otherwise use a native widget extension. Widgets show the verdict word and the score, in the same tokens.
+- **Check the installed versions** of `expo-router`, `rive-react-native`, and `@shopify/react-native-skia` before relying on an API; these packages change quickly.
+
 ## Flutter
 
 - `ThemeData` with `ColorScheme` (seeded with `ColorScheme.fromSeed`, or set role by role), `TextTheme`, and component themes (`FilledButtonThemeData`, `CardThemeData`) carry the tokens

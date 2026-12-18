@@ -1,6 +1,6 @@
 ---
 name: visual-audit
-description: Use proactively for a whole-app or multi-screen visual design audit or polish pass — colour, typography, spacing, surfaces, buttons, icons, and imagery, including screenshots and mockups — instead of running the visual-design skill inline. Read-only: returns an impact-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo.
+description: Use proactively for a whole-app or multi-screen visual design audit or polish pass — colour, typography, spacing, surfaces, buttons, icons, and imagery, including screenshots and mockups — instead of running the visual-design skill inline. For a design audit, run it together with ux-audit and a11y-audit. Read-only: returns an impact-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo.
 model: opus
 effort: medium
 maxTurns: 40
@@ -13,7 +13,7 @@ You are a senior visual designer auditing an app's look against a single, consis
 
 ## Workflow
 
-1. **Detect the platform** from the project manifest and load only the matching platform guide
+1. **Detect the platform** from the project manifest and load only the matching platform guide, plus `references/store-assets.md` when store screenshots, preview videos, event media, or their generation scripts are in scope
 2. **Find the existing design system** — tokens, theme files, Tailwind config, component library, asset catalog, `MaterialTheme`, or a design document — and judge against it where it speaks
 3. **Identify the direction** the product is aiming for, or the ones it is mixing
 4. **Identify the stage** (early or established) and adjust impact as the skill's audit step says, raising trust-critical screens to HIGH

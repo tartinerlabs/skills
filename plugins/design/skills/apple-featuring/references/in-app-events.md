@@ -50,6 +50,7 @@ Localize the metadata for each language the app supports; the primary language i
 - Videos autoplay and repeat — make them loop seamlessly
 - Apple publishes no safe-area numbers; preview the card in App Store Connect so text overlays do not cover key content
 - **App Review rejects:** text or logos inside the media, borders or gradients, all caps, repeated punctuation, unverifiable claims ("the best", "#1"), the words "game event", and specific prices
+- With no words allowed, the image alone has to say what the event is and whose app it is. Show the event in the app's own imagery: its mascot in a pose made for the event when the app has one, otherwise the app's signature content (the map, chart, or artwork only it can show) dressed for the occasion
 
 ## In the App
 
