@@ -17,6 +17,14 @@ One of the six [Tartiner Labs skill collections](../../README.md). Once the plug
 | [release](skills/release) | Release every version the same way: version numbers, release notes, release branches, tags, and App Store submission and rollout |
 | [xcode-cloud](skills/xcode-cloud) | Plan simple Xcode Cloud workflows, write `ci_scripts`, and fix failed builds |
 
+## Agents
+
+Claude Code only. Claude hands App Store submissions to this agent on its own; to start it yourself, mention it by its full name, for example `@agent-workflow:app-store-submit get 1.3.0 ready for review`.
+
+| Agent | Description |
+|-------|-------------|
+| [app-store-submit](agents/app-store-submit.md) | Prepares or carries out an App Store submission with the `release` skill: readiness check, listing, build, App Review, rejections and release. Returns the actions for you to confirm, and changes App Store Connect only for the ones you confirmed. |
+
 ## Examples
 
 Ask your agent in plain words, or name the skill:
@@ -28,6 +36,7 @@ Ask your agent in plain words, or name the skill:
 - "Audit the GitHub Actions workflows for unpinned actions."
 - "Delete the local branches that are already merged."
 - "Set up Xcode Cloud for this app."
+- "Start version 1.3.0." / "Submit 1.3.0 for App Review."
 
 ## What it runs and sends
 
@@ -36,6 +45,7 @@ Ask your agent in plain words, or name the skill:
 - `commit` scans the staged changes with GitLeaks or TruffleHog, on your machine, before every commit.
 - Edits workflow files under `.github/workflows/` when you ask `github-actions` to fix or create them.
 - `xcode-cloud` writes `ci_scripts/`, TestFlight notes and `.gitignore` entries in your repository. Xcode Cloud workflows live in App Store Connect: it lists the settings for you to apply, and changes a workflow through an App Store Connect API tool only after you confirm.
+- `release` edits the version, release notes and store listing in your repository. It tags, publishes forge releases, and changes App Store Connect through the `asc` CLI only after you confirm the exact action; the `app-store-submit` agent follows the same rule.
 - Pushes and creates on GitHub or GitLab only as part of the step you asked for, such as opening a pull request.
 
 ## Installation

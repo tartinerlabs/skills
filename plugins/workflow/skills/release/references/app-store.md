@@ -51,6 +51,8 @@ fastlane's `deliver` keeps the same listing as one text file per field in `fastl
 
 ## Submitting
 
+In Claude Code, hand a submission to the `workflow:app-store-submit` agent when it is available: it prepares the steps below and returns the actions for the user to confirm, then carries out only the confirmed ones when started again with them.
+
 1. **Create the version** with the project's version string. Copying the previous version's listing is fine; What's New is always written fresh, from the repository.
 2. **Pick the build**: the latest build of this version from `main` (or `release/X.Y` for a patch) that internal testers have used, with its export compliance question answered.
 3. **Push the listing** and the review notes.
