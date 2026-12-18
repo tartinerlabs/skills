@@ -31,6 +31,7 @@ export const collections: Collection[] = [
       { name: "github-actions", added: "2026-02-15" },
       { name: "github-issues", added: "2026-02-19" },
       { name: "xcode-cloud", added: "2026-12-16" },
+      { name: "release", added: "2026-12-18" },
     ],
   },
   {

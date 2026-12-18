@@ -34,6 +34,7 @@ The skills come in collections, each its own plugin. In Claude Code, run them as
 | | [create-pr](plugins/workflow/skills/create-pr) | Push and open a GitHub PR or GitLab MR with a structured description | [page](https://skills.tartinerlabs.com/skills/create-pr) |
 | | [github-actions](plugins/workflow/skills/github-actions) | Create and audit workflows for SHA pinning, permissions, and caching | [page](https://skills.tartinerlabs.com/skills/github-actions) |
 | | [github-issues](plugins/workflow/skills/github-issues) | Create, update, query, and comment on issues | [page](https://skills.tartinerlabs.com/skills/github-issues) |
+| | [release](plugins/workflow/skills/release) | Release every version the same way, App Store included | [page](https://skills.tartinerlabs.com/skills/release) |
 | | [xcode-cloud](plugins/workflow/skills/xcode-cloud) | Plan simple Xcode Cloud workflows and fix failed builds | [page](https://skills.tartinerlabs.com/skills/xcode-cloud) |
 | 🧹 [**quality**](https://skills.tartinerlabs.com/plugins/quality) | [refactor](plugins/quality/skills/refactor) | Find and fix dead code, deep nesting, and design-pattern issues | [page](https://skills.tartinerlabs.com/skills/refactor) |
 | | [naming-format](plugins/quality/skills/naming-format) | Audit and fix filename and export naming | [page](https://skills.tartinerlabs.com/skills/naming-format) |
