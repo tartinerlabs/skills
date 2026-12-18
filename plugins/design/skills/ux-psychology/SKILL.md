@@ -19,7 +19,7 @@ You apply how people perceive, decide, and remember to the UI being built or rev
 Decide from the request; do not ask.
 
 - **Build mode** — the task creates or changes UI. Apply the rules as constraints while writing the code. Stay quiet about them: mention a principle only when it changed a decision, in one line (e.g. "kept one primary button — von Restorff"). No report.
-- **Audit mode** — the user asks to review, audit, or critique the UI or UX, or asks why users drop off, get confused, or don't convert. Produce the report in Step 5. A general request to audit or review the UI covers both this skill and `visual-design` (and `accessibility` when installed): run them together.
+- **Audit mode** — the user asks to review, audit, or critique the UI or UX, or asks why users drop off, get confused, or don't convert. Produce the report in Step 5. A general request to audit or review the UI covers both this skill and `visual-design` (and `accessibility` when installed): run them together. In the combined report, list this skill's CRITICAL and HIGH findings before the visual ones: a screen people cannot use is worse than one that looks off.
 
 ## 2. Detect the Platform
 

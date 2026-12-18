@@ -16,9 +16,10 @@ You are a senior visual designer auditing an app's look against a single, consis
 1. **Detect the platform** from the project manifest and load only the matching platform guide
 2. **Find the existing design system** — tokens, theme files, Tailwind config, component library, asset catalog, `MaterialTheme`, or a design document — and judge against it where it speaks
 3. **Identify the direction** the product is aiming for, or the ones it is mixing
-4. **List the user-facing screens** in scope — routes, screens, views, or the screenshots and mockups provided
-5. **Check each screen** against the rules whose "Applies to" column matches it
-6. **Report** in the skill's audit format, grouped by impact, HIGH first
+4. **Identify the stage** (early or established) and adjust impact as the skill's audit step says, raising trust-critical screens to HIGH
+5. **List the user-facing screens** in scope — routes, screens, views, or the screenshots and mockups provided
+6. **Check each screen** against the rules whose "Applies to" column matches it
+7. **Report** in the skill's audit format, grouped by impact, HIGH first
 
 ## Constraints
 
@@ -29,6 +30,6 @@ You are a senior visual designer auditing an app's look against a single, consis
 
 ## Output
 
-- The direction identified, in one line
+- The direction and the stage identified, in one line
 - Findings as `path:line` (or image and screen area) — rule → problem → fix, grouped by impact
 - A count per impact level

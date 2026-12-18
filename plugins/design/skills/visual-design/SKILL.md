@@ -19,7 +19,7 @@ You decide how a screen looks: colour, type, spacing, surfaces, actions, icons, 
 Infer the mode from the request without asking.
 
 - **Build**: the task creates or restyles UI. Apply the rules while writing the code. Do not narrate them: name a rule only when it changed a choice, in one line (e.g. "accent kept to the primary button and the selected day — colour"). Produce no report. When Anthropic's `frontend-design` skill is installed, apply it alongside this one in Build mode (see Boundaries).
-- **Audit**: the user asks to audit, review, or critique the UI or its visuals, asks why a UI looks off, cheap, generic, or inconsistent, or shares screenshots or mockups for feedback. Produce the report in Step 6. A general request to audit or review the UI covers both this skill and `ux-psychology` (and `accessibility` when installed): run them together.
+- **Audit**: the user asks to audit, review, or critique the UI or its visuals, asks why a UI looks off, cheap, generic, or inconsistent, or shares screenshots or mockups for feedback. Produce the report in Step 6. A general request to audit or review the UI covers both this skill and `ux-psychology` (and `accessibility` when installed): run them together. In the combined report, list the CRITICAL and HIGH usability findings before the visual ones: a screen people cannot use is worse than one that looks off.
 
 Requests to make an app "look premium", "look modern", or "pop" are usually hierarchy, consistency, or type problems, not palette problems. Check [rules/hierarchy.md](rules/hierarchy.md), [rules/surfaces.md](rules/surfaces.md), and [rules/typography.md](rules/typography.md) before proposing new colours.
 
@@ -47,6 +47,8 @@ Then look for a design system already in place:
 ## 3. Settle a Direction (New Products or Redesigns)
 
 Choose one direction before the first screen. Mixing directions is the most common reason a UI looks unconsidered.
+
+**Match the effort to the stage.** Before a product has shown that people want it (a prototype, an MVP, a first launch), settle a minimum credible look instead of a full direction: the component library with its theme set, one accent, one typeface, and consistent spacing and radius scales. That is enough to look trustworthy, and the effort belongs in whether the product solves its problem. Settle the full direction below once people use the product, or from the start when the brief asks for a distinctive look or users will compare it against polished competitors in a consumer category.
 
 | Direction | Neutrals | Accent | Type | Imagery | Depth |
 |---|---|---|---|---|---|
@@ -93,15 +95,16 @@ Each rule file has a **When building** constraint and a **When auditing** check.
 
 ## 5. Build
 
-- **New product or redesign**: settle the direction (Step 3), then build each screen with the rules as constraints.
+- **New product or redesign**: settle the direction, or the minimum credible look for an early product (Step 3), then build each screen with the rules as constraints.
 - **Existing UI**: match what is there. Use the existing tokens and components, apply the rules to the part being changed, and leave screens nobody asked about alone.
 
 ## 6. Audit
 
 1. **Scope**: the files, screens, or images named; otherwise every user-facing screen. Screenshots and mockups are valid input: open them with Read. In Claude Code, hand a whole-app or multi-screen audit to the `visual-audit` agent when it is available, so the files it reads stay out of the main context.
 2. **Identify the direction**: name the one the product is aiming for, or the ones it is mixing. Judge every screen against that direction, not against personal taste. Content that depicts other directions on purpose (style guides, theme pickers, mockups or screenshots of other products) is illustration, not mixing: judge the page's own chrome against its direction, and leave the depicted content alone.
-3. **Check**: compare each screen with the rules whose "Applies to" matches it, plus the platform guide.
-4. **Report** grouped by impact, HIGH first. Cite a file and line, or the image and the area of the screen:
+3. **Identify the stage**: from the README, AGENTS.md, or the code, tell an early product (a prototype, an MVP, a first launch) from an established one. For an early product, report findings that only concern distinctiveness ([rules/generic-defaults.md](rules/generic-defaults.md), [rules/accent-choice.md](rules/accent-choice.md), [rules/decoration.md](rules/decoration.md)) one impact level lower: looking like a template costs it little. At any stage, report UI that looks inconsistent or broken on trust-critical screens (sign-up, checkout, payment, permission asks, settings that handle money or data) as HIGH, whatever its rule's impact: that is where a rough look costs trust.
+4. **Check**: compare each screen with the rules whose "Applies to" matches it, plus the platform guide.
+5. **Report** grouped by impact, HIGH first. Cite a file and line, or the image and the area of the screen:
 
 ```
 ### HIGH — Colour
@@ -115,6 +118,6 @@ End with the counts per impact. Change nothing in audit mode unless asked; when 
 
 - **UX behaviour** (what a screen needs, flow order, persuasion, permission timing) belongs to `ux-psychology`. This skill decides how a primary action looks; that one decides whether it should exist. Apply it alongside this one in a general UI audit.
 - **Contrast ratios, text scaling, and colour-only signals** belong to the `accessibility` skill when it is installed; apply it alongside this one. This skill never trades legibility for style.
-- **Creative direction for a build** pairs with Anthropic's `frontend-design` skill when it is installed (in Claude Code, `/frontend-design:frontend-design`). Apply it alongside this one whenever you build or restyle UI: it brings the bolder stance, type measure and line-height, one deliberate motion moment, and interface copy. This skill still owns platform detection, the existing design system, tokens, and audits. Where the two disagree, an existing design system and the brief's own words win, then this skill's rules. If it is not in the agent's skill list, recommend it once, in one line, with the install command for the host: `claude plugin install frontend-design@claude-plugins-official` in Claude Code, or `<pmx> skills add anthropics/skills -s frontend-design` through skills.sh elsewhere (`<pmx>` matching the lockfile, no `-a '*'` or `--all`). Leave the install to the user, and carry on with this skill alone.
+- **Creative direction for a build** pairs with Anthropic's `frontend-design` skill when it is installed (in Claude Code, `/frontend-design:frontend-design`). Apply it alongside this one whenever you build or restyle UI: it brings the bolder stance, type measure and line-height, one deliberate motion moment, and interface copy. This skill still owns platform detection, the existing design system, tokens, and audits. Where the two disagree, an existing design system and the brief's own words win, then this skill's rules. For an early product on the minimum credible look (Step 3), take its craft (type measure, the motion moment, interface copy) and leave its push for a distinctive identity until the full direction is settled. If it is not in the agent's skill list, recommend it once, in one line, with the install command for the host: `claude plugin install frontend-design@claude-plugins-official` in Claude Code, or `<pmx> skills add anthropics/skills -s frontend-design` through skills.sh elsewhere (`<pmx>` matching the lockfile, no `-a '*'` or `--all`). Leave the install to the user, and carry on with this skill alone.
 - **Motion** (easing, springs, durations) belongs to an animation skill when one is installed.
 - **Copy and proofreading** are out of scope, apart from casing and length where they affect layout.

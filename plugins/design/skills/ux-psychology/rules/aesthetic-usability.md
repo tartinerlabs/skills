@@ -18,7 +18,7 @@ tags: polish, perception, trust, usability-testing
 
 ### When Auditing
 
-- Inconsistent or broken-looking UI on trust-critical screens (checkout, sign-up, settings that handle money or data)
+- Inconsistent or broken-looking UI on trust-critical screens (checkout, sign-up, settings that handle money or data). Report it as HIGH, not at this rule's LOW impact: a rough look there costs trust at the moment it matters most
 - First screens that are visually busy, or depart from the layout users expect for the category without a clear gain
 - Polished screens hiding functional problems: unclear labels, missing feedback, dead ends — check function before praising looks
 - Test plans that ask "do you like it?" instead of observing whether people complete the task
