@@ -14,6 +14,13 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.29.1](https://github.com/tartinerlabs/skills/compare/v2.29.0...v2.29.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* both modes per screen, follow system ([467af9f](https://github.com/tartinerlabs/skills/commit/467af9f49ac8a96b35bf9b5d69c08cb8ecdb42f1))
+
 ## [2.29.0](https://github.com/tartinerlabs/skills/compare/v2.28.0...v2.29.0) (2026-12-18)
 
 
