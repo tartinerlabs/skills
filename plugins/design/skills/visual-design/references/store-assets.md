@@ -101,7 +101,7 @@ Five to eight screenshots is enough for most apps. Every one shows the real app.
 
 Build the screenshots from the app, not from a design file, so they stay true to the product and are cheap to regenerate after a redesign.
 
-- **Seed demo data**: a launch argument, environment variable, or build profile that fills the app with plausible content and a fixed date. In Expo, a dedicated EAS build profile with an environment variable (for example `APP_DEMO=1`) read by the app at start; in native apps, a launch argument read at start.
+- **Seed demo data**: a launch argument, environment variable, or build profile that fills the app with plausible content and a fixed date. In Expo, a dedicated EAS build profile that sets an `EXPO_PUBLIC_` variable (for example `EXPO_PUBLIC_APP_DEMO=1`), read in app code as `process.env.EXPO_PUBLIC_APP_DEMO` (variables without the prefix stay build-only unless passed through app config); in native apps, a launch argument read at start.
 - **Capture automatically**: Maestro flows work for React Native, Expo, and native apps alike; Xcode UI tests with `XCUIScreen` screenshots or fastlane `snapshot` for native iOS; fastlane `screengrab` for native Android. One capture per device size and language.
 - **Compose the frames** (headline, canvas, tilt, device frame) with a script or template from the captures, so every screenshot in the set uses the same layout. Remotion or a design tool with templates works for both screenshots and preview videos.
 - **Keep a checklist per release**: screenshots still match the current app, previews show the current interface, event media is scheduled, and nothing shows a price or date that will go out of date.

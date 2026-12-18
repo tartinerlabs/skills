@@ -139,7 +139,7 @@ The screen where the app imports, analyses, or prepares, showing the work as it 
 
 ### Android (Compose)
 
-- Notifications need the `POST_NOTIFICATIONS` runtime permission on Android 13 and later. Use `rememberLauncherForActivityResult(RequestPermission())` and check `shouldShowRequestPermissionRationale` to decide whether to show the explainer or the route to settings.
+- Notifications need the `POST_NOTIFICATIONS` runtime permission on Android 13 and later. Use `rememberLauncherForActivityResult(RequestPermission())`. `shouldShowRequestPermissionRationale` is false both before the first request and after a permanent denial, so it cannot decide alone: store whether the app has asked before, show the explainer and the system dialog when it has not, and send the person to settings only when it has asked, permission is still denied, and the rationale check is false.
 - Android stops showing the dialog after repeated denials, so the settings route matters more than on iOS.
 - Respect the system's animator duration scale and remove-animations setting for the explainer.
 
