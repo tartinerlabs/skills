@@ -39,7 +39,9 @@ mkdir -p TestFlight
 for file in AppStore/Listing/*/metadata.json; do
   locale=$(basename "$(dirname "$file")")
   notes=$(plutil -extract whatsNew raw -o - "$file" 2>/dev/null || true)
-  [ -n "$notes" ] && printf '%s\n' "$notes" > "TestFlight/WhatToTest.$locale.txt"
+  if [ -n "$notes" ]; then
+    printf '%s\n' "$notes" > "TestFlight/WhatToTest.$locale.txt"
+  fi
 done
 ```
 

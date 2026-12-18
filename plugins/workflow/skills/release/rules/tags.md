@@ -17,7 +17,7 @@ Ask before creating or pushing a tag: a pushed tag is shared history, and moving
 
 ### The forge release
 
-Create the release on the tag, named `<Name> X.Y.Z`, marked latest:
+Create the release on the tag, named `<Name> X.Y.Z`. Mark it latest only when it is the newest version: a patch to an older line, such as `1.2.1` after `1.3.0` shipped, must not replace it. Include:
 
 1. One line with the build number (if any) and the date it shipped.
 2. The version's notes, as written in their one source ([release-notes.md](release-notes.md)).
