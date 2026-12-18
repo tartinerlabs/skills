@@ -1,6 +1,6 @@
 ---
 name: a11y-audit
-description: Read-only accessibility audit of a whole app or several screens against WCAG 2.2 AA. Use for full-app, multi-screen, or pre-release accessibility reviews — returns an impact-ranked report without editing files. Detects web, Apple platforms, Android, and React Native/Expo.
+description: Use proactively for a whole-app, multi-screen, or pre-release accessibility audit against WCAG 2.2 AA — screen readers, keyboard and focus, contrast, text scaling, and touch targets — instead of running the accessibility skill inline. Read-only: returns an impact-ranked report without editing files. Detects web, Apple platforms, Android, and React Native/Expo.
 model: opus
 effort: medium
 maxTurns: 40

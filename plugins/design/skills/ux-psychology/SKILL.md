@@ -20,6 +20,7 @@ Decide from the request; do not ask.
 
 - **Build mode** — the task creates or changes UI. Apply the rules as constraints while writing the code. Stay quiet about them: mention a principle only when it changed a decision, in one line (e.g. "kept one primary button — von Restorff"). No report.
 - **Audit mode** — the user asks to review, audit, or critique the UI or UX, or asks why users drop off, get confused, or don't convert. Produce the report in Step 5. A general request to audit or review the UI covers both this skill and `visual-design` (and `accessibility` when installed): run them together. In the combined report, list this skill's CRITICAL and HIGH findings before the visual ones: a screen people cannot use is worse than one that looks off.
+- **Whole-app audits in Claude Code** — when the audit covers the whole app or several screens, delegate it rather than reading every screen here: start the `design:ux-audit` agent. For a general UI audit, start `design:ux-audit`, `design:visual-audit` and `design:a11y-audit` together and merge their reports in the order above.
 
 ## 2. Detect the Platform
 
@@ -81,7 +82,7 @@ Then build with the rules as constraints.
 
 ## 5. Audit Mode
 
-1. Scope: the files, screens, or flows named; otherwise every user-facing screen. In Claude Code, hand a whole-app or multi-screen audit to the `ux-audit` agent when it is available, so the files it reads stay out of the main context.
+1. Scope: the files, screens, or flows named; otherwise every user-facing screen.
 2. Map each screen's job and primary action from its code before judging it.
 3. Check each screen against the rules whose "Applies to" matches it, the platform guide, and the page-type guide when the screen has one (landing page, dashboard, paywall).
 4. Report, grouped by impact (CRITICAL first):

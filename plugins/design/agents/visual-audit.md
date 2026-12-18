@@ -1,6 +1,6 @@
 ---
 name: visual-audit
-description: Read-only visual design audit of a whole app or several screens — colour, typography, spacing, surfaces, buttons, icons, and imagery. Use for full-app or multi-screen UI audits, design reviews, or polish passes — returns an impact-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo, and reviews screenshots and mockups.
+description: Use proactively for a whole-app or multi-screen visual design audit or polish pass — colour, typography, spacing, surfaces, buttons, icons, and imagery, including screenshots and mockups — instead of running the visual-design skill inline. Read-only: returns an impact-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo.
 model: opus
 effort: medium
 maxTurns: 40

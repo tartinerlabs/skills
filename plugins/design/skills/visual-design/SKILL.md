@@ -20,6 +20,7 @@ Infer the mode from the request without asking.
 
 - **Build**: the task creates or restyles UI. Apply the rules while writing the code. Do not narrate them: name a rule only when it changed a choice, in one line (e.g. "accent kept to the primary button and the selected day — colour"). Produce no report. When Anthropic's `frontend-design` skill is installed, apply it alongside this one in Build mode (see Boundaries).
 - **Audit**: the user asks to audit, review, or critique the UI or its visuals, asks why a UI looks off, cheap, generic, or inconsistent, or shares screenshots or mockups for feedback. Produce the report in Step 6. A general request to audit or review the UI covers both this skill and `ux-psychology` (and `accessibility` when installed): run them together. In the combined report, list the CRITICAL and HIGH usability findings before the visual ones: a screen people cannot use is worse than one that looks off.
+- **Whole-app audits in Claude Code**: when the audit covers the whole app or several screens, delegate it rather than reading every screen here: start the `design:visual-audit` agent. For a general UI audit, start `design:ux-audit`, `design:visual-audit` and `design:a11y-audit` together and merge their reports in the order above.
 
 Requests to make an app "look premium", "look modern", or "pop" are usually hierarchy, consistency, or type problems, not palette problems. Check [rules/hierarchy.md](rules/hierarchy.md), [rules/surfaces.md](rules/surfaces.md), and [rules/typography.md](rules/typography.md) before proposing new colours.
 
@@ -100,7 +101,7 @@ Each rule file has a **When building** constraint and a **When auditing** check.
 
 ## 6. Audit
 
-1. **Scope**: the files, screens, or images named; otherwise every user-facing screen. Screenshots and mockups are valid input: open them with Read. In Claude Code, hand a whole-app or multi-screen audit to the `visual-audit` agent when it is available, so the files it reads stay out of the main context.
+1. **Scope**: the files, screens, or images named; otherwise every user-facing screen. Screenshots and mockups are valid input: open them with Read.
 2. **Identify the direction**: name the one the product is aiming for, or the ones it is mixing. Judge every screen against that direction, not against personal taste. Content that depicts other directions on purpose (style guides, theme pickers, mockups or screenshots of other products) is illustration, not mixing: judge the page's own chrome against its direction, and leave the depicted content alone.
 3. **Identify the stage**: from the README, AGENTS.md, or the code, tell an early product (a prototype, an MVP, a first launch) from an established one. For an early product, report findings that only concern distinctiveness ([rules/generic-defaults.md](rules/generic-defaults.md), [rules/accent-choice.md](rules/accent-choice.md), [rules/decoration.md](rules/decoration.md)) one impact level lower: looking like a template costs it little. At any stage, report UI that looks inconsistent or broken on trust-critical screens (sign-up, checkout, payment, permission asks, settings that handle money or data) as HIGH, whatever its rule's impact: that is where a rough look costs trust.
 4. **Check**: compare each screen with the rules whose "Applies to" matches it, plus the platform guide.

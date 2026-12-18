@@ -1,6 +1,6 @@
 ---
 name: ux-audit
-description: Read-only UX psychology audit of a whole app or several screens. Use for full-app or multi-screen UX reviews — returns a severity-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo.
+description: Use proactively for a whole-app or multi-screen UX audit — confusing flows, friction, sign-up or onboarding drop-off, navigation, forms, pricing, and paywalls — instead of running the ux-psychology skill inline. Read-only: returns a severity-ranked report grounded in UX psychology research without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo.
 model: opus
 effort: medium
 maxTurns: 40

@@ -20,6 +20,7 @@ Decide from the request; do not ask.
 
 - **Build mode** — the task creates or changes UI. Apply the rules as constraints while writing the code: semantic elements, labels, focus, contrast, scaling. Mention a rule only when it changed a decision, in one line. No report.
 - **Audit mode** — the user asks to review, audit, or check accessibility, or prepares a release. Produce the report in Step 4.
+- **Whole-app audits in Claude Code** — when the audit covers the whole app or several screens, delegate it rather than reading every screen here: start the `design:a11y-audit` agent.
 
 ## 2. Detect the Platform
 
@@ -53,7 +54,7 @@ Each rule file has **When building** constraints, **When auditing** checks, and 
 
 ## 4. Audit Mode
 
-1. Scope: the files or screens named; otherwise every user-facing screen. In Claude Code, hand a whole-app or multi-screen audit to the `a11y-audit` agent when it is available, so the files it reads stay out of the main context.
+1. Scope: the files or screens named; otherwise every user-facing screen.
 2. List the platform's automated checks for the user to run (named in each platform guide) — then review by hand. Automated tools find only part of WCAG failures; most problems with names, focus order, and meaning need a person (or you, reading the code)
 3. Check each screen against the rules whose "Applies to" matches it
 4. Report, grouped by impact (CRITICAL first):

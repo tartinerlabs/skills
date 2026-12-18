@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: ux-audit-delegation
+tags: [delegation, ux-audit]
+context:
+  scaffold_script: fixture.sh

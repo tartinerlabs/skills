@@ -19,13 +19,13 @@ One of the six [Tartiner Labs skill collections](../../README.md). Once the plug
 
 ## Agents
 
-Claude Code only.
+Claude Code only. Claude hands whole-app audits to these agents on its own; to start one yourself, mention it by its full name, for example `@agent-design:ux-audit audit the onboarding flow`.
 
 | Agent | Description |
 |-------|-------------|
-| [a11y-audit](agents/a11y-audit.md) | Read-only accessibility audit of a whole app or several screens against WCAG 2.2 AA. Use for full-app, multi-screen, or pre-release accessibility reviews — returns an impact-ranked report without editing files. Detects web, Apple platforms, Android, and React Native/Expo. |
-| [ux-audit](agents/ux-audit.md) | Read-only UX psychology audit of a whole app or several screens. Use for full-app or multi-screen UX reviews — returns a severity-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo. |
-| [visual-audit](agents/visual-audit.md) | Read-only visual design audit of a whole app or several screens — colour, typography, spacing, surfaces, buttons, icons, and imagery. Use for full-app or multi-screen UI audits, design reviews, or polish passes — returns an impact-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo, and reviews screenshots and mockups. |
+| [a11y-audit](agents/a11y-audit.md) | Use proactively for a whole-app, multi-screen, or pre-release accessibility audit against WCAG 2.2 AA — screen readers, keyboard and focus, contrast, text scaling, and touch targets — instead of running the accessibility skill inline. Read-only: returns an impact-ranked report without editing files. Detects web, Apple platforms, Android, and React Native/Expo. |
+| [ux-audit](agents/ux-audit.md) | Use proactively for a whole-app or multi-screen UX audit — confusing flows, friction, sign-up or onboarding drop-off, navigation, forms, pricing, and paywalls — instead of running the ux-psychology skill inline. Read-only: returns a severity-ranked report grounded in UX psychology research without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo. |
+| [visual-audit](agents/visual-audit.md) | Use proactively for a whole-app or multi-screen visual design audit or polish pass — colour, typography, spacing, surfaces, buttons, icons, and imagery, including screenshots and mockups — instead of running the visual-design skill inline. Read-only: returns an impact-ranked report without editing files. Detects web/SaaS, Apple platforms, Android, and React Native/Expo. |
 
 ## Examples
 
