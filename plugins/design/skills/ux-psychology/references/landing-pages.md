@@ -1,6 +1,6 @@
 # Landing and Marketing Pages
 
-How the rules apply to a page whose job is to persuade a first-time visitor — a product landing page, homepage, feature page, or launch page. The visitor is skimming, has not decided to care, and can leave at any second. Load this alongside the platform guide (usually `references/web.md`).
+How the rules apply to a page whose job is to persuade a first-time visitor — a product landing page, homepage, feature page, or launch page. The visitor is skimming, has not decided to care, and can leave at any second. Load this alongside the platform guide (usually `references/web.md`). For the website of a mobile app, also load `references/app-sites.md`.
 
 ## Attention Is Front-Loaded
 
