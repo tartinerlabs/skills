@@ -15,7 +15,7 @@ The site has two audiences, and both arrive from somewhere specific: a search, a
 A visitor who installs should feel they arrived where the site promised. The site shares the app's identity: its tokens, type, voice, and mascot rule. It does not share a page template with other apps, and the app's own screens do not dictate the site's layout. Two apps by the same maker should be told apart from a glance at their homepages, the way their icons are.
 
 - **Same tokens**: the canvas tint, ink, single accent, status colours, radii, and type families come from the app's token source, exported to CSS custom properties, not picked again by eye (the visual-design skill covers tokens per platform)
-- **Same type**: the app's display and body families, loaded as web fonts; numerals in the same tabular style the app uses for scores and figures
+- **Same type**: the app's display and body families as web fonts when their licences allow it. A platform system font (Apple's are licensed for Apple platforms only) or a font without web rights becomes a system font stack or an open-licence match of the same shape; keep numerals in the same tabular style the app uses for scores and figures
 - **Same buttons**: if the app's primary action is an ink pill, the site's is too. The store badges are not restyled to match (see below), so the site's own buttons carry the look
 - **Light and dark follow the system**, as the app does, with the same pairs of values. A site that is always dark for an app that is light by default shows people a different product
 - **The mascot appears only if the app has one**, in the same poses and the same moments it has in the app (`rules/mascots.md`). An app without a mascot does not gain one on its website; its hero is the product's own screen or content
@@ -55,8 +55,9 @@ Whatever the composition, the first screenful shows something real from the app:
 
 The call to action is the store, and which store depends on the device.
 
-- **On iPhone, the App Store badge; on Android, the Google Play badge.** Detect the platform to order or highlight the right badge, but keep the other reachable: platform detection is a guess, and people send links to friends on other phones
-- **On desktop, both badges and a QR code** that opens one smart link (a page on the site that sends each phone to its own store). A desktop visitor cannot install from the desktop, so the QR code is the shortest path to the phone
+- **Show only the stores the app is in.** An app on one platform shows one badge, and a visitor on the other platform gets an honest line instead ("Not on Android yet", with a waitlist if one is planned), never a badge to a listing that does not exist
+- **On iPhone, the App Store badge; on Android, the Google Play badge.** When the app is on both, detect the platform to order or highlight the right badge, but keep the other reachable: platform detection is a guess, and people send links to friends on other phones
+- **On desktop, every available badge and a QR code** that opens one smart link (a page on the site that sends each phone to its own store, or to the not-yet line). A desktop visitor cannot install from the desktop, so the QR code is the shortest path to the phone
 - **Link each badge straight to its store listing**, with no interstitial, sign-up form, or email gate in between
 - **One install action, repeated** at the hero, after the proof, and at the end. Not "Download", "Get started", "Try free", and "Sign up" as four different buttons for the same thing (`rules/hicks-law.md`)
 - **Before launch, collect interest honestly**: the pre-order badge on the App Store, pre-registration on Google Play, or a waitlist that says when it will email. Swap to the download badge everywhere on release day
@@ -135,7 +136,7 @@ Pages get shared more than they get visited directly. Every page, and every page
 - Several apps by the same maker on the same homepage layout with only the colours and screenshots swapped, or a composition that ignores the app's direction (a phone-in-hand hero for an app whose answer is a single number)
 - A hero showing drawings, a stack of phones, or a screen the app no longer has
 - Store badges redrawn, recoloured, animated, translated by hand, crowded, or out of date
-- Only one store's badge, or badges that link to a sign-up form first; no QR code or phone path on desktop
+- A store the app is in left without a badge, a badge for a store it is not in, or badges that link to a sign-up form first; no QR code or phone path on desktop
 - A custom "get the app" modal on iOS instead of, or on top of, the Smart App Banner; a full-screen app wall on Android
 - Shared links that open a blank page or a "get the app" dead end when the app is not installed
 - No privacy policy, support page, or web account-deletion page, or ones that only open inside the app
