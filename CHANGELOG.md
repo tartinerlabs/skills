@@ -14,6 +14,14 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.30.0](https://github.com/tartinerlabs/skills/compare/v2.29.1...v2.30.0) (2026-12-19)
+
+
+### Features
+
+* add monorepo split and finding grades ([bdbfee5](https://github.com/tartinerlabs/skills/commit/bdbfee59fae4a6eecd7f99f762cbaadc32e5291a))
+* track issue epics as milestones ([74d59fe](https://github.com/tartinerlabs/skills/commit/74d59fe7a467696f489777250f72945b37f1aafc))
+
 ## [2.29.1](https://github.com/tartinerlabs/skills/compare/v2.29.0...v2.29.1) (2026-12-18)
 
 
