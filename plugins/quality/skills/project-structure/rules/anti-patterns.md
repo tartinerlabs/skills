@@ -1,7 +1,7 @@
 ---
 title: Anti-Patterns
 impact: HIGH
-tags: anti-patterns, catch-all, nesting, barrels, circular
+tags: anti-patterns, catch-all, nesting, barrels, circular, overlapping-names
 ---
 
 **Rule**: Avoid common structural anti-patterns that make codebases hard to navigate and maintain.
@@ -34,6 +34,10 @@ Watch for modules that import each other directly or through a chain. Common sig
 - Feature A importing from Feature B and vice versa
 
 Fix by extracting shared code into a separate module that both features import from.
+
+### Overlapping Folder Names
+
+Two folders with near-identical names or jobs (`Config/` and `AppConfiguration/`, `docs/` and `Documentation/`) leave readers guessing which one a new file belongs in. Merge them, or rename them so each name says what is different about it.
 
 ### Separated Tests
 

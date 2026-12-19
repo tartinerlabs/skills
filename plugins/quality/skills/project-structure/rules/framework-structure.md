@@ -1,7 +1,7 @@
 ---
 title: Framework Structure
 impact: MEDIUM
-tags: nextjs, expo, framework, app-router, file-based-routing
+tags: nextjs, expo, xcode, framework, app-router, file-based-routing
 ---
 
 **Rule**: Follow framework-specific directory conventions. File-based routing frameworks require specific directory structures to function correctly.
@@ -77,3 +77,27 @@ Key conventions:
 - `[param].tsx` for dynamic segments
 
 > **Note**: Expo Router requires specific prefixes for certain files (e.g., layout files, not-found screens). These are framework-mandated — do not use `_` or `+` prefixes for your own files outside of what the framework requires.
+
+### Xcode Projects
+
+```
+App.xcodeproj
+App/                    # one folder per target, next to the project
+AppShared/              # code shared by the app and its extensions
+AppWidgets/
+AppTests/
+AppUITests/
+App.xctestplan
+Config.xcconfig
+ci_scripts/             # Xcode Cloud looks for it next to the project
+fastlane/               # deliver's default metadata and screenshot paths
+```
+
+Key conventions:
+- HIGH: `ci_scripts/` sits next to the `.xcodeproj` or `.xcworkspace`. Xcode Cloud looks for it nowhere else.
+- MEDIUM: keep target folders next to the `.xcodeproj`, as Xcode creates them, and don't wrap them in a `Sources/` folder. Xcode builds either way, but this is the layout readers expect.
+- MEDIUM: put code shared by the app and its extensions (widgets, intents, watch app) in its own target folder or a local Swift package, not inside the app target.
+- MEDIUM: `Sources/<Target>/` and `Tests/<Target>Tests/` are the Swift package (`Package.swift`) defaults. Don't copy them into an Xcode app project.
+- MEDIUM: keep `fastlane/` where fastlane runs, unless its config points elsewhere.
+- MEDIUM: inside an app target, group by feature or domain, as in [feature-based grouping](feature-based.md).
+- The project file stores paths relative to itself. When you move a project, move the `.xcodeproj` together with its target folders and config files, then build to confirm that no references broke.
