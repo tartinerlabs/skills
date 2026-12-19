@@ -30,6 +30,18 @@ Issue templates live in `.github/ISSUE_TEMPLATE/` or `.github/`.
 
 Self-assign on creation with `gh issue create --assignee @me` (MCP: look up the authenticated user and include them in assignees).
 
+## Milestones (Epics)
+
+GitHub has no native epic for issues today, so a milestone stands in for one. This is subject to change: if GitHub officially releases an epic feature for issues, this convention will be revisited, and a repository already using it follows it, as `SKILL.md` describes.
+
+`gh` takes a milestone by its **title** and has no milestone subcommand, so creating and listing go through the API.
+
+- List open milestones: `gh api repos/{owner}/{repo}/milestones --jq '.[] | {number, title, open_issues, closed_issues}'`
+- Create: `gh api repos/{owner}/{repo}/milestones -f title="<title>" -f description="<one line>"`, adding `-f due_on=<YYYY-MM-DD>T00:00:00Z` only when the user gives a date
+- Add on creation or update: `gh issue create --milestone "<title>"` or `gh issue edit <number> --milestone "<title>"`
+- Remove: `gh issue edit <number> --remove-milestone`
+- List an epic's issues: `gh issue list --milestone "<title>" --state all`
+
 ## Sub-Issues
 
 `gh` takes issue numbers or URLs; the MCP tools and REST API address the parent by issue **number** but take the child's numeric `id`.

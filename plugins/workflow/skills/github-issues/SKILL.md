@@ -2,10 +2,10 @@
 name: github-issues
 description: Use when filing a bug, requesting a feature, creating an issue, or updating issue details. Manages issues on GitHub (and GitLab via glab) with templates, formatting, and auto-assignment.
 license: MIT
-allowed-tools: Read Bash(git remote get-url origin) Bash(gh issue list *) Bash(gh issue view *) Bash(gh issue create *) Bash(gh issue edit *) Bash(gh api *) Bash(glab issue list *) Bash(glab issue view *) Bash(glab issue create *) Bash(glab issue update *) Bash(glab api *)
+allowed-tools: Read Bash(git remote get-url origin) Bash(gh issue list *) Bash(gh issue view *) Bash(gh issue create *) Bash(gh issue edit *) Bash(gh api *) Bash(glab issue list *) Bash(glab issue view *) Bash(glab issue create *) Bash(glab issue update *) Bash(glab milestone *) Bash(glab api *)
 model: haiku
 effort: medium
-compatibility: Requires a GitHub (gh) or GitLab (glab) remote; GitHub is best-supported (issue types, sub-issues, templates); a GitHub MCP server is optional and unlocks typed issue-field support
+compatibility: Requires a GitHub (gh) or GitLab (glab) remote; GitHub is best-supported (issue types, sub-issues, templates); milestones work on both; a GitHub MCP server is optional and unlocks typed issue-field support
 metadata:
   short-description: Create and manage issues.
   title: Write clear issues
@@ -51,18 +51,21 @@ Use the forge's CLI for every operation it natively supports. Where the CLI has 
    - Generate body following template if found (see [rules/template-adherence.md](rules/template-adherence.md)), otherwise use clear structured format; either way follow [rules/no-checklists.md](rules/no-checklists.md)
    - When the work is concrete enough to start on, end the body with an agent brief per [rules/agent-brief.md](rules/agent-brief.md); skip it when the starting point or verification is not known
    - For creation: assign the issue to the current user
+   - If the issue belongs to an epic, add it to that epic's milestone
    - If the user specifies a parent issue, link the created or updated issue as its child
-6. For parent/child management: list, add, remove, and reorder child issues as the forge guide describes. When creating multiple related issues, prefer a parent with child issues over flat independent ones
-7. For queries:
+6. For epics: an epic is a milestone, not a parent issue. When the user asks for an epic, or files several issues that together deliver one larger outcome, create a milestone named after that outcome (with a one-line description, and a due date only when the user gives one) and add each issue to it. A milestone works on both forges, shows progress as issues close, and lets an issue sit in its epic while still having children of its own. Where the repository already tracks epics another way (an Epic issue type, epic parent issues, GitLab epics), follow its convention instead
+7. For parent/child management: keep sub-issues for splitting one issue into smaller steps, never for grouping an epic. List, add, remove, and reorder child issues as the forge guide describes
+8. For queries:
    - Fetch a specific issue by number
+   - List an epic's issues by its milestone, and report its open and closed counts
    - Inspect the child hierarchy on a parent issue
    - Search issues for filters, keywords, and cross-repo lookups
    - Filter by issue-field values where the forge supports it
    - List repository issues
-8. For comments:
+9. For comments:
    - Fetch issue context first when needed
    - Add the comment to the issue
-9. Display a summary with issue links and what changed
+10. Display a summary with issue links and what changed
 
 ## Validation
 
@@ -71,5 +74,6 @@ Use the forge's CLI for every operation it natively supports. Where the CLI has 
 - For body lists: follow [rules/no-checklists.md](rules/no-checklists.md)
 - For an agent brief: follow [rules/agent-brief.md](rules/agent-brief.md) — only facts known from the conversation or the codebase, never invented paths or commands
 - For labels: only use labels that already exist in the repository
+- For milestones: add issues only to milestones that exist; create one only for a new epic, after checking that no open milestone already covers it
 - For fields: only set fields that already exist in the organisation or repository; never invent field names or single-select options
 - For assignees: only assign valid repository collaborators
