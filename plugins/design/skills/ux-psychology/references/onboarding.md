@@ -138,11 +138,11 @@ A watch app, widget, or Live Activity that carries the app's daily answer is wor
 
 - **Screens**: a dedicated Expo Router group (`app/(onboarding)/…`) on a native stack, with a stored `hasOnboarded` flag read before the first render, so returning users never flash the onboarding. Gate with a redirect from the root layout.
 - **Name input**: `TextInput` with `autoFocus`, `autoComplete="given-name"`, `textContentType="givenName"` (iOS), `returnKeyType="next"`, and `onSubmitEditing` to advance. Keep the continue control above the keyboard with `KeyboardAvoidingView` or the screen's keyboard handling.
-- **Text reveal and concept animation**: `react-native-reanimated` (entering animations, shared values driving `react-native-svg` paths for a chart that draws itself). Read `useReducedMotion()` from Reanimated and render the final state when it is on.
+- **Text reveal and concept animation**: build them with the `expo-animation` skill, rendering the final state when reduced motion is on.
 - **Mascot animation**: a state-machine runtime lets one file hold every pose and blend between them (`rive-react-native`, with `setInputState` driving the expression). One-shot celebrations can use `lottie-react-native`. Check the installed versions before relying on either.
 - **Permissions**: every `expo-*` permission API returns `granted`, `status`, and `canAskAgain`. Call the `get…PermissionsAsync()` method first and skip the explainer when `granted`. When `canAskAgain` is `false`, the button calls `Linking.openSettings()` and its label says it opens Settings. For notifications, `Notifications.requestPermissionsAsync()` from `expo-notifications`; on iOS, treat a provisional status as allowed.
-- **Haptics**: `expo-haptics` `selectionAsync()` as each setup step checks off, `notificationAsync(Success)` when setup completes (`cross-platform.md`, Feedback).
-- **Persist answers** as they are given (`expo-secure-store` for anything sensitive, otherwise the app's normal storage), so a killed app resumes in place.
+- **Haptics**: a selection tick as each setup step checks off and a success when setup completes (`cross-platform.md`, Feedback).
+- **Persist answers** as they are given, in secure storage for anything sensitive, so a killed app resumes in place.
 
 ### Apple Platforms (SwiftUI)
 

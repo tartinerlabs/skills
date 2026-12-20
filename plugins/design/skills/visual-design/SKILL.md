@@ -35,7 +35,7 @@ Read the manifest as prose, then load **only** the matching guide:
 | **Apple platforms** | `*.xcodeproj`, or `Package.swift` with an app target | [references/apple.md](references/apple.md) |
 | **Android (Compose)** | Compose in `build.gradle(.kts)` | [references/android.md](references/android.md) |
 
-React Native/Expo also loads [references/apple.md](references/apple.md) or [references/android.md](references/android.md) when the work touches system chrome on that OS (tab bars, sheets, materials). Expo web output also loads [references/web.md](references/web.md). Flutter and other cross-platform stacks use [references/cross-platform.md](references/cross-platform.md). For App Store or Play screenshots, preview videos, custom product pages, in-app event media, featuring or award art, or a press kit, also load [references/store-assets.md](references/store-assets.md), whatever the stack.
+React Native/Expo builds the look with Expo's own skills when they are installed; [references/cross-platform.md](references/cross-platform.md) names which one fits the work. It also loads [references/apple.md](references/apple.md) or [references/android.md](references/android.md) when the work touches system chrome on that OS (tab bars, sheets, materials). Expo web output also loads [references/web.md](references/web.md). Flutter and other cross-platform stacks use [references/cross-platform.md](references/cross-platform.md). For App Store or Play screenshots, preview videos, custom product pages, in-app event media, featuring or award art, or a press kit, also load [references/store-assets.md](references/store-assets.md), whatever the stack.
 
 Then look for a design system already in place:
 - Token or theme files, CSS custom properties, or a Tailwind theme

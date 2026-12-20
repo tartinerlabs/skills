@@ -17,27 +17,23 @@ The common failure is shipping one platform's conventions to both — an iOS-sty
 
 ## React Native and Expo
 
-First-class path. Check the installed versions before relying on an API.
+This guide decides what follows each OS and what stays yours. How to build it is in Expo's own skills; load the one that matches the work:
 
-### Navigation
+| The work | Expo skill |
+|---|---|
+| Stacks, tabs, modals and sheets, headers, links | `expo-router` |
+| Native controls: pickers, menus, toggles, sliders, bottom sheets, grouped forms | `expo-ui` |
+| Native styling, icons, safe areas, blur and glass, alerts and media | `expo-native-ui` |
+| Press feedback, gestures, haptics, transitions, reduced motion | `expo-animation` |
 
-- Use Expo Router's (or React Navigation's) native-backed **stack** — it gives the iOS edge swipe and Android predictive back without extra code
-- Tabs: Expo Router's `NativeTabs` (`expo-router/native-tabs`) renders each OS's real tab bar — Liquid Glass on iOS 26+, Material on Android — instead of a JavaScript imitation of one
-- Modals: `presentation: "modal"` or `"formSheet"` on a stack screen, which maps to native sheets on iOS
-- Android back: handled by the native stack; for custom screens that must intercept it (unsaved draft), use `BackHandler` and let the user leave after one confirmation (`references/android.md`)
+When they are not installed, use the native-backed stack and tabs and the native control on each OS, and check the installed versions before relying on an API.
 
-### Platform Differences in Code
+### Back Navigation
 
-- `Platform.select({ ios: …, android: … })` or `.ios.tsx` / `.android.tsx` files for the few components that truly differ — keep the logic shared
-- Native date/time pickers (`@react-native-community/datetimepicker`) rather than one custom picker for both
-- `Alert.alert` for system alerts; an action sheet on iOS and a bottom sheet or menu on Android for option lists
-- `@expo/ui` renders real SwiftUI on iOS and Jetpack Compose on Android from React — its Universal components give each OS its native controls from one component tree, which is the "follow the OS" column above in one package
-- Before choosing an `@expo/ui` component, map what the installed version offers: check its version in `package.json`, then read the installed package's type definitions for what each entry point exports — the package root (Universal), `@expo/ui/swift-ui`, and `@expo/ui/jetpack-compose`. The package changes quickly, so a remembered component list is often out of date. When it is not installed yet, read the current Expo docs instead
-- `expo-glass-effect` (`GlassView`) only for custom floating controls that need glass; it falls back to a plain `View` below iOS 26 and on Android, so the design must work without it
+- Android back is handled by the native stack. For a custom screen that must intercept it (an unsaved draft), use `BackHandler` and let the user leave after one confirmation (`references/android.md`).
 
 ### Layout
 
-- `react-native-safe-area-context` (`useSafeAreaInsets`, `SafeAreaView`) for notches, home indicators, and Android edge-to-edge insets
 - `KeyboardAvoidingView` (or the router/screen's keyboard handling) so the focused field and primary button stay visible
 - Touch targets: `hitSlop` to reach 44 pt (iOS) / 48 dp (Android) on small icons (`rules/fitts-law.md`)
 
@@ -57,9 +53,7 @@ These APIs are new and change quickly. Check the installed versions and the curr
 
 ### Feedback
 
-- `Pressable` with a visible pressed style on every touchable; `android_ripple` on Android
-- `expo-haptics`: `selectionAsync()` for picker and toggle changes, `notificationAsync(NotificationFeedbackType.Success | Warning | Error)` for outcomes, `impactAsync()` for physical-feeling moments — sparingly
-- Motion details (springs, gestures with Reanimated) belong to an animation skill when installed; this guide only decides that feedback is needed
+Every touchable shows a pressed state, and haptics mark selections and outcomes, sparingly. This guide decides that feedback is needed; `expo-animation` builds it.
 
 ### Text Input
 

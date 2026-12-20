@@ -65,18 +65,30 @@ app/
 ### Expo Router
 
 ```
-app/
-├── (tabs)/
-│   ├── index.tsx           # First tab
-│   └── settings.tsx        # Second tab
-└── [id].tsx                # Dynamic route
+src/
+├── app/                    # Routes only: every file becomes a route
+│   ├── _layout.tsx
+│   ├── (tabs)/
+│   │   ├── _layout.tsx     # Tab navigator
+│   │   ├── index.tsx       # First tab
+│   │   └── settings.tsx    # Second tab
+│   ├── [id].tsx            # Dynamic route
+│   └── api/
+│       └── user+api.ts     # Server API route
+├── components/             # Shared UI
+├── screens/                # Screen bodies the route files render
+├── server/                 # Server-only helpers for app/api
+└── hooks/
 ```
 
 Key conventions:
-- `(name)/` for layout groups (tabs, drawers)
-- `[param].tsx` for dynamic segments
+- The routes folder (`app/` or `src/app/`) holds only routes and `_layout.tsx` files. Components, hooks and utilities live in sibling folders; anything placed among the routes becomes a route.
+- `(name)/` for layout groups (tabs, drawers), `[param].tsx` for dynamic segments
+- `src/` keeps app code apart from config files. Use this layout for a new app; an existing app keeps its own, so never move files to match it.
 
 > **Note**: Expo Router requires specific prefixes for certain files (e.g., layout files, not-found screens). These are framework-mandated — do not use `_` or `+` prefixes for your own files outside of what the framework requires.
+
+When Expo's own skills are installed, `expo-project-structure` lays out a new app and `expo-router` covers routes and navigation; load them for the current conventions.
 
 ### Xcode Projects
 
