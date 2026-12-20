@@ -42,7 +42,7 @@ The skills come in collections, each its own plugin. In Claude Code, run them as
 | | [i18n](plugins/quality/skills/i18n) | Prepare apps for translation — catalogs, locale formats, time zones, RTL | [page](https://skills.tartinerlabs.com/skills/i18n) |
 | | [ai-integration](plugins/quality/skills/ai-integration) | Build and review LLM code that swaps models with one config change | [page](https://skills.tartinerlabs.com/skills/ai-integration) |
 | | [sdk-config](plugins/quality/skills/sdk-config) | Drop env checks an SDK already does; keep the ones that matter | [page](https://skills.tartinerlabs.com/skills/sdk-config) |
-| 🛡️ [**security**](https://skills.tartinerlabs.com/plugins/security) | [security](plugins/security/skills/security) | OWASP Top 10 audit with secret and dependency scanning | [page](https://skills.tartinerlabs.com/skills/security) |
+| 🛡️ [**security**](https://skills.tartinerlabs.com/plugins/security) | [security](plugins/security/skills/security) | Dependency, secret-history and pre-commit hardening audit | [page](https://skills.tartinerlabs.com/skills/security) |
 | | [deps](plugins/security/skills/deps) | Harden the dependency supply chain (JS/TS, Python, Go) | [page](https://skills.tartinerlabs.com/skills/deps) |
 | 🛠️ [**tooling**](https://skills.tartinerlabs.com/plugins/tooling) | [setup](plugins/tooling/skills/setup) | Set up lint, format, git hooks, and secret scanning (JS/TS, Python, Go) | [page](https://skills.tartinerlabs.com/skills/setup) |
 | | [testing](plugins/tooling/skills/testing) | Write and run unit and component tests (JS/TS, Python, Go) | [page](https://skills.tartinerlabs.com/skills/testing) |

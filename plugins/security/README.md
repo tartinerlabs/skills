@@ -1,6 +1,6 @@
 # security
 
-Security skills — OWASP audits, secret scanning, and dependency supply-chain hardening.
+Security skills — secret scanning, pre-commit hardening, and dependency supply-chain hardening.
 
 One of the six [Tartiner Labs skill collections](../../README.md). Once the plugin is installed, invoke a skill through your agent's skill or command interface, for example `/security:security` in Claude Code.
 
@@ -8,7 +8,7 @@ One of the six [Tartiner Labs skill collections](../../README.md). Once the plug
 
 | Skill | Description |
 |-------|-------------|
-| [security](skills/security) | OWASP Top 10 security audit with secret detection and dependency vulnerability scanning |
+| [security](skills/security) | Repo security posture: dependency vulnerabilities, secrets in git history, and pre-commit hardening |
 | [deps](skills/deps) | Harden the dependency supply chain — detects the ecosystem (JS/TS, Python, Go) for pinning, vulnerability scanning, and CI gates |
 
 ## Agents

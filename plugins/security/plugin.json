@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "security",
   "version": "2.30.0",
-  "description": "Security skills — OWASP audits, secret scanning, and dependency supply-chain hardening",
+  "description": "Security skills — secret scanning, pre-commit hardening, and dependency supply-chain hardening",
   "author": {
     "name": "Tartiner Labs",
     "url": "https://github.com/tartinerlabs"
@@ -12,7 +12,6 @@
   "license": "MIT",
   "keywords": [
     "security",
-    "owasp",
     "secrets",
     "deps",
     "supply-chain"
@@ -22,7 +21,7 @@
       "interface": {
         "displayName": "Security",
         "shortDescription": "Security and dependency skills",
-        "longDescription": "Security skills — OWASP audits, secret scanning, and dependency supply-chain hardening.\n\nIncludes 2 skills: deps, security.",
+        "longDescription": "Security skills — secret scanning, pre-commit hardening, and dependency supply-chain hardening.\n\nIncludes 2 skills: deps, security.",
         "developerName": "Tartiner Labs",
         "category": "Security",
         "websiteURL": "https://github.com/tartinerlabs/skills",

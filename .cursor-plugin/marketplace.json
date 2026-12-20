@@ -17,7 +17,7 @@
     {
       "name": "security",
       "source": "./plugins/security",
-      "description": "Security skills — OWASP audits, secret scanning, and dependency supply-chain hardening"
+      "description": "Security skills — secret scanning, pre-commit hardening, and dependency supply-chain hardening"
     },
     {
       "name": "tooling",

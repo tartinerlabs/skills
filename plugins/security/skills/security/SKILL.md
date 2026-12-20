@@ -1,6 +1,6 @@
 ---
 name: security
-description: Use when auditing security, checking for vulnerabilities, scanning for secrets, or reviewing dependencies. Dependency CVEs, git-history secret scanning, pre-commit hardening, and a full-repo OWASP audit.
+description: Use when auditing security, checking for vulnerabilities, scanning for secrets, or reviewing dependencies. Dependency CVEs, git-history secret scanning, and pre-commit hardening; code vulnerabilities go to Claude Security.
 license: MIT
 allowed-tools: Read Glob Grep Edit Write Bash(gitleaks *) Bash(trufflehog *) Bash(pnpm audit) Bash(pnpm audit --json) Bash(pnpm audit --prod) Bash(pnpm outdated *) Bash(npm audit) Bash(npm audit --json) Bash(npm audit --omit=dev) Bash(npm outdated *) Bash(yarn audit *) Bash(yarn npm audit *) Bash(yarn outdated *) Bash(bun audit *) Bash(bun outdated *) Bash(pip-audit *) Bash(govulncheck *) Bash(go list *) Bash(cargo audit *)
 model: sonnet
@@ -8,9 +8,9 @@ effort: high
 context: fork
 agent: general-purpose
 argument-hint: "[scope] [audit|fix]"
-compatibility: Audit is language-agnostic (OWASP); dependency auditing detects the ecosystem (npm/pnpm/yarn/bun, pip-audit, govulncheck, cargo audit); the hardening setup wires a secret scanner (GitLeaks default) into a pre-commit hook — Husky + lint-staged is the JS/TS path
+compatibility: Dependency auditing detects the ecosystem (npm/pnpm/yarn/bun, pip-audit, govulncheck, cargo audit); the hardening setup wires a secret scanner (GitLeaks default) into a pre-commit hook — Husky + lint-staged is the JS/TS path
 metadata:
-  short-description: Repo security posture — deps, history, hardening, OWASP.
+  short-description: Repo security posture — deps, history, hardening.
   title: Check a project's security
   goal: ship-code-safely
   audience: developers, team-leads
@@ -25,16 +25,13 @@ Arguments, if any: $ARGUMENTS — read the scope (files or directory) and the mo
 
 ## Scope
 
-This skill audits the **repository**, not the change in front of you. Its centre of gravity is the four things a per-diff reviewer structurally cannot reach:
+This skill audits the **repository's** standing posture: the three things no code reviewer reaches.
 
 - vulnerable dependencies, which live in the lockfile rather than any diff
 - secrets already committed to git history
 - a missing pre-commit scanner, which is a gap in prevention rather than a finding in code
-- vulnerabilities in code nobody has touched recently
 
-Per-diff review is a different job with different tooling. In Claude Code, the `security-guidance` plugin already reviews each diff automatically on edit, commit, and push, in more depth than the rules below — so when the question is "is this change safe?", prefer that plugin and reach for this skill for the repo-wide sweep.
-
-Where no such reviewer is present — Codex, Cursor, Antigravity, skills.sh, CI, or Claude Code without the plugin — `rules/` is the complete audit path, not a supplement. Run Step 4 in full.
+Vulnerabilities in the code itself (injection, broken access control, unsafe data handling) belong to Claude Security, which scans the whole repository, a branch or a single change, and checks each finding with independent agents. Hand that part to it (Step 4) rather than reviewing the code here.
 
 ## Rules Overview
 
@@ -43,9 +40,6 @@ Where no such reviewer is present — Codex, Cursor, Antigravity, skills.sh, CI,
 | Insecure dependencies | HIGH | [rules/insecure-dependencies.md](rules/insecure-dependencies.md) |
 | Hardcoded secrets | HIGH | [rules/hardcoded-secrets.md](rules/hardcoded-secrets.md) |
 | Secret scanning & pre-commit hook | HIGH | [rules/secret-scanning.md](rules/secret-scanning.md) |
-| OWASP Top 10 | HIGH | [rules/owasp-top-10.md](rules/owasp-top-10.md) |
-| Auth & access control | HIGH | [rules/auth-access-control.md](rules/auth-access-control.md) |
-| Data protection | MEDIUM | [rules/data-protection.md](rules/data-protection.md) |
 
 ## Workflow
 
@@ -65,10 +59,10 @@ Scan git history as part of every audit, following [rules/secret-scanning.md](ru
 
 Check whether a secret scanner runs in the project's pre-commit hook, and report its absence as a HIGH finding — it is the control that stops Step 2 from recurring. Wire it up only when asked, per [rules/secret-scanning.md](rules/secret-scanning.md); a project that deliberately uses a different scanner already has the control.
 
-### Step 4: Full-Repo Code Audit
+### Step 4: Code Vulnerabilities
 
-Scan the codebase against [rules/owasp-top-10.md](rules/owasp-top-10.md), [rules/auth-access-control.md](rules/auth-access-control.md), and [rules/data-protection.md](rules/data-protection.md) — these checks are language-agnostic. Cover the whole tree, including code that predates the current work: untouched code is the part no diff reviewer will ever look at, and it is the reason this step exists.
+When the Claude Security plugin is installed (`claude-security:claude-security` in Claude Code), say the code scan is its job and offer to run it over the whole repository; run it only on a yes, since a full scan takes a while. When it is not installed, name it in the report as the next step for code vulnerabilities, with `/security-review` in Claude Code as the quicker check of the current branch.
 
 ### Step 5: Report
 
-Report each finding as `path:line` — what is wrong → the fix, grouped by category and ordered by impact, and close with a per-category finding count.
+Report each finding as `path:line` — what is wrong → the fix, grouped by category and ordered by impact, and close with a per-category finding count and the code-scan hand-off from Step 4.

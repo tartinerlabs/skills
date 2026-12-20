@@ -3,7 +3,7 @@
   "name": "security",
   "displayName": "security",
   "version": "2.30.0",
-  "description": "Security skills — OWASP audits, secret scanning, and dependency supply-chain hardening",
+  "description": "Security skills — secret scanning, pre-commit hardening, and dependency supply-chain hardening",
   "author": {
     "name": "Tartiner Labs",
     "url": "https://github.com/tartinerlabs"
@@ -14,7 +14,6 @@
   "icon": "./assets/icon.svg",
   "keywords": [
     "security",
-    "owasp",
     "secrets",
     "deps",
     "supply-chain"
