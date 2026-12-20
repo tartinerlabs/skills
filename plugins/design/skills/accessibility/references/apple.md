@@ -9,19 +9,16 @@ System controls are accessible by default — `Button`, `Toggle`, `Picker`, `Sli
 
 Without the server, read Apple's documentation online and check in the Accessibility Inspector.
 
-## Names, Roles, and Grouping (SwiftUI)
+**Xcode's own skills.** When they are installed, run them for the per-view audit and the APIs they cover (in Claude Code, prefixed `xcode-integration:`): `accessibility-voiceover-specialist` for labels, traits, decorative images, grouping, custom actions and reading order; `accessibility-dynamic-type-specialist` for text styles, scaled metrics and layouts that adapt to large text; `accessibility-sufficient-contrast-specialist` for colour contrast (its ratios are the same in WCAG 2.2). This guide covers what they leave out.
+
+## Beyond Labels and Traits (SwiftUI)
 
 | Need | API |
 |---|---|
-| Name for a control or image | `.accessibilityLabel("Delete project")` |
 | Extra usage hint (optional, brief) | `.accessibilityHint("Removes it from all devices")` |
 | Current value | `.accessibilityValue("3 of 10")` |
-| Role | `.accessibilityAddTraits(.isButton)`, `.isHeader`, `.isSelected` — or `.accessibilityHeading(.h1)` |
-| Decorative image | `Image(decorative: "pattern")` or `.accessibilityHidden(true)` |
-| One element for a row | `.accessibilityElement(children: .combine)` (or `.ignore` plus your own label) |
+| Heading level | `.accessibilityHeading(.h1)` |
 | Custom view acting like a control | `.accessibilityRepresentation { Toggle(…) }` |
-| Swipe or hidden actions | `.accessibilityAction(named: "Archive") { … }` |
-| Reading order | `.accessibilitySortPriority(_:)` |
 | Quick navigation in long content | `.accessibilityRotor(_:entries:)` |
 | Voice Control names | `.accessibilityInputLabels(["Delete", "Remove"])` |
 
@@ -33,13 +30,9 @@ Icon-only buttons: `Button { … } label: { Label("Delete project", systemImage:
 - `@Environment(\.accessibilityReduceTransparency)` — solid backgrounds instead of translucent materials
 - `@Environment(\.accessibilityDifferentiateWithoutColor)` — add shapes or icons to colour-coded states
 - `@Environment(\.colorSchemeContrast)` — `.increased` when Increase Contrast is on
-- `@Environment(\.dynamicTypeSize)` with `.isAccessibilitySize` — switch to stacked layouts at the largest sizes
-- `@ScaledMetric var iconSize = 24.0` — scale non-text sizes with Dynamic Type
 
-## Text and Layout
+## Touch Targets
 
-- Text styles (`.font(.body)`), never fixed `.system(size:)` for body text
-- `ViewThatFits` or a size-class / `dynamicTypeSize` switch from `HStack` to `VStack`
 - Minimum hit target 44×44 pt (`.contentShape(Rectangle())` and padding)
 
 ## Announcements
@@ -50,7 +43,7 @@ Icon-only buttons: `Button { … } label: { Label("Delete project", systemImage:
 
 ## UIKit Equivalents
 
-`isAccessibilityElement`, `accessibilityLabel`, `accessibilityHint`, `accessibilityValue`, `accessibilityTraits`, `accessibilityCustomActions`, `adjustsFontForContentSizeCategory = true` with `UIFont.preferredFont(forTextStyle:)`, and `UIAccessibility.isReduceMotionEnabled`.
+`accessibilityHint`, `accessibilityValue`, and `UIAccessibility.isReduceMotionEnabled`; labels, traits, custom actions and Dynamic Type are in Xcode's skills above.
 
 ## Testing
 
