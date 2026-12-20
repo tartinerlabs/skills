@@ -21,10 +21,40 @@ Without the server, read Apple's documentation and the HIG online.
 
 - **Text styles** (`.largeTitle`, `.title`, `.headline`, `.body`, `.caption`) so Dynamic Type works. Change the weight or design, not the size: `.font(.largeTitle.bold())` and `.font(.system(.largeTitle, weight: .heavy))`.
 - **Screen titles**: the navigation bar's large title, or `.largeTitle.bold()` for a custom header. `.headline` is a 17pt label style, not a title.
-- **SF Pro as the display face.** Use Heavy or Black weights, `.fontWidth(.expanded)` or `.condensed` for a distinct headline (iOS 16+), and `.fontDesign(.rounded)` or `.serif` for Character-led or Editorial directions.
+- **SF Pro as the display face.** Use Heavy or Black weights and a width (below) for a distinct headline without shipping a font.
 - **Leave tracking alone.** SF Pro applies size-specific tracking automatically. Manual `.tracking()` is for all-caps labels only.
 - `.monospacedDigit()` for counters, prices, and timers. Use `.contentTransition(.numericText())` when they change.
 - **Custom fonts** scale with `.custom("Name", size: 17, relativeTo: .body)` (SwiftUI) or `UIFontMetrics` (UIKit)
+
+### Choosing the system face
+
+The system font has four settings that combine: design, width, weight, and the text style that sets the size. Choose the design once for the whole app, set it on the root view (`.fontDesign(.rounded)`) so every text style inherits it, and keep width and the heaviest weights for the display role.
+
+| Design | Face | Tone | Use it for |
+|---|---|---|---|
+| `.default` | SF Pro | Neutral, precise, serious | Finance, security, health records, productivity and data tools; Restrained and Product showcase directions |
+| `.rounded` | SF Pro Rounded | Friendly, soft, approachable | Consumer, habit, wellbeing, fitness, family and casual-game apps; Character-led, with or without a mascot |
+| `.serif` | New York | Editorial, literary, calm | Reading, journaling, news, recipes and books; Editorial. Keep controls and small labels in SF Pro |
+| `.monospaced` | SF Mono | Technical, exact | A numeric or code role only (timecodes, IDs, code), never the whole app. For aligned numbers alone, `.monospacedDigit()` is enough |
+
+| Width (`.fontWidth`) | Use it for |
+|---|---|
+| `.standard` | All body text and most UI |
+| `.expanded` | Hero headlines, onboarding titles and big numbers that should feel confident. Display sizes only |
+| `.condensed` | Long titles or numbers in tight space: widgets, complications, table headers |
+| `.compressed` | Very large numerals in a narrow space, such as a scoreboard. Rarely |
+
+| Weight | Use it for |
+|---|---|
+| `.regular` | Body text |
+| `.medium`, `.semibold` | Labels, buttons and emphasis inside body text |
+| `.bold` | Titles and screen headers |
+| `.heavy`, `.black` | One display role: hero numbers and big headlines |
+| `.light`, `.thin`, `.ultraLight` | Large display numbers only, never at text sizes, where they lose legibility |
+
+- **One design per app.** Mixing rounded and default text styles reads as two products. Monospaced as a separate numeric role is the exception.
+- **Rounded and New York cover fewer scripts** than SF Pro. Check the app's languages; the system falls back to the default design where a script is missing.
+- Search `DocumentationSearch` for `Font.Design` and `Font.Width` before naming a new case, since OS releases add them.
 
 ## Surfaces
 

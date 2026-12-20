@@ -25,7 +25,7 @@ Apple's system fonts (SF Pro, SF Mono, New York) are licensed for Apple platform
 | SF Pro (text and display) | Inter, Geist | Inter is the closest match. Geist has more character and pairs with Geist Mono. |
 | SF Pro Heavy/Black | Inter Display, Inter Tight, Geist at 800–900 | Heavy display weights for headlines and hero numbers |
 | SF Pro Expanded | Archivo (width axis), Unbounded | Wide display headlines |
-| SF Pro Rounded | Nunito, Manrope | Character-led directions |
+| SF Pro Rounded | Nunito, Varela Round | Friendly products, with or without a mascot |
 | SF Mono | Geist Mono, JetBrains Mono | Timecodes, codes, tabular data |
 | New York | Newsreader, Source Serif 4 | Editorial directions |
 

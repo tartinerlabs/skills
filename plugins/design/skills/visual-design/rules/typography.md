@@ -10,6 +10,7 @@ tags: type-scale, fonts, display, tabular-numbers, leading, casing
 
 ### When Building
 
+- **Choose the face for the tone first.** A face's design sets the product's voice more than any other type choice, so settle it before weight or size. A plain sans reads neutral and serious, a rounded sans friendly, a serif editorial, and a mono technical. Pick from the product's subject and who uses it: a rounded face suits consumer, habit, wellbeing and family products whether or not they have a mascot, and a plain sans suits finance, security, health records and work tools, where trust matters more than warmth. Apply the face to every text role, not only headlines, so the voice stays the same from title to caption. `references/` lists each platform's faces and when to use them.
 - **A scale, not ad-hoc sizes.** Use the platform's scale (Apple text styles, Material type roles) or a modular scale on the web. Every text element uses one of its steps.
 - **Weight and colour before another size.** Try the base size first and separate levels with weight and a muted tone. Add a size step only when those are not enough.
 - **Two or three type roles at most**: display (headlines, hero numbers), text (body, labels), and numeric or mono if the product shows timecodes, codes, or prices. A second font is optional.
@@ -24,6 +25,8 @@ tags: type-scale, fonts, display, tabular-numbers, leading, casing
 
 - More than six distinct font sizes, or sizes off any scale (13, 15, 17, 19, 21 mixed)
 - Three or more font families
+- A face whose tone fights the product, such as a corporate sans on a playful habit app or a rounded face on a banking app
+- A rounded or serif face on headlines only, with the rest of the UI in the plain sans
 - Changing numbers in proportional figures (visible jitter, misaligned columns)
 - Display text at body line height, or body text at display line height
 - Fixed point sizes that ignore text scaling
