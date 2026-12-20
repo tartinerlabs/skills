@@ -25,11 +25,14 @@ Decide from the request; do not ask.
 
 Read the manifest as prose (`package.json`, `pyproject.toml`, `go.mod`, …) and keep the library the project already uses; these rules say what to check, not which library to switch to.
 
-| Library | Detected by | Load |
-|---|---|---|
-| **Vercel AI SDK** (any provider, AI Gateway) | `ai`, `@ai-sdk/*` | [references/ai-sdk.md](references/ai-sdk.md) |
+This skill decides how the code is shaped; the library's own skills give its current API. Load the matching one when it is installed:
 
-For anything else (`openai`, `@anthropic-ai/sdk`, `@google/genai`, LangChain, Mastra, the Python SDKs), apply the rules with that library's equivalents: its model parameter, its schema-validated output helper, its tool definition, and its abort and token-limit options. A gateway with an OpenAI-compatible endpoint gives these libraries the same one-string model swap.
+| Library | Detected by | Official skills |
+|---|---|---|
+| **Vercel AI SDK** (any provider, AI Gateway) | `ai`, `@ai-sdk/*` | Vercel's `ai-sdk` for the API, `ai-gateway` for model strings, fallbacks, authentication, and the current model list |
+| **Anthropic SDK** | `@anthropic-ai/sdk`, `anthropic` | Anthropic's `claude-api` |
+
+Without them, and for any other library (`openai`, `@google/genai`, LangChain, Mastra, the Python SDKs), read the installed library's docs and apply the rules with its equivalents: its model parameter, its schema-validated output helper, its tool definition, and its abort and token-limit options. A gateway with an OpenAI-compatible endpoint gives these libraries the same one-string model swap.
 
 **Never write a model ID from memory.** Models are released and retired too often. Read the current list from the gateway or provider (for AI Gateway, `https://ai-gateway.vercel.sh/v1/models`) or ask the user, and check the installed library's own docs before relying on an API you remember.
 
