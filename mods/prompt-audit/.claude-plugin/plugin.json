@@ -1,10 +1,24 @@
 {
   "name": "prompt-audit",
   "version": "0.27.1",
-  "description": "Asks whether to audit a project's agent instructions with /doctor prompt-audit when the session is on a newer top model, such as a new Opus or Fable, that they haven't been audited on. Never asks on Haiku or Sonnet.",
+  "description": "Asks whether to audit a project's agent instructions with /doctor prompt-audit when the session is on a newer top model, such as a new Opus or Fable, that they haven't been audited on.",
   "author": {
     "name": "Tartiner Labs",
     "url": "https://tartinerlabs.com"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "userConfig": {
+    "lowestModel": {
+      "type": "string",
+      "title": "Lowest model",
+      "description": "The smallest model family to ask on. Smaller families never ask and are not recorded.",
+      "options": [
+        "haiku",
+        "sonnet",
+        "opus",
+        "fable"
+      ],
+      "default": "opus"
+    }
+  }
 }

@@ -21,11 +21,20 @@ describe('records', () => {
     for (const status of ['baseline', 'audited', 'skipped'] as const) expect(isDue({ b: { status, at: 0 } }, 'b', SNOOZE_MS * 9)).toBe(false)
   })
 
-  it('should never be due on a lower model or an older version', () => {
+  it('should leave out the families below the lowest one, Opus unless set', () => {
+    const lower = (lowest?: string) => ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6', 'claude-fable-5-2'].filter(model => isLower(model, lowest))
+    expect(lower()).toEqual(['claude-haiku-5-5', 'claude-sonnet-5-6'])
+    expect(lower('haiku')).toEqual([])
+    expect(lower('sonnet')).toEqual(['claude-haiku-5-5'])
+    expect(lower('fable')).toEqual(['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'])
+    expect(isLower('us.anthropic.claude-haiku-4-5-v1:0', 'opus')).toBe(true)
+    expect(isLower('my-gateway/model', 'fable')).toBe(false)
+  })
+
+  it('should never be due on an older version', () => {
     const seen = { 'claude-opus-5-6': { status: 'baseline' as const, at: 0 } }
-    for (const key of ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-sonnet-6', 'claude-opus-5-5', 'claude-opus-5', 'claude-opus-4-8']) expect(isDue(seen, key, 0)).toBe(false)
+    for (const key of ['claude-opus-5-5', 'claude-opus-5', 'claude-opus-4-8']) expect(isDue(seen, key, 0)).toBe(false)
     for (const key of ['claude-opus-5-7', 'claude-opus-5-10', 'claude-opus-6', 'claude-fable-5-2']) expect(isDue(seen, key, 0)).toBe(true)
-    expect(isLower('us.anthropic.claude-haiku-4-5-v1:0')).toBe(true)
   })
 
   it('should be due again a day after "Not now"', () => {

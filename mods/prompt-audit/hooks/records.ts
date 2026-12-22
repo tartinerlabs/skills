@@ -13,8 +13,19 @@ export const SNOOZE_MS = 24 * 60 * 60 * 1000
 /** The model without what does not change how it reads instructions: a context-size suffix and a release date. */
 export const modelKey = (model: string) => model.replace(/\[[^\]]*\]$/, '').replace(/-\d{8}$/, '')
 
-/** Whether this is one of the smaller models, which are picked for a quick or cheap task and never asked about. */
-export const isLower = (model: string) => /haiku|sonnet/i.test(model)
+/** The model families from the smallest up, as the `lowestModel` option lists them. */
+const FAMILIES = ['haiku', 'sonnet', 'opus', 'fable']
+
+/**
+ * Whether the model's family is below `lowest`, so it is neither asked about nor recorded.
+ * A name with no family it knows is not lower; an unknown `lowest` counts as opus.
+ */
+export function isLower(model: string, lowest: unknown) {
+  const family = FAMILIES.findIndex(name => model.toLowerCase().includes(name))
+  const floor = FAMILIES.indexOf(String(lowest))
+
+  return family !== -1 && family < (floor === -1 ? FAMILIES.indexOf('opus') : floor)
+}
 
 /** Whether `key` is an older version of `other`, in the same family. */
 function isOlder(key: string, other: string) {
@@ -34,10 +45,10 @@ export function modelName(key: string) {
   return `${family![0]!.toUpperCase()}${family!.slice(1)} ${minor === undefined ? major : `${major}.${minor}`}`
 }
 
-/** Whether to ask about this model now: never on a lower one, one older than the project has seen, or a project's first. */
+/** Whether to ask about this model now: never on one older than the project has seen, or on a project's first. */
 export function isDue(records: Records, key: string, now: number) {
   const seen = Object.keys(records)
-  if (!seen.length || isLower(key) || seen.some(other => isOlder(key, other))) return false
+  if (!seen.length || seen.some(other => isOlder(key, other))) return false
   const entry = records[key]
 
   return entry === undefined || (entry.status === 'later' && now - entry.at >= SNOOZE_MS)

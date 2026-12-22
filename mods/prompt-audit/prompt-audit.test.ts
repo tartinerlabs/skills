@@ -219,6 +219,18 @@ describe('prompt-audit', () => {
     expect(records()).toBe(undefined)
   })
 
+  it('should ask on a lower model the option lets in', { options: { lowestModel: 'sonnet' } }, async ($, on) => {
+    const clock = mock.clock(on, { now: 5000 })
+    const { session, questions } = fake(on, { model: 'claude-haiku-5-5', records: OLD })
+    await start($)
+    await clock.settle()
+    expect(questions).toEqual([])
+    session.model = 'claude-sonnet-5-6'
+    await turn($)
+    await clock.settle()
+    expect(questions).toHaveLength(1)
+  })
+
   it('should wait for a surface before asking', async ($, on) => {
     const clock = mock.clock(on, { now: 5000 })
     const { session, questions } = fake(on, { records: OLD, surfaces: [] })

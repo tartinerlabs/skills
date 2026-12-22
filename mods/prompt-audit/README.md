@@ -25,11 +25,17 @@ One of the [Tartiner Labs mods](../README.md) for Claude Code.
 | **Not now**, or closing the dialog | Asks again after a day |
 | **Skip for this model** | Doesn't ask again for that model in this project |
 
-Haiku and Sonnet are left out: switching to one for a quick task never asks, and an audit run on one isn't recorded. Going back to an older version, such as Opus 5.5 after Opus 5.6, doesn't ask either.
+By default Haiku and Sonnet are left out: switching to one for a quick task never asks, and an audit run on one isn't recorded. The `lowestModel` option changes where that line sits. Going back to an older version, such as Opus 5.5 after Opus 5.6, doesn't ask either.
 
 The first time the mod sees a project on a top model it only records the model in use, and doesn't ask about it. It stays quiet where nobody can answer a dialog, as in a `claude -p` run, and in projects with no agent instructions.
 
 An audit that is interrupted, fails or is narrowed to a path (`/doctor prompt-audit AGENTS.md`) doesn't count. An audit counts once it finishes, whether or not you apply its edits, and editing your instructions later doesn't bring the question back. The mod can't see audits run before it was installed, while it was off or on another machine: pick **Skip for this model** for those.
+
+## Settings
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `lowestModel` | `opus` | The smallest model family to ask on: `haiku`, `sonnet`, `opus` or `fable`. `opus` asks on Opus and Fable; `sonnet` adds Sonnet; `haiku` asks on every model |
 
 ## What it runs and sends
 
@@ -51,7 +57,7 @@ Works in: Terminal and desktop.
 
 ## Troubleshooting
 
-- **It never asks.** It doesn't ask about the model in use when it first saw the project. Check that the mod is installed and enabled (`claude plugin list`), then start a session on a newer Opus or Fable. It never asks on Haiku, Sonnet or an older version.
+- **It never asks.** It doesn't ask about the model in use when it first saw the project. Check that the mod is installed and enabled (`claude plugin list`), then start a session on a newer Opus or Fable. It never asks on an older version, nor on Haiku or Sonnet unless `lowestModel` is set lower.
 - **It doesn't ask on a new model.** `/doctor` has to be available, and the project needs an `AGENTS.md`, a `CLAUDE.md` or something under `.claude/` such as `rules` or `skills`.
 
 ## Support
