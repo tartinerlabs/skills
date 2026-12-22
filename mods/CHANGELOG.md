@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.28.0](https://github.com/tartinerlabs/skills/compare/mods-v0.27.1...mods-v0.28.0) (2026-12-22)
+
+
+### Features
+
+* add lowestModel option to prompt-audit ([65d9fd6](https://github.com/tartinerlabs/skills/commit/65d9fd6fb1aa6b64187a1ca15fed4fb5be1396c9))
+* add prompt-audit mod ([b1a440d](https://github.com/tartinerlabs/skills/commit/b1a440d8a56df5475b77c960908abeb2bc90fffc))
+* guard prompt-audit's record and snooze ([45e47f0](https://github.com/tartinerlabs/skills/commit/45e47f028cb003c70d83393957423c39fffaaf4f))
+* skip lower models in prompt-audit ([24e4a01](https://github.com/tartinerlabs/skills/commit/24e4a01d01e4137f732e2d7f97eb072ccb1a5aae))
+
 ## [0.27.1](https://github.com/tartinerlabs/skills/compare/mods-v0.27.0...mods-v0.27.1) (2026-12-17)
 
 

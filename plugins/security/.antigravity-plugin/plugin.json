@@ -1,7 +1,7 @@
 {
   "name": "security",
   "displayName": "security",
-  "version": "2.30.0",
+  "version": "2.31.0",
   "description": "Security skills — secret scanning, pre-commit hardening, and dependency supply-chain hardening",
   "author": {
     "name": "Tartiner Labs",

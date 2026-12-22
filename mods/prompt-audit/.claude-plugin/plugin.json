@@ -1,6 +1,6 @@
 {
   "name": "prompt-audit",
-  "version": "0.27.1",
+  "version": "0.28.0",
   "description": "Asks whether to audit a project's agent instructions with /doctor prompt-audit when the session is on a newer top model, such as a new Opus or Fable, that they haven't been audited on.",
   "author": {
     "name": "Tartiner Labs",
