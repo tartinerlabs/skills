@@ -16,6 +16,8 @@ type Env = {
   commands?: string[]
   /** Whether the engine refuses to start the command. */
   isRefused?: boolean
+  /** What another session writes between this one's first read of the record and its write. */
+  rival?: Records
 }
 
 /** Stands in for the session, the store, the file system, the dialog and the slash commands. */
@@ -33,8 +35,23 @@ function fake(on: Parameters<Parameters<typeof it>[1]>[1], env: Env = {}) {
   on('session.surfaces', () => ({ value: session.surfaces as never }))
   on('session.root', () => ({ value: '/work/app' }))
   on('session.repo', () => ({ value: { root: '/work/app', remote: 'https://github.com/acme/app.git', internal: false, name: null } }))
-  on('store.get', ($, e) => (reads.push(e.key), { value: store.get(e.key) }))
-  on('store.set', ($, e) => (store.set(e.key, e.value), { value: undefined }))
+  let version = env.records ? 1 : 0
+  let rival = env.rival
+  on('store.get', ($, e) => {
+    reads.push(e.key)
+    const held = { value: store.get(e.key), version }
+    if (rival) {
+      store.set(e.key, rival)
+      version++
+      rival = undefined
+    }
+    return held
+  })
+  on('store.set', ($, e) => {
+    if (e.ifVersion !== version) return { value: { isSet: false, version } }
+    store.set(e.key, e.value)
+    return { value: { isSet: true, version: ++version } }
+  })
   on('fs.exists', ($, e) => ({ value: files.includes(e.path) }))
   on('command.list', () => ({ value: (env.commands ?? ['doctor']).map(name => ({ name, description: '', source: 'builtin' })) as never }))
   on('command.run', ($, e) => {
@@ -62,6 +79,7 @@ const turn = async ($: Test$, text = 'hello', reason: 'answer' | 'aborted' | 'er
   await $.turn.start({ text, turnId: 't1', agentId } as never)
   await $.turn.complete({ turnId: 't1', reason, answer: '', agentId } as never)
 }
+const DAY = 24 * 60 * 60 * 1000
 const OLD: Records = { 'claude-opus-5-5': { status: 'baseline', at: 0 } }
 
 describe('prompt-audit', () => {
@@ -110,6 +128,40 @@ describe('prompt-audit', () => {
     await turn($)
     await clock.settle()
     expect(questions).toHaveLength(1)
+  })
+
+  it('should ask again in the same session once a day has passed', async ($, on) => {
+    const clock = mock.clock(on, { now: 5000 })
+    const { questions } = fake(on, { records: OLD, answer: 'Not now' })
+    await start($)
+    await clock.settle()
+    await clock.advance(DAY - 1)
+    await turn($)
+    await clock.settle()
+    expect(questions).toHaveLength(1)
+    await clock.advance(1)
+    await turn($)
+    await clock.settle()
+    expect(questions).toHaveLength(2)
+  })
+
+  it('should not ask when another session asks first', async ($, on) => {
+    const clock = mock.clock(on, { now: 5000 })
+    const rival: Records = { ...OLD, 'claude-opus-5-6': { status: 'later', at: 4999 } }
+    const { questions, records } = fake(on, { records: OLD, rival })
+    await start($)
+    await clock.settle()
+    expect(questions).toEqual([])
+    expect(records()).toEqual(rival)
+  })
+
+  it('should keep what another session recorded for another model', async ($, on) => {
+    const clock = mock.clock(on, { now: 5000 })
+    const rival: Records = { ...OLD, 'claude-sonnet-5-6': { status: 'audited', at: 4999 } }
+    const { records } = fake(on, { records: OLD, rival })
+    await turn($, AUDIT)
+    await clock.settle()
+    expect(records()).toEqual({ ...rival, 'claude-opus-5-6': { status: 'audited', at: 5000 } })
   })
 
   it('should ask after the turn that follows a model switch, and read nothing on the turns between', async ($, on) => {

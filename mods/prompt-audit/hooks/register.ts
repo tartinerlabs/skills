@@ -1,5 +1,5 @@
 import type { EngineInterface, Register } from 'claude-code'
-import { isDue, isFullAudit, modelKey, question, type Records, type Status } from './records'
+import { isDue, isFullAudit, modelKey, question, recheckAt, type Records, type Status } from './records'
 
 /** Where a project keeps instructions for agents, from its root. */
 const INSTRUCTIONS = [
@@ -18,8 +18,11 @@ const RUN = 'Run audit'
 const NOT_NOW = 'Not now'
 const SKIP = 'Skip for this model'
 
-/** The model last checked, so a turn on the same one stops at a comparison. */
-let checked: string | undefined
+/** Writes tried before giving up on a record that other sessions keep changing. */
+const MAX_TRIES = 5
+
+/** The model last checked and when to check it again, so a turn on the same one stops at a comparison. */
+let checked: { key: string; until: number } | undefined
 /** The audit turn under way. */
 let audit: { turnId: string; key: string } | undefined
 
@@ -30,11 +33,25 @@ async function projectKey($: EngineInterface) {
   return `project:${repo?.remote ?? repo?.root ?? (await $.session.root())}`
 }
 
-const load = async ($: EngineInterface, project: string) => ((await $.store.get(project)) as Records | undefined) ?? {}
+/**
+ * Changes this project's record and returns it as it then stands. `change` answers undefined to leave it alone.
+ * Sessions share the record, so a write lands only on the version it read, and is worked out again on a newer one.
+ */
+async function update($: EngineInterface, change: (records: Records) => Records | undefined) {
+  const project = await projectKey($)
+  for (let tries = 0; tries < MAX_TRIES; tries++) {
+    const held = await $.store.get(project, { isVersioned: true })
+    const records = (held.value as Records | undefined) ?? {}
+    const next = change(records)
+    if (!next) return records
+    if ((await $.store.set(project, next, { ifVersion: held.version })).isSet) return next
+  }
+  throw new Error(`the record of ${project} kept changing`)
+}
 
 async function record($: EngineInterface, key: string, status: Status) {
-  const project = await projectKey($)
-  await $.store.set(project, { ...(await load($, project)), [key]: { status, at: await $.clock.now() } })
+  const at = await $.clock.now()
+  await update($, records => ({ ...records, [key]: { status, at } }))
 }
 
 async function hasInstructions($: EngineInterface) {
@@ -47,21 +64,29 @@ async function hasInstructions($: EngineInterface) {
 /** Asks about the session's model when the project's instructions are due an audit on it. */
 async function check($: EngineInterface) {
   const key = modelKey(await $.session.model())
-  if (key === checked) return
+  const now = await $.clock.now()
+  if (checked?.key === key && now < checked.until) return
   // Nobody to ask yet, or at all: a client may still attach, so the next turn looks again.
   if (!(await $.session.surfaces()).length) return
-  checked = key
+  checked = { key, until: Infinity }
 
   if (!(await hasInstructions($))) return
-  const project = await projectKey($)
-  const records = await load($, project)
-  if (!Object.keys(records).length) return record($, key, 'baseline')
-  if (!isDue(records, key, await $.clock.now())) return
   // `/doctor` can be missing where bundled skills are turned off.
-  if (!(await $.command.list()).some(command => command.name === 'doctor')) return
+  const canAudit = (await $.command.list()).some(command => command.name === 'doctor')
 
-  // Written before the dialog opens, so a dismissal counts as "Not now" and a second session does not ask too.
-  await record($, key, 'later')
+  // `later` is written before the dialog opens, so a dismissal counts as "Not now". Only the session whose write lands asks.
+  let isAsking = false
+  const records = await update($, held => {
+    isAsking = false
+    if (!Object.keys(held).length) return { [key]: { status: 'baseline', at: now } }
+    if (!canAudit || !isDue(held, key, now)) return undefined
+    isAsking = true
+
+    return { ...held, [key]: { status: 'later', at: now } }
+  })
+  checked = { key, until: recheckAt(records[key]) }
+  if (!isAsking) return
+
   const answer = await $.ui.ask(question(records, key), { options: [RUN, NOT_NOW, SKIP], header: 'Prompt audit' }).catch(() => NOT_NOW)
   if (answer === SKIP) return record($, key, 'skipped')
   if (answer !== RUN) return

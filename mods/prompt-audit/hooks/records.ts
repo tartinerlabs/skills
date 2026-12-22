@@ -30,6 +30,9 @@ export function isDue(records: Records, key: string, now: number) {
   return entry === undefined || (entry.status === 'later' && now - entry.at >= SNOOZE_MS)
 }
 
+/** When this model needs checking again: a day after "Not now", else never. */
+export const recheckAt = (entry: Entry | undefined) => (entry?.status === 'later' ? entry.at + SNOOZE_MS : Infinity)
+
 /** The dialog's question, with the last audit when there was one. */
 export function question(records: Records, key: string) {
   const last = Object.entries(records)
