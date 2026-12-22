@@ -14,6 +14,24 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.31.0](https://github.com/tartinerlabs/skills/compare/v2.30.0...v2.31.0) (2026-12-22)
+
+
+### Features
+
+* add prompt-audit mod ([b1a440d](https://github.com/tartinerlabs/skills/commit/b1a440d8a56df5475b77c960908abeb2bc90fffc))
+* skip lower models in prompt-audit ([24e4a01](https://github.com/tartinerlabs/skills/commit/24e4a01d01e4137f732e2d7f97eb072ccb1a5aae))
+
+
+### Bug Fixes
+
+* choose the type face for the product's tone ([727b669](https://github.com/tartinerlabs/skills/commit/727b66921bd6653304dcaf3d3e0d3b84cb6bdc52))
+* defer AI SDK API detail to Vercel skills ([9c7e959](https://github.com/tartinerlabs/skills/commit/9c7e959a38c401deb4e994484619c3a149355aba))
+* defer Apple APIs to Xcode skills ([76052dd](https://github.com/tartinerlabs/skills/commit/76052ddc80796b2fe4e3b2610fc0b238fd07896a))
+* defer Expo API detail to Expo skills ([332490f](https://github.com/tartinerlabs/skills/commit/332490f32688408f8646b647d899a4321f8f2ccd))
+* hand code audit to Claude Security ([8f74795](https://github.com/tartinerlabs/skills/commit/8f74795390a970b20af2f3d13a27bf32c5d4428c))
+* prune stale rules from agent docs ([4ca7fb8](https://github.com/tartinerlabs/skills/commit/4ca7fb82ed79098dc91358aef8981e6406abc52a))
+
 ## [2.30.0](https://github.com/tartinerlabs/skills/compare/v2.29.1...v2.30.0) (2026-12-19)
 
 
