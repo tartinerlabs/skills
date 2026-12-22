@@ -1,0 +1,49 @@
+/**
+ * What a project's record says of one model.
+ * `baseline`: the model in use when the mod first saw the project, never asked about.
+ * `later`: the dialog was shown and not settled, so it stays away until SNOOZE_MS has passed.
+ */
+export type Status = 'baseline' | 'audited' | 'skipped' | 'later'
+export type Entry = { status: Status; at: number }
+/** One project's entries, by model. */
+export type Records = Record<string, Entry>
+
+export const SNOOZE_MS = 24 * 60 * 60 * 1000
+
+/** The model without what does not change how it reads instructions: a context-size suffix and a release date. */
+export const modelKey = (model: string) => model.replace(/\[[^\]]*\]$/, '').replace(/-\d{8}$/, '')
+
+/** `claude-opus-5-6` as `Opus 5.6`; a name of any other shape stays as it is. */
+export function modelName(key: string) {
+  const match = /^claude-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(key)
+  if (!match) return key
+  const [, family, major, minor] = match
+
+  return `${family![0]!.toUpperCase()}${family!.slice(1)} ${minor === undefined ? major : `${major}.${minor}`}`
+}
+
+/** Whether to ask about this model now. A project seen for the first time is never asked about. */
+export function isDue(records: Records, key: string, now: number) {
+  if (!Object.keys(records).length) return false
+  const entry = records[key]
+
+  return entry === undefined || (entry.status === 'later' && now - entry.at >= SNOOZE_MS)
+}
+
+/** The dialog's question, with the last audit when there was one. */
+export function question(records: Records, key: string) {
+  const last = Object.entries(records)
+    .filter(([, entry]) => entry.status === 'audited')
+    .sort(([, a], [, b]) => b.at - a.at)[0]
+  const before = last ? ` Last audited on ${modelName(last[0])}, ${new Date(last[1].at).toISOString().slice(0, 10)}.` : ''
+
+  return `Now on ${modelName(key)}.${before} Audit this project's agent instructions for this model?`
+}
+
+/** Whether a turn's text is a full `/doctor prompt-audit`; one narrowed to a path covers only part of the instructions. */
+export function isFullAudit(text: string) {
+  const name = /<command-name>\/?([^<]*)<\/command-name>/.exec(text)?.[1]
+  const args = /<command-args>([^<]*)<\/command-args>/.exec(text)?.[1]
+
+  return name?.trim() === 'doctor' && args?.trim() === 'prompt-audit'
+}

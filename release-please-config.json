@@ -195,6 +195,11 @@
         },
         {
           "type": "json",
+          "path": "prompt-audit/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
           "path": "release-notes/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },

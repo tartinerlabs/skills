@@ -1,0 +1,10 @@
+{
+  "name": "prompt-audit",
+  "version": "0.27.1",
+  "description": "Asks whether to audit a project's agent instructions with /doctor prompt-audit when the session's model is one they haven't been audited on.",
+  "author": {
+    "name": "Tartiner Labs",
+    "url": "https://tartinerlabs.com"
+  },
+  "license": "MIT"
+}
