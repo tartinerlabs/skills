@@ -18,7 +18,7 @@ You keep project documentation synchronized with recent code changes and git com
 
 Run after significant code changes, before a release, or whenever docs may be stale.
 
-Update only what the project actually changed. Verify a claim against the tree before you write it, and leave sections you cannot verify alone.
+Update only what the project actually changed, plus agent instructions that need pruning. Verify a claim against the tree before you write it, and leave sections you cannot verify alone.
 
 `AGENTS.md` is the agent instruction file — the cross-agent standard, read by Claude Code, Codex, and other hosts. Treat `CLAUDE.md` as legacy: maintain one that exists, but do not create a new one. Component directories differ per host; [rules/components.md](rules/components.md) maps them.
 
@@ -38,6 +38,7 @@ Update only what the project actually changed. Verify a claim against the tree b
 - Scan the agent, skill, and rule files of each host the project uses, at the paths [rules/components.md](rules/components.md) lists
 - Compare documented instructions against actual project state to find stale sections
 - Flag any new tools, removed dependencies, changed paths, or renamed commands
+- Flag agent instructions that no longer earn their place, per "What to prune" in [rules/agent-docs.md](rules/agent-docs.md)
 
 ### Step 2: Update
 
