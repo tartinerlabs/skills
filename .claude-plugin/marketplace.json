@@ -79,6 +79,12 @@
       "description": "Holds Claude to the project's package manager and stops it weakening supply-chain guards: release-age gates, install scripts, overrides and lockfiles, and asks before global installs."
     },
     {
+      "name": "prompt-audit",
+      "source": "./mods/prompt-audit",
+      "category": "mods",
+      "description": "Asks whether to audit a project's agent instructions when you move to a newer top model they haven't been audited on."
+    },
+    {
       "name": "release-notes",
       "source": "./mods/release-notes",
       "category": "mods",
