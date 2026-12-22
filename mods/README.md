@@ -26,7 +26,7 @@ claude plugin install <mod>@tartinerlabs
 | 🌿 | [git-status](#-git-status) | Terminal and desktop | Band above the prompt, toasts | Shows the branch, working tree and pull request, and merges the PR with `/merge` |
 | 📊 | [limit-watch](#-limit-watch) | Terminal only | Band above the prompt, toasts | Shows the 5-hour and weekly usage limits |
 | 📦 | [package-manager](#-package-manager) | Terminal and desktop | Blocked tool calls | Holds Claude to the project's package manager and stops it weakening the supply-chain guards |
-| 🔎 | [prompt-audit](#-prompt-audit) | Terminal and desktop | Question dialog | Asks whether to audit a project's agent instructions when you move to a model they haven't been audited on |
+| 🔎 | [prompt-audit](#-prompt-audit) | Terminal and desktop | Question dialog | Asks whether to audit a project's agent instructions when you move to a newer top model |
 | 📝 | [release-notes](#-release-notes) | Terminal and desktop | Band above the prompt, toast | Drafts App Store release notes for Xcode projects when the version is bumped |
 | 📱 | [resource-watch](#-resource-watch) | Terminal and desktop | Band above the prompt, toast | Shows which session is using each simulator, Claude Design project or the Xcode app, and messages the other session on a clash |
 | 🧭 | [skill-finder](#-skill-finder) | Terminal and desktop | Question dialog, toast, permission prompt | Finds skills from the maintainers of the packages a project uses, in JavaScript, Python, Go, Rust and Swift, and asks you which to install |
@@ -148,9 +148,9 @@ package-manager: this edit adds react@19.1.0 to minimumReleaseAgeExclude. The re
 
 <!-- illustration: a large magnifying glass standing over an open notebook of abstract wavy lines on a desk, a few of the lines crossed out, with a potted navy plant beside it — going back over old instructions to see which still hold. The crossed-out lines and the rim of the magnifying glass are the cobalt accent. -->
 
-Instructions written for one model can misfire on the next. When a session is on a model this project's agent instructions have not been audited on, asks whether to run Claude Code's own `/doctor prompt-audit`, which reports proposed edits and changes nothing until you ask for them. It checks when a session starts and after each turn, comparing the model's name with the last one it saw, and calls no model itself.
+Instructions written for one model can misfire on the next. When a session is on a top model, such as a new Opus or Fable, that this project's agent instructions have not been audited on, asks whether to run Claude Code's own `/doctor prompt-audit`, which reports proposed edits and changes nothing until you ask for them. It checks when a session starts and after each turn, comparing the model's name with the last one it saw, and calls no model itself.
 
-The first time it sees a project it only records the model in use. After that it asks once for each new model: **Run audit** starts the audit, **Skip for this model** settles it, and **Not now**, or closing the dialog, leaves it for a day. An audit you start yourself counts too, but one that is interrupted, fails or is narrowed to a path does not. Worktrees and clones of a repository share one record. It stays quiet in `claude -p` runs and in projects with no agent instructions.
+The first time it sees a project it only records the model in use. After that it asks once for each new model: **Run audit** starts the audit, **Skip for this model** settles it, and **Not now**, or closing the dialog, leaves it for a day. An audit you start yourself counts too, but one that is interrupted, fails or is narrowed to a path does not. Worktrees and clones of a repository share one record. It never asks on Haiku, Sonnet or an older version of a model it has seen, and stays quiet in `claude -p` runs and in projects with no agent instructions.
 
 ```text
 Now on Opus 5.6. Last audited on Opus 5.5, 2026-12-01.

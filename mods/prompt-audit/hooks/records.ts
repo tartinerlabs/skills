@@ -13,6 +13,18 @@ export const SNOOZE_MS = 24 * 60 * 60 * 1000
 /** The model without what does not change how it reads instructions: a context-size suffix and a release date. */
 export const modelKey = (model: string) => model.replace(/\[[^\]]*\]$/, '').replace(/-\d{8}$/, '')
 
+/** Whether this is one of the smaller models, which are picked for a quick or cheap task and never asked about. */
+export const isLower = (model: string) => /haiku|sonnet/i.test(model)
+
+/** Whether `key` is an older version of `other`, in the same family. */
+function isOlder(key: string, other: string) {
+  const parse = (model: string) => /^claude-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(model)
+  const [a, b] = [parse(key), parse(other)]
+  if (!a || !b || a[1] !== b[1]) return false
+
+  return Number(a[2]) - Number(b[2]) < 0 || (a[2] === b[2] && Number(a[3] ?? 0) < Number(b[3] ?? 0))
+}
+
 /** `claude-opus-5-6` as `Opus 5.6`; a name of any other shape stays as it is. */
 export function modelName(key: string) {
   const match = /^claude-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(key)
@@ -22,9 +34,10 @@ export function modelName(key: string) {
   return `${family![0]!.toUpperCase()}${family!.slice(1)} ${minor === undefined ? major : `${major}.${minor}`}`
 }
 
-/** Whether to ask about this model now. A project seen for the first time is never asked about. */
+/** Whether to ask about this model now: never on a lower one, one older than the project has seen, or a project's first. */
 export function isDue(records: Records, key: string, now: number) {
-  if (!Object.keys(records).length) return false
+  const seen = Object.keys(records)
+  if (!seen.length || isLower(key) || seen.some(other => isOlder(key, other))) return false
   const entry = records[key]
 
   return entry === undefined || (entry.status === 'later' && now - entry.at >= SNOOZE_MS)

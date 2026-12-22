@@ -82,7 +82,7 @@
       "name": "prompt-audit",
       "source": "./mods/prompt-audit",
       "category": "mods",
-      "description": "Asks whether to audit a project's agent instructions when you move to a model they haven't been audited on."
+      "description": "Asks whether to audit a project's agent instructions when you move to a newer top model they haven't been audited on."
     },
     {
       "name": "release-notes",

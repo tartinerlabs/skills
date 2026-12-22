@@ -1,5 +1,5 @@
 import type { EngineInterface, Register } from 'claude-code'
-import { isDue, isFullAudit, modelKey, question, recheckAt, type Records, type Status } from './records'
+import { isDue, isFullAudit, isLower, modelKey, question, recheckAt, type Records, type Status } from './records'
 
 /** Where a project keeps instructions for agents, from its root. */
 const INSTRUCTIONS = [
@@ -69,6 +69,7 @@ async function check($: EngineInterface) {
   // Nobody to ask yet, or at all: a client may still attach, so the next turn looks again.
   if (!(await $.session.surfaces()).length) return
   checked = { key, until: Infinity }
+  if (isLower(key)) return
 
   if (!(await hasInstructions($))) return
   // `/doctor` can be missing where bundled skills are turned off.
@@ -120,8 +121,8 @@ export const register: Register = on => {
     if (audit?.turnId === e.turnId) {
       const { key } = audit
       audit = undefined
-      // An interrupted or failed audit does not count.
-      if (e.reason === 'answer') await record($, key, 'audited')
+      // An interrupted or failed audit does not count, nor does one by a lower model.
+      if (e.reason === 'answer' && !isLower(key)) await record($, key, 'audited')
     }
     // Not awaited: the turn ends while a dialog may be open.
     void check($).catch(() => {})

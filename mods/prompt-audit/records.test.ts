@@ -1,5 +1,5 @@
 import { describe, expect, test as it } from 'claude-code/testing'
-import { isDue, isFullAudit, modelKey, modelName, question, SNOOZE_MS } from './hooks/records'
+import { isDue, isLower, isFullAudit, modelKey, modelName, question, SNOOZE_MS } from './hooks/records'
 
 const command = (name: string, args: string) => `<command-message>${name}</command-message>\n<command-name>/${name}</command-name>\n<command-args>${args}</command-args>`
 
@@ -19,6 +19,13 @@ describe('records', () => {
     expect(isDue({}, 'b', 0)).toBe(false)
     expect(isDue({ a: { status: 'baseline', at: 0 } }, 'b', 0)).toBe(true)
     for (const status of ['baseline', 'audited', 'skipped'] as const) expect(isDue({ b: { status, at: 0 } }, 'b', SNOOZE_MS * 9)).toBe(false)
+  })
+
+  it('should never be due on a lower model or an older version', () => {
+    const seen = { 'claude-opus-5-6': { status: 'baseline' as const, at: 0 } }
+    for (const key of ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-sonnet-6', 'claude-opus-5-5', 'claude-opus-5', 'claude-opus-4-8']) expect(isDue(seen, key, 0)).toBe(false)
+    for (const key of ['claude-opus-5-7', 'claude-opus-5-10', 'claude-opus-6', 'claude-fable-5-2']) expect(isDue(seen, key, 0)).toBe(true)
+    expect(isLower('us.anthropic.claude-haiku-4-5-v1:0')).toBe(true)
   })
 
   it('should be due again a day after "Not now"', () => {

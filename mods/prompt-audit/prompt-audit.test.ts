@@ -157,7 +157,7 @@ describe('prompt-audit', () => {
 
   it('should keep what another session recorded for another model', async ($, on) => {
     const clock = mock.clock(on, { now: 5000 })
-    const rival: Records = { ...OLD, 'claude-sonnet-5-6': { status: 'audited', at: 4999 } }
+    const rival: Records = { ...OLD, 'claude-fable-5-2': { status: 'audited', at: 4999 } }
     const { records } = fake(on, { records: OLD, rival })
     await turn($, AUDIT)
     await clock.settle()
@@ -173,10 +173,10 @@ describe('prompt-audit', () => {
     await turn($)
     await clock.settle()
     expect(reads).toHaveLength(before)
-    session.model = 'claude-sonnet-5-6'
+    session.model = 'claude-fable-5-2'
     await turn($)
     await clock.settle()
-    expect(questions).toEqual(["Now on Sonnet 5.6. Last audited on Opus 5.6, 1970-01-01. Audit this project's agent instructions for this model?"])
+    expect(questions).toEqual(["Now on Fable 5.2. Last audited on Opus 5.6, 1970-01-01. Audit this project's agent instructions for this model?"])
   })
 
   it('should record an audit that finishes, however it was started', async ($, on) => {
@@ -205,6 +205,18 @@ describe('prompt-audit', () => {
     await clock.settle()
     expect(questions).toEqual([])
     expect(records()).toEqual(OLD)
+  })
+
+  it('should neither ask on nor record a lower model', async ($, on) => {
+    const clock = mock.clock(on, { now: 5000 })
+    const { session, questions, records } = fake(on, { model: 'claude-haiku-5-5' })
+    await start($)
+    await clock.settle()
+    session.model = 'claude-sonnet-5-6'
+    await turn($, AUDIT)
+    await clock.settle()
+    expect(questions).toEqual([])
+    expect(records()).toBe(undefined)
   })
 
   it('should wait for a surface before asking', async ($, on) => {

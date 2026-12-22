@@ -1,7 +1,7 @@
 {
   "name": "prompt-audit",
   "version": "0.27.1",
-  "description": "Asks whether to audit a project's agent instructions with /doctor prompt-audit when the session's model is one they haven't been audited on.",
+  "description": "Asks whether to audit a project's agent instructions with /doctor prompt-audit when the session is on a newer top model, such as a new Opus or Fable, that they haven't been audited on. Never asks on Haiku or Sonnet.",
   "author": {
     "name": "Tartiner Labs",
     "url": "https://tartinerlabs.com"
