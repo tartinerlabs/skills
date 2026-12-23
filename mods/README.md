@@ -30,7 +30,6 @@ claude plugin install <mod>@tartinerlabs
 | 📝 | [release-notes](#-release-notes) | Terminal and desktop | Band above the prompt, toast | Drafts App Store release notes for Xcode projects when the version is bumped |
 | 📱 | [resource-watch](#-resource-watch) | Terminal and desktop | Band above the prompt, toast | Shows which session is using each simulator, Claude Design project or the Xcode app, and messages the other session on a clash |
 | 🧭 | [skill-finder](#-skill-finder) | Terminal and desktop | Question dialog, toast, permission prompt | Finds skills from the maintainers of the packages a project uses, in JavaScript, Python, Go, Rust and Swift, and asks you which to install |
-| ⛅ | [token-weather](#-token-weather) | Terminal and desktop | Band above the prompt | Forecasts how full the context window is |
 | ▲ | [vercel-watch](#-vercel-watch) | Terminal and desktop | Band above the prompt, toasts, Claude's context | Follows the Vercel deploy of a push, preview or production, or a merge, and tells Claude when one fails |
 | ▶️ | [youtube](#️-youtube) | Terminal and desktop | Toast, Claude's context | Hands Claude the transcript, chapters and description of YouTube links in a prompt |
 
@@ -223,22 +222,6 @@ Skill Finder: installed honojs/skills@hono                                      
 ```
 
 <sub>📁 [`mods/skill-finder`](skill-finder)</sub>
-
-### ⛅ token-weather
-
-<!-- illustration: a tall rain gauge partly filled, under a sky of small clouds with a sun half behind one of them — forecasting how full a space is getting. The fill line in the gauge is the single cobalt accent. -->
-
-Draws a forecast of the context window above the prompt, with tokens used, a sparkline of the last 12 turns and the change since the last turn. In the desktop app, where the composer shows the fill, it draws the sparkline and change alone.
-
-```text
-⛅ Cloudy  38% of context  76.4k / 200k   last turns ▁▂▂▃▄▄▅▆  ▲ +4.1k last turn
-```
-
-| 🌞 Clear | ⛅ Cloudy | ☔ Showers | ⚡ Storm | 🚨 Compact soon |
-| :-: | :-: | :-: | :-: | :-: |
-| under 25% | under 50% | under 75% | under 90% | 90% and up |
-
-<sub>📁 [`mods/token-weather`](token-weather)</sub>
 
 ### ▲ vercel-watch
 
