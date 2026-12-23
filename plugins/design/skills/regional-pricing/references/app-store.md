@@ -18,15 +18,17 @@ Sources, checked December 2026: https://developer.apple.com/help/app-store-conne
 
 ## With the asc CLI
 
-The `asc` CLI reads and writes prices with your own App Store Connect API key. Every write is a dry run until `--yes`; show the user the dry run before applying.
+The `asc` CLI reads and writes prices with your own App Store Connect API key. Writes change prices at once, without asking; with `--dry-run` they only print what they would change. The writes below are shown with `--dry-run`: show the user the result, then run the same command without it once they agree.
+
+Check first that `asc <command> --help` lists `--dry-run`. If it does not, the installed `asc` is older and still uses `--yes`: stop and ask the user to update `asc`.
 
 | Task | Command |
 |---|---|
 | Read an app's prices | `asc pricing <app-id>` |
 | Read an in-app purchase or subscription | `asc iap show <iap-id>` · `asc subscriptions show <subscription-id>` |
-| Set an app's price with country overrides | `asc pricing set <app-id> --base-territory USA --price 4.99 --override IND=1.99 --override BRA=2.99` |
-| Same for an in-app purchase | `asc iap price <iap-id> --base-territory USA --price 4.99 --override IND=1.99` |
-| Same for a subscription | `asc subscriptions price <subscription-id> --base-territory USA --price 9.99 --override IND=2.99` |
+| Set an app's price with country overrides | `asc pricing set <app-id> --base-territory USA --price 4.99 --override IND=1.99 --override BRA=2.99 --dry-run` |
+| Same for an in-app purchase | `asc iap price <iap-id> --base-territory USA --price 4.99 --override IND=1.99 --dry-run` |
+| Same for a subscription | `asc subscriptions price <subscription-id> --base-territory USA --price 9.99 --override IND=2.99 --dry-run` |
 
 Overrides are matched to the nearest price point, and the dry run shows the match. `pricing set` and `iap price` replace the whole schedule but keep later scheduled changes unless `--drop-scheduled`; `--start-date` schedules the change. `subscriptions price` keeps existing subscribers on their price unless `--no-preserve-current-price`.
 
