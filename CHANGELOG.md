@@ -14,6 +14,14 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.32.1](https://github.com/tartinerlabs/skills/compare/v2.32.0...v2.32.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* drop the asc link in regional-pricing ([b407d98](https://github.com/tartinerlabs/skills/commit/b407d9880d0ffb941ea04c16e7042175a9be244a))
+* preview asc writes with --dry-run ([e1faf07](https://github.com/tartinerlabs/skills/commit/e1faf07d870d4924dd15f6631c5532792c504e80))
+
 ## [2.32.0](https://github.com/tartinerlabs/skills/compare/v2.31.0...v2.32.0) (2026-12-23)
 
 
