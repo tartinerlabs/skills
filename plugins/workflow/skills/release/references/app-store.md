@@ -44,7 +44,7 @@ Keep the listing in the repository, in the folder `asc metadata pull` writes, su
 | Review notes, promotional text, copyright, App Privacy, categories | The version-bump commit |
 | A copy-only fix during a patch | `release/X.Y` only; `main` gets it in the merge back |
 
-Text never needs a new build: lint the folder, push it as a dry run and read the plan per locale, then push for real once the user confirms. Promotional text can change while a version is live; the other version fields lock once it is submitted. A field in App Store Connect that differs from the folder means someone edited the website: pull into a scratch folder, show the difference, and ask which one wins.
+Text never needs a new build: lint the folder, preview the push with `--dry-run` and read the plan per locale, then push without it once the user confirms. Promotional text can change while a version is live; the other version fields lock once it is submitted. A field in App Store Connect that differs from the folder means someone edited the website: pull into a scratch folder, show the difference, and ask which one wins.
 
 **App Review notes**: Guideline 2.3.1(a) asks that new features and changes be described "with specificity" in the Notes for Review. Say what changed, where to find it, and what App Review needs to try it: a demo account, sample data, a hardware or location need, or a purchase to test. Up to 4,000 bytes.
 

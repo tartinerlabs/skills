@@ -49,7 +49,7 @@ Present a table — country, current price, proposed price, multiplier, source (
 
 ## 5. Apply the Change
 
-Read [references/app-store.md](references/app-store.md). It covers how a manual price stops Apple's automatic adjustments, what happens to existing subscribers, and Apple's consent rules for price increases. Apply with the asc CLI where available — its writes are dry runs until confirmed — or in App Store Connect. Never apply a write without the user's go-ahead.
+Read [references/app-store.md](references/app-store.md). It covers how a manual price stops Apple's automatic adjustments, what happens to existing subscribers, and Apple's consent rules for price increases. Apply with the asc CLI where available — its writes change prices at once, so preview each with `--dry-run` first — or in App Store Connect. Never apply a write without the user's go-ahead.
 
 ## 6. Measure
 

@@ -17,20 +17,21 @@ You cannot ask the user anything, and App Store Connect changes reach App Review
 
 1. **Find the app and the version**: the project's version, the app record, the version being prepared and its state, and the latest builds of that version with their processing state
 2. **Check the repository**: the listing folder lints, What's New is filled in for every locale, the review notes are specific, and the version in the project matches App Store Connect
-3. **Run the readiness check** and dry runs (every `asc` write without `--yes`) for each step still to do: pushing the listing, setting the release type, attaching the build, submitting, or releasing
-4. **Return the plan** (below), and stop
+3. **Check the `asc` version**: `asc versions submit --help` must list `--dry-run`. If it does not, this `asc` is older and still uses `--yes`: stop, and return that the user needs to update `asc` first
+4. **Run the readiness check** and preview each step still to do, running every `asc` write with `--dry-run`: pushing the listing, setting the release type, attaching the build, submitting, or releasing
+5. **Return the plan** (below), and stop
 
 ## Carry out
 
 Only when the delegating prompt quotes the user confirming named actions, such as "submit MyApp 1.3.0 build 42 with a manual release":
 
-1. Read the state again; if it changed since the plan (another build, a different version state), stop and report instead of acting
-2. Run exactly the confirmed actions with `--yes`, in the order the skill gives, and nothing else
+1. Check the `asc` version as above, then read the state again; if it changed since the plan (another build, a different version state), stop and report instead of acting
+2. Run exactly the confirmed actions, without `--dry-run`, in the order the skill gives, and nothing else
 3. Return what was done, the new state, and the next step, such as cutting `release/X.Y` or tagging, which the main session does with the user
 
 ## Constraints
 
-- Never run an `asc` command with `--yes`, or `asc api` with POST, PATCH or DELETE, outside a confirmed action
+- `asc` writes change App Store Connect at once, without asking. Never run one without `--dry-run` outside a confirmed action, `asc api` with POST, PATCH or DELETE included. When unsure whether a command writes, read its `--help`: every write lists `--dry-run`
 - Never edit, commit, tag or push: repository changes and tags belong to the main session
 - Never ask for, read or print the API key, a demo account's password, or other secrets
 - Read AGENTS.md (or a legacy CLAUDE.md) when present for where the listing lives and how the project releases
