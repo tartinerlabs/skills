@@ -14,6 +14,13 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.32.0](https://github.com/tartinerlabs/skills/compare/v2.31.0...v2.32.0) (2026-12-23)
+
+
+### Features
+
+* remove the token-weather mod ([9a138d5](https://github.com/tartinerlabs/skills/commit/9a138d53aa8784a33840337eed92c244ebf4a777))
+
 ## [2.31.0](https://github.com/tartinerlabs/skills/compare/v2.30.0...v2.31.0) (2026-12-22)
 
 

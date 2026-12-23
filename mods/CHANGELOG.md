@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/tartinerlabs/skills/compare/mods-v0.28.0...mods-v0.29.0) (2026-12-23)
+
+
+### Features
+
+* remove the token-weather mod ([9a138d5](https://github.com/tartinerlabs/skills/commit/9a138d53aa8784a33840337eed92c244ebf4a777))
+
 ## [0.28.0](https://github.com/tartinerlabs/skills/compare/mods-v0.27.1...mods-v0.28.0) (2026-12-22)
 
 
