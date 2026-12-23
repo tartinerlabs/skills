@@ -18,7 +18,7 @@ Sources, checked December 2026: https://developer.apple.com/help/app-store-conne
 
 ## With the asc CLI
 
-The `asc` CLI ([tartinerlabs/mcp](https://github.com/tartinerlabs/mcp)) reads and writes prices with your own App Store Connect API key. Every write is a dry run until `--yes`; show the user the dry run before applying.
+The `asc` CLI reads and writes prices with your own App Store Connect API key. Every write is a dry run until `--yes`; show the user the dry run before applying.
 
 | Task | Command |
 |---|---|
