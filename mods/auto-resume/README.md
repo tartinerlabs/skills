@@ -8,7 +8,7 @@ One of the [Tartiner Labs mods](../README.md) for Claude Code.
 
 ## Examples
 
-- A turn stops on the 5-hour limit in the desktop app. The status line shows `⏸ auto-resume in 1:12:04`, and once the limit resets a toast says `Usage limit reset, resuming` and the session gets `continue`.
+- A turn stops on the 5-hour limit in the desktop app. The status line shows `Resuming in 1h 12m, usage limit reached`, counting the seconds in the last hour, and once the limit resets a toast says `Usage limit reset, resuming` and the session gets `continue`.
 - Run `/auto-resume` to see when the session resumes, for example `Resuming in 1h 12m.`, or `/auto-resume cancel` to stop the wait.
 - Type a prompt yourself while it waits: the wait ends and your prompt goes through as normal.
 - A limit with no reset time in the usage windows or in its message: it tries again after 5 minutes, then 10, 20 and 40, then every hour while the limit holds.

@@ -2,15 +2,15 @@
 
 Shows your 5-hour and weekly usage limits above the prompt.
 
-Each limit shows the percentage used and a countdown to its reset. It is green under 60%, yellow up to 80% and red past it. A toast appears once a limit passes 80%, and again at 95%. Any other limit Claude Code reports, such as a gateway spend limit, shows under its own name. It works in the terminal only. In the desktop app the usage card already shows the limits, so the mod draws nothing there and sends no toasts unless a terminal is also attached to the session.
+Each limit shows the percentage used and a countdown to its reset. From 80% it is marked in amber. A toast appears once a limit passes 80%, and again at 95%. Any other limit Claude Code reports, such as a gateway spend limit, shows under its own name. It works in the terminal only. In the desktop app the usage card already shows the limits, so the mod draws nothing there and sends no toasts unless a terminal is also attached to the session.
 
 One of the [Tartiner Labs mods](../README.md) for Claude Code.
 
 ## Examples
 
-- **Above the prompt:** a band such as `🕔 5h 42% · 2h17m  📅 7d 81% · 3d4h`. The countdowns update each minute. In a narrow terminal the band drops the countdowns and shows the percentages alone.
+- **Above the prompt:** a band such as `Limits  5h 42% used, resets in 2h17m  7d 81% used, resets in 3d4h`. The countdowns update each minute. In a narrow terminal each limit takes its own line.
 - **A limit gets close:** a toast such as `7d limit at 81%, resets in 3d4h`. It appears once per limit and level. After the limit resets, the toasts can appear again.
-- **A spend limit:** a gateway or organisation spend limit shows as `💳 spend` with its own percentage and reset.
+- **A spend limit:** a gateway or organisation spend limit shows as `spend` with its own percentage and reset.
 
 ## What it runs and sends
 

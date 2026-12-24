@@ -1,5 +1,5 @@
 import { describe, expect, mock, test as it } from 'claude-code/testing'
-import { checksEntry, parseStack, tally } from './hooks/pull-request'
+import { checksEntry, mergeEntry, parseStack, tally } from './hooks/pull-request'
 
 const BAND = {
   hasSurvey: false,
@@ -70,8 +70,8 @@ describe('tally', () => {
   })
 
   it('should name failing checks first', () => {
-    expect(checksEntry({ total: 3, passed: 1, pending: 1, failed: ['e2e'] })).toEqual(['❌ 1 failing: e2e', 'red'])
-    expect(checksEntry({ total: 3, passed: 2, pending: 1, failed: [] })).toEqual(['⏳ 2/3 checks', 'yellow'])
+    expect(checksEntry({ total: 3, passed: 1, pending: 1, failed: ['e2e'] })).toEqual(['1 failing: e2e', 'error'])
+    expect(checksEntry({ total: 3, passed: 2, pending: 1, failed: [] })).toEqual(['2/3 checks passed, 1 pending', 'inactive'])
   })
 })
 
@@ -99,6 +99,18 @@ const stacked = (state: { rollup41?: object[]; localDb?: string; merged?: string
 
   return run(view(number === 41 ? (state.rollup41 ?? GREEN) : GREEN, { number, headRefOid: `h${number}` }))
 }
+
+describe('mergeEntry', () => {
+  const pr = (mergeStateStatus: string, extra: object = {}) =>
+    ({ number: 42, url: '', head: '', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus, checks: tally(GREEN), ...extra })
+
+  it('should mark only what stops the merge', () => {
+    expect(mergeEntry(pr('CLEAN'))).toEqual(['ready to /merge', 'inactive'])
+    expect(mergeEntry(pr('BLOCKED'))).toEqual(['blocked', 'inactive'])
+    expect(mergeEntry(pr('BEHIND'))).toEqual(['behind base', 'warning'])
+    expect(mergeEntry(pr('DIRTY', { mergeable: 'CONFLICTING' }))).toEqual(['conflicts with base', 'error'])
+  })
+})
 
 describe('parseStack', () => {
   it('should place the current branch among the unmerged layers', () => {
@@ -130,7 +142,7 @@ describe('git-status pull request', () => {
 
       await $.session.start({ surface, isInteractive: true, cwd: '/work' })
       const ui = await $.ui.mount({ plugin: 'git-status', surface, component: 'AbovePrompt', props: BAND })
-      expect(await ui.find({ type: 'Text', text: '📚 stack 2/3' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: 'stack 2/3' })).toBeDefined()
       await ui.unmount()
     })
   }
@@ -173,7 +185,7 @@ describe('git-status pull request', () => {
 
     await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
     const refused = await $.command.run({ command: 'merge', args: '' })
-    expect(refused.text).toBe('PR #41 (db) is not ready to merge: ⏳ 1/2 checks, waiting.')
+    expect(refused.text).toBe('PR #41 (db) is not ready to merge: 1/2 checks passed, 1 pending, waiting.')
     expect(ran.some(c => c.startsWith('gh stack merge'))).toBe(false)
   })
 
@@ -202,13 +214,13 @@ describe('git-status pull request', () => {
 
       await $.session.start({ surface, isInteractive: true, cwd: '/work' })
       const ui = await $.ui.mount({ plugin: 'git-status', surface, component: 'AbovePrompt', props: BAND })
-      expect(await ui.find({ type: 'Text', text: '⏳ 1/2 checks', props: { color: 'yellow' } })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '1/2 checks passed, 1 pending' })).toBeDefined()
       expect(await ui.find({ type: 'Text', text: 'beneath' })).toBeDefined()
 
       rollup = GREEN
       await clock.advance(60_000)
-      expect(await ui.find({ type: 'Text', text: '✅ 2/2 checks', props: { color: 'green' } })).toBeDefined()
-      expect(await ui.find({ type: 'Text', text: 'ready · /merge' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '2/2 checks passed' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: 'ready to /merge' })).toBeDefined()
       expect(toasts).toEqual(['PR #42 checks passed, ready to /merge'])
 
       await clock.advance(60_000)
@@ -216,6 +228,40 @@ describe('git-status pull request', () => {
       await ui.unmount()
     })
   }
+
+  it('should mark a pull request whose checks fail', async ($, on) => {
+    const rollup = [...GREEN, { __typename: 'StatusContext', context: 'SonarCloud', state: 'FAILURE' }]
+    on('session.start', ($, e) => ({ cwd: e.cwd }))
+    on('command.register', () => ({ value: { command: 'merge' } }))
+    on('process.run', ($, e) => (e.argv[1] === 'stack' ? run('', 2) : run(view(rollup, { mergeStateStatus: 'BLOCKED' }))))
+    on('ui.render', ($, e) => $.ui.resolve(e).Box({}))
+
+    await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+    const ui = await $.ui.mount({ plugin: 'git-status', surface: 'terminal', component: 'AbovePrompt', props: BAND })
+    expect(await ui.find({ type: 'Text', text: /^PR$/ })).toBeDefined()
+    expect((await ui.find({ type: 'Text', text: '✕' }))?.props.color).toBe('error')
+    expect((await ui.find({ type: 'Text', text: /^1 failing: SonarCloud$/ }))?.props.color).toBe('error')
+    expect((await ui.find({ type: 'Text', text: /^blocked$/ }))?.props.color).toBe('inactive')
+    await ui.unmount()
+  })
+
+  it('should keep many long failing checks in one cut line', async ($, on) => {
+    const names = Array.from({ length: 12 }, (_, i) => `integration tests on a long runner name (shard ${i + 1})`)
+    const rollup = names.map(name => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'FAILURE' }))
+    on('session.start', ($, e) => ({ cwd: e.cwd }))
+    on('command.register', () => ({ value: { command: 'merge' } }))
+    on('process.run', ($, e) => (e.argv[1] === 'stack' ? run('', 2) : run(view(rollup, { mergeStateStatus: 'BLOCKED' }))))
+    on('ui.render', ($, e) => $.ui.resolve(e).Box({}))
+
+    await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+    const ui = await $.ui.mount({ plugin: 'git-status', surface: 'terminal', component: 'AbovePrompt', props: { ...BAND, bodyColumns: 40 } })
+    // The kit never paints, so it cannot count lines: one Text holds every name, and `wrap` cuts it at the edge.
+    const failing = await ui.findAll({ type: 'Text', text: /shard/ })
+    expect(failing).toHaveLength(1)
+    expect(failing[0]?.text).toBe(`12 failing: ${names.join(', ')}`)
+    expect(failing[0]?.props.wrap).toBe('truncate-end')
+    await ui.unmount()
+  })
 
   it('should draw nothing without an open pull request', async ($, on) => {
     on('session.start', ($, e) => ({ cwd: e.cwd }))
@@ -226,7 +272,7 @@ describe('git-status pull request', () => {
     await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
     const ui = await $.ui.mount({ plugin: 'git-status', surface: 'terminal', component: 'AbovePrompt', props: BAND })
     expect(await ui.find({ type: 'Text', text: 'beneath' })).toBeDefined()
-    expect(await ui.find({ type: 'Text', text: '🔀 PR #42' })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: '#42' })).toBeUndefined()
   })
 
   it('should merge with the configured method only once ready', { options: { method: 'squash' } }, async ($, on) => {
@@ -238,7 +284,7 @@ describe('git-status pull request', () => {
 
     await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
     const early = await $.command.run({ command: 'merge', args: '' })
-    expect(early.text).toBe('PR #42 is not ready to merge: ⏳ 1/2 checks, waiting.')
+    expect(early.text).toBe('PR #42 is not ready to merge: 1/2 checks passed, 1 pending, waiting.')
     expect(ran.some(c => c.startsWith('gh pr merge'))).toBe(false)
 
     rollup = GREEN
@@ -255,10 +301,10 @@ describe('git-status pull request', () => {
 
     await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
     const ui = await $.ui.mount({ plugin: 'git-status', surface: 'terminal', component: 'AbovePrompt', props: BAND })
-    expect(await ui.find({ type: 'Text', text: 'ready · /merge' })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: 'ready to /merge' })).toBeDefined()
 
     await $.command.run({ command: 'merge', args: '' })
-    expect(await ui.find({ type: 'Text', text: '🔀 PR #42' })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: '#42' })).toBeUndefined()
     await ui.unmount()
   })
 

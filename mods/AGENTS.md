@@ -59,9 +59,22 @@ Each mod lives at `mods/<mod-name>/` and is listed in the root `.claude-plugin/m
 - Pure helpers are exported so tests can import them. When the register file grows too long to read, move them into helper modules beside it, grouped by topic. Keep the `on(...)` calls in the register file, so a mod's hooks can be read in one place
 - Import a helper module with a static `import` and no extension (`from './commands'`). With `.ts`, `validate --strict` fails on TS5097, and a module that uses `import()` does not load. A broken import stops the whole mod from loading, so `claude plugin test` and `validate` are what catch it
 
+## The Look
+
+Every band row shares one layout, so rows from different mods read as one set. Mods cannot share code, so each repeats it; copy the JSX from `cache-clock` (one status) or `vercel-watch` (a list).
+
+- **Grid**: a mark Box (`width={3} height={1}`), a label Box (`width={9}`), then the values in a wrapping Box (`flexWrap="wrap" minWidth={0} columnGap="md"`). Keep the widths: they line the rows up across mods
+- **Label**: one capitalised word of up to 7 letters, such as `Branch`
+- **Mark**: on desktop the mod's own Lucide icon in grey, swapped for the amber triangle or the red cross when the row needs a look. Elsewhere nothing, `⚠` or `✕`. A row shows its worst status, and its words always say what is wrong
+- **Icons**: in `hooks/icons.ts`, with `LICENSE-lucide` beside the README. An Svg is drawn as an image and cannot take a text colour, so keep to the three inks there, which read on light and dark
+- **Ink**: theme keys only, never raw names such as `green`. The name or number is `weight="semibold"` in the default ink, the rest `inactive`, and `warning` or `error` only on the words in trouble. Good news gets no colour
+- **Words**: no emoji, no `·`, a comma inside an item and the gap between items. A ticking number is `tabular`, a command is `mono`; the terminal ignores both, so a terminal-only row skips them
+- **Narrow bands**: items wrap whole under the values, so do not measure or cut text by hand
+- **Toasts and status lines**: plain sentences without emoji or the mod's name, which Claude Code adds. A failure stays 8 seconds
+
 ## Tests
 
-Tests import from `claude-code/testing`. Write each case as `it('should …')`; the kit has no `it`, so import `test as it`. Handlers registered with `on(...)` inside a test sit beneath the mod and stand in for Claude Code. Drive time with `mock.clock`, mount UI with `$.ui.mount({ plugin, surface, component, props })` and assert with `ui.find`. UI tests run on both the `terminal` and `desktop` surfaces.
+Tests import from `claude-code/testing`. Write each case as `it('should …')`; the kit has no `it`, so import `test as it`. Handlers registered with `on(...)` inside a test sit beneath the mod and stand in for Claude Code. Drive time with `mock.clock`, mount UI with `$.ui.mount({ plugin, surface, component, props })` and assert with `ui.find`. It ignores a `props` filter and matches a string against the outermost Text holding it, so check a colour with an anchored pattern: `(await ui.find({ type: 'Text', text: /^failed$/ }))?.props.color`. A pattern also gives the outermost match, so where a wrapper shows the same text, take the last of `ui.findAll`. UI tests run on both the `terminal` and `desktop` surfaces.
 
 ## Releases
 

@@ -70,7 +70,7 @@
       "name": "limit-watch",
       "source": "./mods/limit-watch",
       "category": "mods",
-      "description": "The 5-hour and weekly usage limits above the prompt, coloured by use, with reset countdowns and toasts at 80% and 95%."
+      "description": "The 5-hour and weekly usage limits above the prompt with reset countdowns, marked from 80%, and toasts at 80% and 95%."
     },
     {
       "name": "package-manager",

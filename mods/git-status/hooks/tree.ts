@@ -23,21 +23,30 @@ export function parse(status: string): Omit<Tree, 'stash' | 'operation'> {
   return tree
 }
 
+/** How a part reads, as the theme key it is drawn in: `error` failed or stopped, `warning` needs a look, `inactive` neither. */
+export type Tone = 'error' | 'warning' | 'inactive'
+export type Part = [text: string, tone: Tone]
+
+/** The worst tone among the parts, which marks their row. */
+export const worst = (parts: Part[]): Tone => (['error', 'warning'] as const).find(tone => parts.some(part => part[1] === tone)) ?? 'inactive'
+
 /**
- * The band's tree as groups of coloured parts, joined by `·` between groups and `,` within one:
- * `↑ 1 ahead, ↓ 8 behind · ● 1 staged, ✎ 1 changed, + 2 new · ⚠ merging, ✖ 1 conflict · ⚑ 2 stashed`, or `✓ clean`.
+ * The band's tree as groups of parts, a comma between the parts of one and what needs a look first:
+ * `rebasing, 2 conflicts`, `1 ahead, 8 behind`, `1 staged, 1 changed, 2 new`, `2 stashed`; or `clean`.
  */
-export function treeGroups(tree: Tree): [string, string][][] {
-  const groups: [string, string][][] = [
-    [tree.ahead && [`↑ ${tree.ahead} ahead`, 'green'], tree.behind && [`↓ ${tree.behind} behind`, 'yellow']],
-    [tree.staged && [`● ${tree.staged} staged`, 'green'], tree.modified && [`✎ ${tree.modified} changed`, 'yellow'], tree.untracked && [`+ ${tree.untracked} new`, 'gray']],
-    [tree.operation && [`⚠ ${tree.operation}`, 'red'], tree.conflicts && [`✖ ${plural(tree.conflicts, 'conflict')}`, 'red']],
-    [tree.stash && [`⚑ ${tree.stash} stashed`, 'magenta']],
-  ].map(group => group.filter((part): part is [string, string] => Array.isArray(part)))
+export function treeGroups(tree: Tree): Part[][] {
+  // One stopped phrase keeps one tone.
+  const stopped = tree.conflicts ? 'error' : 'warning'
+  const groups = [
+    [tree.operation && [tree.operation, stopped], tree.conflicts && [plural(tree.conflicts, 'conflict'), stopped]],
+    [tree.ahead && [`${tree.ahead} ahead`, 'inactive'], tree.behind && [`${tree.behind} behind`, 'warning']],
+    [tree.staged && [`${tree.staged} staged`, 'inactive'], tree.modified && [`${tree.modified} changed`, 'inactive'], tree.untracked && [`${tree.untracked} new`, 'inactive']],
+    [tree.stash && [`${tree.stash} stashed`, 'inactive']],
+  ].map(group => group.filter((part): part is Part => Array.isArray(part)))
 
   const shown = groups.filter(group => group.length)
 
-  return shown.length ? shown : [[['✓ clean', 'green']]]
+  return shown.length ? shown : [[['clean', 'inactive']]]
 }
 
 export function plural(n: number, word: string) {

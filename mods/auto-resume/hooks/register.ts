@@ -46,13 +46,13 @@ async function arm($: EngineInterface, at: number) {
   await update($, resumeAt, () => at)
   const now = await $.clock.now()
   note($, `armed for ${new Date(at).toISOString()}${quiet ? ', behind the built-in auto-continue' : ''}`)
-  if (!quiet) $.ui.status(`⏸ auto-resume in ${countdown(at - now)}`)
+  if (!quiet) $.ui.status(waiting(at - now))
   // Each tick reads the time, so a wait the machine slept through still ends on waking.
   ticker = $.clock.every(1000, async () => {
     // A tick landing after a cancel must neither redraw the line nor resume.
     if ((await read($, resumeAt)) !== at) return
     const left = at - (await $.clock.now())
-    if (left > 0) return quiet ? undefined : $.ui.status(`⏸ auto-resume in ${countdown(left)}`)
+    if (left > 0) return quiet ? undefined : $.ui.status(waiting(left))
     await resume($)
   })
 }
@@ -165,16 +165,14 @@ export function backoff(misses: number) {
 export function span(ms: number) {
   const m = Math.max(0, Math.ceil(ms / 60_000))
   if (m < 60) return `${m}m`
+  if (m < 1440) return `${Math.floor(m / 60)}h ${m % 60}m`
 
-  return `${Math.floor(m / 60)}h ${m % 60}m`
+  return `${Math.floor(m / 1440)}d ${Math.floor((m % 1440) / 60)}h`
 }
 
-/** A ticking clock for the status line: `1:59:42`, or `4:59` under an hour. */
-export function countdown(ms: number) {
-  const total = Math.max(0, Math.ceil(ms / 1000))
-  const h = Math.floor(total / 3600)
-  const m = Math.floor((total % 3600) / 60)
-  const s = String(total % 60).padStart(2, '0')
+/** The status line, the time first as the app cuts a long line at its end. It counts the seconds only in the last hour, so a long wait holds still. */
+export function waiting(ms: number) {
+  const s = Math.max(0, Math.ceil(ms / 1000))
 
-  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
+  return `Resuming in ${s < 3600 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : span(ms)}, usage limit reached`
 }

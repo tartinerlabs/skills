@@ -1,4 +1,5 @@
 import { describe, expect, mock, test as it } from 'claude-code/testing'
+import { ICON } from './hooks/icons'
 
 const BAND = {
   hasSurvey: false,
@@ -53,12 +54,14 @@ describe('resource-watch', () => {
 
       await $.session.start({ surface, isInteractive: true, cwd: '/work/app' })
       const ui = await $.ui.mount({ plugin: 'resource-watch', surface, component: 'AbovePrompt', props: BAND })
-      expect(await ui.find({ type: 'Text', text: '📱 iPhone 18 Pro (iOS 27.2) · the web session', props: { color: 'cyan' } })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: 'iPhone 18 Pro (iOS 27.2) in the web session' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: /^Shared$/ })).toBeDefined()
+      expect((await ui.find({ type: 'Svg' }))?.props.source).toBe(surface === 'desktop' ? ICON.simulators : undefined)
 
       const held = await launch()
       expect(held.deny).toContain('iPhone 18 Pro is in use by the web session, which has been asked whether you can use it.')
       expect(launches).toBe(0)
-      expect(toasts).toEqual(['iPhone 18 Pro is in use by the web session; asked it, waiting'])
+      expect(toasts).toEqual(['iPhone 18 Pro is in use by the web session. Asked it and waiting.'])
       expect(sent).toEqual([{ to: expect.anything(), text: expect.stringMatching(/^resource-watch: the app session \(mine\) wants to use iPhone 18 Pro, which you are using, and is waiting for your reply\./) }])
       expect(JSON.parse(written['/home/me/.claude/resource-watch/mine.json']!).waiting[PRO.udid]).toBe(1_000_000)
 
@@ -69,7 +72,10 @@ describe('resource-watch', () => {
       const claim = JSON.parse(written['/home/me/.claude/resource-watch/mine.json']!)
       expect(claim.items.simulators[PRO.udid].name).toBe(PRO.name)
       expect(claim.waiting).toEqual({})
-      expect(await ui.find({ type: 'Text', text: '📱 iPhone 18 Pro (iOS 27.2) · ⚠ also the web session', props: { color: 'yellow' } })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: 'iPhone 18 Pro (iOS 27.2) also in the web session' })).toBeDefined()
+      expect((await ui.find({ type: 'Text', text: /^also in the web session$/ }))?.props.color).toBe('warning')
+      expect((await ui.find({ type: 'Svg' }))?.props.source).toBe(surface === 'desktop' ? ICON.warning : undefined)
+      expect((await ui.find({ type: 'Text', text: '⚠' }))?.props.color).toBe(surface === 'desktop' ? undefined : 'warning')
       expect(await ui.find({ type: 'Text', text: 'beneath' })).toBeDefined()
       await ui.unmount()
     })

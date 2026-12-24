@@ -11,8 +11,8 @@ One of the [Tartiner Labs mods](../README.md) for Claude Code.
 - Ask Claude to "push this branch". The band follows each Vercel project's deployment of the pushed commit, a preview or production, and toasts as each finishes:
 
   ```text
-  ▲ main  ⏳ stockfind-web  ✅ stockfind-api  2m                ← band
-  ▲ stockfind-web deploy failed (main)                          ← toast
+     Deploy   stockfind-web deploying  stockfind-api ready  main, 2m so far   ← band
+  Deploy failed: stockfind-web (main)                                         ← toast
   ```
 
 - When a deployment fails, Claude reads a note like this and tells you before it changes anything:

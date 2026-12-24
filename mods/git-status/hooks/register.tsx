@@ -2,9 +2,12 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, Timer } from 'claude-code'
 
 import type { Pr, Stack, Tree } from '../types'
+import { ICON } from './icons'
 import { checksEntry, clean, isReady, mergeEntry, parseStack, tally } from './pull-request'
-import { parse, plural, treeGroups } from './tree'
+import { parse, plural, treeGroups, worst } from './tree'
 
+// What marks a row where no icon draws.
+const MARK = { error: '✕', warning: '⚠', inactive: '' } as const
 // Catches edits made outside Claude Code, between tool calls.
 const POLL_MS = 15_000
 // --no-optional-locks keeps the poll from taking index.lock while the person runs git themselves.
@@ -70,7 +73,8 @@ async function show($: EngineInterface) {
   await update($, tree, () => now)
 
   if (now.conflicts > 0 && lastConflicts === 0) {
-    $.ui.toast(`${op ? `${op[0]!.toUpperCase()}${op.slice(1)} stopped on` : 'Git has'} ${plural(now.conflicts, 'conflict')}`)
+    const found = plural(now.conflicts, 'conflict')
+    $.ui.toast(op ? `${op[0]!.toUpperCase()}${op.slice(1)} stopped on ${found}` : `${found} in the working tree`, { timeoutMs: 8000 })
   }
   lastConflicts = now.conflicts
 }
@@ -282,26 +286,43 @@ export const register: Register = (on, options) => {
     }
 
     const { Box, Text } = $.ui.resolve(e)
+    const Svg = e.surface === 'desktop' ? $.ui.resolve(e).Svg : null
+    const groups = git ? treeGroups(git) : []
+    const treeTone = worst(groups.flat())
+    const prParts = pr ? [checksEntry(pr.checks), mergeEntry(pr)] : []
+    const prTone = worst(prParts)
     // Stack above whatever the plugins beneath draw, so other bands stay.
     const below = await next(e)
 
     return (
       <Box flexDirection="column">
-        <Box flexDirection="row" paddingX={1} gap={2}>
-          {git && (
-            <Box flexDirection="row">
-              <Text color="cyan">🌿 {git.branch}</Text>
-              {treeGroups(git).flatMap(group => [
-                <Text dimColor>{'  ·  '}</Text>,
-                ...group.flatMap(([text, colour], i) => [i > 0 && <Text>{', '}</Text>, <Text color={colour}>{text}</Text>]),
-              ])}
+        {git && (
+          <Box flexDirection="row" alignItems="flex-start" paddingX={1}>
+            <Box width={3} height={1} flexShrink={0} alignItems="center">
+              {Svg ? <Svg source={ICON[treeTone]} alt="" width={15} height={15} /> : <Text color={treeTone}>{MARK[treeTone]}</Text>}
             </Box>
-          )}
-          {pr && <Text dimColor>🔀 PR #{pr.number}</Text>}
-          {pr?.stack && <Text dimColor>📚 stack {pr.stack.position}/{pr.stack.total}</Text>}
-          {pr && <Text color={checksEntry(pr.checks)[1]} wrap="truncate-end">{checksEntry(pr.checks)[0]}</Text>}
-          {pr && <Text color={mergeEntry(pr)[1]}>{mergeEntry(pr)[0]}</Text>}
-        </Box>
+            <Box width={9} flexShrink={0}><Text color="inactive">Branch</Text></Box>
+            <Box flexWrap="wrap" minWidth={0} columnGap="md">
+              <Text weight="semibold">{git.branch}</Text>
+              {groups.map(group => (
+                <Text key={group[0]![0]} color="inactive">
+                  {group.flatMap(([text, tone], i) => [i > 0 && ', ', <Text color={tone}>{text}</Text>])}
+                </Text>
+              ))}
+            </Box>
+          </Box>
+        )}
+        {pr && (
+          <Box flexDirection="row" alignItems="flex-start" paddingX={1}>
+            <Box width={3} height={1} flexShrink={0}><Text color={prTone}>{MARK[prTone]}</Text></Box>
+            <Box width={9} flexShrink={0}><Text color="inactive">PR</Text></Box>
+            <Box flexWrap="wrap" minWidth={0} columnGap="md">
+              <Text weight="semibold">#{pr.number}</Text>
+              {pr.stack && <Text color="inactive">stack {pr.stack.position}/{pr.stack.total}</Text>}
+              {prParts.map(([text, tone]) => <Text key={text} color={tone} wrap="truncate-end">{text}</Text>)}
+            </Box>
+          </Box>
+        )}
         {below}
       </Box>
     )

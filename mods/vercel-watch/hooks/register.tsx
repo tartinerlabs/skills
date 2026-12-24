@@ -2,6 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, Timer } from 'claude-code'
 
 import type { Deploy, Watch } from '../types'
+import { ICON } from './icons'
 
 const POLL_MS = 15_000
 // A commit no Vercel status names by then is in a project Vercel does not deploy.
@@ -17,6 +18,9 @@ const MERGE = /(^|[\s;&|(])gh\s+pr\s+merge\b/
 const BASH_INPUT = /<bash-input>([\s\S]*?)<\/bash-input>/
 const MERGED = /<bash-stdout>[\s\S]*Merged pull request/
 const INSPECTOR = /^https:\/\/vercel\.com\/[\w.-]+\/([\w.-]+)\/(\w+)$/
+
+// How the band words each deployment.
+const STATE = { pending: 'deploying', success: 'ready', failure: 'failed', error: 'failed' } as const
 
 // Held by the host, so a hot reload keeps the band drawn.
 const watch = atom({ plugin: 'vercel-watch', key: 'watch' } as const, null as Watch)
@@ -89,10 +93,10 @@ async function stop($: EngineInterface, id: string) {
 
 async function report($: EngineInterface, d: Deploy, w: NonNullable<Watch>) {
   if (d.state === 'success') {
-    $.ui.toast(`▲ ${d.project} deployed (${w.branch})`)
+    $.ui.toast(`Deployed ${d.project} (${w.branch})`)
     return
   }
-  $.ui.toast(`▲ ${d.project} deploy failed (${w.branch})`)
+  $.ui.toast(`Deploy failed: ${d.project} (${w.branch})`, { timeoutMs: 8000 })
   // Not awaited: the note waits on the engine, and the next poll must not wait on the note.
   void $.session.append({ message: { type: 'user', content: [{ type: 'text', text: failureNote(d, w.sha, w.branch) }] } }).catch(() => {})
 }
@@ -222,20 +226,27 @@ export const register: Register = on => {
     if (e.props.hasSurvey || !w) return next(e)
 
     const { Box, Text } = $.ui.resolve(e)
+    const Svg = e.surface === 'desktop' ? $.ui.resolve(e).Svg : null
     const minutes = Math.max(0, Math.floor(((await $.clock.now()) - w.startedAt) / 60_000))
+    const tone = w.deploys.some(d => STATE[d.state] === 'failed') ? 'error' : 'inactive'
     const below = await next(e)
 
     return (
       <Box flexDirection="column">
-        <Box flexDirection="row" paddingX={1} gap={2}>
-          <Text>▲ {w.branch}</Text>
-          {w.deploys.length === 0 && <Text dimColor>waiting for Vercel</Text>}
-          {w.deploys.map(d => (
-            <Text key={d.project} color={d.state === 'pending' ? 'yellow' : d.state === 'success' ? 'green' : 'red'} wrap="truncate-end">
-              {d.state === 'pending' ? '⏳' : d.state === 'success' ? '✅' : '❌'} {d.project}
-            </Text>
-          ))}
-          <Text dimColor>{minutes}m</Text>
+        <Box flexDirection="row" alignItems="flex-start" paddingX={1}>
+          <Box width={3} height={1} flexShrink={0} alignItems="center">
+            {Svg ? <Svg source={ICON[tone]} alt="" width={15} height={15} /> : <Text color={tone}>{tone === 'error' ? '✕' : ''}</Text>}
+          </Box>
+          <Box width={9} flexShrink={0}><Text color="inactive">Deploy</Text></Box>
+          <Box flexWrap="wrap" minWidth={0} columnGap="md">
+            {w.deploys.length === 0 && <Text color="inactive">waiting for Vercel</Text>}
+            {w.deploys.map(d => (
+              <Text key={d.project} color="inactive">
+                <Text color="text" weight="semibold">{d.project}</Text> <Text color={STATE[d.state] === 'failed' ? 'error' : 'inactive'}>{STATE[d.state]}</Text>
+              </Text>
+            ))}
+            <Text color="inactive">{w.branch}, <Text tabular>{minutes}m</Text> so far</Text>
+          </Box>
         </Box>
         {below}
       </Box>
