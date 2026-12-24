@@ -2,16 +2,16 @@
 
 Counts down to the prompt cache going cold.
 
-The mod draws a band above the prompt with the time left before the prompt cache expires and the last request's cache hit rate. It is green, yellow under a minute and red once the cache is cold, when it shows how many tokens the next turn writes again. It counts from the session's last main request; subagents keep their own cache and are left out.
+The mod draws a band above the prompt with the time left before the prompt cache expires and the last request's cache hit rate. The last minute is marked in amber. Once the cache is cold, the band shows how many tokens the next turn writes again. It counts from the session's last main request; subagents keep their own cache and are left out.
 
 One of the [Tartiner Labs mods](../README.md) for Claude Code.
 
 ## Examples
 
-- After a turn, the band reads `🔥 cache 3:42 left · 96% hit`, so you know how long you have to reply while the cache is warm.
-- Leave the session for more than five minutes. The band turns red: `🧊 cache cold · next turn re-writes 84.3k`.
+- After a turn, the band reads `Cache  3:42 left  96% hit`, so you know how long you have to reply while the cache is warm.
+- Leave the session for more than five minutes. The band reads `Cache  cold  next turn re-writes 84.3k tokens`.
 - Turn on extended caching and set `ttl` to `1h`. The countdown then starts from an hour.
-- On a narrow window the band keeps only the countdown, so the row does not wrap.
+- On a narrow window the hit rate moves to a second line under the countdown.
 
 ## Settings
 

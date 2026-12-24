@@ -8,8 +8,8 @@ One of the [Tartiner Labs mods](../README.md) for Claude Code.
 
 ## Examples
 
-- **Above the prompt:** a band such as `📱 iPhone 18 Pro (iOS 27.2) · this session  🛠 the Xcode app · ⚠ also the web session`. Simulators show in an Xcode project, or once the session has used one.
-- **A simulator clash:** Claude runs `xcrun simctl install <udid> …` on a simulator the `web` session holds. You see the toast `iPhone 18 Pro is in use by the web session; asked it, waiting`. The `web` session gets a message asking whether this one can go ahead. Claude waits for the reply, then repeats the call, which runs. Claude is told never to switch to or create another simulator without asking you.
+- **Above the prompt:** a band such as `Shared  iPhone 18 Pro (iOS 27.2) in this session  Xcode also in the web session`. A clash is marked in amber. Simulators show in an Xcode project, or once the session has used one.
+- **A simulator clash:** Claude runs `xcrun simctl install <udid> …` on a simulator the `web` session holds. You see the toast `iPhone 18 Pro is in use by the web session. Asked it and waiting.` The `web` session gets a message asking whether this one can go ahead. Claude waits for the reply, then repeats the call, which runs. Claude is told never to switch to or create another simulator without asking you.
 - **Done with it:** after `StopProject` or `DeviceInteractionEndSession`, when the hold runs out, or when the session ends, the holder messages the sessions waiting for it that the simulator is free.
 - **Shared Xcode app:** this session switches the scheme while another session is building. You see `the Xcode app is also in use by the web session`, the other session gets a message, and Claude is told who else holds it.
 

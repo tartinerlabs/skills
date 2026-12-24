@@ -1,6 +1,6 @@
 import { describe, expect, mock, test as it } from 'claude-code/testing'
 
-import { backoff, countdown, span } from './hooks/register'
+import { backoff, span, waiting } from './hooks/register'
 
 const NOW = Date.parse('2026-10-07T10:00:00Z')
 const RESET = '2026-10-07T12:00:00Z'
@@ -30,12 +30,12 @@ describe('auto-resume', () => {
     await $.session.start({ surface: 'desktop', isInteractive: false, cwd: '/work' })
     await $.classic.StopFailure({ error: 'rate_limit' })
     expect((await $.command.run({ command: 'auto-resume' })).text).toBe('Resuming in 3m.')
-    expect(status.at(-1)).toBe('⏸ auto-resume in 3:00')
+    expect(status.at(-1)).toBe('Resuming in 3:00, usage limit reached')
 
     await clock.advance(1000)
-    expect(status.at(-1)).toBe('⏸ auto-resume in 2:59')
+    expect(status.at(-1)).toBe('Resuming in 2:59, usage limit reached')
     await clock.advance(LEAD - 1000)
-    expect(status.at(-1)).toBe('⏸ auto-resume in 1:00')
+    expect(status.at(-1)).toBe('Resuming in 1:00, usage limit reached')
     expect(sent).toEqual([])
     await clock.advance(60_000)
     expect(sent).toEqual(['continue'])
@@ -209,14 +209,14 @@ describe('auto-resume beside the built-in auto-continue', () => {
     const { clock, sent, status } = await limited($, on)
     await $.classic.Notification({ message: 'Not continuing', notification_type: 'quota_auto_resume_disabled' })
     await clock.advance(1000)
-    expect(status.at(-1)).toBe('⏸ auto-resume in 2:59')
+    expect(status.at(-1)).toBe('Resuming in 2:59, usage limit reached')
     await clock.advance(LEAD + 60_000)
     expect(sent).toEqual(['continue'])
   })
 
   it('should count down when the built-in is turned off', async ($, on) => {
     const { status } = await limited($, on, false)
-    expect(status.at(-1)).toBe('⏸ auto-resume in 3:00')
+    expect(status.at(-1)).toBe('Resuming in 3:00, usage limit reached')
   })
 })
 
@@ -248,17 +248,19 @@ describe('backoff', () => {
   })
 })
 
-describe('countdown', () => {
-  it('should show hours only when there are any', () => {
-    expect(countdown(TWO_HOURS + 60_000)).toBe('2:01:00')
-    expect(countdown(TWO_HOURS + 59_000)).toBe('2:00:59')
-    expect(countdown(60_000)).toBe('1:00')
+describe('waiting', () => {
+  it('should count the seconds only in the last hour', () => {
+    expect(waiting(60_000)).toBe('Resuming in 1:00, usage limit reached')
+    expect(waiting(60 * 60_000 - 1000)).toBe('Resuming in 59:59, usage limit reached')
+    expect(waiting(60 * 60_000)).toBe('Resuming in 1h 0m, usage limit reached')
+    expect(waiting(TWO_HOURS + 59_000)).toBe('Resuming in 2h 1m, usage limit reached')
   })
 })
 
 describe('span', () => {
-  it('should round up to minutes, with hours from an hour on', () => {
+  it('should round up to minutes, with hours from an hour on and days from a day on', () => {
     expect(span(TWO_HOURS + 60_000)).toBe('2h 1m')
     expect(span(2 * 60_000 + 1000)).toBe('3m')
+    expect(span(73 * 60 * 60_000 + 12 * 60_000)).toBe('3d 1h')
   })
 })

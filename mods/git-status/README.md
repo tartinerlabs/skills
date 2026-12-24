@@ -2,15 +2,15 @@
 
 Shows the branch, working tree and pull request, and merges the PR with `/merge`.
 
-The mod draws a band above the prompt with the branch and working tree in plain words: commits ahead and behind, staged, changed and new files, a rebase or merge in progress and its conflicts, and stashes. In the terminal it adds the branch's open pull request, its checks and whether it can merge, toasts when a run of checks finishes, and adds `/merge`. In the desktop app the band shows the working tree alone, since the app already tracks and merges the pull request.
+The mod draws a band above the prompt with the branch and working tree in plain words: commits ahead and behind, staged, changed and new files, a rebase or merge in progress and its conflicts, and stashes. The row is marked only when something needs a look: commits behind or a stopped operation in amber, conflicts in red. In the terminal it adds a row for the branch's open pull request, its checks and whether it can merge, toasts when a run of checks finishes, and adds `/merge`. In the desktop app the band shows the working tree alone, since the app already tracks and merges the pull request.
 
 One of the [Tartiner Labs mods](../README.md) for Claude Code.
 
 ## Examples
 
-- On a clean branch the band reads `🌿 main  ·  ✓ clean`. After some edits it reads `🌿 feat/x  ·  ↑ 2 ahead  ·  ● 3 staged, ✎ 1 changed, + 2 new`.
-- A rebase stops on conflicts. A toast says `Rebasing stopped on 2 conflicts` and the band shows `⚠ rebasing, ✖ 2 conflicts`.
-- In the terminal, with a pull request open, the band shows `🔀 PR #42  ⏳ 3/5 checks  waiting`. When the checks finish a toast says `PR #42 checks passed, ready to /merge`.
+- On a clean branch the band reads `Branch  main  clean`. After some edits it reads `Branch  feat/x  2 ahead  3 staged, 1 changed, 2 new`.
+- A rebase stops on conflicts. A toast says `Rebasing stopped on 2 conflicts` and the band shows `rebasing, 2 conflicts` in red.
+- In the terminal, with a pull request open, the band adds `PR  #42  3/5 checks passed, 2 pending  waiting`. When the checks finish a toast says `PR #42 checks passed, ready to /merge`.
 - Run `/merge` once every check has passed. It merges the pull request and deletes the branch. On a [gh-stack](https://github.com/github/gh-stack) layer it merges the whole stack.
 
 ## Settings

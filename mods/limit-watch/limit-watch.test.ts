@@ -12,12 +12,12 @@ const BAND = {
 
 describe('limit-watch', () => {
   for (const surface of ['terminal'] as const) {
-    it(`should colour each window by how much is used and tick the countdowns on ${surface}`, async ($, on) => {
+    it(`should mark a window from 80% and tick the countdowns on ${surface}`, async ($, on) => {
       // Hooks registered here sit beneath the mod and stand in for Claude Code.
       const clock = mock.clock(on, { now: NOW })
       let limits = [
         { kind: 'five_hour', percentUsed: 25, resetsAt: '2026-10-07T19:30:00Z' },
-        { kind: 'seven_day', percentUsed: 65, resetsAt: '2026-10-14T08:00:00Z' },
+        { kind: 'seven_day', percentUsed: 79, resetsAt: '2026-10-14T08:00:00Z' },
       ]
       on('session.start', ($, e) => ({ cwd: e.cwd }))
       on('session.usage', () => ({ value: { startedAt: NOW, context: { window: 200_000 }, rateLimits: limits } }))
@@ -28,16 +28,22 @@ describe('limit-watch', () => {
 
       await $.session.start({ surface, isInteractive: true, cwd: '/work' })
       const ui = await $.ui.mount({ plugin: 'limit-watch', surface, component: 'AbovePrompt', props: BAND })
-      expect(await ui.find({ type: 'Text', text: '25% · 3h45m', props: { color: 'green' } })).toBeDefined()
-      expect(await ui.find({ type: 'Text', text: '65% · 6d16h', props: { color: 'yellow' } })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '5h 25% used, resets in 3h45m' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '7d 79% used, resets in 6d16h' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: /^Limits$/ })).toBeDefined()
+      expect((await ui.findAll({ type: 'Box' })).some(b => b.props.flexWrap === 'wrap')).toBe(true)
+      expect((await ui.find({ type: 'Text', text: /^79%$/ }))?.props.color).toBe('text')
+      expect(await ui.find({ type: 'Text', text: '⚠' })).toBeUndefined()
       expect(await ui.find({ type: 'Text', text: 'beneath' })).toBeDefined()
 
       await clock.advance(60_000)
-      expect(await ui.find({ type: 'Text', text: '25% · 3h44m' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '5h 25% used, resets in 3h44m' })).toBeDefined()
 
-      limits = [{ ...limits[0]!, percentUsed: 82 }, limits[1]!]
+      limits = [{ ...limits[0]!, percentUsed: 80 }, limits[1]!]
       await $.session.measure({ context: { window: 200_000 }, rateLimits: limits, changed: ['rateLimits'] })
-      expect(await ui.find({ type: 'Text', text: '82% · 3h44m', props: { color: 'red' } })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '5h 80% used, resets in 3h44m' })).toBeDefined()
+      expect((await ui.find({ type: 'Text', text: /^80%$/ }))?.props.color).toBe('warning')
+      expect((await ui.find({ type: 'Text', text: '⚠' }))?.props.color).toBe('warning')
 
       await ui.unmount()
     })
@@ -104,29 +110,11 @@ describe('limit-watch', () => {
 
     await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
     const ui = await $.ui.mount({ plugin: 'limit-watch', surface: 'terminal', component: 'AbovePrompt', props: BAND })
-    expect(await ui.find({ type: 'Text', text: 'seven_day_fable ' })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: 'seven day fable 40% used' })).toBeDefined()
 
     limits = []
     await $.session.measure({ context: { window: 200_000 }, rateLimits: limits, changed: ['rateLimits'] })
     expect(await ui.find({ type: 'Text', text: /%/ })).toBeUndefined()
-
-    await ui.unmount()
-  })
-
-  it('should drop the reset countdowns on a narrow band', async ($, on) => {
-    mock.clock(on, { now: NOW })
-    const limits = [
-      { kind: 'five_hour', percentUsed: 25, resetsAt: '2026-10-07T19:30:00Z' },
-      { kind: 'seven_day', percentUsed: 65, resetsAt: '2026-10-14T08:00:00Z' },
-    ]
-    on('session.start', ($, e) => ({ cwd: e.cwd }))
-    on('session.usage', () => ({ value: { startedAt: NOW, context: { window: 200_000 }, rateLimits: limits } }))
-    on('ui.render', ($, e) => $.ui.resolve(e).Box({}))
-
-    await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
-    const ui = await $.ui.mount({ plugin: 'limit-watch', surface: 'terminal', component: 'AbovePrompt', props: { ...BAND, bodyColumns: 30 } })
-    expect(await ui.find({ type: 'Text', text: '25%' })).toBeDefined()
-    expect(await ui.find({ type: 'Text', text: /3h45m/ })).toBeUndefined()
 
     await ui.unmount()
   })

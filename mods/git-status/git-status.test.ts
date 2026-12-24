@@ -1,4 +1,5 @@
 import { describe, expect, mock, test as it } from 'claude-code/testing'
+import { ICON } from './hooks/icons'
 import { parse, treeGroups } from './hooks/tree'
 
 const BAND = {
@@ -47,15 +48,15 @@ describe('parse', () => {
 
 describe('treeGroups', () => {
   it('should say clean when there is nothing to show', () => {
-    expect(treeGroups(tree('# branch.head main\n'))).toEqual([[['✓ clean', 'green']]])
+    expect(treeGroups(tree('# branch.head main\n'))).toEqual([[['clean', 'inactive']]])
   })
 
-  it('should group the counts that are not zero, each in its colour', () => {
+  it('should group the counts that are not zero, a stopped operation first', () => {
     expect(treeGroups(tree(DIRTY, 2, 'merging'))).toEqual([
-      [['↑ 2 ahead', 'green'], ['↓ 1 behind', 'yellow']],
-      [['● 3 staged', 'green'], ['✎ 2 changed', 'yellow'], ['+ 2 new', 'gray']],
-      [['⚠ merging', 'red']],
-      [['⚑ 2 stashed', 'magenta']],
+      [['merging', 'warning']],
+      [['2 ahead', 'inactive'], ['1 behind', 'warning']],
+      [['3 staged', 'inactive'], ['2 changed', 'inactive'], ['2 new', 'inactive']],
+      [['2 stashed', 'inactive']],
     ])
   })
 })
@@ -84,17 +85,31 @@ describe('git-status', () => {
 
       await $.session.start({ surface, isInteractive: true, cwd: '/work' })
       const ui = await $.ui.mount({ plugin: 'git-status', surface, component: 'AbovePrompt', props: BAND })
-      expect(await ui.find({ type: 'Text', text: '🌿 main', props: { color: 'cyan' } })).toBeDefined()
-      expect(await ui.find({ type: 'Text', text: '↑ 2 ahead', props: { color: 'green' } })).toBeDefined()
-      expect(await ui.find({ type: 'Text', text: '✎ 2 changed', props: { color: 'yellow' } })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: 'main' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: /^Branch$/ })).toBeDefined()
+      expect((await ui.findAll({ type: 'Box' })).some(b => b.props.flexWrap === 'wrap')).toBe(true)
+      expect((await ui.find({ type: 'Text', text: /^2 ahead$/ }))?.props.color).toBe('inactive')
+      expect((await ui.find({ type: 'Text', text: /^2 changed$/ }))?.props.color).toBe('inactive')
+      expect((await ui.find({ type: 'Text', text: /^1 behind$/ }))?.props.color).toBe('warning')
+      expect((await ui.find({ type: 'Svg' }))?.props.source).toBe(surface === 'desktop' ? ICON.warning : undefined)
+      expect((await ui.find({ type: 'Text', text: '⚠' }))?.props.color).toBe(surface === 'desktop' ? undefined : 'warning')
       expect(await ui.find({ type: 'Text', text: 'beneath' })).toBeDefined()
 
       status = CONFLICTED
       await $.tool.call({ tool: 'Bash', command: 'git rebase main', description: 'Rebase' })
-      expect(await ui.find({ type: 'Text', text: '🌿 1234567' })).toBeDefined()
-      expect(await ui.find({ type: 'Text', text: '✖ 1 conflict', props: { color: 'red' } })).toBeDefined()
-      expect(await ui.find({ type: 'Text', text: '⚠ rebasing', props: { color: 'red' } })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '1234567' })).toBeDefined()
+      expect((await ui.find({ type: 'Text', text: /^1 conflict$/ }))?.props.color).toBe('error')
+      expect((await ui.find({ type: 'Text', text: /^rebasing$/ }))?.props.color).toBe('error')
+      expect((await ui.find({ type: 'Svg' }))?.props.source).toBe(surface === 'desktop' ? ICON.error : undefined)
+      expect((await ui.find({ type: 'Text', text: '✕' }))?.props.color).toBe(surface === 'desktop' ? undefined : 'error')
       expect(toasts).toEqual(['Rebasing stopped on 1 conflict'])
+
+      // All well: the branch's own icon on desktop, no mark in the terminal.
+      status = '# branch.head main\n'
+      await $.tool.call({ tool: 'Bash', command: 'git rebase --abort', description: 'Abort' })
+      expect(await ui.find({ type: 'Text', text: /^clean$/ })).toBeDefined()
+      expect((await ui.find({ type: 'Svg' }))?.props.source).toBe(surface === 'desktop' ? ICON.inactive : undefined)
+      expect(await ui.find({ type: 'Text', text: /[⚠✕]/ })).toBeUndefined()
     })
   }
 
@@ -113,8 +128,8 @@ describe('git-status', () => {
 
     await $.session.start({ surface: 'desktop', isInteractive: true, cwd: '/work' })
     const ui = await $.ui.mount({ plugin: 'git-status', surface: 'desktop', component: 'AbovePrompt', props: BAND })
-    expect(await ui.find({ type: 'Text', text: '🌿 main' })).toBeDefined()
-    expect(await ui.find({ type: 'Text', text: /PR #/ })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: 'main' })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: 'PR' })).toBeUndefined()
     expect(ran.some(c => c.startsWith('gh '))).toBe(false)
     expect(registered).not.toContain('merge')
   })
@@ -145,7 +160,7 @@ describe('git-status', () => {
 
     await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/tmp' })
     const ui = await $.ui.mount({ plugin: 'git-status', surface: 'terminal', component: 'AbovePrompt', props: BAND })
-    expect(await ui.find({ type: 'Text', text: /🌿/ })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: 'Branch' })).toBeUndefined()
     expect(await ui.find({ type: 'Text', text: 'beneath' })).toBeDefined()
   })
 })

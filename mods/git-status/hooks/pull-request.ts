@@ -1,4 +1,5 @@
 import type { Checks, Pr, Stack } from '../types'
+import type { Part } from './tree'
 
 const FAILED = ['FAILURE', 'ERROR', 'TIMED_OUT', 'CANCELLED', 'ACTION_REQUIRED', 'STARTUP_FAILURE']
 
@@ -39,24 +40,24 @@ export function isReady(pr: Pr) {
   return !pr.isDraft && pr.mergeable === 'MERGEABLE' && pr.checks.failed.length === 0 && pr.checks.pending === 0 && ['CLEAN', 'HAS_HOOKS'].includes(pr.mergeStateStatus)
 }
 
-/** The band's checks entry and its colour. */
-export function checksEntry({ total, passed, pending, failed }: Checks): [string, string] {
-  if (total === 0) return ['no checks', 'gray']
-  if (failed.length) return [`❌ ${failed.length} failing: ${failed.join(', ')}`, 'red']
-  if (pending) return [`⏳ ${passed}/${total} checks`, 'yellow']
+/** The band's checks entry and its tone. */
+export function checksEntry({ total, passed, pending, failed }: Checks): Part {
+  if (total === 0) return ['no checks', 'inactive']
+  if (failed.length) return [`${failed.length} failing: ${failed.join(', ')}`, 'error']
 
-  return [`✅ ${total}/${total} checks`, 'green']
+  return [`${passed}/${total} checks passed${pending ? `, ${pending} pending` : ''}`, 'inactive']
 }
 
-/** The band's merge entry and its colour. */
-export function mergeEntry(pr: Pr): [string, string] {
-  if (pr.isDraft) return ['draft', 'gray']
-  if (pr.mergeable === 'CONFLICTING') return ['conflicts', 'red']
-  if (pr.mergeStateStatus === 'BEHIND') return ['behind base', 'yellow']
-  if (pr.mergeStateStatus === 'BLOCKED') return ['blocked', 'yellow']
-  if (isReady(pr)) return ['ready · /merge', 'green']
+/** The band's merge entry and its tone. */
+export function mergeEntry(pr: Pr): Part {
+  if (pr.isDraft) return ['draft', 'inactive']
+  if (pr.mergeable === 'CONFLICTING') return ['conflicts with base', 'error']
+  if (pr.mergeStateStatus === 'BEHIND') return ['behind base', 'warning']
+  // Often only a review still outstanding, so not a warning.
+  if (pr.mergeStateStatus === 'BLOCKED') return ['blocked', 'inactive']
+  if (isReady(pr)) return ['ready to /merge', 'inactive']
 
-  return ['waiting', 'gray']
+  return ['waiting', 'inactive']
 }
 
 type StackView = { trunk: string; currentBranch: string; branches: { name: string; isMerged: boolean; pr?: { number: number } }[] }

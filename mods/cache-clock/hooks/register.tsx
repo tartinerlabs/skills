@@ -2,6 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
 import type { CacheClockReading } from '../types'
+import { ICON } from './icons'
 
 const TTL_MS = { '5m': 5 * 60_000, '1h': 60 * 60_000 } as const
 
@@ -46,19 +47,27 @@ export const register: Register = (on, options) => {
     }
 
     const { Box, Text } = $.ui.resolve(e)
+    const Svg = e.surface === 'desktop' ? $.ui.resolve(e).Svg : null
     const left = reading.at + ttlMs - (await $.clock.now())
-    const full = describe(reading, left)
-    // On a narrow band keep only the state, so the row does not wrap.
-    const text = full.length <= e.props.bodyColumns - 2 ? full : full.split(' · ')[0]
+    const [value, detail] = describe(reading, left)
+    // A cold cache is only a pause, so nothing marks it.
+    const tone = left > 0 && left < 60_000 ? 'warning' : 'inactive'
     // Stack above whatever the plugins beneath draw, so other bands stay.
     const below = await next(e)
 
     return (
       <Box flexDirection="column">
-        <Box flexDirection="row" paddingX={1}>
-          <Text color={left <= 0 ? 'red' : left < 60_000 ? 'yellow' : 'green'} wrap="truncate-end">
-            {text}
-          </Text>
+        <Box flexDirection="row" alignItems="flex-start" paddingX={1}>
+          <Box width={3} height={1} flexShrink={0} alignItems="center">
+            {Svg ? <Svg source={ICON[tone]} alt="" width={15} height={15} /> : <Text color={tone}>{tone === 'warning' ? '⚠' : ''}</Text>}
+          </Box>
+          <Box width={9} flexShrink={0}><Text color="inactive">Cache</Text></Box>
+          <Box flexWrap="wrap" minWidth={0} columnGap="md">
+            <Text color={tone}>
+              <Text color={tone === 'warning' ? tone : 'text'} weight="semibold" tabular>{value}</Text>{left > 0 ? ' left' : ''}
+            </Text>
+            <Text color="inactive">{detail}</Text>
+          </Box>
         </Box>
         {below}
       </Box>
@@ -66,18 +75,19 @@ export const register: Register = (on, options) => {
   })
 }
 
-export function describe(reading: CacheClockReading, left: number) {
+/** The row's time left, or `cold`, and the detail after it. */
+export function describe(reading: CacheClockReading, left: number): [string, string] {
   if (left <= 0) {
     // The next request writes the whole prefix again.
     const prefix = reading.read + reading.write + reading.input + reading.output
 
-    return `🧊 cache cold · next turn re-writes ${short(prefix)}`
+    return ['cold', `next turn re-writes ${short(prefix)} tokens`]
   }
 
   const prompt = reading.read + reading.write + reading.input
   const hit = prompt === 0 ? 0 : Math.round((reading.read / prompt) * 100)
 
-  return `🔥 cache ${clock(left)} left · ${hit}% hit`
+  return [clock(left), `${hit}% hit`]
 }
 
 function clock(ms: number) {

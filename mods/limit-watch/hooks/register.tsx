@@ -5,7 +5,6 @@ import type { Limit, Warned } from '../types'
 
 const LEVELS = [95, 80]
 const LABELS: Record<string, string> = { five_hour: '5h', seven_day: '7d', spend_limit: 'spend' }
-const ICONS: Record<string, string> = { five_hour: '🕔', seven_day: '📅', spend_limit: '💳' }
 
 // Held by the host, so a hot reload keeps the band and does not toast the same threshold twice.
 const limits = atom({ plugin: 'limit-watch', key: 'limits' } as const, [] as Limit[])
@@ -59,21 +58,21 @@ export const register: Register = (on) => {
 
     const { Box, Text } = $.ui.resolve(e)
     const now = await $.clock.now()
-    // Drop the reset countdowns when the full row would not fit the band; each entry is followed by a gap of 2.
-    const width = latest.reduce((n, l) => n + heading(l.kind).length + 1 + entry(l, now).length + 2, 0) - 2
-    const isWide = width <= e.props.bodyColumns - 2
     // Stack above whatever the plugins beneath draw, so other bands stay.
     const below = await next(e)
 
     return (
       <Box flexDirection="column">
-        <Box flexDirection="row" paddingX={1} gap={2}>
-          {latest.map(limit => (
-            <Text key={limit.kind} wrap="truncate-end">
-              <Text dimColor>{heading(limit.kind)} </Text>
-              <Text color={colour(limit.percentUsed)}>{isWide ? entry(limit, now) : `${limit.percentUsed}%`}</Text>
-            </Text>
-          ))}
+        <Box flexDirection="row" alignItems="flex-start" paddingX={1}>
+          <Box width={3} height={1} flexShrink={0}><Text color="warning">{latest.some(isHigh) ? '⚠' : ''}</Text></Box>
+          <Box width={9} flexShrink={0}><Text color="inactive">Limits</Text></Box>
+          <Box flexWrap="wrap" minWidth={0} columnGap="md">
+            {latest.map(limit => (
+              <Text key={limit.kind} color="inactive">
+                {label(limit.kind)} <Text color={isHigh(limit) ? 'warning' : 'text'} weight="semibold">{limit.percentUsed}%</Text> {usage(limit, now)}
+              </Text>
+            ))}
+          </Box>
         </Box>
         {below}
       </Box>
@@ -81,24 +80,18 @@ export const register: Register = (on) => {
   })
 }
 
-/** Green under 60%, yellow to 80%, red past it, as the status line colours them. */
-export function colour(percent: number) {
-  return percent >= 80 ? 'red' : percent >= 60 ? 'yellow' : 'green'
+/** Whether a limit is past the level its first toast marks. */
+export function isHigh(limit: SessionRateLimit) {
+  return limit.percentUsed >= Math.min(...LEVELS)
 }
 
-export function entry(limit: SessionRateLimit, now: number) {
-  const reset = limit.resetsAt ? ` · ${span(Date.parse(limit.resetsAt) - now)}` : ''
-
-  return `${limit.percentUsed}%${reset}`
+/** What follows the percentage: `used, resets in 3h45m`, or `used` when the limit names no reset. */
+export function usage(limit: SessionRateLimit, now: number) {
+  return limit.resetsAt ? `used, resets in ${span(Date.parse(limit.resetsAt) - now)}` : 'used'
 }
 
 function label(kind: string) {
-  return LABELS[kind] ?? kind
-}
-
-/** The band's label, its emoji first. Each emoji is two UTF-16 units and two columns, so `.length` still measures it. */
-function heading(kind: string) {
-  return ICONS[kind] ? `${ICONS[kind]} ${label(kind)}` : label(kind)
+  return LABELS[kind] ?? kind.replaceAll('_', ' ')
 }
 
 export function span(ms: number) {

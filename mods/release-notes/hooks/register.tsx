@@ -2,6 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Release } from '../types'
+import { TAG } from './icons'
 
 const PROMPT = `Write the App Store "What's New" text for version {version} of an Apple app from the commit subjects below, newest first.
 
@@ -245,15 +246,23 @@ export const register: Register = on => {
     if (e.props.hasSurvey || !release) return next(e)
 
     const { Box, Text } = $.ui.resolve(e)
+    const Svg = e.surface === 'desktop' ? $.ui.resolve(e).Svg : null
     // Stack above whatever the plugins beneath draw, so other bands stay.
     const below = await next(e)
 
     return (
       <Box flexDirection="column">
-        <Box flexDirection="row" paddingX={1} gap={2}>
-          <Text dimColor>📝 v{release.version}{release.build ? ` (${release.build})` : ''}</Text>
-          <Text dimColor>{release.commits} commits since {release.since ?? 'the start'}</Text>
-          {release.isDrafted ? <Text color="green">notes drafted</Text> : <Text color="gray">notes not drafted · /draft-release-notes</Text>}
+        <Box flexDirection="row" alignItems="flex-start" paddingX={1}>
+          <Box width={3} height={1} flexShrink={0} alignItems="center">{Svg && <Svg source={TAG} alt="" width={15} height={15} />}</Box>
+          <Box width={9} flexShrink={0}><Text color="inactive">Release</Text></Box>
+          <Box flexWrap="wrap" minWidth={0} columnGap="md">
+            <Text color="inactive">
+              <Text color="text" weight="semibold">{release.version}</Text>{release.build ? ` (${release.build})` : ''}
+            </Text>
+            <Text color="inactive">{release.isDrafted ? 'notes drafted' : 'notes not drafted'}</Text>
+            {!release.isDrafted && <Text mono>/draft-release-notes</Text>}
+            <Text color="inactive">{release.commits} {release.commits === 1 ? 'commit' : 'commits'} since {release.since ?? 'the start'}</Text>
+          </Box>
         </Box>
         {below}
       </Box>

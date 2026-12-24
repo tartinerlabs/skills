@@ -1,4 +1,5 @@
 import { describe, expect, mock, test as it } from 'claude-code/testing'
+import { TAG } from './hooks/icons'
 import { compareVersions, parseVersions, pickLocale, withSection } from './hooks/register'
 
 const BAND = {
@@ -157,13 +158,26 @@ describe('release-notes', () => {
       await $.session.start({ surface, isInteractive: true, cwd: '/work' })
       await $.command.run({ command: 'draft-release-notes', args: '' })
       const ui = await $.ui.mount({ plugin: 'release-notes', surface, component: 'AbovePrompt', props: BAND })
-      expect(await ui.find({ type: 'Text', text: '📝 v2.4.0 (41)' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '2.4.0 (41)' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: /^Release$/ })).toBeDefined()
       expect(await ui.find({ type: 'Text', text: '3 commits since v2.3.0' })).toBeDefined()
-      expect(await ui.find({ type: 'Text', text: 'notes drafted', props: { color: 'green' } })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: 'notes drafted' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '/draft-release-notes' })).toBeUndefined()
+      expect((await ui.find({ type: 'Svg' }))?.props.source).toBe(surface === 'desktop' ? TAG : undefined)
       expect(await ui.find({ type: 'Text', text: 'beneath' })).toBeDefined()
       await ui.unmount()
     })
   }
+
+  it('should offer the command while the notes are not drafted', async ($, on) => {
+    const { clock } = fake(on, { version: '2.4.0', tags: ['v2.3.0'], changelog: '# Changelog\n' })
+    await $.session.start({ surface: 'desktop', isInteractive: true, cwd: '/work' })
+    await clock.advance(0)
+    const ui = await $.ui.mount({ plugin: 'release-notes', surface: 'desktop', component: 'AbovePrompt', props: BAND })
+    expect(await ui.find({ type: 'Text', text: 'notes not drafted' })).toBeDefined()
+    expect((await ui.find({ type: 'Text', text: '/draft-release-notes' }))?.props.mono).toBe(true)
+    await ui.unmount()
+  })
 
   it('should draw nothing outside an Xcode project', async ($, on) => {
     fake(on, { version: '2.4.0', isRepo: false })
@@ -172,6 +186,6 @@ describe('release-notes', () => {
     expect(result.text).toBe('No Xcode project with a MARKETING_VERSION in this repository.')
     const ui = await $.ui.mount({ plugin: 'release-notes', surface: 'terminal', component: 'AbovePrompt', props: BAND })
     expect(await ui.find({ type: 'Text', text: 'beneath' })).toBeDefined()
-    expect(await ui.find({ type: 'Text', text: '📝 v2.4.0 (41)' })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: 'Release' })).toBeUndefined()
   })
 })

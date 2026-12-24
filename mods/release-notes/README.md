@@ -8,7 +8,7 @@ One of the [Tartiner Labs mods](../README.md) for Claude Code.
 
 ## Examples
 
-- **Above the prompt:** a band such as `📝 v2.4.0 (41)  12 commits since v2.3.0  notes drafted`, or `notes not drafted · /draft-release-notes` before they are written.
+- **Above the prompt:** a band such as `Release  2.4.0 (41)  notes drafted  12 commits since v2.3.0`. Before they are written it reads `notes not drafted  /draft-release-notes`.
 - **Bump the version:** ask Claude to "bump the version to 2.4.0". When the turn ends, the mod drafts the notes and toasts `Release notes for 2.4.0 drafted in fastlane/metadata/en-US/release_notes.txt`.
 - **Draft again:** run `/draft-release-notes` to draft the notes for the current version again, replacing what is there. The reply shows the notes and the file they went to.
 - **Where the notes go:** with fastlane, the `default` locale, else `en-US`, else the first locale. Without fastlane, a new section in `CHANGELOG.md`; a section already there for the version is left alone, except by `/draft-release-notes`.

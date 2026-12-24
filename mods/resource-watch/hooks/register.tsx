@@ -4,6 +4,7 @@ import type { EngineInterface, Register } from 'claude-code'
 import type { Claim, Kind, Sim, View } from '../types'
 import { DETECTORS, type Found, SIM_COMMAND, clean, parseBooted, simulatorsIn } from './detect'
 import { isHeld, label, rows, who } from './band'
+import { ICON } from './icons'
 import { askNote, doneNote, holderNote, selfNote, waitNote } from './notes'
 
 const POLL_MS = 30_000
@@ -87,7 +88,7 @@ async function gate($: EngineInterface, sims: Sim[]) {
     if (!holding.length) continue
     for (const other of holding) {
       asked.add(`${sim.udid}:${other.session}`)
-      $.ui.toast(`${sim.name} is in use by ${who(other, me)}; asked it, waiting`, { timeoutMs: 8000 })
+      $.ui.toast(`${sim.name} is in use by ${who(other, me)}. Asked it and waiting.`, { timeoutMs: 8000 })
       await $.session.send({ to: { sessionId: other.session }, text: askNote(me, sim.name) }).catch(() => undefined)
     }
     waiting[sim.udid] = now
@@ -261,17 +262,28 @@ export const register: Register = (on, options) => {
     }
 
     const { Box, Text } = $.ui.resolve(e)
+    const Svg = e.surface === 'desktop' ? $.ui.resolve(e).Svg : null
+    const isClash = list.some(row => row.tone === 'warning')
     // Stack above whatever the plugins beneath draw, so other bands stay.
     const below = await next(e)
 
     return (
       <Box flexDirection="column">
-        <Box flexDirection="row" flexWrap="wrap" paddingX={1} columnGap={2}>
-          {list.map(row => (
-            <Text key={row.icon + row.label} color={row.color} wrap="truncate-end">
-              {row.icon} {row.label}{row.status ? ` · ${row.status}` : ''}
-            </Text>
-          ))}
+        <Box flexDirection="row" alignItems="flex-start" paddingX={1}>
+          <Box width={3} height={1} flexShrink={0} alignItems="center">
+            {Svg ? <Svg source={ICON[isClash ? 'warning' : list[0]!.kind]} alt="" width={15} height={15} /> : <Text color="warning">{isClash ? '⚠' : ''}</Text>}
+          </Box>
+          <Box width={9} flexShrink={0}><Text color="inactive">Shared</Text></Box>
+          <Box flexWrap="wrap" minWidth={0} columnGap="md">
+            {list.map(row => (
+              <Text key={row.id} color="inactive">
+                {row.name && <Text color="text" weight="semibold">{row.name}</Text>}
+                {row.name && ' '}
+                {row.detail && `${row.detail} `}
+                <Text color={row.tone}>{row.status}</Text>
+              </Text>
+            ))}
+          </Box>
         </Box>
         {below}
       </Box>
