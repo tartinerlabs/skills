@@ -240,9 +240,26 @@ describe('git-status pull request', () => {
     const ui = await $.ui.mount({ plugin: 'git-status', surface: 'terminal', component: 'AbovePrompt', props: BAND })
     expect(await ui.find({ type: 'Text', text: /^PR$/ })).toBeDefined()
     expect((await ui.find({ type: 'Text', text: '✕' }))?.props.color).toBe('error')
-    // One line however many checks fail.
-    expect((await ui.find({ type: 'Text', text: /^1 failing: SonarCloud$/ }))?.props).toMatchObject({ color: 'error', wrap: 'truncate-end' })
+    expect((await ui.find({ type: 'Text', text: /^1 failing: SonarCloud$/ }))?.props.color).toBe('error')
     expect((await ui.find({ type: 'Text', text: /^blocked$/ }))?.props.color).toBe('inactive')
+    await ui.unmount()
+  })
+
+  it('should keep many long failing checks in one cut line', async ($, on) => {
+    const names = Array.from({ length: 12 }, (_, i) => `integration tests on a long runner name (shard ${i + 1})`)
+    const rollup = names.map(name => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'FAILURE' }))
+    on('session.start', ($, e) => ({ cwd: e.cwd }))
+    on('command.register', () => ({ value: { command: 'merge' } }))
+    on('process.run', ($, e) => (e.argv[1] === 'stack' ? run('', 2) : run(view(rollup, { mergeStateStatus: 'BLOCKED' }))))
+    on('ui.render', ($, e) => $.ui.resolve(e).Box({}))
+
+    await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+    const ui = await $.ui.mount({ plugin: 'git-status', surface: 'terminal', component: 'AbovePrompt', props: { ...BAND, bodyColumns: 40 } })
+    // The kit never paints, so it cannot count lines: one Text holds every name, and `wrap` cuts it at the edge.
+    const failing = await ui.findAll({ type: 'Text', text: /shard/ })
+    expect(failing).toHaveLength(1)
+    expect(failing[0]?.text).toBe(`12 failing: ${names.join(', ')}`)
+    expect(failing[0]?.props.wrap).toBe('truncate-end')
     await ui.unmount()
   })
 

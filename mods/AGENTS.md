@@ -68,7 +68,7 @@ Every band row shares one layout, so rows from different mods read as one set. M
 - **Mark**: on desktop the mod's own Lucide icon in grey, swapped for the amber triangle or the red cross when the row needs a look. Elsewhere nothing, `⚠` or `✕`. A row shows its worst status, and its words always say what is wrong
 - **Icons**: in `hooks/icons.ts`, with `LICENSE-lucide` beside the README. An Svg is drawn as an image and cannot take a text colour, so keep to the three inks there, which read on light and dark
 - **Ink**: theme keys only, never raw names such as `green`. The name or number is `weight="semibold"` in the default ink, the rest `inactive`, and `warning` or `error` only on the words in trouble. Good news gets no colour
-- **Words**: no emoji, no `·`, a comma inside an item and the gap between items. A ticking number is `tabular`, a command is `mono`
+- **Words**: no emoji, no `·`, a comma inside an item and the gap between items. A ticking number is `tabular`, a command is `mono`; the terminal ignores both, so a terminal-only row skips them
 - **Narrow bands**: items wrap whole under the values, so do not measure or cut text by hand
 - **Toasts and status lines**: plain sentences without emoji or the mod's name, which Claude Code adds. A failure stays 8 seconds
 

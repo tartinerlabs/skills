@@ -245,7 +245,7 @@ export const register: Register = on => {
                 <Text color="text" weight="semibold">{d.project}</Text> <Text color={STATE[d.state] === 'failed' ? 'error' : 'inactive'}>{STATE[d.state]}</Text>
               </Text>
             ))}
-            <Text color="inactive">{w.branch}, {minutes}m so far</Text>
+            <Text color="inactive">{w.branch}, <Text tabular>{minutes}m</Text> so far</Text>
           </Box>
         </Box>
         {below}

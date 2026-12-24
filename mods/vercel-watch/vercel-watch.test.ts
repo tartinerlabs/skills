@@ -53,6 +53,7 @@ describe('vercel-watch', () => {
       expect(await ui.find({ type: 'Text', text: /^Deploy$/ })).toBeDefined()
       await clock.advance(60_000)
       expect(await ui.find({ type: 'Text', text: 'main, 1m so far' })).toBeDefined()
+      expect((await ui.find({ type: 'Text', text: /^1m$/ }))?.props.tabular).toBe(true)
 
       repo.statuses = [status('pending')]
       await clock.advance(15_000)
