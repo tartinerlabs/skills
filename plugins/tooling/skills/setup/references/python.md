@@ -19,7 +19,7 @@ Before installing anything, scan for existing config:
 - `.pre-commit-config.yaml` → pre-commit framework already configured
 - `mypy` config in `pyproject.toml` / `mypy.ini` / `setup.cfg` → mypy already configured
 - `black` / `isort` / `flake8` present → legacy formatters/linters (suggest consolidating on Ruff)
-- `gitleaks` in `.pre-commit-config.yaml` → secret scanning already wired
+- `gitleaks`, `trufflehog` or `betterleaks` in `.pre-commit-config.yaml` → secret scanning already wired
 
 **Skip tools that are already configured.** Report what was skipped at the end.
 
@@ -105,7 +105,7 @@ repos:
       - id: ruff-format
 ```
 
-GitLeaks is the default secret scanner across ecosystems — here it is wired as the first pre-commit hook (mirroring the JS/TS `gitleaks git --staged` step), and it must be installed on the system (`brew install gitleaks`). TruffleHog is an accepted alternative if the project already uses it (see `rules/secret-scanner.md`).
+GitLeaks is the default secret scanner across ecosystems — here it is wired as the first pre-commit hook (mirroring the JS/TS `gitleaks git --staged` step), and it must be installed on the system (`brew install gitleaks`). TruffleHog and Betterleaks are accepted alternatives if the project already uses one (see `rules/secret-scanner.md`).
 
 If the project has gitignored local files a worktree needs (`.env` and similar), add a `.worktreeinclude` — see `rules/worktreeinclude.md`.
 

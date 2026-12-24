@@ -109,7 +109,7 @@ effort: medium
 ### Design principles
 
 - **Language-aware, JS/TS-first**: skills detect, don't assume — read the manifest (`package.json`, `pyproject.toml`, `go.mod`, …) as prose (never `!`-shell-injection, which is Claude-Code-only). No skill assumes React or a single framework.
-- **Forge-aware**: workflow skills detect the remote and drive `gh` or `glab`; GitHub-only features (issue types, sub-issues, `gh stack`) are enhancements, not requirements. Secret scanning accepts any scanner (GitLeaks default, TruffleHog accepted).
+- **Forge-aware**: workflow skills detect the remote and drive `gh` or `glab`; GitHub-only features (issue types, sub-issues, `gh stack`) are enhancements, not requirements. Secret scanning accepts any scanner (GitLeaks default, TruffleHog and Betterleaks accepted).
 - Agnostic does not mean stripping specifics: a skill that is platform-specific by nature (`github-actions`, `apple-featuring`) is legitimate, and a host-guarded note ("In Claude Code, hand off to … when available") is fine where other hosts can safely skip it.
 - Skills are generic — never shape a skill around the app or brief that prompted it.
 - **House style**: lightweight guides, not procedures. State a preference and its reason, then license the exception. `plugins/tooling/skills/setup/` is the reference (each rule pairs `### Why This Matters` with `### Alternatives`). Hard `STOP` language belongs in only three places: `commit`'s refusal when a scanner reports a leak, `setup`'s block on skills.sh `-a '*'`/`--all`, and `deps`'s release-age gate and ban on resolving audit findings with overrides.

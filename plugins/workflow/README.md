@@ -42,7 +42,7 @@ Ask your agent in plain words, or name the skill:
 
 - Runs `git` in your repository: status, diff, log, add, commit, branch, fetch and push.
 - Runs `gh` (GitHub) or `glab` (GitLab) under your own login to read and create issues, branches and pull or merge requests. `github-actions` calls the GitHub API to look up the commit SHA behind an action's release.
-- `commit` scans the staged changes with GitLeaks or TruffleHog, on your machine, before every commit.
+- `commit` scans the staged changes with GitLeaks, TruffleHog or Betterleaks, on your machine, before every commit. TruffleHog also contacts the provider of each credential it finds, to check whether it is live.
 - Edits workflow files under `.github/workflows/` when you ask `github-actions` to fix or create them.
 - `xcode-cloud` writes `ci_scripts/`, TestFlight notes and `.gitignore` entries in your repository. Xcode Cloud workflows live in App Store Connect: it lists the settings for you to apply, and changes a workflow through an App Store Connect API tool only after you confirm.
 - `release` edits the version, release notes and store listing in your repository. It tags, publishes forge releases, and changes App Store Connect through the `asc` CLI only after you confirm the exact action; the `app-store-submit` agent follows the same rule.

@@ -10,7 +10,7 @@ Before installing anything, scan for existing config:
 - `clippy.toml` → Clippy config present
 - `[lints]` table in `Cargo.toml` or `#![deny(...)]` crate attributes → lint policy already declared
 - `.pre-commit-config.yaml` → pre-commit framework already configured
-- `gitleaks` in `.pre-commit-config.yaml` → secret scanning already wired
+- `gitleaks`, `trufflehog` or `betterleaks` in `.pre-commit-config.yaml` → secret scanning already wired
 - `Cargo.toml` present → crate initialised (if missing, `cargo init`)
 
 **Skip tools that are already configured.** Report what was skipped at the end.
@@ -77,7 +77,7 @@ repos:
         pass_filenames: false
 ```
 
-If the project has no Python (so no `pre-commit` framework), install the same checks as a plain `.git/hooks/pre-commit` shell script instead — run `gitleaks git --staged --redact --verbose` first, then `cargo fmt --check` / `cargo clippy`. GitLeaks is the default secret scanner across ecosystems (TruffleHog is an accepted alternative if the project already uses it — see `rules/secret-scanner.md`) and must be installed on the system (`brew install gitleaks`).
+If the project has no Python (so no `pre-commit` framework), install the same checks as a plain `.git/hooks/pre-commit` shell script instead — run `gitleaks git --staged --redact --verbose` first, then `cargo fmt --check` / `cargo clippy`. GitLeaks is the default secret scanner across ecosystems (TruffleHog and Betterleaks are accepted alternatives if the project already uses one — see `rules/secret-scanner.md`) and must be installed on the system (`brew install gitleaks`).
 
 If the project has gitignored local files a worktree needs (`.env` and similar), add a `.worktreeinclude` — see `rules/worktreeinclude.md`.
 
