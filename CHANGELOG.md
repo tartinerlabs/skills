@@ -14,6 +14,14 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.33.0](https://github.com/tartinerlabs/skills/compare/v2.32.1...v2.33.0) (2026-12-24)
+
+
+### Features
+
+* add CI secret scans and accept Betterleaks ([433cbc7](https://github.com/tartinerlabs/skills/commit/433cbc75acfeed708ad3212a97fc501f8738bce7))
+* give the mod rows icons and one layout ([4275ce4](https://github.com/tartinerlabs/skills/commit/4275ce46d85867964ca4761a00c69f83d78e868b))
+
 ## [2.32.1](https://github.com/tartinerlabs/skills/compare/v2.32.0...v2.32.1) (2026-12-23)
 
 

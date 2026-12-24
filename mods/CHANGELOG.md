@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.30.0](https://github.com/tartinerlabs/skills/compare/mods-v0.29.0...mods-v0.30.0) (2026-12-24)
+
+
+### Features
+
+* give the mod rows icons and one layout ([4275ce4](https://github.com/tartinerlabs/skills/commit/4275ce46d85867964ca4761a00c69f83d78e868b))
+* use tabular digits in vercel-watch ([3fa2f58](https://github.com/tartinerlabs/skills/commit/3fa2f58262f49f76e4fe519573e31bb4bb00b7ec))
+
 ## [0.29.0](https://github.com/tartinerlabs/skills/compare/mods-v0.28.0...mods-v0.29.0) (2026-12-23)
 
 
