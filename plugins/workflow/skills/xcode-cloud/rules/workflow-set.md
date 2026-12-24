@@ -10,13 +10,13 @@ tags: workflows, naming, release-branches, pull-requests
 
 **Main → App Store Connect** — every push to `main`.
 - One archive action per platform the app ships on.
-- Deployment Preparation **TestFlight and App Store**, a post-action to the internal tester group ([deployment-preparation.md](deployment-preparation.md)).
-- Description: "Archives every push to `main` for App Store Connect and sends it to internal testers."
+- Deployment Preparation **TestFlight and App Store**, and a post-action that delivers each build to the internal tester group ([deployment-preparation.md](deployment-preparation.md)).
+- Description: "Archives every push to `main` for TestFlight and the App Store."
 
 **Release Fix → App Store Connect** — every push to a branch beginning with `release/`.
-- The same actions and Deployment Preparation as Main, internal testers only.
+- The same actions, Deployment Preparation and internal post-action as Main, without external testers.
 - A fix made on the release branch is merged back into `main` afterwards, or the next version loses it.
-- Description: "Archives fixes on `release/*` branches for App Store Connect and sends them to internal testers."
+- Description: "Archives fixes on `release/*` branches for TestFlight and the App Store."
 
 **Pull Request → Tests** — optional, asked at setup.
 - One test action per platform, unit tests only ([tests.md](tests.md)).
@@ -36,8 +36,8 @@ Two dead workflows, a name that describes the destination but not the branch, an
 ### Correct
 
 ```text
-Main → App Store Connect           Archive iOS (TestFlight and App Store) → internal testers
-Release Fix → App Store Connect    Archive iOS (TestFlight and App Store) → internal testers
+Main → App Store Connect           Archive iOS (TestFlight and App Store)
+Release Fix → App Store Connect    Archive iOS (TestFlight and App Store)
 Pull Request → Tests               Test iOS (scheme's unit-test plan)
 ```
 

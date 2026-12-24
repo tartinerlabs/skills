@@ -18,7 +18,7 @@ Keep Xcode Cloud small: two workflows every app has, and a third the user opts i
 
 | Workflow | Starts on | Does | When |
 |----------|-----------|------|------|
-| **Main → App Store Connect** | Push to `main` | Archives for TestFlight and App Store; sends to internal testers | Always |
+| **Main → App Store Connect** | Push to `main` | Archives for TestFlight and App Store | Always |
 | **Release Fix → App Store Connect** | Push to `release/*` | Same archive as Main, for a fix cut from a release branch | Always |
 | **Pull Request → Tests** | Pull requests into `main` | Runs the unit tests | Asked at setup |
 
