@@ -14,7 +14,7 @@ tags: workflows, naming, release-branches, pull-requests
 - Description: "Archives every push to `main` for TestFlight and the App Store."
 
 **Release Fix → App Store Connect** — every push to a branch beginning with `release/`.
-- The same actions, Deployment Preparation and internal post-action as Main, without external testers.
+- The same actions and Deployment Preparation as Main, with the internal post-action only.
 - A fix made on the release branch is merged back into `main` afterwards, or the next version loses it.
 - Description: "Archives fixes on `release/*` branches for TestFlight and the App Store."
 
