@@ -4,7 +4,7 @@ impact: HIGH
 tags: archive, testflight, app-store, clean-build, restrict-editing
 ---
 
-**Rule**: Archive with Deployment Preparation **TestFlight and App Store**, and keep **TestFlight (Internal Testing Only)** for throwaway builds. Add a post-action that delivers the build to the internal tester group. Add external testers only when the user asks for them, and turn on Clean only for a workflow that sends to external testers. Turn on Restrict Editing for every archive workflow.
+**Rule**: Always archive with Deployment Preparation **TestFlight and App Store**, so every build is App Store Connect ready: it can go to testers and to App Review. Add a post-action that delivers the build to the internal tester group. Add external testers only when the user asks for them, and turn on Clean only for a workflow that sends to external testers. Turn on Restrict Editing for every archive workflow.
 
 | Setting | Main | Release Fix |
 |---------|------|-------------|
@@ -30,7 +30,7 @@ Release Fix → App Store Connect: Archive iOS — Deployment Preparation: TestF
 
 ### Why This Matters
 
-**TestFlight and App Store** produces one build that can go to internal testers, external testers and App Review. Choosing it on every archive means the build your testers approved is the build you submit. **TestFlight (Internal Testing Only)** suits throwaway builds (nightlies, experiments), which belong outside this workflow set.
+**TestFlight and App Store** produces one build that can go to internal testers, external testers and App Review. Choosing it on every archive means the build your testers approved is the build you submit. **TestFlight (Internal Testing Only)** limits a build to internal testers, so replace it with **TestFlight and App Store** wherever you find it.
 
 Deployment Preparation decides where a build can go, and the post-action decides who gets it in TestFlight. A build delivered to internal testers stays eligible for App Review, so describe the workflow by what it archives for: TestFlight and the App Store.
 
