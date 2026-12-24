@@ -2,10 +2,10 @@
 name: setup
 description: Use when setting up a project, adding linting, formatting, git hooks, or type checking, or installing agent skills with skills.sh. Detects the language and installs that ecosystem's lint/format/hooks toolchain (JS/TS, Python, Go, Rust).
 license: MIT
-allowed-tools: Read Glob Write Edit Skill Bash(nub *) Bash(nubx *) Bash(pnpm *) Bash(pnx *) Bash(npx *) Bash(bunx *) Bash(npm *) Bash(bun *) Bash(yarn *) Bash(uv *) Bash(poetry *) Bash(pdm *) Bash(pip *) Bash(ruff *) Bash(mypy *) Bash(go *) Bash(gofmt *) Bash(goimports *) Bash(golangci-lint *) Bash(cargo *) Bash(rustfmt *) Bash(rustup *) Bash(pre-commit *) Bash(gitleaks *) Bash(trufflehog *)
+allowed-tools: Read Glob Write Edit Skill Bash(nub *) Bash(nubx *) Bash(pnpm *) Bash(pnx *) Bash(npx *) Bash(bunx *) Bash(npm *) Bash(bun *) Bash(yarn *) Bash(uv *) Bash(poetry *) Bash(pdm *) Bash(pip *) Bash(ruff *) Bash(mypy *) Bash(go *) Bash(gofmt *) Bash(goimports *) Bash(golangci-lint *) Bash(cargo *) Bash(rustfmt *) Bash(rustup *) Bash(pre-commit *) Bash(gitleaks *) Bash(trufflehog *) Bash(betterleaks version) Bash(betterleaks stdin *) Bash(gh api repos/*/commits/*) Bash(gh api repos/*/releases/latest *)
 model: haiku
 effort: low
-compatibility: Any language project; sets up that ecosystem's lint/format/hooks + a git secret scanner (GitLeaks default; TruffleHog accepted) (JS/TS best-supported, Python, Go and Rust via references/)
+compatibility: Any language project; sets up that ecosystem's lint/format/hooks + a git secret scanner (GitLeaks default; TruffleHog and Betterleaks accepted) (JS/TS best-supported, Python, Go and Rust via references/)
 metadata:
   short-description: Lint, format, and git hook setup.
   title: Set up code checks
@@ -27,7 +27,7 @@ Detect the project's language from its manifest, then follow the matching setup 
 | **Go** | `go.mod` | [references/go.md](references/go.md) (gofmt · golangci-lint · pre-commit · GitLeaks) |
 | **Rust** | `Cargo.toml` | [references/rust.md](references/rust.md) (rustfmt · Clippy · pre-commit · GitLeaks) |
 
-Load **only** the guide for the detected language. For a language not listed (e.g. Ruby), set up its standard formatter/linter and wire the project's secret scanner into a pre-commit hook, following the same shape; note that first-class support for it is not yet bundled. A secret scanner (GitLeaks default; TruffleHog accepted) is set up in **every** ecosystem — it is cross-language. So is `.worktreeinclude` ([rules/worktreeinclude.md](rules/worktreeinclude.md)) when the project has gitignored local files a worktree needs, and the skills.sh check ([rules/skills-sh.md](rules/skills-sh.md)) when the project uses it or the user asks to install skills with it.
+Load **only** the guide for the detected language. For a language not listed (e.g. Ruby), set up its standard formatter/linter and wire the project's secret scanner into a pre-commit hook, following the same shape; note that first-class support for it is not yet bundled. A secret scanner (GitLeaks default; TruffleHog and Betterleaks accepted) is set up in **every** ecosystem — it is cross-language. So is a secret scan in CI when the user asks for one ([rules/secret-scanner.md](rules/secret-scanner.md)). So is `.worktreeinclude` ([rules/worktreeinclude.md](rules/worktreeinclude.md)) when the project has gitignored local files a worktree needs, and the skills.sh check ([rules/skills-sh.md](rules/skills-sh.md)) when the project uses it or the user asks to install skills with it.
 
 The rest of this file (Steps 1-5) is the **JS/TS** path. For Python, Go or Rust, follow the referenced guide (including [rules/worktreeinclude.md](rules/worktreeinclude.md) and [rules/skills-sh.md](rules/skills-sh.md)), then jump to Step 5 (Supply Chain Hardening) which applies to any ecosystem.
 
@@ -45,7 +45,7 @@ Before installing anything, check what the project already has, using the signal
 
 Read each rule file for detailed setup instructions and config files.
 
-> **This stack is opinionated by design.** Tooling choices are subjective — Biome vs ESLint/Prettier, conventional commits vs none, Husky vs another hook manager are all legitimate positions. Each rule file documents its choice under `### Why This Matters` and names the mainstream alternative under `### Alternatives`. Two principles: you may decline any tool, and a deliberately-configured alternative is **kept, not swapped** — Step 2's detection exists so the skill fills genuine gaps rather than overriding working setups. Secret scanning is the one thing recommended for every project (GitLeaks default; TruffleHog accepted); only the scanner is swappable, not whether to scan.
+> **This stack is opinionated by design.** Tooling choices are subjective — Biome vs ESLint/Prettier, conventional commits vs none, Husky vs another hook manager are all legitimate positions. Each rule file documents its choice under `### Why This Matters` and names the mainstream alternative under `### Alternatives`. Two principles: you may decline any tool, and a deliberately-configured alternative is **kept, not swapped** — Step 2's detection exists so the skill fills genuine gaps rather than overriding working setups. Secret scanning is the one thing recommended for every project (GitLeaks default; TruffleHog and Betterleaks accepted); only the scanner is swappable, not whether to scan.
 
 ### Auto-install (always set up when missing)
 
@@ -65,6 +65,7 @@ Read each rule file for detailed setup instructions and config files.
 | Tool | Purpose | Rule |
 |------|---------|------|
 | semantic-release | Automated versioning | [rules/semantic-release.md](rules/semantic-release.md) |
+| Secret scan in CI | Catch commits that skipped the hook | [rules/secret-scanner.md](rules/secret-scanner.md) |
 
 ## 4. Output Summary
 

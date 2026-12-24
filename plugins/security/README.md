@@ -31,7 +31,7 @@ Ask your agent in plain words, or name the skill:
 
 ## What it runs and sends
 
-- Scans the working tree and git history with GitLeaks or TruffleHog, on your machine.
+- Scans the working tree and git history with GitLeaks, TruffleHog or Betterleaks, on your machine. TruffleHog also contacts the provider of each credential it finds, to check whether it is live.
 - Runs the ecosystem's dependency auditor: `pnpm`, `npm`, `yarn` or `bun audit`, `pip-audit`, `govulncheck` or `cargo audit`. These send the project's dependency list to the package registry or vulnerability database they query.
 - `deps` reads package versions from the registry (`pnpm view`, `npm view`) and edits manifests, lockfile settings and CI configuration when hardening.
 - The `deps-hardening` agent does the same in a separate git worktree and branch, leaving your checkout untouched.
@@ -51,7 +51,7 @@ For the Claude app, Codex, Cursor, OpenCode, Antigravity and skills.sh, see [Ins
 ## Troubleshooting
 
 - **A skill doesn't show up.** Check that the plugin is installed and enabled (`claude plugin list` in Claude Code), then start a new session.
-- **An auditor is missing.** Install the one for your ecosystem (`pip-audit`, `govulncheck`, `cargo-audit`) or a secret scanner (GitLeaks or TruffleHog), then run the audit again.
+- **An auditor is missing.** Install the one for your ecosystem (`pip-audit`, `govulncheck`, `cargo-audit`) or a secret scanner (GitLeaks, TruffleHog or Betterleaks), then run the audit again.
 - **An install fails on a minimum release age.** The version is newer than the project's release-age gate allows. `deps` installs the newest version that has cleared the gate and tells you when the held-back one clears; it never bypasses the gate.
 
 ## Support

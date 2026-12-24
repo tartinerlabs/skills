@@ -8,7 +8,8 @@ What counts as already configured on the JS/TS path. Check these before installi
 - `.husky/` directory → Husky already configured
 - commitlint config listed in `rules/commitlint.md` → commitlint already configured
 - `.lintstagedrc*` / `lint-staged` key in `package.json` → lint-staged already configured
-- `gitleaks` or `trufflehog` in `.husky/pre-commit` → secret scanner already configured
+- `gitleaks`, `trufflehog` or `betterleaks` in `.husky/pre-commit` → secret scanner already configured
+- `gitleaks`, `trufflehog` or `betterleaks` in `.github/workflows/` or `.gitlab-ci.yml` → CI secret scan already configured
 - `tsconfig.json` → TypeScript already configured
 - `.worktreeinclude` → worktree include already configured
 - `skills-lock.json` / `.agents/skills/` → skills.sh in use; run the `rules/skills-sh.md` check

@@ -2,7 +2,7 @@
 name: security
 description: Use when auditing security, checking for vulnerabilities, scanning for secrets, or reviewing dependencies. Dependency CVEs, git-history secret scanning, and pre-commit hardening; code vulnerabilities go to Claude Security.
 license: MIT
-allowed-tools: Read Glob Grep Edit Write Bash(gitleaks *) Bash(trufflehog *) Bash(pnpm audit) Bash(pnpm audit --json) Bash(pnpm audit --prod) Bash(pnpm outdated *) Bash(npm audit) Bash(npm audit --json) Bash(npm audit --omit=dev) Bash(npm outdated *) Bash(yarn audit *) Bash(yarn npm audit *) Bash(yarn outdated *) Bash(bun audit *) Bash(bun outdated *) Bash(pip-audit *) Bash(govulncheck *) Bash(go list *) Bash(cargo audit *)
+allowed-tools: Read Glob Grep Edit Write Bash(gitleaks *) Bash(trufflehog *) Bash(betterleaks version) Bash(betterleaks fs *) Bash(betterleaks dir *) Bash(betterleaks git *) Bash(gh api repos/*/commits/*) Bash(gh api repos/*/releases/latest *) Bash(pnpm audit) Bash(pnpm audit --json) Bash(pnpm audit --prod) Bash(pnpm outdated *) Bash(npm audit) Bash(npm audit --json) Bash(npm audit --omit=dev) Bash(npm outdated *) Bash(yarn audit *) Bash(yarn npm audit *) Bash(yarn outdated *) Bash(bun audit *) Bash(bun outdated *) Bash(pip-audit *) Bash(govulncheck *) Bash(go list *) Bash(cargo audit *)
 model: sonnet
 effort: high
 context: fork
@@ -58,6 +58,8 @@ Scan git history as part of every audit, following [rules/secret-scanning.md](ru
 ### Step 3: Pre-Commit Hardening
 
 Check whether a secret scanner runs in the project's pre-commit hook, and report its absence as a HIGH finding — it is the control that stops Step 2 from recurring. Wire it up only when asked, per [rules/secret-scanning.md](rules/secret-scanning.md); a project that deliberately uses a different scanner already has the control.
+
+Then check whether CI scans too, since some commits never pass through a hook. A missing CI scan is a LOW finding.
 
 ### Step 4: Code Vulnerabilities
 
