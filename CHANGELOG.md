@@ -14,6 +14,16 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.33.1](https://github.com/tartinerlabs/skills/compare/v2.33.0...v2.33.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* clarify xcode cloud archive wording ([3ac1852](https://github.com/tartinerlabs/skills/commit/3ac1852a76c1b62c7a420118286665c456ed4fcd))
+* keep every archive app store ready ([a73ee5e](https://github.com/tartinerlabs/skills/commit/a73ee5e29795d0daae4576f57b2ff335d815090c))
+* phrase xcode cloud rules positively ([0800036](https://github.com/tartinerlabs/skills/commit/08000360d78ddca1eab0603dc0f70de4caa6a7d4))
+* reword older xcode cloud rule lines ([a2ac40a](https://github.com/tartinerlabs/skills/commit/a2ac40a757e3c73d8eea76d5bd7cb0d45d6fbfd0))
+
 ## [2.33.0](https://github.com/tartinerlabs/skills/compare/v2.32.1...v2.33.0) (2026-12-24)
 
 
