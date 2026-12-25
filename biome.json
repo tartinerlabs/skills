@@ -9,6 +9,7 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
+      "!!external",
       "!**/*.md",
       "!**/*.yml",
       "!**/*.yaml",
