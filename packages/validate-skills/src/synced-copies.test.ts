@@ -251,6 +251,22 @@ test("flags a marketplace plugin that is not a collection", (t) => {
   );
 });
 
+test("accepts a marketplace plugin from a submodule", (t) => {
+  const root = buildFixture(t);
+  const marketplace = ".claude-plugin/marketplace.json";
+  writeJSONFile(join(root, marketplace), {
+    plugins: [
+      marketplaceEntry(marketplace, "workflow"),
+      marketplaceEntry(
+        marketplace,
+        "app-store-cli",
+        "./plugins/app-store-cli/skills",
+      ),
+    ],
+  });
+  assertNoErrors(validateFixture(root));
+});
+
 test("flags a skills.sh grouping that is not a collection", (t) => {
   const root = buildFixture(t);
   writeJSONFile(join(root, skillsShFile), {
