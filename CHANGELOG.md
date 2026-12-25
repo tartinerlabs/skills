@@ -14,6 +14,14 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.34.0](https://github.com/tartinerlabs/skills/compare/v2.33.1...v2.34.0) (2026-12-25)
+
+
+### Features
+
+* add app-store-cli plugin as a submodule ([734bc05](https://github.com/tartinerlabs/skills/commit/734bc0555ee3886bfb0dddb905d160d883992640))
+* keep app-store-cli in the plugins folder ([43bd941](https://github.com/tartinerlabs/skills/commit/43bd941ab5d6633446373e5313288cc05eb9f44f))
+
 ## [2.33.1](https://github.com/tartinerlabs/skills/compare/v2.33.0...v2.33.1) (2026-12-24)
 
 
