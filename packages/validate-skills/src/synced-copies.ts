@@ -164,6 +164,10 @@ export function validateSyncedCopies(
   validateRootReadme(root, colls, errors);
 }
 
+// Plugins that live in another repository and are here as a submodule. That
+// repository checks them, so they are not collections.
+const submoduleSources = new Set(["./plugins/app-store-cli/skills"]);
+
 function validateMarketplaceEntries(
   root: string,
   colls: Collection[],
@@ -206,7 +210,11 @@ function validateMarketplaceEntries(
       }
     }
     for (const entry of entries) {
-      if (entry.source.startsWith("./plugins/") && !names.has(entry.name)) {
+      if (
+        entry.source.startsWith("./plugins/") &&
+        !names.has(entry.name) &&
+        !submoduleSources.has(entry.source)
+      ) {
         errors.push(
           `${marketplacePath}: \`${entry.name}\` is not in the collections table`,
         );

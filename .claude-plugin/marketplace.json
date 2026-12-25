@@ -43,6 +43,12 @@
       "description": "Business skills — monetisation, pricing, idea validation, reporting, fact-checking, and proposals"
     },
     {
+      "name": "app-store-cli",
+      "source": "./plugins/app-store-cli/skills",
+      "category": "skills",
+      "description": "Skills that teach coding agents to run App Store Connect with asc and App Store optimisation with aso. The command-line tools are installed separately."
+    },
+    {
       "name": "auto-resume",
       "source": "./mods/auto-resume",
       "category": "mods",

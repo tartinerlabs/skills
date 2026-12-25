@@ -1,0 +1,3 @@
+[submodule "plugins/app-store-cli"]
+	path = plugins/app-store-cli
+	url = https://github.com/tartinerlabs/app-store-cli.git

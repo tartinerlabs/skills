@@ -3,6 +3,7 @@ packages:
   - "mods"
   - "packages/*"
   - "plugins/*"
+  - "!plugins/app-store-cli" # a submodule with its own Bun workspace
 
 catalog:
   "@types/node": "26.6.11"

@@ -9,6 +9,7 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
+      "!!plugins/app-store-cli",
       "!**/*.md",
       "!**/*.yml",
       "!**/*.yaml",
