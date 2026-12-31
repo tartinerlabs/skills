@@ -113,10 +113,13 @@ effort: medium
 - **Forge-aware**: workflow skills detect the remote and drive `gh` or `glab`; GitHub-only features (issue types, sub-issues, `gh stack`) are enhancements, not requirements. Secret scanning accepts any scanner (GitLeaks default, TruffleHog and Betterleaks accepted).
 - Agnostic does not mean stripping specifics: a skill that is platform-specific by nature (`github-actions`, `apple-featuring`) is legitimate, and a host-guarded note ("In Claude Code, hand off to … when available") is fine where other hosts can safely skip it.
 - Skills are generic — never shape a skill around the app or brief that prompted it.
+- **Every addition earns its place**: covering everything does not make a skill better; it buries the guidance that matters. Before creating or updating a skill, name what the agent gets wrong without the change; if nothing, leave the skill alone. Prefer tightening or replacing existing guidance to adding more, and cut what no longer helps.
 - **House style**: lightweight guides, not procedures. State a preference and its reason, then license the exception. `plugins/tooling/skills/setup/` is the reference (each rule pairs `### Why This Matters` with `### Alternatives`). Hard `STOP` language belongs in only three places: `commit`'s refusal when a scanner reports a leak, `setup`'s block on skills.sh `-a '*'`/`--all`, and `deps`'s release-age gate and ban on resolving audit findings with overrides.
 - **`SKILL.md` is the agnostic overview**: detection, routing, the workflow, and the table of rules. Tool-, language-, and forge-specific detail — exact commands, flags, config, templates — goes in `rules/` or `references/<platform>.md`, each linked directly from `SKILL.md`. A hard `STOP` stays in `SKILL.md`, since a supporting file may not be loaded.
 
 ## Adding a skill
+
+First check that it [earns its place](#design-principles) and that no existing skill could cover it.
 
 1. Create `plugins/<collection>/skills/<name>/SKILL.md`, with the directory named after `name`. Commit real files, never a symlink.
 2. Fill in the frontmatter from [Skill Format](#skill-format), site metadata included. Copy the shape from an existing skill; the validator names any field that is missing.
