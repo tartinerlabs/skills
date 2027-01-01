@@ -180,6 +180,11 @@
         },
         {
           "type": "json",
+          "path": "direnv/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
           "path": "git-status/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },

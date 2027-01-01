@@ -1,0 +1,10 @@
+{
+  "name": "direnv",
+  "version": "0.30.0",
+  "description": "Approves a worktree's .envrc for direnv when it is byte-for-byte the same as the main checkout's and you have already approved that one. Anything else stays blocked for you to review.",
+  "author": {
+    "name": "Tartiner Labs",
+    "url": "https://tartinerlabs.com"
+  },
+  "license": "MIT"
+}

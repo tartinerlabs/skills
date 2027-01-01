@@ -23,6 +23,7 @@ claude plugin install <mod>@tartinerlabs
 | ⏸ | [auto-resume](#-auto-resume) | Terminal and desktop | Status line, toast | Picks a turn back up once a usage limit resets, where Claude Code's own auto-continue does not |
 | 🏷 | [auto-session-name](#-auto-session-name) | Terminal only | Session title | Names each session from its first prompt and keeps the name current as the work moves on |
 | ⏱ | [cache-clock](#-cache-clock) | Terminal and desktop | Band above the prompt | Counts down to the prompt cache going cold |
+| 📂 | [direnv](#-direnv) | Terminal and desktop | Toast | Approves a worktree's `.envrc` for direnv when it matches the one you approved in the main checkout |
 | 🌿 | [git-status](#-git-status) | Terminal and desktop | Band above the prompt, toasts | Shows the branch, working tree and pull request, and merges the PR with `/merge` |
 | 📊 | [limit-watch](#-limit-watch) | Terminal only | Band above the prompt, toasts | Shows the 5-hour and weekly usage limits |
 | 📦 | [package-manager](#-package-manager) | Terminal and desktop | Blocked tool calls | Holds Claude to the project's package manager and stops it weakening the supply-chain guards |
@@ -74,6 +75,18 @@ Draws a countdown above the prompt to when the prompt cache goes cold, with the 
 ```
 
 <sub>📁 [`mods/cache-clock`](cache-clock)</sub>
+
+### 📂 direnv
+
+<!-- illustration: two identical folders side by side on a desk with a potted navy plant, the first fastened with a round seal and the same seal being stamped onto the second — one approval carried over to an exact copy. The two seals are the cobalt accent. -->
+
+Approves a worktree's `.envrc` for [direnv](https://direnv.net) when a session starts in the worktree or moves into it, but only if the file is byte-for-byte the same as the main checkout's and you have approved that one. direnv ties its approval to the path as well as the content, so without this each new worktree is blocked until you run `direnv allow` there. An `.envrc` that differs, or that you refused with `direnv deny`, is left for you.
+
+```text
+Approved this worktree's .envrc, it matches your main checkout      ← toast
+```
+
+<sub>📁 [`mods/direnv`](direnv)</sub>
 
 ### 🌿 git-status
 

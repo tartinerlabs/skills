@@ -67,6 +67,12 @@
       "description": "A countdown to the prompt cache going cold, drawn above the prompt."
     },
     {
+      "name": "direnv",
+      "source": "./mods/direnv",
+      "category": "mods",
+      "description": "Approves a worktree's .envrc for direnv when it matches the one you approved in the main checkout."
+    },
+    {
       "name": "git-status",
       "source": "./mods/git-status",
       "category": "mods",
