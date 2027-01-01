@@ -11,7 +11,7 @@ One of the [Tartiner Labs mods](../README.md) for Claude Code.
 Start a session in a new worktree:
 
 ```text
-Approved this worktree's .envrc for direnv, it matches your main checkout      ← toast
+Approved this worktree's .envrc, it matches your main checkout      ← toast
 ```
 
 ## When it approves

@@ -83,7 +83,7 @@ Draws a countdown above the prompt to when the prompt cache goes cold, with the 
 Approves a worktree's `.envrc` for [direnv](https://direnv.net) when a session starts in the worktree or moves into it, but only if the file is byte-for-byte the same as the main checkout's and you have approved that one. direnv ties its approval to the path as well as the content, so without this each new worktree is blocked until you run `direnv allow` there. An `.envrc` that differs, or that you refused with `direnv deny`, is left for you.
 
 ```text
-Approved this worktree's .envrc for direnv, it matches your main checkout      ← toast
+Approved this worktree's .envrc, it matches your main checkout      ← toast
 ```
 
 <sub>📁 [`mods/direnv`](direnv)</sub>

@@ -27,7 +27,7 @@ async function approve($: EngineInterface) {
   if (compared.exitCode !== 0) return
 
   const allowed = await $.process.run(['direnv', 'allow', `${root}/.envrc`], { cwd: root })
-  if (allowed.exitCode === 0) $.ui.toast("Approved this worktree's .envrc for direnv, it matches your main checkout")
+  if (allowed.exitCode === 0) $.ui.toast("Approved this worktree's .envrc, it matches your main checkout")
 }
 
 export const register: Register = on => {
