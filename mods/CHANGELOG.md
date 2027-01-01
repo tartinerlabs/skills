@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.31.0](https://github.com/tartinerlabs/skills/compare/mods-v0.30.0...mods-v0.31.0) (2027-01-01)
+
+
+### Features
+
+* add the direnv mod ([c0e50a5](https://github.com/tartinerlabs/skills/commit/c0e50a5203a828c9d371661142fc961b6a6ddcfe))
+* drop the mod name from the direnv toast ([26a1f31](https://github.com/tartinerlabs/skills/commit/26a1f31581a64d8cef6a5dbbbc582f2d2f088704))
+
 ## [0.30.0](https://github.com/tartinerlabs/skills/compare/mods-v0.29.0...mods-v0.30.0) (2026-12-24)
 
 
