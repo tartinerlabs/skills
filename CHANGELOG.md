@@ -14,6 +14,13 @@
 
 * add commit type selection rule ([88356f7](https://github.com/tartinerlabs/skills/commit/88356f7c4175f95dcdabbb03ba95b46e917d19ca))
 
+## [2.35.0](https://github.com/tartinerlabs/skills/compare/v2.34.0...v2.35.0) (2027-01-01)
+
+
+### Features
+
+* add the direnv mod ([c0e50a5](https://github.com/tartinerlabs/skills/commit/c0e50a5203a828c9d371661142fc961b6a6ddcfe))
+
 ## [2.34.0](https://github.com/tartinerlabs/skills/compare/v2.33.1...v2.34.0) (2026-12-25)
 
 
