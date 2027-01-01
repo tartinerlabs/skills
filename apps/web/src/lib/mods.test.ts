@@ -36,7 +36,7 @@ test("each mod says what it does, where it shows and what you see", () => {
     assert.ok(mod.example === null || !mod.example.includes("```"), mod.name);
     assert.match(
       mod.notesUrl,
-      /^https:\/\/github\.com\/tartinerlabs\/skills\/blob\/main\/mods\/README\.md#.+-/,
+      /^https:\/\/github\.com\/tartinerlabs\/skills\/blob\/main\/mods\/README\.md#.*-.+/,
       mod.name,
     );
   }
